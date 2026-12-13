@@ -56,20 +56,6 @@ facts:
     text: "Presigned URLs are bearer tokens: anyone possessing a valid URL can use its permitted
       operation."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html#PresignedUrlUploadObject-LimitCapabilities
-  - id: lambda-transform
-    text: S3 Object Lambda uses Lambda to transform GET, LIST, or HEAD responses.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-transform-access
-    text: An Object Lambda Access Point uses a supporting access point to access original data.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-original
-    text: Object Lambda can filter or redact returned data without requiring changes to the stored
-      original.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-availability
-    text: Since November 7, 2025, S3 Object Lambda is limited to existing customers and selected partner
-      solutions.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html#amazons3-ol-change
   - id: vpc-definition
     text: A VPC is a logically isolated virtual network in AWS.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html#what-is-amazon-vpc
@@ -183,17 +169,6 @@ cards:
       - presign-purpose
       - presign-expiry
       - presign-bearer
-  - id: s3-069
-    q: An existing S3 Object Lambda customer needs a redacted GET response without editing the source
-      object. Which mechanism fits?
-    a: An Object Lambda Access Point invokes Lambda to transform the response through a supporting
-      access point. Since November 2025, availability is limited to existing customers and selected
-      partner solutions.
-    facts:
-      - lambda-transform
-      - lambda-transform-access
-      - lambda-original
-      - lambda-availability
   - id: s3-159
     q: "Thousands of corporate directory users each need access to their own S3 prefixes, beyond what bucket policies scale to. Which S3 feature fits?"
     a: "S3 Access Grants, which maps prefix-level permissions to IAM principals and to directory users and groups."
@@ -236,7 +211,6 @@ S3 access points give a shared bucket separate named entry points and permission
 2. For browser access, configure CORS. When a preflight check is needed, the browser sends `OPTIONS` before the actual request.
 3. Authorize the actual request independently. A VPC endpoint provides private connectivity to AWS services. A bucket-policy deny outside a specified `aws:SourceVpce` blocks console access too, because console requests do not use that endpoint.
 4. For temporary sharing, issue a presigned URL for a specific object and operation. A presigned `PUT` lets a recipient upload without AWS credentials, but does not outlive its signing credentials.
-5. For eligible existing users, S3 Object Lambda invokes Lambda through an Object Lambda Access Point to transform returned data. A supporting access point provides access to the original object.
 
 ### Exam cues
 
@@ -246,7 +220,6 @@ S3 access points give a shared bucket separate named entry points and permission
 - If the question says an object uploaded without a public ACL is still public, think a tag-based bucket policy, because a bucket policy can grant public access by object tag.
 - If the question says authorized browser code cannot read S3 from another origin, think CORS matching, because browser permission and object authorization are separate checks.
 - If the question says temporary S3 uploads must work without handing out credentials, think a presigned PUT URL, because it delegates one permitted operation.
-- If the question says an existing Object Lambda user needs filtered S3 responses, think a response transformation, because the original object can remain unchanged.
 
 ### Remember
 
@@ -256,6 +229,5 @@ S3 access points give a shared bucket separate named entry points and permission
 - Access points cannot be S3 Replication destinations.
 - Signature Version 4 (SigV4) signs AWS API requests. CLI or SDK SigV4 presigned URLs can last up to 7 days only while their signing credentials remain valid. Treat URLs as bearer tokens.
 - A presigned upload to an existing key replaces its current data; versioning determines whether earlier versions remain.
-- Since November 2025, Object Lambda is restricted to existing customers and selected partner solutions.
 
 > **Trap:** CORS permits a cross-origin browser request but does not grant permission to access the object.

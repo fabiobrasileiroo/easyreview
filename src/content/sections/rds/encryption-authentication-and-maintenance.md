@@ -66,6 +66,12 @@ facts:
   - id: iam-connect-resource
     text: "An IAM policy authorizes RDS IAM database authentication with rds-db:connect on a resource ARN identifying the DB instance resource ID and database user name."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html
+  - id: no-direct-encrypted-restore
+    text: "RDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
+  - id: no-disable-encryption
+    text: "Encryption cannot be turned off on an existing encrypted RDS DB instance."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -134,6 +140,14 @@ cards:
     q: "An application role must connect as a configured database user through Amazon RDS IAM database authentication. Which IAM permission and resource scope authorize that connection?"
     a: "Allow `rds-db:connect` on the database-user ARN containing the DB instance resource ID and that database user name."
     facts: [iam-connect-resource]
+  - id: rds-138
+    q: "Can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance?"
+    a: "No. Make an encrypted snapshot copy first, then restore it."
+    facts: [no-direct-encrypted-restore, encrypt-existing]
+  - id: rds-139
+    q: "Can encryption be disabled on an existing encrypted Amazon RDS DB instance?"
+    a: "No. The encrypted instance cannot be changed to unencrypted."
+    facts: [no-disable-encryption]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 
@@ -152,6 +166,10 @@ For IAM database authentication, grant the application role `rds-db:connect` on 
 | Database engine upgrade | Primary and standby together: downtime until done |
 
 ### Exam cues
+
+- If the question says can encryption be disabled on an existing encrypted Amazon RDS DB instance, think no. The encrypted instance cannot be changed to unencrypted, because encryption cannot be turned off on an existing encrypted RDS DB instance.
+
+- If the question says can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance, think no. Make an encrypted snapshot copy first, then restore it, because rDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance.
 
 - If the question says authorize an application role to connect as an RDS database user through IAM authentication, think `rds-db:connect` on that database-user ARN, because the grant identifies both the DB instance and the user.
 - If the question says reduce downtime for an RDS MySQL major upgrade, think an upgraded read replica and a controlled promotion, because writes must stop at cutover.

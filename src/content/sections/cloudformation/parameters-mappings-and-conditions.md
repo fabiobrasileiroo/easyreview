@@ -63,6 +63,9 @@ facts:
     text: Fn::Cidr splits an address block into a requested list of smaller CIDR blocks, with count from
       1 to 256.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-cidr.html#intrinsic-function-reference-cidr-parameters
+  - id: windows-ami-path
+    text: "AWS publishes Windows AMI IDs as public parameters under /aws/service/ami-windows-latest."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
 cards:
   - id: cloudformation-029
     q: How do CloudFormation parameters, pseudo parameters, and mappings differ?
@@ -132,6 +135,10 @@ cards:
     a: Use an ssm dynamic reference to the existing parameter.
     facts:
       - ssm-plaintext-reference
+  - id: cloudformation-188
+    q: "How can a CloudFormation stack resolve a newer public Windows AMI ID?"
+    a: "Use a Windows public AMI parameter and update the stack so CloudFormation resolves its latest value."
+    facts: [windows-ami-path, ssm-type, ssm-existing]
 ---
 Parameters, mappings, and conditions let one CloudFormation template serve different environments. Parameters are inputs, mappings are lookup tables, and conditions decide which resources or property values apply.
 
@@ -150,6 +157,8 @@ To create a Parameter Store parameter, declare an `AWS::SSM::Parameter` resource
 | Available zone names | `Fn::GetAZs` | Empty Region argument uses the stack Region; default-subnet filtering applies |
 | One element from a list | `Fn::Select` | Uses a zero-based index; invalid indexes or selected null values fail |
 | Smaller subnet address ranges | `Fn::Cidr` | Returns smaller CIDR blocks, which describe network address ranges |
+
+The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A stack update resolves the current value of an SSM parameter type.
 
 ### Exam cues
 

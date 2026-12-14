@@ -38,6 +38,12 @@ facts:
   - id: log-anomaly-detection
     text: "CloudWatch Logs can learn normal log patterns and flag deviations with a continuous log anomaly detector or an on-demand Logs Insights anomaly detection query."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/LogsAnomalyDetection.html
+  - id: insights-count-by-field
+    text: "Logs Insights QL stats count can group event counts by a selected field."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html#CWL_Insights-Visualizing-ByFields
+  - id: insights-opensearch-sql
+    text: "CloudWatch Logs Insights supports OpenSearch SQL queries against CloudWatch Logs."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
 cards:
   - id: cloudwatch-014
     q: A team wants the error count in CloudWatch logs from last week. Will a newly created metric
@@ -87,6 +93,8 @@ CloudWatch Logs Insights searches stored log events to answer questions about pa
 
 ### Exam cues
 
+- If the question says count log events by a field, think stats with count, because Logs Insights groups the results.
+- If the question says query CloudWatch Logs using SQL, think OpenSearch SQL in Logs Insights, because it is a supported query language.
 - If the question says identify the IP addresses generating the most errors, think Contributor Insights, because its rules rank contributors from structured logs.
 - If the question says count errors already logged last week, think Logs Insights, because it queries stored events.
 - If the question says investigate request details and aggregate failures, think query filtering and statistics, because they operate on the selected log records.

@@ -176,6 +176,7 @@ CloudFront expiration settings control when a stored response needs another orig
 
 ### Exam cues
 
+
 - If the question says cache an S3 object larger than 50 GB, think range requests, because CloudFront can cache smaller parts.
 - If the question says improve CloudFront cache hits for content that changes infrequently, think a longer practical cache duration, because cached objects can serve more requests.
 - If the question says users see old assets after an invalidation, think versioned file names, because browser and proxy caches are outside that invalidation.

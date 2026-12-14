@@ -49,6 +49,9 @@ facts:
   - id: mirror-cross-vpc-gwlb
     text: "A Traffic Mirroring design can place the mirror source and a Gateway Load Balancer endpoint in a consumer VPC while the Gateway Load Balancer and monitoring appliances run in a provider VPC."
     source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-targets.html#traffic-mirroring-targets-gwlb
+  - id: flow-needs-traffic
+    text: "A new VPC flow log does not show flow data until the monitored interface, subnet or VPC has active traffic."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
 cards:
   - id: vpc-021
     q: A team wants to inspect HTTP request bodies from historical VPC Flow Logs. Can it do that?
@@ -98,6 +101,10 @@ cards:
     q: "An Amazon VPC Traffic Mirroring design must send packet copies to monitoring appliances hosted behind a Gateway Load Balancer in another VPC. Which mirror target fits?"
     a: "A Gateway Load Balancer endpoint in the source's consumer VPC. The Gateway Load Balancer and monitoring appliances can reside in the provider VPC."
     facts: [mirror-cross-vpc-gwlb]
+  - id: vpc-175
+    q: "Why might a new Amazon VPC flow log have no flow data for an idle subnet?"
+    a: "There must be active traffic on the monitored resource before flow data appears."
+    facts: [flow-needs-traffic]
 revised:
   - date: 2026-12-10
     note: "Added delivery-role requirements and clarified custom DNS, router-address, and mirrored-traffic logging."
@@ -127,6 +134,7 @@ Flow Logs exclude traffic to the reserved default VPC router address and to the 
 
 ### Exam cues
 
+- If the question says a new flow log is empty for an idle subnet, think generate traffic, because flow data needs active traffic on the monitored resource.
 - If the question says diagnose accepted versus rejected network connections, think Flow Logs, because they record flow metadata and actions.
 - If the question says read an HTTP body, think packet contents are unavailable in Flow Logs, because records contain metadata only.
 - If the question says GuardDuty already runs but audit logs need retention, think configure your own flow logs, because GuardDuty's separate stream is not exposed for retention.

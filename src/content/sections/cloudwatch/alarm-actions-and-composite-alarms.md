@@ -40,6 +40,9 @@ facts:
   - id: recovery-identity
     text: "Successful automatic EC2 instance recovery retains the instance ID and its public, private, and Elastic IP addresses."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-automatic-instance-recovery-key-concepts
+  - id: ec2-stop-root
+    text: "EC2 stop and start applies to EBS-backed instances."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html#lifecycle-differences
 cards:
   - id: cloudwatch-010
     q: Several related CloudWatch alarms page the same team. Which alarm type can combine their

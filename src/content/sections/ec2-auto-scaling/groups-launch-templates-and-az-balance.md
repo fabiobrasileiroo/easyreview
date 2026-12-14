@@ -49,6 +49,9 @@ facts:
   - id: parameter-ami
     text: "An Auto Scaling launch template can reference a Systems Manager parameter containing an AMI ID, so updating the parameter can change the AMI without a new template version."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/using-systems-manager-parameters.html#using-systems-manager-parameters
+  - id: instance-source
+    text: "An existing EC2 instance can provide settings for a launch template used to create an Auto Scaling group."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-from-instance.html
 diagrams:
   - id: asg-alb-zones
     title: Load balancing across an Auto Scaling group
@@ -151,6 +154,8 @@ An Auto Scaling group uses a launch template as its versioned recipe for new EC2
 6. Updating a launch template applies only to new instances. Existing instances keep their original configuration until replaced, such as by an instance refresh. Instances marked unhealthy bypass termination policy evaluation.
 
 ### Exam cues
+
+- If the question says create a group from an existing EC2 configuration, think a launch template based on the instance, because it supplies launch settings.
 
 - If the question says update an Auto Scaling group AMI without changing its launch template, think a Systems Manager parameter, because the template can resolve the current parameter value.
 - If the question says existing instances still run an old AMI after switching launch templates, think instance refresh, because template updates apply only to new instances.

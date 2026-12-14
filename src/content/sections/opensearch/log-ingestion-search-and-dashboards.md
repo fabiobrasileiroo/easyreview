@@ -139,6 +139,7 @@ Amazon OpenSearch Service manages search and analytics clusters for workloads su
 
 ### Exam cues
 
+
 - If the question says visualize OpenSearch logs in Managed Grafana, think an OpenSearch data source, because Grafana queries the configured data source.
 - If the question says automatically delete old OpenSearch indexes after a retention period, think an Index State Management (ISM) policy, because ISM automates age-based index deletion.
 - If the question says search application logs and build dashboards, think OpenSearch Service and OpenSearch Dashboards, because they provide log analytics and visualization.

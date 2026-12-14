@@ -84,6 +84,9 @@ facts:
   - id: vpc-bpa-exclusions
     text: "A VPC Block Public Access exclusion exempts a chosen VPC or subnet from the account setting and allows it bidirectional or egress-only internet access."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
+  - id: sg-new-outbound
+    text: "The combined outbound rules of the associated security groups must allow a new connection initiated by a resource."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -211,6 +214,10 @@ cards:
     q: "VPC Block Public Access is on for an account, but one public subnet must stay reachable from the internet. What allows it?"
     a: "An exclusion for that subnet (or its VPC), which exempts it from the account setting."
     facts: [vpc-bpa-exclusions]
+  - id: vpc-181
+    q: "Which Amazon VPC security group rules must allow an application to initiate a database connection?"
+    a: "The combined outbound rules of the application security groups must allow the connection to the database."
+    facts: [sg-new-outbound]
 revised:
   - date: 2026-11-23
     note: The network ACL card now covers the rule for traffic that matches no numbered rule.
@@ -239,6 +246,7 @@ A VPC owner can also share its eligible security groups through AWS RAM with acc
 
 ### Exam cues
 
+- If the question says an application initiates a database connection, think allow its outbound traffic, because security groups control new outbound connections.
 - If the question says block inbound internet traffic to a VPC that has an internet gateway, with the least effort, think VPC Block Public Access in ingress-only mode, because NAT gateways and egress-only internet gateways keep outbound access working.
 - If the question says allow RDP administration, think trusted administrator IP ranges, because broad inbound access exposes the service.
 - If the question says block an IP range for an entire subnet, think an early ACL deny rule, because security groups cannot express deny rules.

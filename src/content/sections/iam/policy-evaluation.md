@@ -94,6 +94,27 @@ facts:
   - id: s3-putobject
     text: "The s3:PutObject permission is required to add an object to an S3 bucket."
     source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+  - id: bucket-owner-root-policy
+    text: "An S3 bucket policy cannot prevent the bucket owner account root principal from getting, changing or deleting that bucket policy."
+    source: https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-policy.html
+  - id: bucket-owner-policy-limits
+    text: "VPC endpoint policies and AWS Organizations policies can restrict the bucket owner root principal from managing an S3 bucket policy."
+    source: https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-policy.html
+  - id: condition-and
+    text: "Multiple condition operators in one IAM policy condition must all match."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html
+  - id: source-vpc
+    text: "The aws:SourceVpc key identifies the VPC attached to the endpoint used for a request and is present only for requests through a VPC endpoint."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpc
+  - id: date-exclusive
+    text: "IAM DateGreaterThan and DateLessThan exclude their exact boundary timestamps."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Date
+  - id: inline-expiration
+    text: "An IAM inline policy can use DateGreaterThan with aws:CurrentTime to deny actions after a specified date and time."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys_inline-policy.html
+  - id: s3-get-list
+    text: "IAM action patterns s3:Get* and s3:List* do not match s3:DeleteObject or s3:PutBucketPolicy."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html
 cards:
   - id: iam-137
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
@@ -201,6 +222,10 @@ cards:
     q: "Which IAM permission is required to add an object to an Amazon S3 bucket?"
     a: "s3:PutObject."
     facts: [s3-putobject]
+  - id: iam-175
+    q: "An IAM role has an Allow for an operation, but another applicable policy explicitly denies it. What should the operator investigate to restore access?"
+    a: "Find and correct the applicable explicit Deny. Adding another Allow does not override it."
+    facts: [explicit-deny]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.
@@ -231,6 +256,9 @@ For resource matching, use the service's ARN format:
 
 ### Exam cues
 
+- If the question says an S3 bucket policy locks out the owner root principal, think root policy recovery, because the root principal can manage the bucket policy unless an Organizations or VPC endpoint policy blocks it.
+- If the question says multiple IAM condition operators, think logical AND. DateGreaterThan and DateLessThan exclude their exact boundaries; aws:SourceVpc applies to requests through a VPC endpoint.
+- If the question says temporary inline policy access, think a date condition or removing the policy, because inline policies do not expire on their own. Get and List action patterns do not grant S3 delete or policy changes.
 - If the question says an IAM action cannot be scoped to a resource ARN, think Resource wildcard, because the action applies to all resources in the service.
 - If the question says identify an IAM policy statement, think Sid, because it labels the statement rather than the resource.
 - If the question says several identities need the same policy, think customer managed policy, because it is reusable and an edit applies to every attached identity. Inline policies belong to one identity and are deleted with it.

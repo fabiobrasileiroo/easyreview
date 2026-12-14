@@ -80,6 +80,9 @@ facts:
   - id: bucket-policy-statements
     text: "An S3 bucket policy can contain multiple statements, including a broad read Allow and a separate Deny for a sensitive prefix."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-MFA
+  - id: acl-bucket-write
+    text: "S3 bucket ACL WRITE permits object creation; overwriting or deleting existing objects also depends on bucket or object ownership."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#permissions
 cards:
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
@@ -171,6 +174,8 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 | Object writer | Uploading account | Enabled |
 
 ### Exam cues
+
+
 
 - If the question says add server-side logic to an S3 static website, think a separate compute service, because S3 does not run server-side scripts.
 - If the question says an external account cannot access an S3 bucket, think check both bucket and identity permissions, because both accounts must grant access in this model.

@@ -177,6 +177,8 @@ AWS CloudHSM provides dedicated hardware security modules (HSMs), devices that s
 
 ### Exam cues
 
+
+
 - If the question says dedicated hardware under customer control, think CloudHSM, because it provides single-tenant HSMs and customer-managed users.
 - If the question says KMS integration and customer-controlled HSMs, think a CloudHSM key store, because its KMS key material and operations use the customer's cluster.
 - If the question says newly generated keys need durability across zones, think at least three HSMs in different Availability Zones, because AWS recommends that configuration.

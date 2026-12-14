@@ -104,6 +104,11 @@
       "id": "inaccessible-key-recovery",
       "text": "After more than seven days without access to a customer managed key, DynamoDB archives the table and creates an on-demand backup for recovery into a new table.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.howitworks.html#managed-key-customer-managed"
+    },
+    {
+      "id": "cross-account-export",
+      "text": "A DynamoDB export to a bucket in another account requires bucket write permissions and the bucket owner account ID in the export request.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html#S3DataExport_Requesting_Permissions"
     }
   ],
   "cards": [
@@ -189,6 +194,14 @@
       "facts": [
         "export"
       ]
+    },
+    {
+      "id": "dynamodb-093",
+      "q": "A DynamoDB table must be recovered to its state before an unwanted change. With point-in-time recovery enabled, how should the operator restore it?",
+      "a": "Restore the required point in time into a new table. PITR does not roll back the source table in place.",
+      "facts": [
+        "restore"
+      ]
     }
   ],
   "diagrams": [
@@ -268,6 +281,8 @@ DynamoDB backups preserve earlier table data for recovery from unwanted writes o
 Keep the encryption keys needed by retained backups available. If a customer managed key stays inaccessible for more than seven days, DynamoDB archives the table and creates an on-demand backup; recovery creates a new table.
 
 ### Exam cues
+
+- If the question says export a DynamoDB table to another account’s S3 bucket, think bucket policy and bucket owner ID, because the export principal needs access to the destination.
 
 - If the question says recover before an accidental overwrite, think PITR into a new table, because replication does not preserve the earlier state.
 - If the question says retain a backup beyond 35 days, think on-demand backup, because PITR has a bounded window.

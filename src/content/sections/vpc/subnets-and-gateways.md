@@ -68,6 +68,9 @@ facts:
   - id: vpc-pricing
     text: Using a VPC has no additional charge, but some VPC components such as NAT gateways incur charges.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  - id: carrier-gateway
+    text: "A carrier gateway is available only for a VPC containing a subnet in an AWS Wavelength Zone."
+    source: https://docs.aws.amazon.com/wavelength/latest/developerguide/carrier-gateways.html
 cards:
   - id: vpc-026
     q: What is an Amazon VPC subnet, and how many Availability Zones can one subnet span?
@@ -179,8 +182,8 @@ The internet gateway scales horizontally across the VPC and is redundant and hig
 
 ### Exam cues
 
+- If the question says connect a Wavelength Zone subnet to the carrier network, think carrier gateway, because it is available for VPCs with a Wavelength Zone subnet.
 - If the question says a VPC is free so its NAT gateway must also be free, think separate component charges, because NAT gateways incur charges.
-
 - If the question says connect two VPCs over private IP addresses without a VPN, think VPC peering, because it connects the VPCs directly.
 - If the question says outbound IPv6 internet access without inbound initiated connections, think an egress-only internet gateway, because it blocks connections initiated from the internet.
 - If the question says web servers reachable from the internet, think public subnet with an internet gateway, public addresses and permitted security rules, because a gateway alone does not allow traffic.

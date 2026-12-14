@@ -35,15 +35,6 @@ facts:
     text: A disabled KMS key or a key policy that does not authorize CloudTrail prevents encrypted log
       delivery.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html#create-kms-key-policy-for-cloudtrail
-  - id: s3-redelivery
-    text: CloudTrail retries delivery to a misconfigured S3 destination for 30 days, and attempted deliveries are subject to standard CloudTrail charges.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html#cloudtrail-working-with-log-files
-  - id: delivery-errors
-    text: GetTrailStatus reports S3 errors in LatestDeliveryError and CloudWatch Logs errors in LatestCloudWatchLogsDeliveryError; the S3 field does not report request timeouts.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-troubleshooting.html#event-delivery-failure-optin
-  - id: free-copy
-    text: "One copy of ongoing management events delivered to S3 by a trail is free; additional copies of management events, data events and network activity events are charged, and S3 storage is billed separately."
-    source: https://aws.amazon.com/cloudtrail/pricing/
   - id: s3-prefix-policy
     text: When a CloudTrail trail uses or changes an S3 log file prefix, the S3 bucket policy Resource ARN must include the same prefix so CloudTrail keeps s3:PutObject permission.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html
@@ -85,17 +76,6 @@ cards:
     a: SSE-KMS is enabled by default. Disabling it uses SSE-S3 for log and digest files.
     facts:
       - console-encryption
-  - id: cloudtrail-047
-    q: A CloudTrail trail cannot deliver logs because its S3 bucket policy is incorrect. What happens while delivery remains misconfigured?
-    a: CloudTrail retries S3 delivery for 30 days, and attempted deliveries are subject to standard CloudTrail charges. Repair the bucket policy.
-    facts:
-      - s3-redelivery
-      - delivery-errors
-  - id: cloudtrail-052
-    q: "An organization trail already logs management events, and each account also creates its own trail for them. What does that cost?"
-    a: "The extra trails deliver additional copies of management events, which are charged; only one copy is free. S3 storage is billed too."
-    trap: true
-    facts: [free-copy]
   - id: cloudtrail-063
     q: A team changes the S3 key prefix on an existing CloudTrail trail, and log delivery to S3 stops. What must be updated?
     a: Update the S3 bucket policy `Resource` ARN so its prefix matches the trail's new S3 prefix, preserving `s3:PutObject` access.
@@ -113,7 +93,6 @@ CloudTrail sends audit logs to S3 and can also send selected events to CloudWatc
 1. Configure the trail destination and encryption. The trail creation console enables SSE-KMS by default; disabling it selects SSE-S3.
 2. For SSE-KMS, choose a key in the bucket Region and authorize CloudTrail to generate data keys and describe the key. Readers need S3 read access and KMS decrypt permission. A disabled key or incorrect key policy blocks delivery.
 3. For CloudWatch Logs, select a log group in the current account and trail home Region. A log group holds related event streams. Give CloudTrail a role it can assume with `logs:CreateLogStream` and `logs:PutLogEvents` on those streams, and include organization stream permissions for an organization trail. The trail delivers the management, data, and Insights events it is configured to log.
-4. If delivery fails, inspect `GetTrailStatus`. `LatestDeliveryError` reports S3 errors, while `LatestCloudWatchLogsDeliveryError` reports CloudWatch Logs errors. The S3 error field does not report request timeouts.
 
 ### Exam cues
 
@@ -125,6 +104,5 @@ CloudTrail sends audit logs to S3 and can also send selected events to CloudWatc
 
 - `StopLogging` stops recording and delivery for the specified trail.
 - The KMS key Region follows the S3 bucket Region.
-- CloudTrail retries delivery to a misconfigured S3 destination for 30 days; attempted deliveries are subject to standard CloudTrail charges.
 
 > **Trap:** A multi-Region trail does not let its S3 encryption key reside in any Region. The key must match the destination bucket Region.

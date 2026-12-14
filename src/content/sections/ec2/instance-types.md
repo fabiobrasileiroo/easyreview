@@ -78,6 +78,30 @@ facts:
   - id: ami-instance-recovery
     text: An AMI created from a customized EC2 instance can launch another instance with those customizations.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html
+  - id: instance-store-root
+    text: "An Amazon S3-backed AMI can launch a Linux instance with an instance store root volume on supported instance types."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/RootDeviceStorage.html
+  - id: network-limits
+    text: "EC2 network bandwidth varies by instance type and size."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html
+  - id: credits-earn
+    text: "Running burstable EC2 instances earn CPU credits at a rate determined by their instance type and size."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+  - id: credits-spend
+    text: "Burstable EC2 instances spend CPU credits when they use CPU capacity."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+  - id: credits-standard
+    text: "In Standard mode, burstable EC2 instances use accrued credits to run above baseline."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-standard-mode.html
+  - id: credits-size
+    text: "A larger burstable EC2 instance can have a higher CPU baseline and earn credits faster."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+  - id: guest-security
+    text: The customer patches the guest operating system and configures security for EC2 workloads.
+    source: https://aws.amazon.com/compliance/shared-responsibility-model/
+  - id: source-dest-check
+    text: Source and destination checks are enabled by default and prevent an EC2 instance from receiving traffic not addressed to it.
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html#EIP_Disable_SrcDestCheck
 cards:
   - id: ec2-030
     q: A company runs a web server that uses CPU, memory and network in roughly equal amounts. Which EC2 instance category fits?
@@ -168,9 +192,13 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 
 ### Exam cues
 
-- If the question says an EC2 instance needs a persistent public IPv4 address, think an Elastic IP address, because it is optional and can be moved.
+- If the question says an S3-backed EC2 AMI, think instance store root on supported Linux instance types, because that image uses a local root volume.
+- If the question says select an EC2 instance for network throughput, think instance type and size, because bandwidth varies across them.
+- If the question says an EC2 instance must forward traffic for another host, think disable source and destination checks, because they are enabled by default.
+- If the question says patch an EC2 guest operating system, think customer responsibility, because AWS manages the underlying infrastructure.
+- If the question says an EC2 instance needs a persistent public IPv4 address, think an Elastic IP address, because it provides one and is optional.
 - If the question says launch a replacement with an EC2 instance's customizations, think an AMI created from the instance, because it can launch another instance.
-- If the question says launch the same EC2 image in another Region, think copy the AMI first, because an AMI is regional.
+- If the question says launch the same EC2 image in another Region, think copy the AMI, because the copy can launch instances there.
 - If the question says configure an EC2 instance at launch, think user data, because it can run configuration scripts.
 - If the question says balanced or general web workload, think general purpose.
 - If the question says CPU-bound processing, think compute optimized.

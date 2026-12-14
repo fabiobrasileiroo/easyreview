@@ -69,6 +69,15 @@ facts:
   - id: security-bucket-access
     text: Restrict unnecessary S3 public permissions and enable Block Public Access.
     source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#amazon-s3-bucket-permissions
+  - id: kinesis-shards-quota
+    text: "The Trusted Advisor Kinesis shards per Region check looks for usage above 80 percent of the quota."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/service-limits.html
+  - id: quota-monitor
+    text: "Quota Monitor for AWS tracks quota usage and can notify an existing Slack channel or email recipients."
+    source: https://docs.aws.amazon.com/solutions/quota-monitor/
+  - id: quota-monitor-retirement
+    text: "AWS says Quota Monitor for AWS will retire in December 2026, after which customers maintain existing deployments."
+    source: https://docs.aws.amazon.com/solutions/quota-monitor/
 cards:
   - id: trusted-advisor-002
     q: "Are automatic AWS Trusted Advisor check updates available with Basic Support?"
@@ -154,6 +163,10 @@ Trusted Advisor check results identify recommendations across six categories. Re
 | Public bucket | Restrict permissions; block public access |
 
 ### Exam cues
+
+- If the question says send quota usage notifications to Slack, think Quota Monitor for AWS, because it supports an existing Slack channel. AWS says the solution will retire in December 2026.
+
+- If the question says monitor Kinesis shard quota usage, think the Trusted Advisor Kinesis shards per Region check, because it checks for usage above 80 percent.
 
 - If the question says a team needs custom check status notifications, think EventBridge in US East (N. Virginia), because Trusted Advisor emits events there. Delivery is best effort.
 - If the question says automate security responses, think EventBridge invoking Lambda, because check events can trigger remediation code.

@@ -12,11 +12,41 @@ facts:
   - id: logs-error-result
     text: "CloudFront logs typically use Error for 4xx or 5xx responses, but also use it when a client disconnects before receiving the complete response."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
+  - id: reports-overview
+    text: "CloudFront reports summarize distribution usage and activity, including popular content and top referrers."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/reports-and-monitoring.html
+  - id: reports-popular
+    text: "The CloudFront popular objects report shows frequently requested objects and statistics including requests, hits and misses."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/popular-objects-report.html
+  - id: reports-usage
+    text: "CloudFront usage reports show HTTP and HTTPS request counts by selected edge location region."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/usage-charts.html
+  - id: reports-referrers
+    text: "CloudFront top referrers reports identify domains referring viewers to content."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/top-referrers-report.html
+  - id: reports-status
+    text: "The HTTP status codes chart in CloudFront cache statistics groups viewer requests into 2xx, 3xx, 4xx and 5xx responses."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-statistics.html
+  - id: reports-viewers
+    text: "CloudFront viewers reports show browser types used to access content."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/viewers-reports.html
 cards:
   - id: cloudfront-078
     q: "A team sees frequent origin traffic and 5xx failures behind CloudFront and wants to inspect whether requests were served from cache, revalidated, or failed. Which CloudFront log field and values show this?"
     a: "Inspect `x-edge-result-type`: examples include **Hit** (cached), **Miss** (origin fetch), **RefreshHit** (expired object checked with origin), and **Error** (usually 4xx/5xx or client disconnect).\nOther values include Redirect, LimitExceeded, CapacityExceeded and LambdaExecutionError."
     facts: [logs-edge-result-type, logs-cache-result-meanings, logs-error-result]
+  - id: cloudfront-089
+    q: "CloudFront origin traffic is increasing. Which report should an operator use to identify frequently requested objects with cache misses?"
+    a: "Use the popular objects report. Compare request, hit and miss counts for the frequently requested objects."
+    facts: ["reports-popular"]
+  - id: cloudfront-090
+    q: "Which CloudFront cache statistics chart groups viewer requests into 2xx, 3xx, 4xx and 5xx responses?"
+    a: "The HTTP status codes chart."
+    facts: ["reports-status"]
+  - id: cloudfront-091
+    q: "An operator needs to compare HTTP and HTTPS traffic in a CloudFront edge location region. Which report should the operator use?"
+    a: "Use the usage report and select the edge location region. It shows HTTP and HTTPS request counts."
+    facts: ["reports-usage"]
 revised:
   - date: 2026-12-11
     note: "CloudFront result classifications include redirects, quota and capacity failures, and Lambda execution failures alongside cache and error results."
@@ -32,6 +62,10 @@ CloudFront logs classify how each response was handled. When investigating origi
 4. Look for the other classifications as well: `Redirect`, `LimitExceeded`, `CapacityExceeded`, and `LambdaExecutionError` are possible values. Do not reduce the field to just hits and misses.
 
 ### Exam cues
+
+- If the question says identify popular CloudFront objects and their cache outcomes, think the popular objects report, because it includes request, hit and miss counts.
+- If the question says compare CloudFront request protocols by edge region, think usage reports, because they show HTTP and HTTPS request counts.
+- If the question says find referring domains, HTTP status groups or browser types, think top referrers, cache statistics or viewers reports, respectively.
 
 - If the question says distinguish cached responses from origin requests, think `Hit` versus `Miss`, because those values identify the two outcomes.
 - If the question says an expired cached object was checked with the origin, think `RefreshHit`, because that is the classification for this cache outcome.

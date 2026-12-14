@@ -59,6 +59,15 @@ facts:
   - id: lambda-s3-code
     text: A Lambda function whose code is in S3 is updated by CloudFormation only when S3Bucket, S3Key or S3ObjectVersion changes; uploading new code to the same key leaves the stack with nothing to update.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html
+  - id: policy-principal
+    text: "A stack policy requires Principal to be the wildcard, so the statement applies to all principals."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
+  - id: direct-preview
+    text: "The CloudFormation console direct-update workflow creates a change set to preview changes before submission."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-direct.html
+  - id: rolling-update
+    text: "AutoScalingRollingUpdate replaces instances in batches and can wait for resource signals while maintaining a minimum in-service capacity."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-updatepolicy.html#cfn-attributes-updatepolicy-rollingupdate
 diagrams:
   - id: cfn-change-flow
     title: Preview and execute a stack update
@@ -210,6 +219,14 @@ cards:
     a: CloudFormation sees no change in S3Bucket, S3Key or S3ObjectVersion. Use a new key or pass the new S3ObjectVersion.
     trap: true
     facts: [lambda-s3-code]
+  - id: cloudformation-182
+    q: "An operator retries a blocked CloudFormation stack update with a different IAM identity. Why does the same stack policy statement still apply?"
+    a: "A stack policy statement applies to all principals, so changing the caller does not avoid it."
+    facts: [policy-principal]
+  - id: cloudformation-195
+    q: "How can CloudFormation roll out an Auto Scaling group change in batches while waiting for readiness?"
+    a: "Use AutoScalingRollingUpdate with capacity limits and resource signals."
+    facts: [rolling-update]
 ---
 A CloudFormation change set is a preview of a proposed stack operation. It separates reviewing changes from executing them, so replacements and removals can be examined before resources change.
 
@@ -226,8 +243,11 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 | Some interruption | Update can disrupt resource operation |
 | Replacement | Create a resource with a new physical ID |
 
+The direct-update console workflow shows a change set preview. A stack policy's `Principal` is `*`.
+
 ### Exam cues
 
+- If the question says roll out an Auto Scaling group in batches, think AutoScalingRollingUpdate, because it can maintain capacity and wait for readiness signals.
 - If the question says a database might be replaced, think `Replacement` and `RequiresRecreation`, because the preview exposes resource and property replacement requirements.
 - If the question says all child-stack changes need review, think `IncludeNestedStacks`, because it previews the hierarchy before root execution.
 - If the question says an RDS DB instance needs a major upgrade, think `EngineVersion` plus `AllowMajorVersionUpgrade: true`, because one selects the version and the other permits that major change.

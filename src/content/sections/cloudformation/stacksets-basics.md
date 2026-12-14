@@ -74,6 +74,7 @@ CloudFormation StackSets extend single-account templates to multi-account, multi
 | Targets | Specific AWS account IDs | Organization or OUs |
 | Automatic OU deployment | Not available | Supported for new and removed accounts |
 
+
 ### Exam cues
 
 - If the question says find manual changes to resources a StackSet deployed, think StackSet drift detection, because it compares each stack instance with its template.

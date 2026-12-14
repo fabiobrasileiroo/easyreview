@@ -63,9 +63,6 @@ facts:
   - id: cr-billing
     text: "A Capacity Reservation is billed at the On-Demand rate whether or not instances run in it; Savings Plans and Regional Reserved Instances can apply their discount to it."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html
-  - id: cr-matching
-    text: "An open Capacity Reservation is used automatically by any running or new instance with matching type, platform and Availability Zone; a targeted one only by instances that name it, and future-dated reservations start as targeted."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cr-concepts.html#cr-instance-eligibility
   - id: sp-hourly
     text: "Savings Plans are a commitment to a set amount of compute usage per hour for one or three years, in exchange for lower prices than On-Demand; they are a pricing model, not reserved capacity."
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
@@ -78,6 +75,15 @@ facts:
   - id: capacity-request-failure
     text: An EC2 Capacity Reservation request can fail if sufficient capacity is unavailable.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-create.html
+  - id: host-billing
+    text: "On-Demand Dedicated Host pricing varies by instance family and Region, and the allocated host is billed regardless of the number or size of instances on it."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-billing.html
+  - id: host-payment
+    text: "Dedicated Host pricing varies with the payment option."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-billing.html
+  - id: dedicated-instance-billing
+    text: "Dedicated Instances are billed for instance usage on single-tenant hardware."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
 cards:
   - id: ec2-036
     q: A company runs a steady workload on EC2 for the next three years but may change instance families. Which purchasing option saves the most while staying flexible?
@@ -182,13 +188,15 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 
 ### Exam cues
 
+- If the question compares Dedicated Host and Dedicated Instance costs, think per host versus per instance, because the active host is billed regardless of its instance count.
+- If the question says reserve capacity in a placement group, think cluster or Precision Time, because Capacity Reservations support those placement groups.
 - If the question says an immediate Capacity Reservation is guaranteed to succeed, think no, because the requested capacity might be unavailable.
 - If the question says buy a new Scheduled Instance, think unavailable, because EC2 no longer sells Scheduled Instances.
 - If the question says steady usage for one or three years, think Savings Plans or Reserved Instances.
 - If the question says can be interrupted or flexible start times, think Spot.
 - If the question says short-term, unpredictable, no commitment, think On-Demand.
 - If the question says bring per-core licenses or physical server, think Dedicated Hosts.
-- If the question says guaranteed capacity in a specific AZ, think Capacity Reservations (or zonal RIs).
+- If the question says guaranteed capacity in a specific AZ, think Capacity Reservations.
 
 ### Remember
 

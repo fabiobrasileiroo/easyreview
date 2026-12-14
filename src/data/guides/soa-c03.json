@@ -31,7 +31,11 @@
                 "reference-architectures/serverless-event-driven-application",
                 "cloudwatch/real-user-monitoring",
                 "cloudtrail/insights",
-                "cloudwatch/metric-streams"
+                "cloudwatch/metric-streams",
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/log-integrity-and-protection",
+                "s3/inventory-and-access-logging",
+                "cloudwatch/operations-troubleshooting"
               ]
             },
             {
@@ -41,7 +45,8 @@
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/container-insights",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/monitoring-and-automated-remediation",
+                "cloudwatch/operations-troubleshooting"
               ]
             },
             {
@@ -54,7 +59,8 @@
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/target-retries-and-dead-letter-queues",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "cloudwatch/anomaly-detection"
+                "cloudwatch/anomaly-detection",
+                "cloudwatch/operations-troubleshooting"
               ]
             },
             {
@@ -78,7 +84,10 @@
                 "cloudtrail/api-event-alerts",
                 "health/event-notifications-basics",
                 "managed-prometheus/alerting-rules-and-sns",
-                "reference-architectures/serverless-event-driven-application"
+                "reference-architectures/serverless-event-driven-application",
+                "health/account-events-and-affected-resources",
+                "cloudwatch/operations-troubleshooting",
+                "health/operations-troubleshooting"
               ]
             }
           ]
@@ -105,7 +114,9 @@
                 "devops-agent/incident-investigations",
                 "kiro/operations-with-mcp",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "ecs/task-troubleshooting"
+                "ecs/task-troubleshooting",
+                "s3/operations-troubleshooting",
+                "cloudwatch/operations-troubleshooting"
               ]
             },
             {
@@ -146,11 +157,17 @@
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/dashboards",
                 "ec2/instance-types",
+                "ec2/design-details-4",
                 "lambda/memory-timeout-and-snapstart",
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/cost-allocation-tags",
                 "billing-and-cost-management/cost-and-usage-reports",
-                "ec2/purchasing-options"
+                "ec2/purchasing-options",
+                "ec2/design-details-3",
+                "ec2/fleets-and-spot-requests",
+                "ec2/reserved-instance-flexibility-and-sharing",
+                "cloudwatch/operations-troubleshooting",
+                "billing-and-cost-management/operations-troubleshooting"
               ]
             },
             {
@@ -159,7 +176,9 @@
               "text": "Analyze Amazon EBS performance metrics, troubleshoot issues, and optimize volume types to improve performance and reduce cost.",
               "sections": [
                 "ebs/volume-types",
-                "compute-optimizer/resource-rightsizing"
+                "ebs/design-details",
+                "compute-optimizer/resource-rightsizing",
+                "ebs/operations-troubleshooting"
               ]
             },
             {
@@ -172,7 +191,9 @@
                 "s3/storage-lens",
                 "datasync/online-data-transfer",
                 "s3/glacier-retrieval",
-                "s3/storage-classes"
+                "s3/storage-classes",
+                "s3/artifact-and-log-bucket-management",
+                "s3/inventory-and-access-logging"
               ]
             },
             {
@@ -187,7 +208,13 @@
                 "fsx-for-netapp-ontap/multiprotocol-storage-and-availability",
                 "fsx-for-openzfs/nfs-snapshots-and-clones",
                 "storage-gateway/file-gateways",
-                "s3/s3-files"
+                "storage-gateway/design-details",
+                "s3/s3-files",
+                "ebs/multi-attach",
+                "efs/basics",
+                "fsx-for-windows/basics",
+                "storage-gateway/basics",
+                "efs/operations-troubleshooting"
               ]
             },
             {
@@ -196,10 +223,12 @@
               "text": "Monitor Amazon RDS metrics (for example, Amazon RDS Performance Insights, CloudWatch alarms) and modify configurations to increase performance efficiency (for example, Performance Insights proactive recommendations, RDS Proxy).",
               "sections": [
                 "rds/storage-autoscaling-and-metrics",
+                "rds/design-details-2",
                 "rds/proxy-connection-pooling",
                 "rds/read-replicas-and-regional-recovery",
                 "cloudwatch/alarm-evaluation-and-missing-data",
-                "rds/performance-recommendations"
+                "rds/performance-recommendations",
+                "rds/operations-troubleshooting"
               ]
             },
             {
@@ -208,14 +237,20 @@
               "text": "Implement, monitor, and optimize EC2 instances and their associated storage and networking capabilities (for example, EC2 placement groups).",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-4",
+                "ec2/design-details-3",
                 "ec2/placement-groups-and-efa",
                 "ec2/ip-addresses-and-network-interfaces",
                 "ebs/volume-types",
+                "ebs/design-details",
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "compute-optimizer/resource-rightsizing",
                 "ec2/instance-store-lifecycle",
-                "ec2/hibernation-user-data-and-instance-connect"
+                "ec2/hibernation-user-data-and-instance-connect",
+                "ebs/multi-attach",
+                "ebs/volume-types-basics",
+                "cloudwatch/operations-troubleshooting"
               ]
             }
           ]
@@ -247,7 +282,9 @@
                 "reference-architectures/container-microservices",
                 "ec2-auto-scaling/lifecycle-hooks",
                 "ec2-auto-scaling/design-details",
-                "ec2-auto-scaling/warm-pools"
+                "ec2-auto-scaling/warm-pools",
+                "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/operations-troubleshooting"
               ]
             },
             {
@@ -260,7 +297,8 @@
                 "elasticache/engines-replicas-and-multi-az",
                 "elasticache/use-cases-and-engine-choice",
                 "dynamodb/dax-read-caching",
-                "reference-architectures/three-tier-web-application"
+                "reference-architectures/three-tier-web-application",
+                "elasticache/operations-troubleshooting"
               ]
             },
             {
@@ -269,11 +307,16 @@
               "text": "Configure and manage scaling in AWS managed databases (for example, Amazon RDS, DynamoDB).",
               "sections": [
                 "rds/storage-autoscaling-and-metrics",
+                "rds/design-details-2",
                 "rds/read-replicas-and-regional-recovery",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/serverless-v2-capacity-and-promotion",
                 "dynamodb/capacity-scaling-and-throttling",
-                "application-auto-scaling/scalable-targets-and-policies"
+                "application-auto-scaling/scalable-targets-and-policies",
+                "rds/managed-vs-self-managed-databases",
+                "redshift/operations-troubleshooting",
+                "aurora/operations-troubleshooting",
+                "rds/operations-troubleshooting"
               ]
             }
           ]
@@ -289,6 +332,7 @@
               "sections": [
                 "elastic-load-balancing/target-health-and-fail-open",
                 "elastic-load-balancing/error-metrics-and-access-logs",
+                "elastic-load-balancing/design-details-2",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "route53/endpoint-and-calculated-health-checks",
                 "route53/alarm-based-health-checks",
@@ -297,7 +341,9 @@
                 "reference-architectures/three-tier-web-application",
                 "reference-architectures/multi-region-warm-standby",
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/draining-slow-start-and-stickiness"
+                "elastic-load-balancing/draining-slow-start-and-stickiness",
+                "elastic-load-balancing/basics",
+                "route53/operations-troubleshooting"
               ]
             },
             {
@@ -309,13 +355,20 @@
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "elastic-load-balancing/cross-zone-balancing",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-2",
                 "aurora/storage-replicas-and-auto-scaling",
                 "efs/regional-and-one-zone-file-systems",
                 "elasticache/engines-replicas-and-multi-az",
                 "reference-architectures/three-tier-web-application",
                 "application-recovery-controller/zonal-shift-and-autoshift",
                 "reference-architectures/container-microservices",
-                "ec2/automatic-instance-recovery"
+                "ec2/automatic-instance-recovery",
+                "ec2/design-details-4",
+                "elastic-load-balancing/operations-troubleshooting",
+                "opensearch/operations-troubleshooting",
+                "ec2-auto-scaling/operations-troubleshooting",
+                "aurora/operations-troubleshooting",
+                "efs/operations-troubleshooting"
               ]
             }
           ]
@@ -334,8 +387,15 @@
                 "rds/backups-and-point-in-time-recovery",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "storage-gateway/volume-and-tape-gateways",
+                "storage-gateway/design-details",
                 "reference-architectures/multi-region-warm-standby",
-                "reference-architectures/backup-and-cross-region-restore"
+                "reference-architectures/backup-and-cross-region-restore",
+                "ebs/snapshots-and-cross-az-recovery",
+                "rds/design-details",
+                "ebs/operations-troubleshooting",
+                "snow-family/operations-troubleshooting",
+                "storage-gateway/operations-troubleshooting",
+                "rds/operations-troubleshooting"
               ]
             },
             {
@@ -352,7 +412,8 @@
                 "disaster-recovery/recovery-strategy-selection",
                 "ebs/fast-snapshot-restore",
                 "reference-architectures/multi-region-warm-standby",
-                "reference-architectures/backup-and-cross-region-restore"
+                "reference-architectures/backup-and-cross-region-restore",
+                "rds/operations-troubleshooting"
               ]
             },
             {
@@ -409,7 +470,8 @@
                 "ecr/lifecycle-policies",
                 "ecr/image-scanning",
                 "reference-architectures/fleet-patching-and-golden-images",
-                "ec2/design-details-2"
+                "ec2/design-details-2",
+                "ec2/operations-troubleshooting"
               ]
             },
             {
@@ -443,7 +505,10 @@
                 "iam/policy-evaluation",
                 "cdk/bootstrap-resources-and-roles",
                 "reference-architectures/container-microservices",
-                "ec2-auto-scaling/launch-failure-troubleshooting"
+                "ec2-auto-scaling/launch-failure-troubleshooting",
+                "elastic-beanstalk/operations-troubleshooting",
+                "iam/operations-troubleshooting",
+                "vpc/operations-troubleshooting"
               ]
             },
             {
@@ -454,7 +519,8 @@
                 "resource-access-manager/resource-sharing-and-invitations",
                 "ec2/ami-scope-and-sharing",
                 "cloudformation/stacksets-basics",
-                "reference-architectures/fleet-patching-and-golden-images"
+                "reference-architectures/fleet-patching-and-golden-images",
+                "cloudformation/operations-troubleshooting"
               ]
             },
             {
@@ -480,6 +546,7 @@
               "sections": [
                 "codecommit/repositories-and-git-access",
                 "service-catalog/products-portfolios-and-versions",
+                "service-catalog/design-details",
                 "configuration-management/terraform-operations",
                 "service-catalog/provisioned-product-updates"
               ]
@@ -506,7 +573,8 @@
                 "step-functions/service-integration-patterns",
                 "step-functions/retry-and-catch",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "reference-architectures/fleet-patching-and-golden-images"
+                "reference-architectures/fleet-patching-and-golden-images",
+                "systems-manager/operations-troubleshooting"
               ]
             },
             {
@@ -526,7 +594,13 @@
                 "devops-agent/incident-investigations",
                 "reference-architectures/serverless-event-driven-application",
                 "lambda/queue-and-stream-event-sources",
-                "lambda/async-destinations-and-dead-letter-queues"
+                "lambda/async-destinations-and-dead-letter-queues",
+                "lambda/basics",
+                "sqs/standard-and-fifo-queues",
+                "kinesis-data-streams/operations-troubleshooting",
+                "sqs/operations-troubleshooting",
+                "lambda/operations-troubleshooting",
+                "eventbridge/operations-troubleshooting"
               ]
             }
           ]
@@ -556,7 +630,14 @@
                 "reference-architectures/secure-multi-account-access",
                 "s3/access-points-and-cors",
                 "s3/public-access-and-object-ownership",
-                "eks/pod-identity"
+                "eks/pod-identity",
+                "iam/passrole-and-service-linked-roles",
+                "iam/users-groups-and-policies",
+                "s3/buckets-objects-and-durability",
+                "opensearch/operations-troubleshooting",
+                "cognito/operations-troubleshooting",
+                "directory-service/operations-troubleshooting",
+                "iam/operations-troubleshooting"
               ]
             },
             {
@@ -567,7 +648,9 @@
                 "cloudtrail/event-history-and-event-types",
                 "iam/access-analyzer",
                 "iam/more-essentials",
-                "iam/policy-evaluation"
+                "iam/policy-evaluation",
+                "cloudtrail/operations-troubleshooting",
+                "iam/operations-troubleshooting"
               ]
             },
             {
@@ -581,7 +664,8 @@
                 "iam/cross-account-roles-and-resource-policies",
                 "control-tower/landing-zone-and-shared-accounts",
                 "control-tower/account-factory-basics",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "firewall-manager/operations-troubleshooting"
               ]
             },
             {
@@ -591,7 +675,8 @@
               "sections": [
                 "trusted-advisor/basics",
                 "trusted-advisor/checks-and-event-notifications",
-                "trusted-advisor/security-check-remediation"
+                "trusted-advisor/security-check-remediation",
+                "trusted-advisor/operations-troubleshooting"
               ]
             },
             {
@@ -602,11 +687,14 @@
                 "config/recorders-and-configuration-history",
                 "config/managed-custom-and-proactive-rules",
                 "config/automation-remediation-and-retries",
+                "config/design-details",
                 "organizations/service-control-policies",
                 "control-tower/basics",
                 "config/conformance-packs",
                 "reference-architectures/secure-multi-account-access",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/monitoring-and-automated-remediation",
+                "service-catalog/operations-troubleshooting",
+                "artifact/operations-troubleshooting"
               ]
             }
           ]
@@ -637,7 +725,12 @@
                 "s3/encryption-and-bucket-keys",
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
-                "reference-architectures/backup-and-cross-region-restore"
+                "rds/design-details-2",
+                "reference-architectures/backup-and-cross-region-restore",
+                "kms/imported-key-material",
+                "kms/more-essentials",
+                "cloudhsm/operations-troubleshooting",
+                "rds/operations-troubleshooting"
               ]
             },
             {
@@ -676,11 +769,14 @@
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "inspector/ami-scanning-and-finding-prioritization",
                 "config/automation-remediation-and-retries",
+                "config/design-details",
                 "eventbridge/event-buses-and-patterns",
                 "security-agent/basics",
                 "security-agent/reviews-and-penetration-tests",
                 "inspector/findings-reports-and-remediation",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/monitoring-and-automated-remediation",
+                "detective/basics",
+                "config/operations-troubleshooting"
               ]
             }
           ]
@@ -706,7 +802,9 @@
                 "vpc/security-groups-and-network-acls",
                 "reference-architectures/three-tier-web-application",
                 "vpc/more-essentials",
-                "lambda/vpc-connectivity"
+                "lambda/vpc-connectivity",
+                "rds/design-details",
+                "vpc/operations-troubleshooting"
               ]
             },
             {
@@ -731,7 +829,8 @@
                 "waf/managed-and-rate-based-rules",
                 "shield/standard-and-advanced-protection",
                 "network-firewall/firewall-endpoints-and-routing",
-                "network-firewall/stateful-domain-and-suricata-rules"
+                "network-firewall/stateful-domain-and-suricata-rules",
+                "shield/response-team-and-proactive-engagement"
               ]
             },
             {
@@ -743,7 +842,8 @@
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "vpc/ip-addressing-and-nat-instances",
                 "privatelink/interface-endpoints-and-private-access",
-                "direct-connect/connections-lags-and-gateways"
+                "direct-connect/connections-lags-and-gateways",
+                "vpc/operations-troubleshooting"
               ]
             }
           ]
@@ -790,7 +890,9 @@
                 "cloudfront/origin-failover",
                 "global-accelerator/regional-endpoint-routing",
                 "cloudfront/design-details",
-                "cloudfront/origin-shield"
+                "cloudfront/origin-shield",
+                "cloudfront/basics",
+                "cloudfront/operations-troubleshooting"
               ]
             }
           ]
@@ -810,7 +912,8 @@
                 "vpc/network-access-and-reachability-analyzers",
                 "vpc/flow-logs",
                 "transit-gateway/attachments-route-tables-and-sharing",
-                "reference-architectures/hybrid-network-hub"
+                "reference-architectures/hybrid-network-hub",
+                "vpc/operations-troubleshooting"
               ]
             },
             {
@@ -820,13 +923,17 @@
               "sections": [
                 "vpc/flow-logs",
                 "elastic-load-balancing/error-metrics-and-access-logs",
+                "elastic-load-balancing/design-details-2",
                 "cloudwatch/container-insights",
                 "cloudwatch/logs-insights",
                 "athena/s3-log-queries-and-permissions",
                 "cloudfront/ttl-stale-content-and-invalidation",
                 "waf/web-acl-scope-and-rule-actions",
                 "waf/web-acl-logs",
-                "cloudfront/logs-for-troubleshooting"
+                "cloudfront/logs-for-troubleshooting",
+                "redshift/operations-troubleshooting",
+                "cloudwatch/operations-troubleshooting",
+                "vpc/operations-troubleshooting"
               ]
             },
             {
@@ -856,7 +963,8 @@
                 "direct-connect/connections-lags-and-gateways",
                 "reference-architectures/hybrid-network-hub",
                 "direct-connect/connection-troubleshooting",
-                "site-to-site-vpn/tunnel-troubleshooting"
+                "site-to-site-vpn/tunnel-troubleshooting",
+                "direct-connect/basics"
               ]
             },
             {

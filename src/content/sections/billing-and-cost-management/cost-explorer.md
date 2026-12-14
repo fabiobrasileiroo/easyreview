@@ -24,9 +24,6 @@ facts:
   - id: sp-recommendations
     text: AWS gives Savings Plans recommendations based on past usage, viewable from the management account or a member account and through the Cost Explorer API.
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-recommendations.html
-  - id: ce-api
-    text: "The Cost Explorer API lets you query cost and usage data programmatically, from monthly totals down to granular usage, for custom reports and automation."
-    source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-api.html#ce-api
   - id: hourly-charge
     text: "Hourly granularity in Cost Explorer is optional and billed daily per hourly usage record kept for the past 14 days."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-hourly-granularity.html#ce-hourly-granularity
@@ -45,7 +42,20 @@ facts:
   - id: ri-usage-lookback
     text: "AWS Cost Explorer bases reservation purchase recommendations on On-Demand usage in a selected historical lookback period."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/ri-recommendations.html
+  - id: spend-anomalies
+    text: AWS Cost Anomaly Detection uses machine learning to alert on unusual spending patterns.
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html
+  - id: calculator-estimate
+    text: AWS Pricing Calculator estimates the cost of a planned AWS configuration.
+    source: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
 cards:
+  - id: billing-and-cost-management-065
+    q: An operator must identify underutilized Amazon EC2 instances across member accounts and decide which to
+      downsize or terminate. Which AWS Cost Explorer feature helps?
+    a: Use Cost Explorer rightsizing recommendations. They show underutilized EC2 instances across member accounts
+      and suggest downsizing or termination.
+    facts:
+    - rightsizing
   - id: billing-and-cost-management-005
     q: Which AWS tool helps a company view and analyze its costs and usage?
     a: AWS Cost Explorer provides graphs and reports for costs and usage.
@@ -100,6 +110,9 @@ AWS Cost Explorer is the analysis tool for past and forecast costs. It charts sp
 | AWS Cost and Usage Reports | What is every line item, in full detail? |
 
 ### Exam cues
+
+- If the question says find unusual spending, think Cost Anomaly Detection, because it detects patterns in cost data.
+- If the question says estimate a planned configuration, think AWS Pricing Calculator, because it estimates costs before deployment.
 
 - If the question says estimate reservation savings from past On-Demand usage, think Cost Explorer recommendations, because they use usage from a selected lookback period.
 - If the question says estimate future AWS usage from past usage, think Cost Explorer forecasts, because they use historical usage.

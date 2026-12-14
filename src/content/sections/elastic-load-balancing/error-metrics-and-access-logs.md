@@ -56,7 +56,17 @@ facts:
   - id: gateway-timeout
     text: "Application Load Balancer can generate HTTP 504 when it cannot connect to a target within the connection timeout or when a connected target does not respond before the idle timeout."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html#http-504-issues
+  - id: trace-header
+    text: ALB adds or updates the X-Amzn-Trace-Id request header before forwarding to a target.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-request-tracing.html
+  - id: log-region
+    text: An ALB access log S3 bucket must be in the same Region as the load balancer.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html#access-log-create-bucket
 cards:
+  - id: elastic-load-balancing-104
+    q: Where must the S3 bucket for an Application Load Balancer's access logs be located?
+    a: In the same AWS Region as the load balancer.
+    facts: [log-region]
   - id: elastic-load-balancing-001
     q: An ALB returns 5XX responses after a deployment. How can the team identify their origin?
     a: Compare Sum for HTTPCode_ELB_5XX_Count and HTTPCode_Target_5XX_Count. The first counts
@@ -110,6 +120,8 @@ ALB metrics show trends in errors, connections, and response time. Access logs r
 
 ### Exam cues
 
+- If the question says trace an ALB request, think `X-Amzn-Trace-Id`, because ALB adds or updates that header.
+- If the question says choose an S3 bucket for ALB access logs, think the load balancer's Region, because the bucket must be in that Region.
 - If the question says an ALB returns HTTP 504 despite healthy targets, think connection and response timeouts, because health checks do not guarantee timely handling of every request.
 - If the question says count every request using Application Load Balancer access logs, think best effort, because logs may omit requests.
 - If the question says 5XX responses rose after deployment, think compare ALB and target counters, because they distinguish response origin.

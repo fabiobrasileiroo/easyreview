@@ -13,7 +13,7 @@ facts:
     text: A hibernated instance isn't charged for instance usage while stopped; you pay for its EBS volumes, including the stored RAM contents.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html#Hibernate
   - id: hibernate-prereqs
-    text: Hibernation needs an encrypted EBS root volume (not instance store) large enough for the RAM, and Linux instances need less than 150 GiB of RAM.
+    text: "EC2 hibernation needs an encrypted EBS root volume with room for RAM; Linux instances require less than 150 GiB of RAM and Windows instances at most 16 GiB."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html
   - id: hibernate-launch
     text: Hibernation can't be enabled or disabled after an instance is launched.
@@ -84,6 +84,9 @@ facts:
   - id: ami-inherited-ssh-key
     text: "A Linux AMI can retain an instance's SSH public keys, giving their private-key holders access to instances launched from that image. Remove unwanted authorized_keys entries before creating the image."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/building-shared-amis.html#public-amis-install-credentials
+  - id: ebs-termination-setting
+    text: "EC2 deletes an EBS volume at instance termination only when its DeleteOnTermination setting is true; the block-device mapping defaults this to true for the root volume and false for additional volumes."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#parts-of-a-block-device-mapping
 cards:
   - id: ec2-067
     q: A Java application on EC2 takes 20 minutes to load caches after boot. The instances are stopped at night and must resume ready to serve in the morning. Which EC2 feature fits?
@@ -178,6 +181,14 @@ cards:
     q: "A team creates a Linux EC2 AMI from an instance used by an administrator. How can it prevent that administrator's SSH key from granting access to new instances?"
     a: "Remove the unwanted public key from authorized_keys before creating the AMI. The image can carry that key into new instances."
     facts: [ami-inherited-ssh-key]
+  - id: ec2-198
+    q: "An Amazon EC2 instance will be terminated, and its EBS data must be retained. Which per-volume setting should the operator inspect?"
+    a: "DeleteOnTermination. A true value deletes that volume when the instance terminates."
+    facts: [ebs-termination-setting]
+revised:
+  - date: 2026-12-14
+    note: "Added Windows hibernation limits, instance-family eligibility, SSH troubleshooting and metadata request guidance."
+    cards: [ec2-068]
 ---
 Three EC2 features help manage instance state and access: hibernation keeps memory across a stop, user data can be changed on a stopped EBS-backed instance, and Instance Connect uses temporary SSH keys.
 
@@ -199,6 +210,12 @@ Three EC2 features help manage instance state and access: hibernation keeps memo
 | Hibernate | Saved to EBS root | Kept | None while stopped |
 | Terminate | Lost | Gone | None |
 
+Before termination, inspect `DeleteOnTermination` on each EBS volume. The block-device mapping defaults to deleting the root volume and retaining additional volumes; the configured setting controls the outcome.
+
+Check the supported AMI, instance family and memory size before choosing the instance configuration.
+
+Hibernation memory limits differ by operating system: Linux requires less than 150 GiB of RAM, while Windows allows at most 16 GiB.
+
 ### Exam cues
 
 - If the question says instance networking is broken, think EC2 Serial Console, because its serial-port access does not require instance networking.
@@ -214,7 +231,7 @@ Three EC2 features help manage instance state and access: hibernation keeps memo
 ### Remember
 
 - EC2 Serial Console access is disabled by default and requires account enablement plus IAM permissions.
-- Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB.
+- Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB or Windows RAM at most 16 GiB.
 - User data is limited to 16 KB before base64 encoding; stop an EBS-backed instance to change it.
 - Instance Connect key lives 60 seconds in instance metadata.
 - Metadata defaults can require IMDSv2; launch settings take precedence over account and AMI defaults.

@@ -42,9 +42,6 @@ facts:
   - id: eice
     text: "EC2 Instance Connect Endpoint lets users connect from the internet to instances that have no public IP address, without a bastion host and without an internet gateway in the VPC."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html
-  - id: key-download
-    text: "When the EC2 console creates a key pair, its private key is downloaded at creation; that is the only opportunity to save that private key file."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html#having-ec2-create-your-key-pair
   - id: address-metadata
     text: EC2 instance metadata includes local IPv4 and, when assigned, public IPv4 addresses.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html
@@ -60,30 +57,12 @@ facts:
   - id: eice-security-groups
     text: "An EC2 Instance Connect Endpoint security group must permit outbound connections to the target instances; the instance security groups must permit inbound management traffic from the source used by the endpoint."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html#ec2-instance-connect-endpoint-prerequisites
-  - id: eice-client-ip
-    text: "EC2 Instance Connect Endpoint uses its network interface address as the connection source by default. With client IP preservation enabled, instance security groups must allow the client's IP address; preservation requires an IPv4 endpoint and instances in the same VPC."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html#ec2-instance-connect-endpoint-prerequisites
   - id: import-public-key
     text: "Amazon EC2 can register the public key from a key pair generated with an external tool; the private key stays with its owner."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html#how-to-generate-your-own-key-and-import-it-to-aws
-  - id: metadata-default-precedence
-    text: "EC2 metadata settings specified at launch take precedence over account defaults, which take precedence over AMI settings; an AMI or account default can require IMDSv2."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html#instance-metadata-options-order-of-precedence
-  - id: imdsv1-usage-metric
-    text: "The EC2 MetadataNoToken metric in Amazon CloudWatch counts metadata calls made with IMDSv1, helping identify remaining usage before requiring IMDSv2."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-transition-to-version-2.html#tools-for-transitioning-to-imdsv2
   - id: imdsv2-policy-enforcement
     text: "IAM policies and AWS Organizations service control policies can require IMDSv2 for EC2 launches and prevent re-enabling IMDSv1, using instance metadata condition keys including ec2:MetadataHttpTokens."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-transition-to-version-2.html#tools-for-transitioning-to-imdsv2
-  - id: serial-network-independent
-    text: "The EC2 Serial Console reaches an instance's serial port for boot and network troubleshooting without requiring working instance networking."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html
-  - id: serial-access-opt-in
-    text: "EC2 Serial Console access starts disabled; an organization must enable account access and grant users access through IAM policies."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html
-  - id: ami-inherited-ssh-key
-    text: "A Linux AMI can retain an instance's SSH public keys, giving their private-key holders access to instances launched from that image. Remove unwanted authorized_keys entries before creating the image."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/building-shared-amis.html#public-amis-install-credentials
   - id: ebs-termination-setting
     text: "EC2 deletes an EBS volume at instance termination only when its DeleteOnTermination setting is true; the block-device mapping defaults this to true for the root volume and false for additional volumes."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#parts-of-a-block-device-mapping
@@ -124,10 +103,6 @@ cards:
     q: "A team plans to hibernate EC2 instances with large memory. What storage requirement must it account for?"
     a: "The encrypted EBS root volume must have enough space for RAM."
     facts: [hibernate-prereqs]
-  - id: ec2-118
-    q: "An administrator creates a key pair in the EC2 console for Linux SSH access. When must the private key file be saved?"
-    a: "At creation, when the browser downloads it. The EC2 console does not offer another chance to save that private key."
-    facts: [key-download]
   - id: ec2-121
     q: "An EC2 application must reject tokenless instance metadata requests, while another instance must expose no metadata endpoint. Which settings fit?"
     a: "Require IMDSv2 on the first instance and disable IMDS on the second through instance metadata options."
@@ -149,38 +124,14 @@ cards:
     q: "An EC2 Instance Connect Endpoint tunnel cannot reach a target instance's management port. Which security group directions must allow the connection?"
     a: "Outbound from the endpoint and inbound to the instance. The instance's inbound rule must allow the source address used by the endpoint."
     facts: [eice-security-groups]
-  - id: ec2-154
-    q: "A team enables client IP preservation on an IPv4 EC2 Instance Connect Endpoint. What inbound source must the target instance's security group allow?"
-    a: "The client's IP address. Without preservation, the connection source is the endpoint's network interface address."
-    facts: [eice-client-ip]
   - id: ec2-156
     q: "A team generates an SSH key pair with its own tooling for Amazon EC2. Which part should it import into EC2?"
     a: "The public key. Keep the private key with its owner for authentication."
     facts: [import-public-key]
-  - id: ec2-157
-    q: "An EC2 AMI defaults to requiring IMDSv2, but the launch configuration specifies a different metadata setting. Which configuration takes precedence?"
-    a: "The launch configuration. Launch settings override account defaults, which override AMI metadata settings."
-    facts: [metadata-default-precedence]
-  - id: ec2-158
-    q: "A team wants to require IMDSv2 on Amazon EC2 instances without breaking applications that still use IMDSv1. Which CloudWatch metric reveals that usage?"
-    a: "MetadataNoToken. It counts IMDSv1 calls; use it to identify remaining usage before requiring IMDSv2."
-    facts: [imdsv1-usage-metric]
   - id: ec2-159
     q: "A team must prevent Amazon EC2 launches that allow IMDSv1. Which policy control can enforce the metadata requirement?"
     a: "An IAM policy or service control policy using EC2 metadata condition keys, including ec2:MetadataHttpTokens, to require IMDSv2."
     facts: [imdsv2-policy-enforcement]
-  - id: ec2-164
-    q: "An Amazon EC2 instance cannot be reached after a network configuration change. Which access method can help troubleshoot it without working instance networking?"
-    a: "The EC2 Serial Console. It provides access through the instance's serial port for boot and network troubleshooting."
-    facts: [serial-network-independent]
-  - id: ec2-165
-    q: "A team wants administrators to use the EC2 Serial Console for recovery. Which access controls must it configure first?"
-    a: "Enable serial console access for the account and grant the administrators access through IAM policies. Access is disabled by default."
-    facts: [serial-access-opt-in]
-  - id: ec2-167
-    q: "A team creates a Linux EC2 AMI from an instance used by an administrator. How can it prevent that administrator's SSH key from granting access to new instances?"
-    a: "Remove the unwanted public key from authorized_keys before creating the AMI. The image can carry that key into new instances."
-    facts: [ami-inherited-ssh-key]
   - id: ec2-198
     q: "An Amazon EC2 instance will be terminated, and its EBS data must be retained. Which per-volume setting should the operator inspect?"
     a: "DeleteOnTermination. A true value deletes that volume when the instance terminates."
@@ -197,12 +148,10 @@ Three EC2 features help manage instance state and access: hibernation keeps memo
 1. Hibernation: enable it at launch; on hibernate, the OS writes RAM to the encrypted EBS root volume and the instance stops.
 2. On start, the root volume is restored, RAM reloads and processes continue where they were.
 3. User data: keep it within 16 KB before base64 encoding. Stop an EBS-backed instance to change its user data.
-4. Instance Connect: an IAM-authorized API call pushes a temporary public key; you SSH in within 60 seconds. When using a key pair created in the EC2 console, save its private key at creation.
+4. Instance Connect: an IAM-authorized API call pushes a temporary public key; you SSH in within 60 seconds.
 5. Set metadata options to require IMDSv2 tokens or disable the metadata service entirely.
-6. Before requiring IMDSv2, use CloudWatch's `MetadataNoToken` metric to find remaining IMDSv1 calls. Launch settings override account defaults, which override AMI settings. Use IAM policies or service control policies to enforce IMDSv2 for launches and prevent re-enabling IMDSv1.
-7. For private-address administration, use EC2 Instance Connect Endpoint. Permit outbound management traffic in the endpoint security group and inbound traffic in the instance security group. By default the source is the endpoint's network interface address; client IP preservation uses the client's address and requires an IPv4 endpoint and instances in the same VPC.
-8. Import the public key when using a key pair generated outside EC2. Deleting its registered EC2 key pair leaves the key on existing instances, so their SSH access remains possible.
-9. For boot or network configuration failures, use the EC2 Serial Console to reach the serial port without working instance networking. Enable account access and grant users IAM access before relying on this recovery path.
+6. Use IAM policies or service control policies to enforce IMDSv2 for launches and prevent re-enabling IMDSv1.
+7. For private-address administration, use EC2 Instance Connect Endpoint. Permit outbound management traffic in the endpoint security group and inbound traffic in the instance security group.
 
 Before termination, inspect `DeleteOnTermination` on each EBS volume. The block-device mapping defaults to deleting the root volume and retaining additional volumes; the configured setting controls the outcome.
 
@@ -210,10 +159,7 @@ Hibernation memory limits differ by operating system: Linux requires less than 1
 
 ### Exam cues
 
-- If the question says instance networking is broken, think EC2 Serial Console, because its serial-port access does not require instance networking.
-- If the question says an exposed SSH key was deleted from EC2, think existing access remains, because deleting the key pair leaves the instance's public key in place.
 - If the question says Instance Connect Endpoint access fails, think outbound endpoint rules and inbound instance rules, because both security groups must allow management traffic.
-- If the question says require IMDSv2 without disrupting older applications, think `MetadataNoToken`, because it shows remaining IMDSv1 calls.
 - If the question says code on an EC2 instance lost its role credentials after IMDS was turned off, think instance metadata, because the SDKs and CLI read role credentials from it.
 - If the question says an EC2 application needs its own addresses, think instance metadata, because it exposes local and assigned public IPv4 addresses.
 - If the question says long warm-up time and instances stopped on a schedule, think hibernation.
@@ -222,10 +168,8 @@ Hibernation memory limits differ by operating system: Linux requires less than 1
 
 ### Remember
 
-- EC2 Serial Console access is disabled by default and requires account enablement plus IAM permissions.
 - Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB or Windows RAM at most 16 GiB.
 - User data is limited to 16 KB before base64 encoding; stop an EBS-backed instance to change it.
 - Instance Connect key lives 60 seconds in instance metadata.
-- Metadata defaults can require IMDSv2; launch settings take precedence over account and AMI defaults.
 
 > **Trap:** Hibernation can't be added to a running instance that was launched without it. It must be enabled at launch.

@@ -43,6 +43,10 @@ facts:
     text: The --debug option shows processing details including parameter parsing, requests, raw
       responses and formatted output.
     source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html#general-debug
+  - id: pager
+    text: AWS CLI v2 uses a client-side display pager by default; --no-cli-pager disables that display
+      pager without disabling API pagination.
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html#cli-usage-pagination-clientside
 diagrams:
   - id: cli-pagination
     title: The CLI follows service pages
@@ -90,6 +94,14 @@ cards:
     a: Check the caller identity and permissions.
     facts:
       - authorization
+  - id: cli-004
+    q: A team disables the AWS CLI display pager in an inventory script. Does this stop automatic
+      retrieval of service pages?
+    a: No. The display pager and API pagination are separate. Disabling the display pager does not
+      disable pagination.
+    trap: true
+    facts:
+      - pager
 ---
 The AWS Command Line Interface (CLI) reports errors that help identify why a command failed. For an access denied error, check the caller's identity and permissions.
 
@@ -108,5 +120,6 @@ The AWS Command Line Interface (CLI) reports errors that help identify why a com
 
 - Return code `252` indicates invalid syntax or parameters; `253` indicates an invalid environment or configuration; `254` means the service returned an error.
 - For S3 transfers, code `1` indicates a failed transfer, while code `2` can indicate skipped files.
+- AWS CLI v2 shows output through a client-side pager by default; `--no-cli-pager` turns off that display pager but not API pagination.
 
 > **Trap:** Return code `2` can also mean a command parsing failure; its meaning depends on the command.

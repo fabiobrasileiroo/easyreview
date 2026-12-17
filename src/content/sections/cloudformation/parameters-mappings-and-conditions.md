@@ -48,21 +48,6 @@ facts:
     text: AWS public Parameter Store parameters can supply current AMI IDs without a Region-to-AMI
       mapping.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html#cloudformation-supplied-parameter-types
-  - id: azs
-    text: Fn::GetAZs returns available Availability Zone names for a Region; an empty Region argument
-      means the stack Region.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getavailabilityzones.html#region
-  - id: az-filter
-    text: Fn::GetAZs returns zones with default subnets unless none have a default subnet, and its
-      result order can change.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getavailabilityzones.html#intrinsic-function-reference-getavailabilityzones
-  - id: select
-    text: Fn::Select uses a zero-based list index and fails on an invalid index or a selected null value.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-select.html#intrinsic-function-reference-select
-  - id: cidr
-    text: Fn::Cidr splits an address block into a requested list of smaller CIDR blocks, with count from
-      1 to 256.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-cidr.html#intrinsic-function-reference-cidr-parameters
   - id: windows-ami-path
     text: "AWS publishes Windows AMI IDs as public parameters under /aws/service/ami-windows-latest."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
@@ -109,21 +94,6 @@ cards:
     facts:
       - constraints
       - constraint-message
-  - id: cloudformation-067
-    q: A CloudFormation template must select an Availability Zone without hardcoding its name. Which
-      functions should it combine?
-    a: Fn::GetAZs and Fn::Select. Verify that the selected zero-based index exists; default-subnet
-      filtering can shorten the list and its order can change.
-    trap: true
-    facts:
-      - azs
-      - az-filter
-      - select
-  - id: cloudformation-068
-    q: Which CloudFormation function generates subnet address ranges from a larger address block?
-    a: Fn::Cidr. It returns a list of smaller CIDR blocks and accepts a count from 1 to 256.
-    facts:
-      - cidr
   - id: cloudformation-136
     q: A CloudFormation template needs a new Parameter Store parameter, while another template reads an existing AMI parameter. Which features serve each need?
     a: Use an AWS::SSM::Parameter resource to create the parameter. Use AWS::SSM::Parameter::Value<AWS::EC2::Image::Id> to read an existing AMI value.
@@ -147,16 +117,9 @@ Parameters, mappings, and conditions let one CloudFormation template serve diffe
 1. Give every parameter a `Type`. Supply a `Default` or require an input at stack creation. Use `AllowedValues`, `AllowedPattern`, string length bounds, or numeric value bounds to reject unsuitable inputs. `ConstraintDescription` explains a constraint failure.
 2. Use built-in pseudo parameters such as `AWS::Region`, `AWS::AccountId`, and `AWS::StackName` for deployment context. Read literal mapping values with `Fn::FindInMap`.
 3. Attach a `Condition` to resources that should exist only in some environments. Use `Fn::If` for property values and return `AWS::NoValue` to omit a property.
-4. Resolve environment details with the functions and parameter types below.
+4. To resolve an AMI from Parameter Store, use the SSM parameter type below. A stack operation resolves the key's latest value.
 
 To create a Parameter Store parameter, declare an `AWS::SSM::Parameter` resource. To read an existing AMI parameter, use the SSM parameter type below. An `ssm` dynamic reference can also retrieve an existing plaintext `String` or `StringList` value.
-
-| Need | Template feature | Behavior |
-|---|---|---|
-| Current AMI from Parameter Store | `AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>` | Takes a key, including an AWS public parameter key, and resolves its latest value |
-| Available zone names | `Fn::GetAZs` | Empty Region argument uses the stack Region; default-subnet filtering applies |
-| One element from a list | `Fn::Select` | Uses a zero-based index; invalid indexes or selected null values fail |
-| Smaller subnet address ranges | `Fn::Cidr` | Returns smaller CIDR blocks, which describe network address ranges |
 
 The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A stack update resolves the current value of an SSM parameter type.
 
@@ -169,8 +132,7 @@ The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A st
 
 ### Remember
 
+- An SSM parameter type resolves the key's latest value for a stack operation.
 - `UsePreviousValue` preserves the SSM key, not the old resolved value.
-- `Fn::Cidr` accepts a count from 1 to 256.
-- `Fn::GetAZs` can filter out zones without default subnets; its result order can change.
 
-> **Trap:** Selecting a fixed list index does not guarantee that the Availability Zone exists in every account. Check the available list before selecting an element.
+> **Trap:** `UsePreviousValue` preserves the SSM parameter key, not its previously resolved value. A later stack operation can resolve a newer value for that key.

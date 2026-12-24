@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { DEFAULT_LOCALE, localeIds } from '../src/i18n/locales.ts';
-import { englishPathOf, glossaryProblems, hashFile, headingOutline, sectionProblems } from '../src/lib/translate.ts';
+import { textProblems, withDefaults } from '../src/lib/diagram.ts';
+import { englishPathOf, glossaryProblems, hashFile, headingOutline, mergeSection, sectionProblems } from '../src/lib/translate.ts';
 
 const I18N = 'src/content/i18n';
 const GUIDES = 'src/data/guides';
@@ -42,7 +43,9 @@ function inspect(path) {
     let problems = [];
     if (kind === 'sections') {
       const en = englishSection(english);
-      problems = sectionProblems(en.data, en.body, translatedSection(translation.data), translation.body);
+      const tr = translatedSection(translation.data);
+      problems = sectionProblems(en.data, en.body, tr, translation.body);
+      if (!problems.length) problems = mergeSection(en.data, tr).diagrams.flatMap((d) => textProblems(withDefaults(d)).map((p) => `diagram ${d.id}: ${p}`));
     } else if (kind === 'units') {
       const en = readMarkdown(english);
       if (headingOutline(en.body) !== headingOutline(translation.body)) problems = ['body headings differ from the English file'];

@@ -7,7 +7,7 @@ const ptBr: Partial<Record<Key, string>> = {
 
   'nav.toggle': 'Abrir ou fechar a navegação',
   'nav.allCerts': 'Todas as certificações',
-  'nav.brand': 'Easy Review, todas as certificações',
+  'nav.skip': 'Ir para o conteúdo',
   'nav.recent': 'Voltar à última certificação que você estudou',
   'nav.tools': 'Ferramentas',
   'nav.flashcards': 'Flashcards',
@@ -274,6 +274,8 @@ const ptBr: Partial<Record<Key, string>> = {
 
   'diagram.swipe': 'deslize',
   'diagram.details': 'Detalhes das caixas ({n})',
+  'diagram.step': 'Destacar o passo {n}',
+  'diagram.expand': 'Tela cheia',
 
   'exam.label': 'Informações do exame',
   'exam.duration': 'Duração',

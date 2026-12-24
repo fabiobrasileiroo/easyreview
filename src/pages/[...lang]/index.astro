@@ -99,10 +99,10 @@ const rows = [[byId('foundational'), byId('business')], ...levels.filter((l) => 
       </div>
     </div>
     {faces.length > 0 && (
-      <a class="faces" href={link('/passed')} aria-label={t('home.passed.everyone')}>
+      <a class="faces" href={link('/passed')} aria-label={[t('home.passed.everyone'), people.length > faces.length && `+${people.length - faces.length}`].filter(Boolean).join(' ')}>
         {faces.map((p) => p.avatar
           ? <Image src={p.avatar} alt={p.name} title={`${p.name} · ${t('passed.activeCount', { n: p.active })}`} width={72} height={72} class:list={['face', `tier-${p.tier}`]} loading="lazy" />
-          : <span class:list={['face', 'blank', `tier-${p.tier}`]} title={p.name}>{p.name.slice(0, 1)}</span>)}
+          : <span class:list={['face', 'blank', `tier-${p.tier}`]} title={p.name} data-initial={p.name.slice(0, 1)} />)}
         {people.length > faces.length && <span class="face more">+{people.length - faces.length}</span>}
       </a>
     )}
@@ -178,18 +178,18 @@ const rows = [[byId('foundational'), byId('business')], ...levels.filter((l) => 
   .resume:hover { color: var(--ink-100); transform: translateX(2px); }
   .resume img { flex: none; }
   .resume-text { display: grid; flex: 1; min-width: 0; line-height: 1.35; }
-  .resume-text small { color: var(--mint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .resume-text small { color: var(--mint); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
   .resume-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ctas { display: flex; gap: 0.6rem; flex-wrap: wrap; }
   .ctas .btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 1.1rem; }
   .stats { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 1.8rem; }
   .stats li { display: grid; }
   .stats b { font-size: 1.5rem; color: var(--ink-100); }
-  .stats li > span { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: var(--ink-400); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stats li > span { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; color: var(--ink-400); text-transform: uppercase; letter-spacing: 0.05em; }
 
   .learn { display: flex; align-items: center; gap: 1.2rem 2.5rem; flex-wrap: wrap; margin: 0 0 1.5rem; padding: 1.3rem 1.8rem; border: 1px solid var(--ink-700); background: var(--ink-900); }
   .learn-copy { flex: 1 1 20rem; min-width: 0; }
-  .learn-kicker { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.4rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mint); }
+  .learn-kicker { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.4rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mint); }
   .learn h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
   .learn-copy > p:not(.learn-kicker) { margin: 0; color: var(--ink-300); max-width: 36rem; }
   .learn-links { flex: 1 1 22rem; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.6rem; }
@@ -201,11 +201,13 @@ const rows = [[byId('foundational'), byId('business')], ...levels.filter((l) => 
   .passed { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; flex-wrap: wrap; margin: 0 0 2.5rem; padding: 1.6rem 1.8rem; border: 1px solid color-mix(in srgb, var(--amber) 55%, var(--ink-700)); background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 60%), var(--ink-900); }
   .passed::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: linear-gradient(var(--amber), var(--purple)); }
   .passed-copy { flex: 1 1 22rem; }
-  .passed-kicker { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.4rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); }
+  .passed-kicker { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.4rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); }
   .passed h2 { margin: 0 0 0.5rem; font-size: 1.3rem; }
   .passed-copy > p:not(.passed-kicker) { margin: 0 0 1rem; color: var(--ink-300); max-width: 38rem; }
   .faces { display: flex; flex-wrap: wrap; align-items: center; padding-left: 0.9rem; text-decoration: none; }
   .face { width: 3.6rem; height: 3.6rem; margin-left: -0.9rem; border: 2px solid var(--ink-500); background: var(--ink-800); object-fit: cover; display: grid; place-items: center; font-weight: 700; color: var(--ink-100); transition: transform 0.15s; }
+  /* The initial only stands in for a photo, so it stays out of the link's text. */
+  .face.blank::before { content: attr(data-initial); }
   .faces:hover .face { transform: translateY(-2px); }
   /* Same tier frames as components/PersonCard.astro. */
   .face.tier-golden { border-color: var(--gold); }
@@ -220,7 +222,7 @@ const rows = [[byId('foundational'), byId('business')], ...levels.filter((l) => 
   .known { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--mint); font-size: 0.82rem; }
   .level-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 1.5rem; }
   .level-row:has(> .level:only-child) { grid-template-columns: 1fr; }
-  .level h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin: 1.6rem 0 0.6rem; }
+  .level h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin: 1.6rem 0 0.6rem; }
   .badges { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.6rem; }
   .tile { position: relative; display: grid; justify-items: center; gap: 0.35rem; padding: 0.8rem 0.5rem 0.6rem; border: 1px solid var(--ink-700); background: var(--ink-850); text-decoration: none; height: 100%; transition: border-color 0.15s, transform 0.15s; }
   a.tile:hover { border-color: var(--amber); transform: translateY(-2px); }
@@ -228,8 +230,8 @@ const rows = [[byId('foundational'), byId('business')], ...levels.filter((l) => 
   .code { font-weight: 700; font-size: 0.82rem; }
   .soon img { filter: grayscale(1) brightness(0.55); }
   .soon .code { color: var(--ink-400); }
-  .flag { position: absolute; top: 0.4rem; right: 0.4rem; display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.62rem; text-transform: uppercase; color: var(--ink-300); border: 1px solid var(--ink-500); padding: 0 0.3rem; background: var(--ink-900); }
-  .ring { position: absolute; top: 0.4rem; right: 0.4rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.6rem; letter-spacing: -0.02em; color: var(--ink-100);
+  .flag { position: absolute; top: 0.4rem; right: 0.4rem; display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.75rem; text-transform: uppercase; color: var(--ink-300); border: 1px solid var(--ink-500); padding: 0 0.3rem; background: var(--ink-900); }
+  .ring { position: absolute; top: 0.4rem; right: 0.4rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; letter-spacing: -0.02em; color: var(--ink-100);
     background: radial-gradient(closest-side, var(--ink-850) 76%, transparent 78%), conic-gradient(var(--mint) var(--pct, 0%), var(--ink-700) 0); }
   .ring.is-gold { color: var(--gold); background: radial-gradient(closest-side, var(--ink-850) 76%, transparent 78%), var(--gold-sheen); }
   .tile:has(.ring.is-gold) { border-color: var(--gold); }

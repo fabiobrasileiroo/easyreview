@@ -113,13 +113,14 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     <noscript><style>[data-reveal] > * { opacity: 1 !important; }</style></noscript>
   </head>
   <body data-cert={cert?.id} data-code={cert?.code} data-page-title={heading}>
+    <a class="skip btn" href="#main">{t('nav.skip')}</a>
     <header class="topbar">
       {cert && (
         <button class="icon-btn menu" type="button" aria-label={t('nav.toggle')} aria-controls="sidebar" aria-expanded="false" data-menu>
           <Icon name="menu" />
         </button>
       )}
-      <a class="brand" href={link('/')} title={t('nav.allCerts')} aria-label={t('nav.brand')}><Logo /><span class="full">Easy Review</span><span class="short" aria-hidden="true">ER</span></a>
+      <a class="brand" href={link('/')} title={t('nav.allCerts')}><Logo /><span class="short">ER</span> <span class="full">Easy Review</span></a>
       {cert && (
         <a class="current" href={link(`/${cert.id}`)} title={cert.name}>
           <img src={badgeUrl(cert.id)} alt="" width="26" height="30" data-badge-cert={cert.id} />
@@ -193,7 +194,7 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
           })}
         </aside>
       )}
-      <main class="main grid-lines">
+      <main id="main" class="main grid-lines" tabindex="-1">
         <div class="content">
           <slot />
         </div>
@@ -230,6 +231,9 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
 </html>
 
 <style>
+  .skip { position: fixed; left: 0.75rem; top: 0.5rem; z-index: 50; background: var(--ink-900); color: var(--ink-100); border-color: var(--mint); }
+  .skip:not(:focus) { transform: translateY(-5rem); }
+  .main:focus { outline: none; }
   .topbar {
     position: sticky; top: 0; z-index: 30; height: var(--topbar);
     display: flex; align-items: center; gap: 0.5rem; padding: 0 0.75rem;
@@ -257,21 +261,21 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
   }
   .side-cert { display: flex; gap: 0.6rem; align-items: center; text-decoration: none; padding: 0.3rem; border-left: 2px solid transparent; }
   .side-cert span { display: grid; line-height: 1.3; }
-  .side-cert small { color: var(--ink-300); font-size: 0.74rem; }
+  .side-cert small { color: var(--ink-300); font-size: 0.75rem; }
   .side-cert[aria-current='page'] { border-left-color: var(--amber); background: var(--ink-850); }
   .side-progress { display: flex; align-items: center; gap: 0.5rem; margin: 0.6rem 0.3rem 0; font-size: 0.75rem; }
   .bar { flex: 1; height: 4px; background: var(--ink-700); }
   .bar span { display: block; height: 100%; width: var(--pct, 0%); background: var(--mint); transition: width 0.2s; }
   .side-progress.is-gold { color: var(--gold); }
   .side-progress.is-gold .bar span { background: var(--gold-sheen); }
-  .side-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--purple); margin: 1.1rem 0.4rem 0.3rem; font-weight: 700; line-height: 1.4; }
+  .side-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--purple); margin: 1.1rem 0.4rem 0.3rem; font-weight: 700; line-height: 1.4; }
   .side-head em { font-style: normal; color: var(--ink-400); }
   .side-domain ul { list-style: none; margin: 0; padding: 0; }
   .side-link { display: flex; align-items: center; gap: 0.45rem; padding: 0.15rem 0.4rem; color: var(--ink-300); text-decoration: none; border-left: 2px solid transparent; line-height: 1.45; font-size: 0.84rem; }
   .side-link:hover { color: var(--ink-100); }
   .side-link[aria-current='page'] { color: var(--ink-100); border-left-color: var(--amber); background: var(--ink-850); }
   /* Drawn with CSS: the sidebar repeats on every page, and two inline SVGs per link weighed ~100 kB per page. */
-  .st { flex: none; position: relative; width: 12px; height: 12px; margin: 1px; border: 1.5px solid var(--ink-500); border-radius: 50%; }
+  .st { flex: none; position: relative; width: 12px; height: 12px; margin: 1px; border: 1.5px solid var(--outline); border-radius: 50%; }
   .side-link:global(.is-known) .st { border-color: var(--mint); }
   .side-link:global(.is-known) .st::after { content: ''; position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: 4.5px; height: 7.5px; border: solid var(--mint); border-width: 0 1.5px 1.5px 0; transform: translate(-50%, -62%) rotate(45deg); }
 
@@ -287,7 +291,7 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
   .foot-row nav a:hover { color: var(--ink-100); }
   .footer p { margin: 0.3rem auto; line-height: 1.6; }
   .more { margin-bottom: 1rem; }
-  .more h2 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin: 0 0 0.5rem; }
+  .more h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin: 0 0 0.5rem; }
   .more ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.5rem; }
   .more a { display: grid; gap: 0.15rem; height: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--ink-700); background: var(--ink-850); text-decoration: none; color: var(--ink-300); transition: border-color 0.15s; }
   .more a:hover { border-color: var(--amber); color: var(--ink-100); }
@@ -303,11 +307,13 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     .sidebar.open { transform: none; box-shadow: 0 0 0 100vmax var(--backdrop); }
     .content { padding-inline: 16px; }
   }
-  @media (max-width: 560px) {
-    .topbar .brand .full { display: none; }
+  /* The bar runs out of room here, as on a laptop at 200% zoom. The footer has the star and the brand links home.
+     :global so it also reaches child components such as GitHubStar. */
+  @media (max-width: 780px) { .topbar :global(.wide-only) { display: none; } }
+  @media (max-width: 640px) {
+    /* Out of sight, but still in the link's name. */
+    .topbar .brand .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .topbar .brand .short { display: inline; }
-    /* :global so it also reaches child components such as GitHubStar. */
-    .topbar :global(.wide-only) { display: none; }
     .current span { display: none; }
     .current { padding-inline: 0.35rem; }
     .more-btn { display: inline-grid; }
@@ -327,8 +333,10 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
   import { bindHeaderMenus } from '../lib/header-menus';
   import { refreshStars } from '../lib/stars';
   import { bindThemeToggle, initThemeSync } from '../lib/theme';
+  import { initReading, bindTables } from '../lib/reading';
 
   initThemeSync();
+  initReading();
   document.addEventListener('astro:page-load', () => {
     trackRecent();
     applyRecent();
@@ -336,6 +344,7 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     animatePage();
     bindHeaderMenus();
     bindThemeToggle();
+    bindTables();
     refreshStars();
   });
 </script>

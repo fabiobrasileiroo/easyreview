@@ -26,3 +26,12 @@ The site complements AWS training and does not replace it. The home page and foo
 The interface is translated (English and Brazilian Portuguese so far, see `translations.md`); study content is written in English.
 
 The site follows the AWS Builder Center design standards. Colors, type and spacing come from the tokens in `src/styles/global.css`; reuse them instead of new values. The layout has two panels: a sidebar tree (cert, then domain, then unit) beside the content. Navigation prefers icons (`src/components/Icon.astro`) and the site's own badges over text. Check every UI change at desktop width and at about 400 px.
+
+## Accessibility
+
+The site meets WCAG 2.2 level AA in both themes. `e2e/a11y.spec.ts` checks a page of each kind with axe and measures the text in the diagrams; `src/lib/contrast.test.ts` checks the color tokens. CI runs both, so a regression fails the pull request.
+
+- Text has a contrast of at least 4.5:1. Outlines of text fields, state icons and diagram shapes have at least 3:1.
+- Outside diagrams, no text is under 12 px (`0.75rem`), and sizes are in `rem`, so they follow the reader's browser setting. Diagram text scales with the drawing and never goes under 9.5 px: a wide diagram scrolls sideways or opens full screen first.
+- Everything works from the keyboard, with a visible focus ring. What opens on hover also opens on focus, stays while the pointer is over it and closes with Escape.
+- axe finds only part of the problems. For a new component, also go through it with Tab and look at it at 200% zoom.

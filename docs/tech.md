@@ -12,7 +12,7 @@ Astro 7 static site with Sätteri Markdown, Zod content schemas (`src/content.co
 | `npm run translations` | Translation progress per language and exam, and translations left stale by English edits. `-- --stamp <file>` records the English file's current hash after a translation is updated (docs/translations.md) |
 | `npm run typecheck` | TypeScript over the whole project, after `astro sync` generates the content and Astro types |
 | `npm test` | Unit tests (Vitest) for the logic behind the pages: spaced repetition, diagram lint, progress codes, Who passed tiers. Tests sit next to the code as `src/lib/<name>.test.ts` |
-| `npm run test:e2e` | Browser smoke test (Playwright) of the built site on desktop and phone: run `npm run build` first. The first run needs `npx playwright install chromium` |
+| `npm run test:e2e` | Browser tests (Playwright) of the built site on desktop and phone, critical paths and WCAG AA ([product.md](product.md#accessibility)): run `npm run build` first. The first run needs `npx playwright install chromium` |
 | `npm run lint:links` | Every fact and glossary source URL still resolves. Needs [lychee](https://lychee.cli.rs) installed |
 | `node scripts/doc-watch.mjs --add-new` | Adds the doc sections that new facts cite to the content-health snapshot, keeping every saved hash. Run it in each content PR; `--update` is for maintenance, after changed facts were re-checked |
 | `node scripts/unmapped-sections.mjs <cert>` | Sections at or below the exam's level, in units the cert already uses, that its guide doesn't map. Review it when adding or auditing a cert |

@@ -16,6 +16,7 @@ import { badgeUrl } from '../lib/badge';
 import LanguagePicker from '../components/LanguagePicker.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { LOCALES, localeOf, localePath, stripLocale, useTranslations, DEFAULT_LOCALE } from '../i18n';
+import { THEME_COLORS, THEME_KEY } from '../lib/theme';
 import '../styles/global.css';
 
 interface Props {
@@ -82,18 +83,18 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image:alt" content={imageAlt} />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={ldJson(data)} />)}
-    <meta name="theme-color" content="#06090d" />
+    <meta name="theme-color" content={THEME_COLORS.dark} />
     <meta name="color-scheme" content="light dark" />
-    <script is:inline>
+    <script is:inline define:vars={{ THEME_KEY, THEME_COLORS }}>
       (() => {
         try {
-          const s = localStorage.getItem('easyreview:theme:v1');
+          const s = localStorage.getItem(THEME_KEY);
           const scheme = s === 'light' || s === 'dark' ? s : 'light dark';
           const cs = document.querySelector('meta[name="color-scheme"]');
           if (cs) cs.setAttribute('content', scheme);
           const dark = scheme === 'dark' || (scheme === 'light dark' && matchMedia('(prefers-color-scheme: dark)').matches);
           const tc = document.querySelector('meta[name="theme-color"]');
-          if (tc) tc.setAttribute('content', dark ? '#06090d' : '#fafbfc');
+          if (tc) tc.setAttribute('content', THEME_COLORS[dark ? 'dark' : 'light']);
         } catch {}
       })();
     </script>
@@ -310,7 +311,7 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     .more-btn { display: inline-grid; }
     .more-btn[aria-expanded='true'] { border-color: var(--amber); color: var(--ink-100); }
     .tools { display: none; }
-    .tools.open { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: flex-end; gap: 0.3rem; padding: 0.5rem 0.75rem; background: var(--ink-900); border-bottom: 1px solid var(--ink-700); box-shadow: 0 10px 20px var(--shadow); }
+    .tools.open { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: flex-end; gap: 0.3rem; padding: 0.5rem 0.75rem; background: var(--ink-900); border-bottom: 1px solid var(--ink-700); box-shadow: 0 10px 20px light-dark(rgb(15 23 34 / 0.14), rgb(0 0 0 / 0.4)); }
   }
 </style>
 

@@ -69,12 +69,6 @@ export function applyTheme(doc: Document = document, override: Theme | null = cu
   const resolved = resolveTheme(override, systemIsDark());
   const themeColor = doc.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (themeColor) themeColor.setAttribute('content', THEME_COLORS[resolved]);
-
-  const btn = doc.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  if (btn) {
-    const title = resolved === 'dark' ? btn.dataset.toLight : btn.dataset.toDark;
-    if (title) btn.title = title;
-  }
   return resolved;
 }
 
@@ -115,7 +109,7 @@ export function initThemeSync(): void {
     }
   });
 
-  // Refresh theme-color and tooltip when the OS scheme changes; never clear a stored override.
+  // Refresh theme-color when the OS scheme changes; never clear a stored override.
   if (typeof window.matchMedia === 'function') {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
       applyTheme();

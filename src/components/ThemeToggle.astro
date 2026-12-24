@@ -8,13 +8,7 @@ const t = useTranslations(localeOf(Astro.currentLocale));
 const toLight = t('theme.toLight');
 const toDark = t('theme.toDark');
 ---
-<button
-  class="icon-btn theme-btn"
-  type="button"
-  data-theme-toggle
-  data-to-light={toLight}
-  data-to-dark={toDark}
->
+<button class="icon-btn theme-btn" type="button" data-theme-toggle>
   <span class="if-dark" title={toLight}>
     <Icon name="sun" />
     <span class="sr-only">{toLight}</span>

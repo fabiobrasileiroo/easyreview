@@ -314,6 +314,9 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     .more-btn[aria-expanded='true'] { border-color: var(--amber); color: var(--ink-100); }
     .tools { display: none; }
     .tools.open { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: flex-end; gap: 0.3rem; padding: 0.5rem 0.75rem; background: var(--ink-900); border-bottom: 1px solid var(--ink-700); box-shadow: 0 10px 20px light-dark(rgb(15 23 34 / 0.14), rgb(0 0 0 / 0.4)); }
+    /* Menus span the bar instead of their button, so none runs off the screen. */
+    .tools.open :global(details) { position: static; }
+    .tools.open :global(details > .panel) { left: 0.75rem; right: 0.75rem; width: auto; }
   }
 </style>
 

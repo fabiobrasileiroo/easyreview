@@ -38,6 +38,8 @@ const t = useTranslations(localeOf(Astro.currentLocale));
     padding: 0.8rem; background: var(--ink-900); border: 1px solid var(--ink-500);
     box-shadow: 0 12px 30px var(--shadow); display: grid; gap: 0.45rem;
   }
+  /* A phone camera needs about 3px per QR module on a standard-density screen. */
+  .panel:has(.qr-box:not([hidden])) { width: min(31rem, 90vw); }
   .title { margin: 0; font-weight: 700; }
   .panel button { display: inline-flex; align-items: center; gap: 0.4rem; justify-content: center; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }

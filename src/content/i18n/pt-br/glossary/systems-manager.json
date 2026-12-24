@@ -12,7 +12,7 @@
       "definition": "Um contêiner que passa um perfil do IAM para uma instância EC2."
     },
     "Service role": {
-      "term": "Função de serviço",
+      "term": "Perfil de serviço",
       "aliases": [],
       "definition": "Um perfil do IAM que um serviço da AWS assume para executar ações autorizadas."
     },
@@ -41,7 +41,7 @@
       "definition": "Um ID e um código de ativação usados para registrar máquinas que não são EC2 no Systems Manager."
     },
     "Token exchange role": {
-      "term": "Função de troca de tokens",
+      "term": "Perfil de troca de tokens",
       "aliases": [],
       "definition": "Um perfil do IAM que fornece permissões temporárias da AWS para componentes de dispositivos do Greengrass."
     },

@@ -29,7 +29,7 @@ cards:
     a: O AWS Batch agenda trabalhos de computação na fila; o Step Functions pode coordenar o fluxo de trabalho em torno deles.
   step-functions-007:
     q: Como diferem as integrações solicitação-resposta, .sync e .waitForTaskToken do Step Functions?
-    a: Solicitação-resposta aguarda a resposta da API. `.sync` aguarda a conclusão de um trabalho suportado. `.waitForTaskToken` aguarda um retorno de chamada com token. O Express suporta apenas solicitação-resposta.
+    a: Solicitação-resposta aguarda a resposta da API. .sync aguarda a conclusão de um trabalho suportado. .waitForTaskToken aguarda um retorno de chamada com token. O Express suporta apenas solicitação-resposta.
   step-functions-008:
     q: Uma equipe encadeia funções Lambda e precisa de ramificação, novas tentativas e atrasos entre chamadas. Como ela deve coordenar o processo?
     a: Defina uma máquina de estados do Step Functions em Amazon States Language. Estados Task chamam as funções; Choice seleciona ramificações e Wait implementa atrasos sem um worker.
@@ -86,7 +86,7 @@ As integrações de serviço do Step Functions chamam tarefas a partir de uma m�
 |---|---|---|
 | Solicitação-resposta | A API responde | Standard e Express |
 | `.sync` | O trabalho suportado termina | Standard |
-| `.waitForTaskToken` | Processo externo responde com token | Standard |
+| `.waitForTaskToken` | Um processo externo responde usando seu token | Standard |
 
 Integrações otimizadas oferecem suporte a diferentes padrões por serviço:
 

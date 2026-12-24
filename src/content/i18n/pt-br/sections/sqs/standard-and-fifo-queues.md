@@ -107,7 +107,7 @@ Proteja mensagens armazenadas com SSE-SQS ou SSE-KMS e o tráfego de API com HTT
 | Propriedade | Standard | FIFO |
 |---|---|---|
 | Ordenação | Melhor esforço | Dentro de cada grupo |
-| Duplicatas | Entrega pelo menos uma vez | Envios suprimidos em cinco minutos |
+| Tratamento de duplicatas | Entrega pelo menos uma vez | Envios duplicados suprimidos em até cinco minutos |
 | Taxa de transferência | Chamadas de API quase ilimitadas | Cotas por partição e Região |
 | Trabalho paralelo | Consumidores processam trabalho livre | Grupos diferentes avançam independentes |
 

@@ -102,7 +102,7 @@
     "Workflow status": {
       "term": "Status do fluxo de trabalho",
       "aliases": [],
-      "definition": "O estado de investigação de uma descoberta rastreado em Workflow.Status."
+      "definition": "O estado de investigação de uma descoberta rastreada em Workflow.Status."
     },
     "Suppression": {
       "term": "Supressão",

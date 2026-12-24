@@ -100,9 +100,9 @@ O Amazon S3 armazena dados como objetos em buckets. Ele foi projetado para qualq
 
 | Tipo de armazenamento | Exemplo na AWS | Armazena |
 |---|---|---|
-| Objetos | Amazon S3 | Arquivos e metadados, via HTTP por chave |
+| Objetos | Amazon S3 | Arquivos e metadados, acessados via HTTP por chave |
 | Blocos | Amazon EBS, instance store | Volumes anexados a uma instância |
-| Arquivos | Amazon EFS, Amazon FSx | Sistemas de arquivos em rede |
+| Arquivos | Amazon EFS, Amazon FSx | Sistemas de arquivos compartilhados montados por uma rede |
 
 Esvazie um bucket de uso geral antes de excluí-lo. Em um bucket com versionamento, isso inclui remover todas as versões de objetos.
 

@@ -89,7 +89,7 @@ O AWS Shield ajuda a manter as aplicações disponíveis durante um ataque de ne
 |---|---|
 | CloudFront, Route 53, Global Accelerator | Distribuição, zona hospedada, acelerador padrão |
 | Application ou Classic Load Balancer | Load balancer |
-| Instância EC2 ou Network Load Balancer | Elastic IP associado, IP público alocado à sua conta |
+| Instância EC2 ou Network Load Balancer | Elastic IP associado, um endereço IP público alocado à sua conta |
 
 A reflexão DNS usa endereços de origem UDP falsificados para enviar respostas amplificadas a uma vítima. SYN floods mantêm tentativas de conexão semiabertas. Inundações na camada de aplicação enviam requisições aparentemente válidas em uma taxa que nega o serviço. Múltiplos remetentes comprometidos significam que bloquear um endereço pode deixar a inundação continuar.
 

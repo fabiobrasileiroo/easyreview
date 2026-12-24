@@ -82,15 +82,15 @@ Os endpoints do AWS Transfer Family complementam as transferências gerenciadas 
 
 1. Escolha o endpoint: público, somente VPC ou VPC voltado para a internet com endereços Elastic IP e grupos de segurança.
 
-| Endpoint | Protocolos | IPs fixos | Grupos de segurança |
+| Endpoint | Protocolos para clientes | Endereços IP fixos | Grupos de segurança |
 |---|---|---|---|
 | Público | SFTP | Não | Não |
-| VPC, internet | SFTP, FTPS | Elastic IP | Sim |
+| VPC, voltado para a internet | SFTP, FTPS | Endereços Elastic IP | Sim |
 | VPC, interno | SFTP, FTPS, FTP | Só privado | Sim |
 
 2. Atribua a cada usuário um perfil de usuário do IAM e uma política de sessão que o restrinja à sua pasta inicial.
 3. Opcionalmente, anexe um fluxo de trabalho gerenciado que processa cada arquivo enviado.
-4. Para uploads criptografados com PGP, adicione a etapa predefinida `decrypt` e mantenha a chave privada e a senha (passphrase) no Secrets Manager. Adicione etapas de tratamento de exceções para reagir quando uma etapa falhar.
+4. Para uploads criptografados com PGP, adicione a etapa predefinida decrypt e mantenha a chave privada e a senha (passphrase) no Secrets Manager. Adicione etapas de tratamento de exceções para reagir quando uma etapa falhar.
 
 ### Dicas para a prova
 

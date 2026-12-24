@@ -7,7 +7,7 @@ facts:
   srt-actions: O SRT pode analisar logs do WAF e, com a aprovação do cliente durante o atendimento, alterar uma web ACL para bloquear ataques identificados.
   custom-mitigation: O SRT pode desenvolver mitigações personalizadas contra ataques à infraestrutura e recomendar alterações de arquitetura.
   health: Uma verificação de integridade do Route 53 informa se um recurso atende aos critérios de integridade configurados e pode auxiliar na detecção do Shield Advanced.
-  health-exclusion: A detecção baseada em integridade do Shield Advanced está disponível para outros tipos de recursos além de zonas hospedadas do Route 53.
+  health-exclusion: A detecção baseada em integridade do Shield Advanced está disponível para todos os tipos de recursos, exceto zonas hospedadas do Route 53.
   proactive-trigger: O engajamento proativo usa uma verificação de integridade associada do Route 53 para avaliar o impacto durante um evento detectado pelo Shield Advanced e entrar em contato com o cliente.
   proactive-types: O engajamento proativo cobre eventos de rede e transporte em Elastic IPs e aceleradores padrão do Global Accelerator, além de inundações web no CloudFront e em ALBs.
   contacts: O engajamento proativo exige pelo menos um contato e aceita até dez contatos.

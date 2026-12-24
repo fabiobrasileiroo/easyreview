@@ -92,8 +92,8 @@ A AWS adicionou orientações sobre o gravador vinculado ao serviço em maio de 
 
 | Requisito | Mecanismo | O que fornece |
 |---|---|---|
-| Verificar configs de recursos AWS | Controles CSPM com regras Config do serviço | Descobertas de controle |
-| Coletar de outras ferramentas | Integrações de produtos | Descobertas em formato comum |
+| Verificar configurações de recursos da AWS | Controles do CSPM com regras do Config vinculadas ao serviço | Descobertas de controle |
+| Coletar descobertas de outras ferramentas de segurança | Integrações de produtos | Descobertas em um formato comum |
 
 As descobertas de controle direcionam as pontuações de segurança entre os controles habilitados e dentro de cada padrão. O CSPM usa o AWS Security Finding Format (ASFF) baseado em JSON para descobertas. Ele não preenche retroativamente descobertas anteriores à habilitação. Exporte descobertas para o S3 para retenção além dos períodos de expiração de descobertas ativas e arquivadas.
 

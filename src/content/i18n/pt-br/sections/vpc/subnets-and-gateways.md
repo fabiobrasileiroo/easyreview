@@ -74,9 +74,9 @@ O Amazon VPC é sua própria rede isolada na AWS. Dentro dela, sub-redes dividem
 | Sub-rede | Intervalo IP em uma AZ, pública ou privada |
 | Tabela de rotas | Para onde vai o tráfego de uma sub-rede |
 | Internet gateway | Acesso bidirecional à internet para sub-redes públicas |
-| NAT gateway | Acesso só de saída para sub-redes privadas |
+| NAT gateway | Acesso à internet somente de saída para sub-redes privadas |
 | VPC endpoint | Acesso privado a serviços da AWS |
-| Peering | Conecta duas VPCs por IPs privados |
+| Peering | Conecta duas VPCs por endereços IP privados |
 
 O internet gateway escala horizontalmente em toda a VPC e é redundante e altamente disponível.
 

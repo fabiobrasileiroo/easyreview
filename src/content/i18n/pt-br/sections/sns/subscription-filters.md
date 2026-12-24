@@ -41,7 +41,7 @@ Um filtro de assinatura do SNS seleciona mensagens antes da entrega a esse assin
    |---|---|
    | String exata | Um valor específico nomeado |
    | Prefixo ou sufixo | String que começa ou termina com um valor selecionado |
-   | `anything-but` | Valor fora de uma seleção excluída |
+   | anything-but | Valor fora de uma seleção excluída |
    | Correspondência numérica | Número que atende à condição escolhida |
 
 5. O SNS entrega as mensagens correspondentes a essa assinatura e omite as não correspondentes.

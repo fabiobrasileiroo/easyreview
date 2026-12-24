@@ -99,8 +99,8 @@ O SQS separa quando uma mensagem fica disponível, por quanto tempo um consumido
 
 | Controle | Inicia quando | Padrão | Intervalo ou máximo |
 |---|---|---|---|
-| Tempo limite de visibilidade | Mensagem recebida | 30 segundos | 0 segundos a 12 horas |
-| Retenção | Mensagem entra na fila | 4 dias | 1 minuto a 14 dias |
+| Tempo limite de visibilidade | A mensagem é recebida | 30 segundos | 0 segundos a 12 horas |
+| Retenção | A mensagem entra na fila | 4 dias | 1 minuto a 14 dias |
 | Atraso da fila | Mensagem enviada | 0 segundos | Até 15 minutos |
 | Espera no recebimento | Solicitação aguarda | 0 segundos, short polling | Até 20 segundos |
 

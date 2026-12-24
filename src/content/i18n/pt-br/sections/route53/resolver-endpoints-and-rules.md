@@ -87,7 +87,7 @@ O VPC Resolver consulta nomes públicos, nomes da VPC e registros de zonas priva
 1. Um cliente da VPC consulta o VPC Resolver, acessível no endereço base da rede da VPC mais dois.
 2. Para um domínio on-premises, associe uma regra de encaminhamento à VPC. Uma regra de encaminhamento define o domínio e os servidores DNS que devem respondê-lo.
 3. O Resolver envia a consulta correspondente por meio de um endpoint de saída. Esse endpoint precisa de um caminho até os servidores de destino via Direct Connect, VPN ou um NAT gateway (Network Address Translation), que traduz endereços de origem privados para tráfego externo.
-4. Na direção oposta, configure o servidor on-premises com um encaminhador condicional — uma regra que encaminha apenas um domínio selecionado — apontando para os IPs do endpoint de entrada.
+4. Na direção oposta, configure o servidor on-premises com um encaminhador condicional (uma regra que encaminha apenas um domínio selecionado) apontando para os IPs do endpoint de entrada.
 5. O endpoint de entrada recebe a consulta via Direct Connect ou VPN. O VPC Resolver responde a partir da zona privada aplicável e retorna o resultado pelo caminho inverso.
 
 

@@ -56,10 +56,10 @@ O AWS WAF filtra requisições web antes que cheguem a uma aplicação.
 ### Dicas para a prova
 
 - Se a questão mencionar filtrar HTTP ou HTTPS na camada 7, pense em AWS WAF, porque ele inspeciona requisições de aplicação.
-- Se a questão mencionar proteger uma aplicação do EKS atrás de um Application Load Balancer, pense em uma web ACL do AWS WAF, porque o WAF pode inspecionar requisições no load balancer.
+- Se a questão mencionar proteger uma aplicação do EKS atrás de um Application Load Balancer, pense em uma web ACL do AWS WAF, porque o WAF pode inspecionar requisições no balanceador de carga.
 - Se a questão mencionar filtrar requisições do CloudFront por cabeçalho ou caminho de URI, pense em uma web ACL do AWS WAF, porque suas regras inspecionam esses componentes da requisição.
 - Se a questão mencionar bloquear injeção de SQL, cross-site scripting ou endereços IP na camada web, pense em AWS WAF.
-- Se a questão mencionar proteger uma aplicação no EC2 com WAF, pense em um load balancer ou CloudFront na frente dela, porque o WAF não pode ser anexado a uma instância.
+- Se a questão mencionar proteger uma aplicação no EC2 com WAF, pense em um balanceador de carga ou CloudFront na frente dela, porque o WAF não pode ser anexado a uma instância.
 
 ### Para lembrar
 

@@ -20,7 +20,7 @@ cards:
       Rotear o tráfego por um NAT gateway público e liberar seu Elastic IP.
       Com NAT gateways em várias zonas, o parceiro libera o endereço de cada um.
   vpc-239:
-    q: Instâncias da aplicação em um Auto Scaling group conectam-se a um banco de dados Amazon RDS na VPC. O que o grupo de segurança do banco deve permitir como origem?
+    q: Instâncias da aplicação em um Grupo do Auto Scaling conectam-se a um banco de dados Amazon RDS na VPC. O que o grupo de segurança do banco deve permitir como origem?
     a: |-
       O grupo de segurança da aplicação.
       Novas instâncias nesse grupo são permitidas sem editar endereços.

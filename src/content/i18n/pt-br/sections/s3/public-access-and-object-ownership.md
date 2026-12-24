@@ -110,7 +110,7 @@ O S3 separa as proteções de acesso público da propriedade de objetos. O Block
 
 6. Combine instruções na política de bucket para diferentes entidades principais, recursos e condições. Uma concessão de leitura anônima depende das configurações de acesso público. Para um prefixo confidencial, exija credenciais temporárias com MFA usando `aws:MultiFactorAuthAge`.
 
-| Object Ownership | Dono do objeto enviado | ACLs |
+| Object Ownership | Quem é o dono de um objeto enviado? | ACLs |
 |---|---|---|
 | Bucket owner enforced | Dono do bucket | Desabilitadas; padrão |
 | Bucket owner preferred | Dono do bucket em novos uploads entre contas com `bucket-owner-full-control` | Habilitadas |

@@ -4,7 +4,7 @@ title: Fundamentos do Shield
 facts:
   standard: A AWS oferece proteção automática contra ataques DDoS comuns, como reflexão UDP e SYN floods, sem custo adicional.
   advanced: O AWS Shield Advanced é um serviço gerenciado pago que adiciona proteção contra DDoS para aplicações expostas à internet.
-  edge-services: Atender tráfego por meio do Amazon CloudFront e do Amazon Route 53, que operam em locais de borda (edge locations), é uma prática recomendada da AWS para resiliência contra DDoS porque os ataques são absorvidos na borda.
+  edge-services: Atender tráfego por meio do Amazon CloudFront e do Amazon Route 53, que operam em locais de borda, é uma prática recomendada da AWS para resiliência contra DDoS porque os ataques são absorvidos na borda.
 cards:
   shield-015:
     q: Uma aplicação na AWS recebe proteção contra DDoS sem pagar nada a mais?
@@ -13,7 +13,7 @@ cards:
     q: Quais ataques DDoS comuns a proteção automática do AWS Shield cobre?
     a: Reflexão UDP e SYN floods.
   shield-007:
-    q: Uma empresa quer melhorar a resiliência contra DDoS absorvendo o tráfego de ataque nos locais de borda (edge locations) da AWS. Quais serviços deve usar?
+    q: Uma empresa quer melhorar a resiliência contra DDoS absorvendo o tráfego de ataque nos locais de borda da AWS. Quais serviços deve usar?
     a: Amazon CloudFront e Amazon Route 53. Atender o tráfego por esses serviços de borda ajuda a absorver ataques na borda.
 ---
 O AWS Shield protege aplicações contra ataques de negação de serviço distribuída (DDoS).

@@ -64,9 +64,9 @@ O VPC Flow Logs registra informações sobre o tráfego IP em interfaces de rede
 3. Use o formato padrão fixo da versão 2 para endereços, portas, protocolo, contagens, horários, ação e status de registro. Escolha um formato personalizado na criação para selecionar os campos e sua ordem. Os metadados descrevem uma conexão; eles não contêm os dados da aplicação dentro dos pacotes.
 4. Compare os registros de solicitação e resposta. Uma solicitação aceita seguida de uma resposta rejeitada pode indicar uma ACL de sub-rede sem regra de retorno. Use o CloudWatch Logs Insights para consultar e agregar flow logs por origem, destino e horário.
 
-| Valor | Significado |
+| Valor do campo | Significado |
 |---|---|
-| `ACCEPT` | Tráfego aceito |
+| `ACCEPT` | O tráfego foi aceito |
 | `REJECT` | Tráfego rejeitado, inclusive por grupo ou ACL, ou após encerramento da conexão |
 
 Para entrega ao CloudWatch Logs, forneça um perfil do IAM na conta do proprietário do flow log com permissões de publicação e uma política de confiança que permita ao serviço de flow logs assumi-lo. A falta de permissões de entrega pode impedir a publicação.

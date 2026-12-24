@@ -132,8 +132,8 @@ Uma tabela de rotas da VPC define para onde o tráfego vai. Cada rota associa um
 | Todos os destinos IPv6 | Rota `::/0`; rotas IPv4 não cobrem IPv6 |
 | Par privado direto | Peering aceito, intervalos sem sobreposição, rotas dos dois lados |
 | Saída à internet IPv4 privado | NAT gateway público e depois internet gateway |
-| Conectividade privada via tradução | NAT gateway privado; sem Elastic IP nem saída à internet |
-| Acesso IPv6 somente saída | Egress-only internet gateway |
+| Conectividade privada por meio de tradução de endereços | NAT gateway privado; sem Elastic IP nem saída para a internet |
+| Acesso à internet IPv6 somente de saída | Egress-only internet gateway |
 
 Mantenha a tabela de rotas principal limitada ao roteamento local e associe tabelas explicitamente para caminhos adicionais.
 

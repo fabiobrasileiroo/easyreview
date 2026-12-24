@@ -24,7 +24,7 @@
     "Stack": {
       "term": "Pilha",
       "aliases": [],
-      "definition": "Uma coleção de recursos criados e gerenciados juntos a partir de um modelo do CloudFormation."
+      "definition": "Uma coleção de recursos criados e gerenciados juntos a partir de um template do CloudFormation."
     },
     "Stack set": {
       "term": "Conjunto de pilhas",
@@ -101,7 +101,7 @@
     "Transform": {
       "term": "Transform",
       "aliases": [],
-      "definition": "Uma seção de modelo do CloudFormation que especifica um processamento que modifica o conteúdo do modelo."
+      "definition": "Uma seção de template do CloudFormation que especifica um processamento que modifica o conteúdo do modelo."
     },
     "Provisioning engine": {
       "term": "Mecanismo de provisionamento",

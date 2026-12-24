@@ -11,10 +11,10 @@ facts:
   ip-routing: O roteamento baseado em IP mapeia intervalos de endereços IP do usuário, chamados blocos CIDR, para endpoints escolhidos por meio de coleções CIDR.
   multivalue: O roteamento de resposta de vários valores retorna até oito registros íntegros selecionados aleatoriamente, ou todos os registros íntegros quando houver oito ou menos.
   unchecked: Um registro sem uma verificação de integridade associada é tratado como íntegro.
-  bg-weighted-endpoints: Para uma migração azul/verde com o Route 53, cada ambiente expõe seu próprio endpoint, como seu próprio load balancer, e registros ponderados enviam uma porcentagem do tráfego para o ambiente verde, aumentada passo a passo até que o verde receba todo o tráfego.
+  bg-weighted-endpoints: Para uma migração azul/verde com o Route 53, cada ambiente expõe seu próprio endpoint, como seu próprio balanceador de carga, e registros ponderados enviam uma porcentagem do tráfego para o ambiente verde, aumentada passo a passo até que o verde receba todo o tráfego.
   simple-multi: Um registro simples com vários valores retorna todos eles em ordem aleatória e o resolvedor os entrega ao cliente; ao contrário dos registros de resposta de vários valores, a integridade dos valores não é verificada um a um.
   geoprox-coords: O roteamento de geoproximidade usa a Região ou o grupo de Local Zone para recursos da AWS, e latitude e longitude para recursos fora da AWS.
-  multivalue-not-lb: O roteamento de resposta de vários valores distribui a carga e melhora a disponibilidade retornando endereços IP com integridade verificada, mas não substitui um load balancer.
+  multivalue-not-lb: O roteamento de resposta de vários valores distribui a carga e melhora a disponibilidade retornando endereços IP com integridade verificada, mas não substitui um balanceador de carga.
   geo-uses: O roteamento de geolocalização pode fornecer conteúdo no idioma do usuário ou restringir conteúdo às localizações onde você possui direitos de distribuição.
   latency-dns-selection: O roteamento por latência do Route 53 escolhe respostas DNS usando medições de latência para Regiões da AWS.
   health-needs-choice: Uma verificação de integridade em um registro só é útil quando o Route 53 escolhe entre dois ou mais registros com o mesmo nome, tipo e política de roteamento; portanto, um único registro simples não obtém failover com ela.
@@ -28,13 +28,13 @@ cards:
     a: Os resolvedores reutilizam respostas em cache até que o TTL expire. Os pesos controlam a seleção da resposta DNS; respostas em cache podem atender muitas solicitações da aplicação.
   route53-064:
     q: Uma equipe move o tráfego gradualmente de um grupo do Auto Scaling atrás de um ALB para um novo grupo do Auto Scaling usando o Route 53. Como o novo ambiente deve ser exposto?
-    a: Atrás de seu próprio ALB, com registros alias ponderados para ambos os load balancers. Aumente o peso do ambiente verde em etapas até que ele receba todo o tráfego.
+    a: Atrás de seu próprio ALB, com registros alias ponderados para ambos os balanceadores de carga. Aumente o peso do ambiente verde em etapas até que ele receba todo o tráfego.
   route53-068:
     q: Um registro simples lista três endereços IP e um servidor cai. O Route 53 para de retornar o endereço dele?
     a: Não. Um registro simples retorna todos os valores em ordem aleatória sem verificar cada um; registros de resposta de vários valores com verificações de integridade retornam apenas endereços íntegros.
   route53-080:
     q: Uma equipe quer que as respostas de vários valores do Amazon Route 53 substituam seu Application Load Balancer. Essa é uma boa opção?
-    a: Não. As respostas de vários valores melhoram a disponibilidade com endereços IP com integridade verificada, mas não substituem um load balancer.
+    a: Não. As respostas de vários valores melhoram a disponibilidade com endereços IP com integridade verificada, mas não substituem um balanceador de carga.
   route53-081:
     q: Um serviço de vídeo só pode transmitir alguns títulos em países licenciados. Qual política de roteamento do Amazon Route 53 ajuda?
     a: Roteamento de geolocalização. Ele pode restringir o conteúdo às localizações onde você possui direitos de distribuição.
@@ -99,7 +99,7 @@ Um desvio (bias) expande ou reduz a área geográfica atendida por um recurso de
 - Se a questão mencionar selecionar uma Região por latência, pense em roteamento por latência do Route 53, pois ele seleciona respostas DNS usando medições de latência.
 - Se a questão mencionar mover respostas DNS gradualmente para uma nova stack, pense em roteamento ponderado, pois os pesos controlam as participações relativas das respostas.
 - Se a questão mencionar rotear usuários por país, pense em roteamento de geolocalização, pois ele seleciona pela localização do usuário.
-- Se a questão mencionar transferir tráfego gradualmente entre dois ambientes com DNS, pense em registros ponderados para dois endpoints separados, pois cada ambiente precisa de seu próprio load balancer para receber peso.
+- Se a questão mencionar transferir tráfego gradualmente entre dois ambientes com DNS, pense em registros ponderados para dois endpoints separados, pois cada ambiente precisa de seu próprio balanceador de carga para receber peso.
 - Se a questão mencionar que usuários fora dos países listados não recebem resposta, pense em um registro de geolocalização padrão, pois a geolocalização nunca usa a correspondência mais próxima.
 
 ### Para lembrar
@@ -107,7 +107,7 @@ Um desvio (bias) expande ou reduz a área geográfica atendida por um recurso de
 - Registros simples retornam todos os seus valores; respostas de vários valores retornam até oito registros íntegros.
 - A menor geolocalização correspondente vence.
 - Um registro não verificado conta como íntegro.
-- Respostas de vários valores não substituem um load balancer.
+- Respostas de vários valores não substituem um balanceador de carga.
 - A geolocalização pode localizar conteúdo ou impor direitos de distribuição.
 - Verificações de integridade só importam quando há dois ou mais registros para escolher.
 

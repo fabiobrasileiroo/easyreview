@@ -77,8 +77,8 @@ As classes de armazenamento S3 Glacier trocam velocidade de acesso por menor cus
 | Classe de armazenamento | Expedited | Standard | Bulk |
 |---|---|---|---|
 | Glacier Instant Retrieval | Sem restauração; use GET | Sem restauração | Sem restauração |
-| Glacier Flexible Retrieval | Típico: 1 a 5 min (< 250 MB) | Típico: 3 a 5 h | Típico: 5 a 12 h |
-| Glacier Deep Archive | Indisponível | Típico: até 12 h | Típico: até 48 h |
+| Glacier Flexible Retrieval | Normalmente de 1 a 5 minutos abaixo de 250 MB | Normalmente de 3 a 5 horas | Normalmente de 5 a 12 horas |
+| Glacier Deep Archive | Indisponível | Normalmente em até 12 horas | Normalmente em até 48 horas |
 
 ### Dicas para a prova
 

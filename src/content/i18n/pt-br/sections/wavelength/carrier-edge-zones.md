@@ -46,8 +46,8 @@ O AWS Wavelength é voltado para tráfego móvel sensível à latência: anális
 
 | Necessidade | Infraestrutura |
 |---|---|
-| Baixa latência para dispositivos 5G | Wavelength Zones |
-| Baixa latência em área metropolitana | Local Zones |
+| Baixa latência para dispositivos móveis 5G | Wavelength Zones |
+| Baixa latência para usuários em uma área metropolitana | Local Zones |
 | Infraestrutura AWS no seu data center | AWS Outposts |
 
 ### Dicas para a prova

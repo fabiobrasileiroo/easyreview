@@ -71,7 +71,7 @@ cards:
     q: O tráfego entre um escritório e uma VPC usa o AWS Site-to-Site VPN. Isso também fornece HTTPS para a aplicação do cliente até o servidor?
     a: |-
       Não. O IPsec protege apenas o tráfego dentro do túnel.
-      Para TLS do cliente até o servidor, configure um certificado e HTTPS na aplicação ou em seu load balancer.
+      Para TLS do cliente até o servidor, configure um certificado e HTTPS na aplicação ou em seu balanceador de carga.
 diagrams:
   vpn-two-tunnels:
     title: Dois túneis VPN

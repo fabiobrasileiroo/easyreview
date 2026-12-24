@@ -1,0 +1,128 @@
+{
+  "source": "bc9af932ecdb",
+  "terms": {
+    "SQL": {
+      "term": "SQL",
+      "aliases": [
+        "Structured Query Language"
+      ],
+      "definition": "Uma linguagem para selecionar e agregar dados por meio de tabelas."
+    },
+    "Serverless": {
+      "term": "Sem servidor",
+      "aliases": [],
+      "definition": "Um modelo de serviço no qual os usuários não provisionam nem gerenciam os servidores de consulta."
+    },
+    "Schema": {
+      "term": "Esquema",
+      "aliases": [],
+      "definition": "A definição dos campos e de seus tipos de dados em uma tabela."
+    },
+    "Catalog": {
+      "term": "Catálogo",
+      "aliases": [],
+      "definition": "Um armazenamento de metadados que descreve bancos de dados, tabelas e colunas."
+    },
+    "Crawler": {
+      "term": "Crawler",
+      "aliases": [],
+      "definition": "Um processo que examina dados armazenados para inferir o esquema de uma tabela."
+    },
+    "External table": {
+      "term": "Tabela externa",
+      "aliases": [],
+      "definition": "Uma definição de tabela que descreve dados armazenados fora do mecanismo de consulta."
+    },
+    "Workgroup": {
+      "term": "Grupo de trabalho",
+      "aliases": [],
+      "definition": "Um limite do Athena para configuração de consultas, acesso e controles de uso."
+    },
+    "Encryption key": {
+      "term": "Chave de criptografia",
+      "aliases": [],
+      "definition": "Uma chave criptográfica usada para proteger dados e controlar quem pode descriptografá-los."
+    },
+    "Federated query": {
+      "term": "Consulta federada",
+      "aliases": [],
+      "definition": "Uma consulta que acessa fontes de dados externas compatíveis no local por meio de conectores."
+    },
+    "Connector": {
+      "term": "Conector",
+      "aliases": [],
+      "definition": "Um componente que permite ao Athena ler uma fonte de dados externa compatível."
+    },
+    "Partition": {
+      "term": "Partição",
+      "aliases": [],
+      "definition": "Um agrupamento de dados relacionados selecionado por meio de valores de chave de partição."
+    },
+    "Partition key": {
+      "term": "Chave de partição",
+      "aliases": [],
+      "definition": "Uma coluna virtual cujo valor identifica uma partição de dados."
+    },
+    "Columnar format": {
+      "term": "Formato colunar",
+      "aliases": [],
+      "definition": "Um formato de armazenamento que agrupa dados por coluna para que as consultas carreguem apenas as colunas necessárias."
+    },
+    "Predicate": {
+      "term": "Predicado",
+      "aliases": [],
+      "definition": "Uma condição de consulta usada para selecionar dados correspondentes."
+    },
+    "Predicate pushdown": {
+      "term": "Pushdown de predicado",
+      "aliases": [],
+      "definition": "Uso de condições de filtro e estatísticas de bloco para evitar a leitura de blocos que não podem corresponder."
+    },
+    "CTAS": {
+      "term": "CTAS",
+      "aliases": [
+        "CREATE TABLE AS SELECT"
+      ],
+      "definition": "Uma operação SQL que cria uma tabela e grava os dados selecionados por uma consulta."
+    },
+    "ETL": {
+      "term": "ETL",
+      "aliases": [
+        "extração, transformação e carga"
+      ],
+      "definition": "Processamento que lê dados de origem, altera sua estrutura ou formato e grava o resultado."
+    },
+    "Compaction": {
+      "term": "Compactação",
+      "aliases": [
+        "compactação de arquivos"
+      ],
+      "definition": "Combinação de arquivos de dados pequenos em arquivos maiores para reduzir a sobrecarga por arquivo."
+    },
+    "Partition projection": {
+      "term": "Projeção de partições",
+      "aliases": [],
+      "definition": "Cálculo de locais de partição a partir de regras nas propriedades da tabela em vez de entradas individuais no catálogo."
+    },
+    "Hive-style partition": {
+      "term": "Partição no estilo Hive",
+      "aliases": [],
+      "definition": "Um caminho de partição que inclui componentes key=value."
+    },
+    "Sparse table": {
+      "term": "Tabela esparsa",
+      "aliases": [],
+      "definition": "Uma tabela sem dados para todas as combinações de seus valores de partição configurados."
+    },
+    "Compression": {
+      "term": "Compressão",
+      "aliases": [],
+      "definition": "Codificação de dados em menos bytes para reduzir o armazenamento e o trabalho de leitura."
+    },
+    "Query plan": {
+      "term": "Plano de consulta",
+      "aliases": [],
+      "definition": "As operações e seleções de partição que o mecanismo pretende usar para uma consulta."
+    }
+  }
+}

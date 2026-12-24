@@ -1,0 +1,41 @@
+{
+  "source": "bcadbe7a9f35",
+  "terms": {
+    "directory": {
+      "term": "diretório",
+      "aliases": [],
+      "definition": "Um diretório armazena informações sobre usuários, grupos e dispositivos para gerenciar o acesso."
+    },
+    "domain controller": {
+      "term": "controlador de domínio",
+      "aliases": [],
+      "definition": "Um controlador de domínio é um servidor que processa solicitações do Active Directory."
+    },
+    "directory trust": {
+      "term": "confiança de diretório",
+      "aliases": [
+        "relação de confiança"
+      ],
+      "definition": "Uma confiança de diretório permite que usuários de um diretório existente acessem recursos em outro diretório usando suas credenciais atuais."
+    },
+    "RADIUS": {
+      "term": "RADIUS",
+      "aliases": [
+        "Remote Authentication Dial-In User Service"
+      ],
+      "definition": "O RADIUS é um protocolo para autenticação, autorização e contabilidade em serviços de rede."
+    },
+    "multi-factor authentication": {
+      "term": "autenticação multifator",
+      "aliases": [
+        "MFA"
+      ],
+      "definition": "A autenticação multifator exige um fator adicional, como um código, além da senha."
+    },
+    "identity source": {
+      "term": "origem de identidade",
+      "aliases": [],
+      "definition": "Uma origem de identidade define onde usuários e grupos são gerenciados para o IAM Identity Center."
+    }
+  }
+}

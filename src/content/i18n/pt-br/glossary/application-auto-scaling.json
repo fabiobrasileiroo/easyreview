@@ -1,0 +1,54 @@
+{
+  "source": "1f0c7da5a51d",
+  "terms": {
+    "Scalable target": {
+      "term": "Destino escalável",
+      "aliases": [],
+      "definition": "Um destino escalável é uma dimensão de capacidade de recurso registrada que o Application Auto Scaling pode alterar."
+    },
+    "Service namespace": {
+      "term": "Namespace de serviço",
+      "aliases": [],
+      "definition": "Um namespace de serviço identifica qual serviço da AWS possui um destino escalável."
+    },
+    "Scalable dimension": {
+      "term": "Dimensão escalável",
+      "aliases": [],
+      "definition": "Uma dimensão escalável identifica o valor específico de capacidade a ser alterado, como a contagem desejada de tarefas do ECS."
+    },
+    "Target tracking": {
+      "term": "Rastreamento de destino",
+      "aliases": [],
+      "definition": "O rastreamento de destino ajusta a capacidade para manter uma métrica de utilização ou taxa de transferência próxima a um valor escolhido."
+    },
+    "Cooldown": {
+      "term": "Período de espera",
+      "aliases": [],
+      "definition": "Um período de espera é um intervalo que dá tempo para que uma atividade de escalonamento anterior faça efeito."
+    },
+    "Scale out": {
+      "term": "Expansão horizontal",
+      "aliases": [
+        "scale-out"
+      ],
+      "definition": "A expansão horizontal adiciona capacidade para lidar com mais demanda."
+    },
+    "Scale in": {
+      "term": "Redução horizontal",
+      "aliases": [
+        "scale-in"
+      ],
+      "definition": "A redução horizontal remove capacidade quando a demanda diminui."
+    },
+    "Alarm breach": {
+      "term": "Violação de alarme",
+      "aliases": [],
+      "definition": "Uma violação de alarme ocorre quando uma métrica monitorada ultrapassa o limite configurado."
+    },
+    "Capacity provider": {
+      "term": "Provedor de capacidade",
+      "aliases": [],
+      "definition": "Um provedor de capacidade de ASG permite que o ECS gerencie a capacidade de instâncias do EC2 disponível para tarefas."
+    }
+  }
+}

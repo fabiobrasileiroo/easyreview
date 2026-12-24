@@ -1,0 +1,276 @@
+{
+  "source": "2cf95d2446f0",
+  "terms": {
+    "deployment": {
+      "term": "implantação",
+      "aliases": [],
+      "definition": "Um snapshot fixo da configuração de uma API REST que um estágio pode expor aos chamadores."
+    },
+    "stage": {
+      "term": "estágio",
+      "aliases": [],
+      "definition": "Uma referência nomeada a uma configuração de API implantada que os clientes podem invocar."
+    },
+    "stage variable": {
+      "term": "variável de estágio",
+      "aliases": [],
+      "definition": "Uma definição de configuração de chave-valor usada por um estágio da API e suas integrações."
+    },
+    "canary release": {
+      "term": "lançamento canário",
+      "aliases": [
+        "canário"
+      ],
+      "definition": "Um lançamento que recebe uma parcela aleatória selecionada das solicitações enquanto a versão base atende ao restante."
+    },
+    "integration": {
+      "term": "integração",
+      "aliases": [],
+      "definition": "A configuração que conecta um método de API a um endpoint de backend."
+    },
+    "resource path": {
+      "term": "caminho do recurso",
+      "aliases": [],
+      "definition": "O caminho de URL exposto por um recurso de API REST e seus métodos."
+    },
+    "method": {
+      "term": "método",
+      "aliases": [],
+      "definition": "Uma operação HTTP em um recurso de API que define como um cliente o acessa."
+    },
+    "proxy integration": {
+      "term": "integração de proxy",
+      "aliases": [],
+      "definition": "Uma integração que encaminha informações da solicitação para um backend sob um contrato definido de entrada e saída."
+    },
+    "mapping template": {
+      "term": "modelo de mapeamento",
+      "aliases": [],
+      "definition": "Um script VTL que transforma o payload de solicitação ou resposta de uma integração."
+    },
+    "Velocity Template Language": {
+      "term": "Velocity Template Language",
+      "aliases": [
+        "VTL"
+      ],
+      "definition": "A linguagem de script usada pelos modelos de mapeamento do API Gateway para transformar dados do payload."
+    },
+    "payload": {
+      "term": "payload",
+      "aliases": [],
+      "definition": "O corpo da solicitação ou resposta processado por uma integração de API."
+    },
+    "request validator": {
+      "term": "validador de solicitações",
+      "aliases": [],
+      "definition": "Uma configuração de método de API que verifica parâmetros obrigatórios ou um modelo de corpo antes da integração com o backend."
+    },
+    "JSON schema": {
+      "term": "esquema JSON",
+      "aliases": [],
+      "definition": "Um modelo que descreve a estrutura que o corpo de uma solicitação deve seguir durante a validação."
+    },
+    "authorizer": {
+      "term": "autorizador",
+      "aliases": [],
+      "definition": "Um componente que avalia credenciais ou tokens do chamador para permitir ou negar o acesso à API."
+    },
+    "JSON Web Token": {
+      "term": "JSON Web Token",
+      "aliases": [
+        "JWT"
+      ],
+      "definition": "Um token assinado contendo declarações que um autorizador de API HTTP pode validar."
+    },
+    "claim": {
+      "term": "declaração",
+      "aliases": [],
+      "definition": "Um valor dentro de um token que descreve seu emissor, público, validade ou outras informações de identidade."
+    },
+    "scope": {
+      "term": "escopo",
+      "aliases": [],
+      "definition": "Um valor de permissão de token que uma rota de API HTTP pode exigir para acesso."
+    },
+    "usage plan": {
+      "term": "plano de uso",
+      "aliases": [],
+      "definition": "Um conjunto de estágios de API implantados e metas de solicitações associado às chaves de API dos clientes."
+    },
+    "API key": {
+      "term": "chave de API",
+      "aliases": [],
+      "definition": "Um identificador de cliente usado para associar solicitações de API REST a um plano de uso."
+    },
+    "quota": {
+      "term": "cota",
+      "aliases": [],
+      "definition": "Uma permissão-alvo de solicitações ao longo de um intervalo de tempo ou outro limite de serviço documentado."
+    },
+    "throttling": {
+      "term": "limitação de taxa",
+      "aliases": [],
+      "definition": "Limitação da taxa-alvo de solicitações de API recebidas."
+    },
+    "token bucket": {
+      "term": "balde de tokens",
+      "aliases": [],
+      "definition": "Um modelo de controle de solicitações com tokens reabastecidos a uma taxa e uma capacidade do balde para picos."
+    },
+    "burst": {
+      "term": "pico",
+      "aliases": [
+        "burst"
+      ],
+      "definition": "A capacidade do balde de tokens de solicitação usada para absorver um pico curto de tráfego."
+    },
+    "cache key": {
+      "term": "chave de cache",
+      "aliases": [],
+      "definition": "Valores de solicitação selecionados usados para distinguir entradas no cache de respostas."
+    },
+    "time-to-live": {
+      "term": "tempo de vida",
+      "aliases": [
+        "TTL"
+      ],
+      "definition": "O período em segundos durante o qual uma resposta da API pode permanecer em cache."
+    },
+    "cache invalidation": {
+      "term": "invalidação de cache",
+      "aliases": [],
+      "definition": "Atualização de uma entrada de cache correspondente buscando sua resposta no backend."
+    },
+    "interface VPC endpoint": {
+      "term": "endpoint de VPC de interface",
+      "aliases": [],
+      "definition": "Uma interface de rede dentro de uma VPC que fornece acesso privado a um serviço da AWS."
+    },
+    "point of presence": {
+      "term": "ponto de presença",
+      "aliases": [
+        "POP"
+      ],
+      "definition": "Um local de entrada do CloudFront pelo qual uma API otimizada para borda pode receber solicitações de clientes."
+    },
+    "integration latency": {
+      "term": "latência de integração",
+      "aliases": [],
+      "definition": "O tempo entre o encaminhamento de uma solicitação pelo API Gateway e o recebimento da resposta do backend."
+    },
+    "execution log": {
+      "term": "log de execução",
+      "aliases": [],
+      "definition": "Um log das ações e dos erros envolvidos no processamento de solicitações da API."
+    },
+    "access log": {
+      "term": "log de acesso",
+      "aliases": [],
+      "definition": "Um registro selecionado de quem acessou uma API e como a solicitação foi tratada."
+    },
+    "OpenAPI": {
+      "term": "OpenAPI",
+      "aliases": [],
+      "definition": "Um formato de arquivo de definição que o API Gateway pode importar ou exportar para descrever uma API REST."
+    },
+    "software development kit": {
+      "term": "kit de desenvolvimento de software",
+      "aliases": [
+        "SDK"
+      ],
+      "definition": "Código de cliente gerado para chamar um estágio específico de API REST em uma linguagem compatível."
+    },
+    "route key": {
+      "term": "chave de rota",
+      "aliases": [],
+      "definition": "O valor da mensagem comparado com uma expressão de seleção de rota WebSocket para escolher uma integração."
+    },
+    "route selection expression": {
+      "term": "expressão de seleção de rota",
+      "aliases": [],
+      "definition": "Uma regra que lê uma propriedade de mensagem JSON para escolher uma rota WebSocket."
+    },
+    "callback": {
+      "term": "retorno de chamada",
+      "aliases": [
+        "callback"
+      ],
+      "definition": "Uma mensagem do backend enviada a um cliente WebSocket já conectado."
+    },
+    "buffered response": {
+      "term": "resposta em buffer",
+      "aliases": [],
+      "definition": "Uma resposta que o API Gateway recebe completamente antes de começar a enviá-la ao cliente."
+    },
+    "response streaming": {
+      "term": "streaming de resposta",
+      "aliases": [],
+      "definition": "Envio progressivo dos dados da resposta a um cliente à medida que o backend os produz."
+    },
+    "idle timeout": {
+      "term": "tempo limite de ociosidade",
+      "aliases": [],
+      "definition": "O limite de quanto tempo um fluxo de resposta pode permanecer inativo antes de atingir o tempo limite."
+    },
+    "IAM role": {
+      "term": "perfil do IAM",
+      "aliases": [
+        "perfil"
+      ],
+      "definition": "Uma identidade que um usuário, aplicação ou serviço assume para obter um conjunto de permissões."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Uma string que identifica exclusivamente um recurso da AWS."
+    },
+    "authentication": {
+      "term": "autenticação",
+      "aliases": [],
+      "definition": "O processo de estabelecer a identidade que está fazendo uma solicitação."
+    },
+    "authorization": {
+      "term": "autorização",
+      "aliases": [],
+      "definition": "A decisão sobre se uma identidade pode executar uma ação solicitada."
+    },
+    "resource policy": {
+      "term": "política de recurso",
+      "aliases": [],
+      "definition": "Uma política anexada a uma API que pode permitir ou negar acesso com base nas origens das solicitações."
+    },
+    "endpoint policy": {
+      "term": "política de endpoint",
+      "aliases": [],
+      "definition": "Uma política anexada a um endpoint de VPC para controlar o acesso por meio desse endpoint."
+    },
+    "integration timeout": {
+      "term": "tempo limite de integração",
+      "aliases": [],
+      "definition": "O tempo configurado que o API Gateway aguarda por uma resposta de integração antes de relatar um tempo limite."
+    },
+    "SigV4": {
+      "term": "SigV4",
+      "aliases": [
+        "Signature Version 4"
+      ],
+      "definition": "Um protocolo de assinatura de solicitações da AWS que o API Gateway pode usar para autenticar credenciais do chamador."
+    },
+    "SigV4a": {
+      "term": "SigV4a",
+      "aliases": [
+        "Signature Version 4a"
+      ],
+      "definition": "Um protocolo de assinatura de solicitações da AWS compatível com a autenticação do IAM para chamadores de API REST."
+    },
+    "Lambda alias": {
+      "term": "alias do Lambda",
+      "aliases": [
+        "alias"
+      ],
+      "definition": "Um ponteiro nomeado e atualizável para uma versão de função do Lambda."
+    }
+  }
+}

@@ -29,7 +29,7 @@ facts:
   customer-policy-content: O IAM Identity Center permite que políticas gerenciadas pelo cliente concedam permissões diferentes entre contas, embora a AWS recomende que sejam idênticas.
   revoke-role-sessions: O procedimento de revogação do IAM Identity Center usa uma negação de SCP para o usuário e remove atribuições de conjuntos de permissões para encerrar o acesso de perfil ativo e impedir novas sessões de perfil.
   revoke-portal-sessions: O IAM Identity Center pode excluir sessões ativas do portal de um usuário, e a AWS orienta os administradores a excluí-las antes de desabilitar o acesso do usuário no console.
-  mfa-device-types: O IAM Identity Center oferece suporte a aplicações autenticadores virtuais e autenticadores FIDO2, incluindo chaves de segurança de hardware e autenticadores integrados ao dispositivo.
+  mfa-device-types: O IAM Identity Center oferece suporte a aplicações autenticadoras virtuais e autenticadores FIDO2, incluindo chaves de segurança de hardware e autenticadores integrados ao dispositivo.
   predefined-permission-set: Um conjunto de permissões predefinido do IAM Identity Center usa uma política gerenciada pela AWS selecionada entre as políticas de função de trabalho ou de permissão comum.
   mfa-device-enforcement: O IAM Identity Center pode exigir que usuários sem dispositivo de MFA se cadastrem durante o login, exigir um código de verificação por e-mail, bloquear o login ou permitir o login sem dispositivo registrado.
   sp-metadata: O IAM Identity Center fornece metadados SAML de provedor de serviços ao provedor de identidade externo.
@@ -58,7 +58,7 @@ cards:
     q: Quem configura a MFA quando o IAM Identity Center usa um provedor de identidade externo?
     a: O provedor de identidade externo gerencia a MFA.
   iam-identity-center-008:
-    q: Uma empresa deseja que usuários do IAM Identity Center acessem uma aplicação corporativo SAML com logon único. O que um administrador deve fazer?
+    q: Uma empresa deseja que usuários do IAM Identity Center acessem uma aplicação corporativa SAML com logon único. O que um administrador deve fazer?
     a: Configure a aplicação e atribua seus usuários ou grupos. Nenhum usuário é atribuído por padrão.
   iam-identity-center-009:
     q: Uma empresa deseja um único lugar para conceder aos usuários corporativos acesso a várias contas da AWS. Qual tipo de instância do IAM Identity Center é adequado?
@@ -79,7 +79,7 @@ cards:
     a: Uma instância da conta. Instâncias da organização fornecem acesso a contas da AWS em toda a organização.
   iam-identity-center-015:
     q: Uma implantação do IAM Identity Center precisa de MFA por meio de códigos gerados no celular ou chaves de segurança de hardware. Quais tipos de dispositivo são compatíveis?
-    a: Aplicações autenticadores virtuais e autenticadores FIDO2, incluindo chaves de segurança e autenticadores integrados.
+    a: Aplicações autenticadoras virtuais e autenticadores FIDO2, incluindo chaves de segurança e autenticadores integrados.
   iam-identity-center-016:
     q: Um administrador cria um conjunto de permissões predefinido no IAM Identity Center para uma função de trabalho padrão. O que fornece suas permissões?
     a: Uma política gerenciada pela AWS selecionada entre as políticas de função de trabalho ou de permissão comum.
@@ -109,7 +109,7 @@ diagrams:
       - O usuário faz login no portal de acesso.
       - O Identity Center obtém uma sessão para o perfil atribuído da conta.
 ---
-O IAM Identity Center oferece aos usuários corporativos acesso de logon único a contas e aplicações atribuídos da AWS. O logon único permite que os usuários façam login uma vez e acessem seus recursos atribuídos.
+O IAM Identity Center oferece aos usuários corporativos acesso de logon único a contas e aplicações atribuídas da AWS. O logon único permite que os usuários façam login uma vez e acessem seus recursos atribuídos.
 
 ### Como funciona
 
@@ -118,22 +118,22 @@ O IAM Identity Center oferece aos usuários corporativos acesso de logon único 
 3. Atribua um conjunto de permissões, um modelo de políticas do IAM, a um usuário ou grupo em cada conta necessária. O Identity Center cria os perfis da conta e os atualiza quando o conjunto muda. Um limite de permissões define as permissões máximas que uma política baseada em identidade pode conceder a um perfil.
 4. Os usuários fazem login no portal de acesso e escolhem um perfil de conta ou aplicação atribuído. Para controle de acesso baseado em atributos (ABAC), habilite os atributos para controle de acesso, selecione atributos de usuário e escreva uma política comparando tags de sessão, atributos anexados a uma sessão, com tags de recursos.
 
-| Fonte de identidade | Onde gerenciar |
+| Fonte de identidade | Onde as identidades são gerenciadas |
 | --- | --- |
 | Diretório do Identity Center | No Identity Center |
 | Active Directory | Diretório local ou gerenciado pela AWS |
-| Provedor externo | No provedor externo |
+| Provedor de identidade externo | No provedor externo |
 
 ### Dicas para a prova
 
 - Se a questão mencionar conectar um provedor de identidade SAML externo, pense em trocar metadados, pois cada lado precisa da configuração do outro e o Identity Center confia no certificado do provedor.
 
 - Se a questão mencionar que falta uma política gerenciada pelo cliente do IAM Identity Center em uma conta de destino, pense em criá-la com o nome e o caminho especificados, pois o Identity Center não a cria.
-- Se a questão mencionar revogar um usuário ativo do IAM Identity Center, pense em negar sessões de perfil ativas, remover atribuições e excluir sessões do portal, pois apenas desabilitar o usuário não encerra todo o acesso ativo.
+- Se a questão mencionar revogar um usuário ativo do IAM Identity Center, pense em negar sessões ativas de perfil, remover atribuições e excluir sessões do portal, pois apenas desabilitar o usuário não encerra todo o acesso ativo.
 - Se a questão mencionar que usuários corporativos precisam de acesso a muitas contas, pense em conjuntos de permissões e atribuições de grupo, pois o Identity Center cria perfis nas contas atribuídas.
 - Se a questão mencionar sincronizar usuários de um provedor externo, pense em SCIM, pois o login via SAML não consulta o provedor para obter usuários e grupos.
 - Se a questão mencionar que o departamento deve corresponder a uma tag de recurso, pense em atributos para controle de acesso e `aws:PrincipalTag`, pois o Identity Center passa atributos selecionados como tags de sessão. Habilite o recurso e mapeie a chave Department para o atributo `${path:enterprise.department}` preenchido de um provedor externo.
-- Se a questão mencionar que a equipe precisa de uma aplicação corporativo SAML, pense em atribuição de aplicação, pois nenhum usuário é atribuído por padrão.
+- Se a questão mencionar que a equipe precisa de uma aplicação corporativa SAML, pense em atribuição de aplicação, pois nenhum usuário é atribuído por padrão.
 - Se a questão mencionar que a autenticação multifator (MFA) deve solicitar verificação quando o contexto de login mudar, pense em MFA com reconhecimento de contexto, pois um dispositivo confiável é verificado em relação ao contexto de login. Com um provedor externo, configure a MFA nesse provedor.
 
 ### Para lembrar
@@ -142,7 +142,7 @@ O IAM Identity Center oferece aos usuários corporativos acesso de logon único 
 
 - Uma conta autônoma pode habilitar uma instância da conta para acesso a aplicações sem o Organizations.
 - Conjuntos de permissões predefinidos usam uma única política gerenciada pela AWS.
-- Dispositivos de MFA compatíveis incluem aplicações autenticadores virtuais e chaves de segurança FIDO2 ou autenticadores integrados.
+- Dispositivos de MFA compatíveis incluem aplicações autenticadoras virtuais e chaves de segurança FIDO2 ou autenticadores integrados.
 
 - Uma fonte de identidade por organização. O diretório do Identity Center é o padrão.
 - Conjuntos de permissões podem usar políticas gerenciadas pela AWS, gerenciadas pelo cliente ou embutidas e uma política gerenciada como limite de permissões.

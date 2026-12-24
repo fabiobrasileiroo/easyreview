@@ -4,7 +4,7 @@ title: Avaliação de políticas
 facts:
   unsupported-resource-wildcard: Para uma ação do IAM que se aplica a todos os recursos de um serviço, o elemento Resource usa um curinga.
   policy-definition: Uma política baseada em identidade do IAM é um documento JSON com pelo menos uma instrução de permissão; quando uma entidade principal faz uma solicitação, a AWS avalia as políticas aplicáveis.
-  implicit-deny: As solicitações começam implicitamente negadas, exceto para o usuário raiz da conta.
+  implicit-deny: As solicitações começam implicitamente negadas, exceto para o usuário-raiz da conta.
   explicit-deny: Um Deny explícito aplicável prevalece sobre instruções Allow.
   same-account-union: Para acesso comum na mesma conta, permissões Allow de políticas de identidade e de recursos se combinam; limites específicos da entidade principal e regras específicas do serviço ainda se aplicam.
   trust-key-exceptions: Políticas de confiança de perfil e políticas de chave do KMS devem permitir explicitamente o acesso conforme suas respectivas regras de autorização.
@@ -134,7 +134,7 @@ A avaliação de políticas do IAM decide se uma solicitação tem permissão pa
 | Política de recursos | Concede acesso a entidades principais nomeadas |
 | Limite de permissões | Limita permissões da política de identidade |
 | Política de sessão | Limita permissões de uma sessão temporária |
-| Política de controle de serviço (SCP) | Limita entidades principais em contas afetadas |
+| Política de controle de serviços (SCP) | Limita entidades principais em contas afetadas |
 | Política de controle de recursos (RCP) | Limita recursos em contas afetadas |
 
 Um Amazon Resource Name (ARN) identifica um recurso com `arn:partition:service:region:account-id:resource`. Alguns recursos deixam os campos de Região ou conta vazios.
@@ -156,7 +156,7 @@ Para correspondência de recursos, use o formato de ARN do serviço:
 - Se a questão mencionar restringir o acesso a objetos do S3 a um prefixo de chave, pense em um curinga após o prefixo no ARN do objeto, porque ele corresponde às chaves que começam com esse prefixo.
 - Se a questão mencionar corresponder recursos entre Regiões e contas com um prefixo de caminho comum, pense em curingas de ARN nesses campos e após o prefixo de caminho, porque a correspondência de recursos oferece suporte a campos e caminhos.
 - Se a questão mencionar uma política de recursos do IAM que lista várias entidades principais, ações e recursos, pense em cada combinação correspondente, porque a instrução se aplica a cada uma delas, sujeita a condições e outras regras de política.
-- Se a questão mencionar uma política de bucket do S3 que bloqueia a entidade principal raiz proprietária, pense na recuperação de política pelo usuário raiz, porque a entidade principal raiz pode gerenciar a política do bucket, a menos que uma política do Organizations ou de endpoint da VPC a bloqueie.
+- Se a questão mencionar uma política de bucket do S3 que bloqueia a entidade principal raiz proprietária, pense na recuperação de política pelo usuário-raiz, porque a entidade principal raiz pode gerenciar a política do bucket, a menos que uma política do Organizations ou de endpoint da VPC a bloqueie.
 - Se a questão mencionar vários operadores de condição do IAM, pense em AND lógico. DateGreaterThan e DateLessThan excluem seus limites exatos; aws:SourceVpc se aplica a solicitações por meio de um endpoint da VPC.
 - Se a questão mencionar acesso temporário por política em linha, pense em uma condição de data ou na remoção da política, porque políticas em linha não expiram sozinhas. Padrões de ação Get e List não concedem exclusão no S3 nem alterações de política.
 - Se a questão mencionar uma ação do IAM que não pode ter escopo limitado a um ARN de recurso, pense em curinga em Resource, porque a ação se aplica a todos os recursos do serviço.
@@ -169,7 +169,7 @@ Para correspondência de recursos, use o formato de ARN do serviço:
 ### Para lembrar
 
 - `StringEquals` corresponde a valores exatos. `StringLike` aceita curingas. Ambos diferenciam maiúsculas e minúsculas.
-- Uma negação explícita vence. O acesso inicial do usuário raiz é a exceção à negação implícita, não um motivo para ignorar os controles aplicáveis.
+- Uma negação explícita vence. O acesso inicial do usuário-raiz é a exceção à negação implícita, não um motivo para ignorar os controles aplicáveis.
 - Limites de permissões, políticas de sessão, SCPs e RCPs não concedem permissões por si sós.
 - ARNs de buckets do S3 deixam os campos de Região e conta vazios.
 - Curingas de ARN podem corresponder a campos e caminhos, mas não podem substituir o tipo de recurso.

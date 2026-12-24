@@ -63,7 +63,7 @@ diagrams:
       hc:
         label: Verificação de integridade
         sub: endpoint primário
-        info: Sonda o load balancer primário. Um alarme do CloudWatch pode notificar quando o status muda.
+        info: Sonda o balanceador de carga primário. Um alarme do CloudWatch pode notificar quando o status muda.
       albp:
         sub: primário
       asgp:
@@ -95,9 +95,9 @@ diagrams:
       - Região primária
       - Região de DR
     steps:
-      - Ambas as Regiões são implantadas a partir do mesmo template do CloudFormation por meio de um StackSet, mantendo a Região de DR igual à produção. Seu grupo de Auto Scaling executa em tamanho reduzido.
+      - Ambas as Regiões são implantadas a partir do mesmo template do CloudFormation por meio de um StackSet, mantendo a Região de DR igual à produção. Seu grupo do Auto Scaling executa em tamanho reduzido.
       - Os usuários resolvem o domínio no Route 53.
-      - Uma verificação de integridade do Route 53 sonda o load balancer primário, e a política de roteamento de failover responde com o registro primário enquanto ele está íntegro.
+      - Uma verificação de integridade do Route 53 sonda o balanceador de carga primário, e a política de roteamento de failover responde com o registro primário enquanto ele está íntegro.
       - A Região primária atende todo o tráfego com capacidade total.
       - O Aurora Global Database mantém um cluster secundário somente leitura sincronizado na Região de DR.
       - A S3 Cross-Region Replication copia objetos para um bucket versionado na Região de DR.
@@ -110,23 +110,23 @@ Questões de recuperação de desastres informam um tempo de recuperação e um 
 ### Como funciona
 
 1. Um único template do CloudFormation, implantado em ambas as Regiões por meio de um StackSet, mantém a Região de DR idêntica à produção em tamanho menor.
-2. Uma verificação de integridade do Route 53 monitora o load balancer primário, e o roteamento de failover responde com a Região primária enquanto ela está íntegra.
+2. Uma verificação de integridade do Route 53 monitora o balanceador de carga primário, e o roteamento de failover responde com a Região primária enquanto ela está íntegra.
 3. O Aurora Global Database mantém um cluster somente leitura na Região de DR, e a S3 Cross-Region Replication copia objetos para um bucket versionado lá.
 4. O AWS Backup copia pontos de recuperação para um vault na Região de DR, garantindo um ponto de restauração mesmo quando dados corrompidos replicam.
 5. Quando a primária falha na verificação de integridade, o Route 53 responde com a Região de DR. O standby assume o tráfego imediatamente e escala horizontalmente.
 6. O failover gerenciado do Aurora promove a secundária. Um teste planejado usa switchover, que não perde dados. O endpoint de gravação global acompanha a nova primária.
 
-| Estratégia | Região de DR antes | Recuperação |
+| Estratégia | Região de DR antes do evento | Recuperação |
 |---|---|---|
 | Backup e restauração | Apenas backups | Mais lenta: recria infra, restaura dados |
-| Pilot light | Dados ativos, servidores parados | Inicia/implanta servidores e troca |
-| Warm standby | Stack completa reduzida | Assume na hora e escala |
+| Pilot light | Armazenamentos de dados em execução, servidores de aplicação desligados | Iniciar ou implantar os servidores de aplicação e depois alternar |
+| Warm standby | Stack completa em execução com tamanho reduzido | Assume o tráfego imediatamente e depois aumenta a escala |
 | Multi-site ativo/ativo | Stack completa atendendo | Tráfego já distribuído entre Regiões |
 
 | Decisão | Escolher | Quando |
 |---|---|---|
-| Mudança planejada sem perda | Switchover do Aurora | Testes e manutenção |
-| Indisponibilidade da Região | Failover gerenciado do Aurora | Primária indisponível; aceita perda |
+| Mudança planejada de Região sem perda de dados | Switchover do Aurora | Testes e manutenção |
+| Indisponibilidade da Região | Failover gerenciado do Aurora | Primária indisponível; aceitar a possível perda de gravações |
 | Gravações em toda Região | DynamoDB global tables | Cargas multi-ativas |
 | Pontos de restauração na DR | Ação de cópia do AWS Backup | Proteção contra corrupção replicada |
 

@@ -131,7 +131,7 @@ Um design serverless responde a questões que pedem zero servidores para gerenci
 | Fan-out para consumidores | EventBridge | Regras por consumidor; produtor intacto |
 | Buffer e proteção de backend | SQS com simultaneidade máxima | Tarefas aguardam na fila |
 | Processo ordenado em etapas | Step Functions | Repetições e estado visível |
-| Encontrar chamadas lentas | X-Ray com active tracing e código instrumentado | Caminho e tempo de cada amostra |
+| Encontrar chamadas lentas | X-Ray com active tracing e código instrumentado | Caminho e tempo de cada solicitação amostrada |
 
 ### Dicas para a prova
 

@@ -14,7 +14,7 @@ facts:
   no-service-linked-boundary: Não é possível definir um limite de permissões em um perfil vinculado a serviço.
   delegated-user-boundary: Um administrador delegado de usuários do IAM pode ser limitado a criar usuários com um limite aprovado e definir os limites de usuários existentes apenas para essa política; o delegado também precisa de suas próprias permissões restritas.
   boundary-entities: A AWS oferece suporte a limites de permissões para usuários do IAM e perfis do IAM, as entidades do IAM; um grupo de usuários não é uma delas.
-  scp-account-cap: Uma política de controle de serviço define as permissões máximas disponíveis para os usuários e perfis do IAM das contas-membro em uma organização, e não concede nada.
+  scp-account-cap: Uma política de controle de serviços define as permissões máximas disponíveis para os usuários e perfis do IAM das contas-membro em uma organização, e não concede nada.
   boundary-removal-actions: Remover o limite de permissões de um perfil pode ampliar suas permissões, porque tudo o que suas políticas de permissões concedem passa a valer. A operação de API é DeleteRolePermissionsBoundary.
   boundary-not-inherited: Um limite restringe apenas a identidade na qual é definido. Um administrador delegado pode criar um usuário com acesso que o administrador não tem, a menos que uma condição force um limite em cada nova identidade.
 cards:
@@ -58,7 +58,7 @@ Os limites de permissões permitem que um administrador delegue o gerenciamento 
 - Se a questão mencionar que desenvolvedores precisam criar perfis dentro de um teto central de permissões, pense em limite obrigatório mais proteção contra remoção e modificação, porque um teto editável pode ser contornado.
 - Se a questão mencionar que uma sessão de perfil deve ter menos permissões, pense em política de sessão, porque ela restringe as concessões de política de identidade daquela sessão.
 - Se a questão mencionar limitar todos em um grupo de usuários, pense em um limite em cada usuário ou no perfil que eles assumem, porque um grupo não pode ter um.
-- Se a questão mencionar limitar todos os usuários e perfis em contas-membro inteiras, pense em política de controle de serviço, porque ela define o teto para essas contas sem editar cada identidade.
+- Se a questão mencionar limitar todos os usuários e perfis em contas-membro inteiras, pense em política de controle de serviços, porque ela define o teto para essas contas sem editar cada identidade.
 
 ### Para lembrar
 

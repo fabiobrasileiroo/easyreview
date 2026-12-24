@@ -32,7 +32,7 @@ cards:
     a: Não. O par de chaves ajuda a conectar-se à instância. Chaves de acesso da AWS assinam solicitações programáticas de API.
   iam-085:
     q: O que a autenticação multifator (MFA) adiciona a um login na AWS?
-    a: Uma segunda comprovação a partir de um dispositivo que o usuário possui, como uma passkey, chave de segurança ou aplicação autenticador, além da senha.
+    a: Uma segunda comprovação a partir de um dispositivo que o usuário possui, como uma passkey, chave de segurança ou aplicação autenticadora, além da senha.
   iam-086:
     q: Qual tipo de MFA a AWS recomenda como o mais seguro?
     a: MFA resistente a phishing, como passkeys e chaves de segurança (FIDO), que resistem a ataques de phishing, man-in-the-middle e replay.
@@ -56,7 +56,7 @@ cards:
     a: No AWS Secrets Manager, que também pode alterná-las, ou no AWS Systems Manager Parameter Store. A aplicação as lê em tempo de execução.
   iam-093:
     q: Quais tipos de MFA o IAM suporta e qual deles não precisa de hardware extra?
-    a: Passkeys e chaves de segurança, aplicações de MFA virtual e tokens TOTP de hardware. Uma aplicação de MFA virtual é executado em um telefone ou computador existente.
+    a: Passkeys e chaves de segurança, aplicações de MFA virtual e tokens TOTP de hardware. Uma aplicação de MFA virtual é executada em um telefone ou computador existente.
   iam-157:
     q: Uma chave de acesso de usuário do IAM é encontrada em um repositório público. Qual é o passo imediato para impedir o uso contínuo durante a investigação?
     a: Desativar a chave de acesso. Uma chave inativa não pode ser usada em chamadas de API e, ao contrário de uma chave excluída, pode ser reativada se a investigação precisar.
@@ -70,21 +70,21 @@ cards:
     q: Por que o ID da chave de acesso do IAM e a chave de acesso secreta de uma aplicação devem ser protegidos juntos?
     a: O par autentica solicitações assinadas da API da AWS. Quem o obtiver pode usar o acesso da identidade associada.
 ---
-Credenciais provam quem está chamando a AWS. Pessoas fazem login no console com senhas e MFA; programas usam chaves de acesso ou, melhor ainda, credenciais temporárias de roles. Menos credenciais de longo prazo significam menos risco de vazamento.
+Credenciais provam quem está chamando a AWS. Pessoas fazem login no console com senhas e MFA; programas usam chaves de acesso ou, melhor ainda, credenciais temporárias de perfis. Menos credenciais de longo prazo significam menos risco de vazamento.
 
 ### Como funciona
 
 1. **Senhas** permitem o login de pessoas no console. Uma política de senhas da conta define complexidade e rotação para usuários do IAM.
-2. **MFA** adiciona uma verificação por dispositivo ao login. Passkeys e chaves de segurança resistem melhor a phishing; aplicações autenticadores geram códigos baseados em tempo.
-3. **Chaves de acesso** assinam chamadas da CLI, SDK e API. O ID da chave e o segredo funcionam juntos; mantenha o par em sigilo, pois ele autentica solicitações como a identidade associada. Como são de longo prazo, a AWS prefere roles, que fornecem credenciais temporárias.
+2. **MFA** adiciona uma verificação por dispositivo ao login. Passkeys e chaves de segurança resistem melhor a phishing; aplicações autenticadoras geram códigos baseados em tempo.
+3. **Chaves de acesso** assinam chamadas da CLI, SDK e API. O ID da chave e o segredo funcionam juntos; mantenha o par em sigilo, pois ele autentica solicitações como a identidade associada. Como são de longo prazo, a AWS prefere perfis, que fornecem credenciais temporárias.
 4. **Segredos de aplicação**, como senhas de banco de dados, pertencem ao AWS Secrets Manager ou ao Systems Manager Parameter Store, não ao código.
 5. **Logon único:** o IAM Identity Center autentica a pessoa uma vez, com MFA, em todas as contas atribuídas a ela.
 
 | Credencial | Usada para | Proteger com |
 |---|---|---|
 | Senha | Login no console | Política de senhas, MFA |
-| Chaves de acesso | Chamadas CLI, SDK, API | Preferir roles; até duas por usuário; nunca compartilhar |
-| Credenciais temporárias (roles) | Pessoas e cargas de trabalho | Expiram automaticamente |
+| Chaves de acesso | Chamadas CLI, SDK, API | Preferir perfis; até duas por usuário; nunca compartilhar |
+| Credenciais temporárias (perfis) | Pessoas e cargas de trabalho | Expiram automaticamente |
 | Segredos de aplicação | Senhas de BD, chaves de API | Secrets Manager, Parameter Store |
 
 ### Dicas para a prova

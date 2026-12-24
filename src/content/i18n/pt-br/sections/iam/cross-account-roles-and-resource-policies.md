@@ -37,7 +37,7 @@ cards:
   iam-234:
     q: Uma aplicação em uma instância do EC2 precisa de acesso por meio de uma política baseada em recursos. O que o elemento `Principal` deve nomear?
     a: |-
-      O perfil do IAM anexada à instância.
+      O perfil do IAM anexado à instância.
       Um ID de instância não é uma entidade principal válida. A aplicação assina suas solicitações com as credenciais temporárias da função.
 diagrams:
   iam-cross-account-role:

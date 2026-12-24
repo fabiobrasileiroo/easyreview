@@ -60,7 +60,7 @@ Uma política de controle de recursos (RCP) limita o acesso a recursos compatív
 | --- | --- | --- |
 | SCP | Entidades principais de contas-membro | Não |
 | RCP | Recursos compatíveis de contas-membro, incluindo acesso externo | Não |
-| Política de recurso | Acesso ao recurso anexado | Pode conceder dentro dos limites aplicáveis |
+| Política de recurso | Acesso ao recurso ao qual está anexada | Pode conceder acesso dentro dos limites aplicáveis |
 
 ### Dicas para a prova
 

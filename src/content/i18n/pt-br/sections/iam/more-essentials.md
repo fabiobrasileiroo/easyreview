@@ -69,9 +69,9 @@ O IAM oferece diferentes tipos de políticas e ferramentas para gerenciar e revi
 
 | Tipo de política | Gerenciada por | Anexo |
 |---|---|---|
-| Gerenciada pela AWS | AWS; cliente não edita | Várias identidades |
-| Gerenciada pelo cliente | Você cria e edita | Várias identidades |
-| Inline | Você cria | 1 usuário, grupo ou perfil |
+| Gerenciada pela AWS | AWS; os clientes não podem modificá-la | Várias identidades |
+| Gerenciada pelo cliente | Você a cria e edita | Várias identidades |
+| Inline | Você a cria | Um usuário, grupo ou perfil |
 
 ### Dicas para a prova
 
@@ -87,7 +87,7 @@ O IAM oferece diferentes tipos de políticas e ferramentas para gerenciar e revi
 
 - Um usuário pode pertencer a vários grupos; grupos contêm apenas usuários e não podem ser aninhados.
 - Não existe um grupo padrão que contenha todos os usuários.
-- O IAM policy simulator pode testar políticas baseadas em identidade, limites de permissões (permissions boundaries), service control policies (SCPs) e políticas baseadas em recursos.
+- O IAM policy simulator pode testar políticas baseadas em identidade, limites de permissões (permissions boundaries), políticas de controle de serviços (SCPs) e políticas baseadas em recursos.
 - Páginas do console de Billing protegidas por Activate IAM Access exigem a configuração da conta mais as permissões do IAM.
 - O IAM armazena certificados de servidor em Regiões onde o ACM não está disponível; o ACM é preferido nas demais.
 

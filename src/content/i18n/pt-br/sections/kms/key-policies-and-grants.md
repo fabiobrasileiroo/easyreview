@@ -79,7 +79,7 @@ O AWS KMS autoriza o gerenciamento de chaves e operações criptográficas, como
 4. Para acesso baseado em políticas a partir de outra conta, permita o acesso na política de chave da conta proprietária e na política do IAM da conta chamadora. Uma negação do IAM ainda pode bloquear o acesso mesmo quando a delegação ao IAM não está habilitada.
 5. Para acesso específico a uma tarefa, crie uma concessão, um conjunto removível de operações permitidas em uma chave. Seu beneficiário é a identidade que recebe a permissão. Limite uma concessão de chave simétrica com contexto de criptografia, dados chave-valor não secretos vinculados ao texto cifrado. Retire ou revogue a concessão para remover suas permissões.
 
-| Mecanismo | Onde fica | O que faz |
+| Mecanismo de acesso | Onde fica | O que faz |
 | --- | --- | --- |
 | Política de chave | Em uma chave do KMS | Define acesso à chave e pode habilitar delegação ao IAM |
 | Política do IAM | Em uma identidade | Concede permissões delegadas ou nega acesso explicitamente |

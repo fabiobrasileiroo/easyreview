@@ -134,14 +134,14 @@ Questões de custo sobre trabalho em lote descrevem uma carga noturna ou orienta
 | Carga | Opção de compra |
 |---|---|
 | Interrompível, início flexível | Spot Instances |
-| Base 24/7 estável, família pode mudar | Compute Savings Plans |
+| Linha de base estável 24/7, a família de instâncias pode mudar | Compute Savings Plans |
 | Curta, imprevisível, sem interrupção | On-Demand |
 
 | Padrão de acesso | Classe de armazenamento |
 |---|---|
 | Desconhecido ou variável | S3 Intelligent-Tiering |
-| Cerca de 1x/mês, acesso em ms | S3 Standard-IA |
-| Menos de 1x/ano, horas para restaurar | S3 Glacier Deep Archive |
+| Cerca de uma vez por mês, acesso em milissegundos | S3 Standard-IA |
+| Menos de uma vez por ano, horas para restaurar | S3 Glacier Deep Archive |
 
 ### Dicas para a prova
 

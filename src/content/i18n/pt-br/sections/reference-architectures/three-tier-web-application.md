@@ -19,7 +19,7 @@ facts:
   rds-kms: O Amazon RDS criptografa instâncias de banco de dados em repouso com uma chave do AWS KMS, seja a chave gerenciada pela AWS para RDS (padrão) ou uma chave gerenciada pelo cliente escolhida ao criar a instância.
   rds-encrypt-existing: Para criptografar uma instância de banco de dados do RDS não criptografada ou alterar sua chave do KMS, crie uma nova instância por meio de uma implantação azul/verde, uma réplica de leitura ou uma restauração, especificando a chave desejada.
   target-tracking: O rastreamento de destino ajusta a capacidade do grupo em direção a um alvo de métrica e gerencia os alarmes do CloudWatch associados.
-  independent-tier-capacity: Uma aplicação no EC2 pode usar um Auto Scaling group separado para cada camada, permitindo ajustar a capacidade de instâncias de uma camada separadamente das outras.
+  independent-tier-capacity: Uma aplicação no EC2 pode usar um Grupo do Auto Scaling separado para cada camada, permitindo ajustar a capacidade de instâncias de uma camada separadamente das outras.
 cards:
   reference-architectures-001:
     q: Uma aplicação web no EC2 deve sobreviver à perda de uma Zona de Disponibilidade sem ação manual. Qual combinação de configurações de balanceador de carga e computação atende a isso?
@@ -51,7 +51,7 @@ cards:
     a: Uma **web ACL do AWS WAF** na distribuição do CloudFront, com regras para injeção de SQL e taxas de requisições.
   reference-architectures-069:
     q: Uma empresa quer proteção básica contra DDoS para uma aplicação web pública sem pagar por um serviço extra. O que ela recebe e qual camada frontal ajuda?
-    a: O **Shield Standard** protege todos os clientes automaticamente sem custo adicional. Atender pelo **CloudFront e Route 53** absorve ataques em edge locations.
+    a: O **Shield Standard** protege todos os clientes automaticamente sem custo adicional. Atender pelo **CloudFront e Route 53** absorve ataques em locais de borda.
   reference-architectures-070:
     q: Uma aplicação web precisa de certificados HTTPS no CloudFront e no seu Application Load Balancer que sejam renovados sem trabalho manual. Qual serviço atende a isso?
     a: "**AWS Certificate Manager (ACM)**: ele emite e renova certificados e os implanta em serviços integrados, como CloudFront e Elastic Load Balancing."
@@ -75,12 +75,12 @@ diagrams:
         info: Um registro **alias** no ápice da zona aponta example.com para a distribuição do CloudFront.
       cdn:
         sub: cache de borda
-        info: Entrega conteúdo estático em cache a partir de locais de borda e encaminha solicitações dinâmicas ao load balancer. O Shield Standard o protege sem custo adicional.
+        info: Entrega conteúdo estático em cache a partir de locais de borda e encaminha solicitações dinâmicas ao balanceador de carga. O Shield Standard o protege sem custo adicional.
       waf:
         info: Regras bloqueiam injeção de SQL, cross-site scripting e enxurradas de solicitações antes que cheguem à origem.
       acm:
         sub: certificados TLS
-        info: Emite e renova os certificados na distribuição e no load balancer.
+        info: Emite e renova os certificados na distribuição e no balanceador de carga.
       s3:
         label: Bucket do S3
         sub: ativos estáticos
@@ -122,15 +122,15 @@ diagrams:
       - VPC
       - Zona de Disponibilidade A
       - Zona de Disponibilidade B
-      - Auto Scaling group
+      - Grupo do Auto Scaling
     steps:
       - Os usuários consultam o domínio no Route 53. Um registro alias no ápice da zona retorna a distribuição do CloudFront.
       - As solicitações chegam a um local de borda próximo do CloudFront, onde o Shield Standard absorve ataques DDoS comuns sem custo adicional.
       - Uma web ACL do AWS WAF na distribuição bloqueia solicitações maliciosas, como injeção de SQL, antes que cheguem a qualquer origem.
-      - O TLS usa certificados que o ACM emite e renova, na distribuição e no load balancer.
+      - O TLS usa certificados que o ACM emite e renova, na distribuição e no balanceador de carga.
       - Os arquivos estáticos vêm de um bucket privado do S3 que apenas a distribuição consegue ler, por meio de origin access control na política do bucket.
       - As solicitações dinâmicas vão para o Application Load Balancer, que tem nós em sub-redes públicas de duas Zonas de Disponibilidade e aceita tráfego apenas do CloudFront.
-      - O load balancer distribui as solicitações por um Auto Scaling group em sub-redes privadas de ambas as zonas. Apenas o grupo de segurança do ALB pode alcançar as instâncias.
+      - O balanceador de carga distribui as solicitações por um Grupo do Auto Scaling em sub-redes privadas de ambas as zonas. Apenas o grupo de segurança do ALB pode alcançar as instâncias.
       - As instâncias mantêm sessões e leituras em cache no ElastiCache, para que nenhum usuário fique preso a uma única instância.
       - As gravações vão para o Aurora writer, acessível apenas pelo grupo de segurança da camada de aplicação. O volume do cluster mantém cópias dos dados em três Zonas de Disponibilidade.
       - O banco de dados é criptografado em repouso com uma chave do KMS escolhida na criação.
@@ -144,8 +144,8 @@ A questão clássica de arquitetura descreve uma aplicação web que deve perman
 
 1. O Route 53 responde pelo domínio com um registro alias que aponta para o CloudFront.
 2. Na borda, o Shield Standard absorve ataques DDoS comuns e uma web ACL do AWS WAF bloqueia solicitações maliciosas. O ACM fornece e renova os certificados TLS.
-3. O CloudFront entrega arquivos estáticos de um bucket privado do S3 por meio de origin access control e encaminha solicitações dinâmicas ao load balancer.
-4. Um Application Load Balancer em sub-redes públicas de duas zonas envia solicitações para um Auto Scaling group em sub-redes privadas das mesmas zonas. Uma política de rastreamento de destino escala o grupo e instâncias não íntegras são substituídas.
+3. O CloudFront entrega arquivos estáticos de um bucket privado do S3 por meio de origin access control e encaminha solicitações dinâmicas ao balanceador de carga.
+4. Um Application Load Balancer em sub-redes públicas de duas zonas envia solicitações para um Grupo do Auto Scaling em sub-redes privadas das mesmas zonas. Uma política de rastreamento de destino escala o grupo e instâncias não íntegras são substituídas.
 5. A camada de aplicação não mantém estado local: sessões e leituras quentes ficam no ElastiCache, e dados duráveis ficam no Aurora, criptografado com uma chave do KMS escolhida na criação.
 6. O Aurora recebe gravações no writer e mantém uma réplica na outra zona para leituras e failover.
 7. Cada zona tem seu próprio NAT gateway para chamadas de saída, para que a perda de uma zona não desconecte a outra.
@@ -168,11 +168,11 @@ A questão clássica de arquitetura descreve uma aplicação web que deve perman
 
 Os grupos de segurança encadeiam as camadas: o ALB aceita HTTPS, a camada de aplicação aceita tráfego apenas do grupo de segurança do ALB e o banco de dados aceita sua porta apenas do grupo de segurança da camada de aplicação. Solicitações ao banco exigem essa conexão liberada; uma porta de banco bloqueada impede que a camada de aplicação faça essas solicitações.
 
-Camadas EC2 separadas podem ter seus próprios Auto Scaling groups. Ajuste a capacidade de instâncias da aplicação de forma independente quando a camada de banco de dados já tiver capacidade suficiente.
+Camadas EC2 separadas podem ter seus próprios Grupos do Auto Scaling. Ajuste a capacidade de instâncias da aplicação de forma independente quando a camada de banco de dados já tiver capacidade suficiente.
 
 ### Dicas para a prova
 
-- Se a questão mencionar sobreviver a uma falha de AZ, pense em ALB e Auto Scaling group em pelo menos duas AZs, pois ambos distribuem o trabalho entre zonas.
+- Se a questão mencionar sobreviver a uma falha de AZ, pense em ALB e Grupo do Auto Scaling em pelo menos duas AZs, pois ambos distribuem o trabalho entre zonas.
 - Se a questão mencionar que apenas a camada de aplicação pode acessar o banco de dados, pense em uma regra de grupo de segurança que referencia o grupo de segurança da camada de aplicação, pois ela acompanha as instâncias conforme escalam.
 - Se a questão mencionar que instâncias privadas mantêm acesso à internet durante uma indisponibilidade de AZ, pense em um NAT gateway por AZ, pois um NAT gateway reside em uma única zona.
 - Se a questão mencionar manter a origem S3 privada atrás do CloudFront, pense em origin access control, pois apenas a distribuição pode ler o bucket.
@@ -182,7 +182,7 @@ Camadas EC2 separadas podem ter seus próprios Auto Scaling groups. Ajuste a cap
 
 ### Para lembrar
 
-- Libere o protocolo e a porta do banco a partir do grupo de segurança da aplicação. Camadas EC2 separadas podem escalar com Auto Scaling groups separados.
+- Libere o protocolo e a porta do banco a partir do grupo de segurança da aplicação. Camadas EC2 separadas podem escalar com Grupos do Auto Scaling separados.
 - ALB: sub-redes em pelo menos duas AZs.
 - Aurora: cópias de armazenamento em três AZs; até 15 Aurora Replicas.
 - NAT gateway: um por AZ para saída independente de zona.

@@ -2,11 +2,11 @@
 source: b8f3b7f71800
 title: IAM Roles Anywhere
 facts:
-  purpose: O IAM Roles Anywhere permite que cargas de trabalho fora da AWS se autentiquem com certificados X.509, assumam uma perfil do IAM e recebam credenciais temporárias.
+  purpose: O IAM Roles Anywhere permite que cargas de trabalho fora da AWS se autentiquem com certificados X.509, assumam um perfil do IAM e recebam credenciais temporárias.
   trust-anchor: Uma âncora de confiança (trust anchor) estabelece confiança com sua autoridade certificadora e referencia o AWS Private CA ou um certificado de CA externa.
-  role-trust: A política de confiança da perfil do IAM deve confiar no serviço IAM Roles Anywhere para que cargas de trabalho fora da AWS possam assumir a role.
+  role-trust: A política de confiança do perfil do IAM deve confiar no serviço IAM Roles Anywhere para que cargas de trabalho fora da AWS possam assumir o perfil do IAM.
   profile: Um perfil (profile) restringe o que uma carga de trabalho pode fazer com as credenciais temporárias aplicando políticas gerenciadas do IAM.
-  effective: Políticas de sessão reduzem as permissões concedidas pelas políticas de identidade de uma role; uma ação deve ser permitida por ambas.
+  effective: Políticas de sessão reduzem as permissões concedidas pelas políticas de identidade de um perfil do IAM; uma ação deve ser permitida por ambas.
   policy-limits: Limites de permissões (permissions boundaries) aplicáveis e SCPs da organização restringem ainda mais as permissões da identidade, e uma negação explícita prevalece sobre uma permissão.
   credential-process: O auxiliar de credenciais do IAM Roles Anywhere retorna credenciais temporárias no formato JSON esperado pela configuração credential_process do arquivo de configuração compartilhado da AWS, para que a AWS CLI e os SDKs possam usá-las por meio de um perfil.
 cards:
@@ -17,24 +17,24 @@ cards:
     q: O que você cria no IAM Roles Anywhere para confiar em uma autoridade certificadora?
     a: Uma âncora de confiança (trust anchor), que referencia o AWS Private CA ou um certificado de CA externa.
   iam-143:
-    q: Uma carga de trabalho on-premises usando o IAM Roles Anywhere falha ao assumir uma role mesmo com um certificado válido. O que a política de confiança da role deve conter?
+    q: Uma carga de trabalho on-premises usando o IAM Roles Anywhere falha ao assumir um perfil do IAM mesmo com um certificado válido. O que a política de confiança do perfil do IAM deve conter?
     a: Uma instrução que confie no principal de serviço do IAM Roles Anywhere.
   iam-144:
     q: O que uma política de confiança de perfil do IAM deve permitir para que uma carga de trabalho on-premises use o IAM Roles Anywhere com seu certificado?
-    a: Ela deve confiar no serviço IAM Roles Anywhere para assumir a role. A carga de trabalho poderá então receber credenciais temporárias.
+    a: Ela deve confiar no serviço IAM Roles Anywhere para assumir o perfil do IAM. A carga de trabalho poderá então receber credenciais temporárias.
   iam-235:
     q: Um programa em um servidor on-premises usa o AWS SDK com uma chave de acesso em um perfil. O IAM Roles Anywhere deve substituir a chave sem alterar o código. Como?
     a: |-
       Defina `credential_process` no perfil de configuração compartilhado para o auxiliar de credenciais do Roles Anywhere.
       O SDK e a CLI executam o auxiliar e usam as credenciais temporárias que ele retorna.
 ---
-O IAM Roles Anywhere oferece às cargas de trabalho fora da AWS o mesmo modelo de credenciais temporárias das roles dentro da AWS, usando certificados em vez de chaves armazenadas.
+O IAM Roles Anywhere oferece às cargas de trabalho fora da AWS o mesmo modelo de credenciais temporárias dos perfis do IAM dentro da AWS, usando certificados em vez de chaves armazenadas.
 
 ### Como funciona
 
 1. Crie uma âncora de confiança (trust anchor) para sua CA (AWS Private CA ou uma CA externa).
-2. Crie uma role cuja política de confiança confie no serviço IAM Roles Anywhere.
-3. Crie um perfil que liste as roles e políticas de sessão opcionais.
+2. Crie um perfil do IAM cuja política de confiança confie no serviço IAM Roles Anywhere.
+3. Crie um perfil que liste os perfis do IAM e políticas de sessão opcionais.
 4. A carga de trabalho assina uma solicitação com a chave privada de seu certificado e recebe credenciais temporárias.
 
 ### Dicas para a prova
@@ -45,7 +45,7 @@ O IAM Roles Anywhere oferece às cargas de trabalho fora da AWS o mesmo modelo d
 
 ### Para lembrar
 
-- Âncora de confiança, política de confiança da role, perfil.
+- Âncora de confiança, política de confiança do perfil do IAM, perfil.
 - As permissões são uma interseção, e SCPs e limites de permissões ainda se aplicam.
 
 > **Pegadinha:** O certificado deve vir de uma CA registrada como âncora de confiança. Um certificado escolhido por conta própria não é confiável.

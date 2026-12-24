@@ -33,7 +33,7 @@ cards:
     a: Habilitar MFA delete em um bucket do S3. As outras funcionam com permissões do IAM.
   iam-077:
     q: Uma equipe deve criar chaves de acesso para o usuário-raiz da conta da AWS para que scripts rodem com acesso total?
-    a: Não. A AWS recomenda nunca criar chaves de acesso do usuário-raiz; scripts devem usar roles com permissões de menor privilégio.
+    a: Não. A AWS recomenda nunca criar chaves de acesso do usuário-raiz; scripts devem usar perfis com permissões de menor privilégio.
   iam-097:
     q: Uma equipe de segurança quer receber uma notificação sempre que alguém fizer login como usuário-raiz da conta da AWS. O que ela pode configurar?
     a: Uma regra do Amazon EventBridge sobre atividades do usuário-raiz registradas pelo CloudTrail, enviando o alerta pelo Amazon SNS.

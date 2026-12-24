@@ -39,8 +39,8 @@ O Amazon Inspector identifica softwares vulneráveis e exposição de rede não 
 | Carga de trabalho | Método de verificação | Dica de seleção |
 |---|---|---|
 | Instância EC2 | Acessibilidade de rede | Caminhos TCP ou UDP expostos da VPC |
-| Imagem privada ECR | Verificação aprimorada | Pacotes de SO e linguagens |
-| Função Lambda | Padrão + código opcional | Dependências e código próprio |
+| Imagem privada do ECR | Verificação aprimorada | Pacotes de sistema operacional e de linguagens |
+| Função Lambda | Verificação padrão mais verificação de código opcional | Dependências mais código personalizado |
 
 ### Dicas para a prova
 

@@ -2,8 +2,8 @@
 source: dded9dd006de
 title: Enhanced fan-out e checkpoints
 facts:
-  consumer-shared: Consumidores de taxa de transferência compartilhado fazem polling com GetRecords e compartilham 2 MB por segundo de taxa de transferência de leitura por shard.
-  consumer-efo: Um consumidor de enhanced fan-out recebe taxa de transferência dedicado de até 2 MB por segundo por shard, independente de outros consumidores.
+  consumer-shared: Consumidores de taxa de transferência compartilhada fazem polling com GetRecords e compartilham 2 MB por segundo de taxa de transferência de leitura por shard.
+  consumer-efo: Um consumidor de enhanced fan-out recebe taxa de transferência dedicada de até 2 MB por segundo por shard, independente de outros consumidores.
   consumer-push: O enhanced fan-out envia registros via HTTP/2 com SubscribeToShard em vez de fazer polling com GetRecords.
   consumer-register: Consumidores de enhanced fan-out são registrados para um stream com RegisterStreamConsumer e assinam shards com SubscribeToShard.
   consumer-limit: Streams On-demand Standard e Provisioned suportam até 20 consumidores de enhanced fan-out registrados por stream; o On-demand Advantage suporta até 50 em Regiões suportadas.
@@ -14,11 +14,11 @@ facts:
   consumer-idempotent: Consumidores devem lidar com registros mais de uma vez sem efeitos colaterais extras indesejados; isso é processamento idempotente.
   lease-table-name: Cada aplicação KCL tem sua própria tabela de lease, nomeada com o nome da aplicação por padrão. Nomes de aplicação devem ser únicos para que duas aplicações não usem a mesma tabela.
   rebalance-restart: Processadores de registros também reiniciam do último checkpoint quando workers são adicionados ou removidos, porque os shards são redistribuídos entre os workers.
-  propagation-delay: Registros chegam a um consumidor de taxa de transferência compartilhado após cerca de 200 ms em média com um consumidor e cerca de 1.000 ms com cinco. O enhanced fan-out tem média de cerca de 70 ms com um ou cinco.
+  propagation-delay: Registros chegam a um consumidor de taxa de transferência compartilhada após cerca de 200 ms em média com um consumidor e cerca de 1.000 ms com cinco. O enhanced fan-out tem média de cerca de 70 ms com um ou cinco.
   fan-out-cost: O enhanced fan-out adiciona cobrança por dados recuperados e por horas de consumidor-shard, o que leituras compartilhadas não têm.
 cards:
   kinesis-data-streams-021:
-    q: Um consumidor usa enhanced fan-out e reinicia após uma implantação com falha. A taxa de transferência dedicado garante efeitos colaterais exactly-once?
+    q: Um consumidor usa enhanced fan-out e reinicia após uma implantação com falha. A taxa de transferência dedicada garante efeitos colaterais exactly-once?
     a: Não. O enhanced fan-out isola a taxa de transferência de leitura. O reinício a partir do último checkpoint ainda pode repetir o processamento, então os efeitos colaterais devem ser idempotentes.
   kinesis-data-streams-006:
     q: Cinco aplicações do Kinesis Data Streams precisam da taxa total de leitura do shard sem competir entre si. Qual modelo de consumidor se adequa?
@@ -41,7 +41,7 @@ diagrams:
     nodes:
       stream:
         label: Stream do Kinesis
-        info: Cada consumidor de enhanced fan-out tem taxa de transferência dedicado de até 2 MB/s por shard.
+        info: Cada consumidor de enhanced fan-out tem taxa de transferência dedicada de até 2 MB/s por shard.
       a:
         label: App KCL A
         info: Esta aplicação processa o stream de forma independente e faz checkpoint do seu progresso.
@@ -62,11 +62,11 @@ diagrams:
       - A aplicação A salva o progresso concluído em seus próprios metadados de lease.
       - A aplicação B salva seu próprio progresso de forma independente.
 ---
-O enhanced fan-out dá a cada consumidor registrado seu próprio taxa de transferência de leitura por shard. A Kinesis Client Library, ou KCL, coordena workers e armazena o progresso de leitura. Eles resolvem problemas distintos: o isolamento de leitura controla a capacidade, enquanto o checkpointing registra o trabalho concluído.
+O enhanced fan-out dá a cada consumidor registrado sua própria taxa de transferência de leitura por shard. A Kinesis Client Library, ou KCL, coordena workers e armazena o progresso de leitura. Eles resolvem problemas distintos: o isolamento de leitura controla a capacidade, enquanto o checkpointing registra o trabalho concluído.
 
 ### Como funciona
 
-1. Escolha leituras compartilhadas quando as aplicações puderem dividir os 2 MB/s do shard via polling com `GetRecords`, ou seja, solicitações repetidas por novos registros. Escolha enhanced fan-out quando cada aplicação precisar de taxa de transferência de leitura dedicado.
+1. Escolha leituras compartilhadas quando as aplicações puderem dividir os 2 MB/s do shard via polling com `GetRecords`, ou seja, solicitações repetidas por novos registros. Escolha enhanced fan-out quando cada aplicação precisar de taxa de transferência de leitura dedicada.
 2. Registre o consumidor de enhanced fan-out com `RegisterStreamConsumer`. `SubscribeToShard` envia registros via HTTP/2 com até 2 MB/s por consumidor por shard.
 3. Se usar a KCL, deixe seus workers coordenarem a posse dos shards por meio de um lease, a atribuição armazenada de um shard a um worker. A tabela de lease do DynamoDB também armazena o checkpoint de cada shard, sua posição concluída salva.
 4. Conclua o efeito colateral do processamento antes de fazer o checkpoint desse progresso. Se o worker falhar entre essas operações, seu substituto inicia a partir do último checkpoint e pode repetir o efeito colateral.
@@ -75,14 +75,14 @@ O enhanced fan-out dá a cada consumidor registrado seu próprio taxa de transfe
 | | Leituras compartilhadas | Enhanced fan-out |
 |---|---|---|
 | Taxa de transferência por shard | 2 MB/s para todos os consumidores | Até 2 MB/s por consumidor |
-| Atraso médio | Cerca de 200 ms com 1 consumidor, 1.000 ms com 5 | Cerca de 70 ms |
+| Atraso médio | Cerca de 200 ms com um consumidor, 1.000 ms com cinco | Cerca de 70 ms |
 | Custo extra | Nenhum | Dados recuperados e horas consumidor-shard |
 
 ### Dicas para a prova
 
 - Se a questão mencionar que vários consumidores precisam do menor atraso, pense em enhanced fan-out, pois seu atraso permanece próximo de 70 ms à medida que consumidores são adicionados.
 - Se a questão mencionar poucos consumidores e baixo custo, pense em leituras compartilhadas, pois o enhanced fan-out adiciona cobranças.
-- Se a questão mencionar que leitores competem pelo mesmo taxa de transferência do shard, pense em enhanced fan-out, pois cada consumidor registrado tem capacidade independente.
+- Se a questão mencionar que leitores competem pela mesma taxa de transferência do shard, pense em enhanced fan-out, pois cada consumidor registrado tem capacidade independente.
 - Se a questão mencionar que o processamento concluiu antes de um worker falhar, mas o checkpoint não foi feito, pense em processamento repetido após o reinício, pois a posição salva ainda aponta para trás do trabalho concluído.
 
 ### Para lembrar

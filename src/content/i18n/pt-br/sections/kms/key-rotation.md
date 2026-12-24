@@ -44,7 +44,7 @@ A rotação do KMS altera o material da chave, o valor criptográfico secreto po
 
 1. Identifique o tipo de chave e a origem do material, que indica se o KMS gerou o material ou se você o importou.
 
-   | Tipo de chave | Automática | Sob demanda | Substituição manual |
+   | Tipo de chave | Rotação automática | Rotação sob demanda | Substituição manual |
    | --- | --- | --- | --- |
    | Criptografia simétrica, armazenamento padrão, origem `AWS_KMS` | Opcional | Suportada | Suportada |
    | Criptografia simétrica, material `EXTERNAL` importado | Não suportada | Suportada | Suportada |

@@ -9,7 +9,7 @@
       "definition": "Uma unidade organizacional agrupa contas da AWS com requisitos comuns de governança."
     },
     "Service control policy": {
-      "term": "Política de controle de serviço",
+      "term": "Política de controle de serviços",
       "aliases": [
         "SCP"
       ],

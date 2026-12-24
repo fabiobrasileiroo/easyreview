@@ -27,7 +27,7 @@ cards:
     q: Um relatório do Amazon Redshift analisa milhões de registros, mas lê apenas algumas colunas. Qual design de armazenamento reduz a E/S em disco?
     a: Armazenamento colunar. O Redshift lê as colunas necessárias sem carregar todos os campos de cada linha.
   redshift-139:
-    q: Uma tabela do Redshift precisa de um carregamento único de toda uma tabela do DynamoDB, sem arquivos intermediários. Qual comando does it? -> Qual comando faz isso?
+    q: Uma tabela do Redshift precisa de um carregamento único de toda uma tabela do DynamoDB, sem arquivos intermediários. Qual comando faz isso? -> Qual comando faz isso?
     a: "**COPY** a partir da tabela do DynamoDB. Ele lê a tabela em paralelo."
 ---
 O carregamento e o roteamento do Redshift ampliam os conceitos básicos com controles de acesso a dados e de rede.

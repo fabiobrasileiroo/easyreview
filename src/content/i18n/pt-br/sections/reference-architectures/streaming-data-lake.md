@@ -130,7 +130,7 @@ Questões de análise descrevem eventos ou logs que chegam continuamente e preci
 | SQL ad hoc, pago por consulta | Athena |
 | Junções do warehouse com o lake | Redshift Spectrum |
 | Painéis | Quick Sight |
-| Reagir a cada evento em segundos | Lambda lendo o fluxo |
+| Reagir a cada evento em segundos | Lambda lendo o stream |
 | Apenas carregar no S3, sem leitura em tempo real | Direct PUT no Firehose, sem fluxo |
 | Manter dados antigos a baixo custo | Transições do S3 Lifecycle |
 

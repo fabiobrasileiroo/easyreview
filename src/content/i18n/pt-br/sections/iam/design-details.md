@@ -11,7 +11,7 @@ cards:
     a: Na próxima alteração de senha. As configurações de expiração de senha entram em vigor imediatamente.
   iam-148:
     q: Qual política gerenciada pela AWS concede acesso total aos serviços da AWS, excluindo a maioria das operações de gerenciamento de IAM, Organizations e Account?
-    a: "`PowerUserAccess`. Ela usa `NotAction` para excluir esses namespaces de gerenciamento, permitindo ações limitadas de leitura e de funções vinculadas a serviço."
+    a: "`PowerUserAccess`. Ela usa `NotAction` para excluir esses namespaces de gerenciamento, permitindo ações limitadas de leitura e de perfis vinculados a serviço."
 ---
 Questões de design do IAM podem abordar quando alterações na política de senha afetam os usuários e qual política gerenciada concede amplo acesso a serviços sem administração do IAM.
 

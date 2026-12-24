@@ -56,7 +56,7 @@ Destinos assíncronos retêm registros de invocação para que outro serviço po
 | Fila SQS padrão | Sucesso ou falha | Eventos descartados |
 | Tópico SNS padrão | Sucesso ou falha | Eventos descartados |
 | Função Lambda | Sucesso ou falha | Sem suporte |
-| Barramento EventBridge | Sucesso ou falha | Sem suporte |
+| Barramento de eventos do EventBridge | Sucesso ou falha | Sem suporte |
 | Bucket S3 | Apenas falha | Sem suporte |
 
 ### Dicas para a prova

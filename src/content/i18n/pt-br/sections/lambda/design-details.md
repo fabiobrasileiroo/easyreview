@@ -28,7 +28,7 @@ cards:
     a: Não. O EFS avalia as políticas em conjunto; um allow em qualquer uma delas pode conceder uma ação. ClientMount concede acesso de leitura, enquanto ClientWrite concede acesso de gravação. Um deny explícito aplicável ainda se sobrepõe a um allow.
   lambda-086:
     q: Uma organização deseja controlar quais tipos de autenticação podem ser configurados para URLs de função do AWS Lambda em suas contas. Qual controle ela pode usar?
-    a: Use uma service control policy (SCP) para negar a criação ou atualização de URLs de função com um tipo de autenticação especificado.
+    a: Use uma política de controle de serviços (SCP) para negar a criação ou atualização de URLs de função com um tipo de autenticação especificado.
   lambda-089:
     q: Um perfil em outra conta da AWS possui ambas as ações de invocação de URL de função do Lambda em sua política de identidade. Qual permissão ainda é necessária no lado de destino para acesso via AWS_IAM?
     a: Uma política baseada em recurso na função permitindo que esse chamador use tanto lambda:InvokeFunctionUrl quanto lambda:InvokeFunction. O acesso entre contas à URL exige ambos os lados.
@@ -69,7 +69,7 @@ Clientes do Lambda e URLs de função usam controles de acesso diferentes para s
 1. Para autorização de cliente Amazon EFS via IAM, o EFS avalia a política de identidade do cliente em conjunto com a política de recurso do sistema de arquivos. Na mesma conta, um allow em qualquer uma das políticas pode conceder uma ação; um deny explícito aplicável se sobrepõe a um allow.
 2. Escolha as ações de cliente EFS para o acesso necessário: `ClientMount` concede acesso de leitura, `ClientWrite` concede acesso de gravação e `ClientRootAccess` concede acesso de usuário root.
 3. Para acesso entre contas a uma URL de função do Lambda usando `AWS_IAM`, permita tanto `lambda:InvokeFunctionUrl` quanto `lambda:InvokeFunction` na política de identidade do chamador e conceda as permissões correspondentes na política de recurso da função.
-4. Use uma service control policy (SCP) com `lambda:FunctionUrlAuthType` para negar a criação ou atualização de URLs de função com um tipo de autenticação especificado.
+4. Use uma política de controle de serviços (SCP) com `lambda:FunctionUrlAuthType` para negar a criação ou atualização de URLs de função com um tipo de autenticação especificado.
 5. Configure o compartilhamento de recursos entre origens (CORS) na URL de função para especificar origens de navegador, métodos e cabeçalhos de solicitação permitidos.
 6. O Lambda criptografa variáveis de ambiente em repouso com uma chave KMS gerenciada pela AWS por padrão. Escolha uma chave gerenciada pelo cliente para controlar quem pode descriptografá-las no console. Para credenciais e chaves de API, a AWS recomenda o Secrets Manager.
 7. Para proteção em trânsito, ative os auxiliares de criptografia do console: eles criptografam as variáveis escolhidas no lado do cliente com uma chave KMS. O código da função então as descriptografa, e seu perfil de execução precisa de permissão para descriptografar.

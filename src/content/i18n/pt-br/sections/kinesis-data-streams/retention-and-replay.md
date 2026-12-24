@@ -45,9 +45,9 @@ Retenção é o tempo que o Kinesis mantém um registro disponível após a grav
 
 ### Dicas para a prova
 
-- Se a questão mencionar para reprocessar tudo o que ainda está disponível após a correção de um bug, pense em `TRIM_HORIZON`, porque ele começa no registro retido mais antigo.
-- Se a questão mencionar para processar apenas eventos que chegarem após o início do leitor, pense em `LATEST`, porque ele pula o histórico retido.
-- Se a questão mencionar para se recuperar de uma indisponibilidade maior que a janela padrão, pense em uma retenção maior antes que os registros expirem, porque os consumidores só conseguem se recuperar enquanto os dados permanecem acessíveis.
+- Se a questão mencionar reprocessar tudo o que ainda está disponível após a correção de um bug, pense em `TRIM_HORIZON`, porque ele começa no registro retido mais antigo.
+- Se a questão mencionar processar apenas eventos que chegarem após o início do leitor, pense em `LATEST`, porque ele pula o histórico retido.
+- Se a questão mencionar recuperar-se de uma indisponibilidade maior que a janela padrão, pense em uma retenção maior antes que os registros expirem, porque os consumidores só conseguem se recuperar enquanto os dados permanecem acessíveis.
 
 ### Para lembrar
 

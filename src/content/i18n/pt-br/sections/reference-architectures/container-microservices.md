@@ -24,7 +24,7 @@ facts:
   scale-target: O rastreamento de destino (target tracking) escolhe uma meta de métrica e gerencia automaticamente os alarmes e os ajustes na contagem de tarefas.
   scale-cpu: O ECS publica métricas médias de CPU e memória do serviço para escalonamento.
   scale-queue: Serviços worker do SQS podem escalar usando uma métrica personalizada de backlog por tarefa.
-  asg-provider: Um capacity provider de Auto Scaling group conecta o posicionamento de tarefas do ECS à capacidade de instâncias EC2.
+  asg-provider: Um capacity provider de Grupo do Auto Scaling conecta o posicionamento de tarefas do ECS à capacidade de instâncias EC2.
   a2c: O AWS App2Container é uma ferramenta de linha de comando que empacota aplicações compatíveis em execução em servidores como imagens de contêineres sem exigir o código-fonte.
   a2c-closed: O AWS App2Container deixou de aceitar novos clientes em 7 de novembro de 2025.
   a2c-alternative: A AWS recomenda o AWS Transform para novos projetos de modernização em seu aviso de disponibilidade de ferramentas de modernização .NET.
@@ -124,7 +124,7 @@ Questões de contêineres descrevem vários serviços pequenos que precisam esca
 | Orquestrador | ECS | Orquestração nativa AWS com menos operação |
 | Orquestrador | EKS | Ferramentas e APIs Kubernetes são exigidas |
 | Computação | Fargate | Sem hosts para gerenciar; CPU e memória por tarefa |
-| Computação | EC2 com capacity provider | Controle de instância; ECS aloca tarefas no Auto Scaling group |
+| Computação | EC2 com capacity provider | Controle de instância; ECS aloca tarefas no Grupo do Auto Scaling |
 | Workers interrompíveis | Fargate Spot | Trabalho pode ser reprocessado; sem fallback automático sob demanda |
 | Estado compartilhado | DynamoDB, ElastiCache, EFS | Qualquer tarefa deve atender a qualquer solicitação |
 

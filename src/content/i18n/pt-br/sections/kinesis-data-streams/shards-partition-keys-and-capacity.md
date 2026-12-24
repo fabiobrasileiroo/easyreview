@@ -95,11 +95,11 @@ A capacidade de shards do Kinesis Data Streams baseia-se em streams em tempo rea
 3. Escolha o gerenciamento de capacidade. O modo Provisioned exige uma contagem de shards e cobra por shard-hora; o modo on-demand gerencia shards automaticamente e cobra por GB gravado e lido. O modo on-demand ainda pode sofrer throttling em uma chave quente ou em um aumento repentino além de seu envelope de escalonamento.
 4. Escolha um tamanho máximo de registro que os consumidores downstream consigam processar. Proteja os dados armazenados com criptografia do lado do servidor do KMS e as conexões da API com Transport Layer Security, ou TLS, que criptografa os dados em trânsito.
 
-| Modo | Responsabilidade | Dica |
+| Modo | Responsabilidade pela capacidade | Dica |
 |---|---|---|
-| Provisioned | Escolher shards; dividir/mesclar | Gerenciar capacidade conhecida |
+| Provisioned | Escolher a quantidade de shards; dividir ou mesclar shards | Gerenciar explicitamente uma capacidade conhecida |
 | On-demand Standard | O Kinesis gerencia os shards | Tráfego variável e imprevisível |
-| On-demand Advantage | Config. de conta p/ on-demand | Pré-aquecer gravação |
+| On-demand Advantage | Configuração no nível da conta para streams sob demanda | Aquecer proativamente a capacidade de gravação |
 
 ### Dicas para a prova
 

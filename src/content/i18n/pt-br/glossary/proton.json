@@ -16,7 +16,7 @@
     "service template": {
       "term": "modelo de serviço",
       "aliases": [],
-      "definition": "Um modelo de serviço define os recursos específicos de um único aplicação."
+      "definition": "Um modelo de serviço define os recursos específicos de uma única aplicação."
     }
   }
 }

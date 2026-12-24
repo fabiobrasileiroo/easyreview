@@ -100,11 +100,11 @@ Um armazenamento de chaves personalizado do KMS permite que o KMS use material d
 3. Para um armazenamento de chaves externo, opere um gerenciador de chaves fora da AWS e um proxy de armazenamento de chaves externo (XKS), software que repassa e traduz solicitações entre o KMS e esse gerenciador. O material de chave externo permanece fora da AWS.
 4. Mantenha essas dependências disponíveis. Um armazenamento CloudHSM desconectado não consegue executar operações criptográficas do KMS. Para XKS, o gerenciador externo e o proxy adicionam responsabilidades de disponibilidade, durabilidade e latência.
 
-| Opção | Onde o material fica | Responsabilidade |
+| Opção de armazenamento | Onde o material é mantido e usado | Responsabilidade operacional |
 | --- | --- | --- |
-| KMS padrão | Infraestrutura HSM da AWS | AWS gerencia infraestrutura |
-| CloudHSM | Cluster CloudHSM na AWS | Cliente gerencia cluster e conexão |
-| Externo (XKS) | Gerenciador fora da AWS | Cliente opera gerenciador, proxy e rede |
+| KMS padrão | Infraestrutura de HSM gerenciada pela AWS | A AWS gerencia a infraestrutura |
+| Armazenamento de chaves do CloudHSM | Cluster do CloudHSM do cliente na AWS | O cliente gerencia o cluster e a conexão |
+| Armazenamento de chaves externo | Gerenciador de chaves externo, fora da AWS | O cliente opera o gerenciador, o proxy e a conectividade |
 
 Importar material para um armazenamento de chaves padrão dá controle sobre sua geração e remoção, mas o coloca no KMS. Isso não atende a um requisito de custódia exclusivamente externa.
 

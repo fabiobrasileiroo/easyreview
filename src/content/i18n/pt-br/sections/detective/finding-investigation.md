@@ -7,16 +7,16 @@ facts:
   separate-streams: O Detective usa fluxos independentes de eventos do CloudTrail e de logs de fluxo da VPC sem usar as configurações de registro existentes.
   security-findings: O pacote AWS security findings é um pacote de fontes opcional que ingere descobertas do Security Hub CSPM no Detective.
   security-findings-default: O pacote AWS security findings vem habilitado por padrão para novos grafos de comportamento criados após 16 de maio de 2023.
-  graph: O Detective usa dados de eventos e aprendizado de máquina para criar uma visualização interativa do comportamento e das interações dos recursos ao longo do tempo.
+  graph: O Detective usa dados de eventos e machine learning para criar uma visualização interativa do comportamento e das interações dos recursos ao longo do tempo.
   groups: Os grupos de descobertas do Detective reúnem descobertas e entidades relacionadas para investigação.
   accounts: Um administrador do Amazon Detective pode convidar contas-membro para um grafo de comportamento, incluindo contas fora da organização para o grafo de comportamento da organização.
   pivot: O Detective se integra ao GuardDuty e ao Security Hub CSPM para que um investigador possa migrar diretamente de uma descoberta do GuardDuty para o Detective.
-  guardduty: O GuardDuty analisa logs da AWS usando inteligência contra ameaças e aprendizado de máquina para identificar atividades potencialmente maliciosas.
+  guardduty: O GuardDuty analisa logs da AWS usando inteligência contra ameaças e machine learning para identificar atividades potencialmente maliciosas.
   not-aggregator: O AWS Security Hub CSPM coleta, organiza e prioriza descobertas de vários serviços e verifica recursos em relação a padrões de segurança; o Detective serve para investigar a atividade por trás de uma descoberta.
 cards:
   detective-001:
     q: Um analista de segurança vê uma descoberta de ameaça do GuardDuty no GuardDuty ou no Security Hub CSPM e quer investigar sua causa raiz ao longo do tempo. Para qual serviço ele deve migrar?
-    a: Amazon Detective. Ele usa dados de eventos e aprendizado de máquina para criar um grafo de comportamento interativo para investigar descobertas e atividades suspeitas.
+    a: Amazon Detective. Ele usa dados de eventos e machine learning para criar um grafo de comportamento interativo para investigar descobertas e atividades suspeitas.
   detective-003:
     q: Uma equipe de segurança precisa investigar descobertas relacionadas e recursos afetados em conjunto. Qual recurso do Amazon Detective ajuda nisso?
     a: Grupos de descobertas (finding groups). Eles reúnem descobertas e entidades relacionadas para investigação.

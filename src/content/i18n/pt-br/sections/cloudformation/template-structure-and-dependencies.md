@@ -23,7 +23,7 @@ facts:
   describe-outputs: As saídas da pilha podem ser lidas na guia Outputs do console do CloudFormation ou recuperadas com o comando describe-stacks.
   gateway-dependency: Uma instância EC2 com IP público em um template que cria sua VPC e seu internet gateway depende do anexo do gateway da VPC.
   resource-import: A importação de recursos do CloudFormation traz recursos existentes compatíveis para uma pilha sem recriá-los.
-  drift-comparison: A detecção de desvio (drift detection) do CloudFormation compara as configurações reais dos recursos com a configuração esperada da pilha.
+  drift-comparison: A detecção de drift (drift detection) do CloudFormation compara as configurações reais dos recursos com a configuração esperada da pilha.
   template-s3-url: O CloudFormation pode criar uma pilha usando a URL do S3 de um arquivo de template.
   lambda-inline-code: A propriedade Code.ZipFile de AWS::Lambda::Function aceita código Python ou Node.js inline.
   lambda-handler: A propriedade Handler de AWS::Lambda::Function identifica o ponto de entrada da função no código.
@@ -69,7 +69,7 @@ cards:
     a: Importe o recurso para uma pilha.
   cloudformation-177:
     q: Como o CloudFormation pode identificar alterações feitas fora de uma pilha?
-    a: Execute a detecção de desvio (drift detection) para comparar as configurações reais com a configuração esperada.
+    a: Execute a detecção de drift (drift detection) para comparar as configurações reais com a configuração esperada.
   cloudformation-179:
     q: Um template do CloudFormation cria uma VPC, um internet gateway e uma instância EC2 pública. Qual ordenação a instância precisa?
     a: Adicione DependsOn para o anexo do gateway da VPC.
@@ -139,7 +139,7 @@ O CloudFormation transforma um template JSON ou YAML em uma pilha, um grupo de r
 
 Leia os outputs da pilha concluída na guia **Outputs** do console ou com `describe-stacks`. Os metadados de interface afetam apenas a apresentação no console.
 
-Uma instância EC2 pública em um template que também cria sua VPC e seu internet gateway precisa de `DependsOn` no anexo do gateway. A importação de recursos adota recursos compatíveis, enquanto a detecção de desvio compara as configurações reais com a configuração esperada.
+Uma instância EC2 pública em um template que também cria sua VPC e seu internet gateway precisa de `DependsOn` no anexo do gateway. A importação de recursos adota recursos compatíveis, enquanto a detecção de drift compara as configurações reais com a configuração esperada.
 
 Um recurso personalizado inclui código do provedor no provisionamento da pilha quando os tipos de recursos nativos não conseguem expressar o trabalho necessário. Declare-o como `AWS::CloudFormation::CustomResource` ou `Custom::<name>` e use `ServiceToken` para selecionar a função Lambda ou o tópico SNS que recebe as solicitações.
 
@@ -148,7 +148,7 @@ Um recurso personalizado inclui código do provedor no provisionamento da pilha 
 - Se a questão mencionar implantar um novo StackSet usando a CLI, pense em criar o StackSet e depois suas instâncias de pilha, porque as instâncias implantam pilhas nos destinos selecionados.
 - Se a questão mencionar incorporar código-fonte Python ou Node.js do Lambda no CloudFormation, pense em `Code.ZipFile` e `Handler`, porque eles armazenam o código e selecionam seu ponto de entrada.
 - Se a questão mencionar localizar o código de função do AWS SAM, pense em `CodeUri`, porque ele identifica um caminho local ou uma localização no S3.
-- Se a questão mencionar adotar um recurso compatível existente, pense em importação de recursos, porque ela coloca o recurso sob gerenciamento da pilha sem recriá-lo. O `WebsiteConfiguration` de um bucket S3 pode definir documentos de índice e erro, e `describe-stacks` retorna os outputs.
+- Se a questão mencionar adotar um recurso compatível existente, pense em importação de recursos, porque ela coloca o recurso sob gerenciamento da pilha sem recriá-lo. O WebsiteConfiguration de um bucket S3 pode definir documentos de índice e erro, e describe-stacks retorna os outputs.
 - Se a questão mencionar recursos criados pelo CloudFormation, pense nas cobranças usuais de cada serviço, porque o provisionamento não remove essas cobranças.
 - Se a questão mencionar rastrear alterações em templates de infraestrutura, pense em controle de versão para templates do CloudFormation, porque ele registra as revisões.
 - Se a questão mencionar que um template deve retornar um atributo gerado de recurso, pense em `Fn::GetAtt`, porque `Ref` retorna o valor identificador daquele tipo de recurso.
@@ -160,4 +160,4 @@ Um recurso personalizado inclui código do provedor no provisionamento da pilha 
 - `Resources` é a única seção obrigatória.
 - A ordem de criação é invertida na exclusão: os dependentes saem primeiro.
 
-> **Pegadinha:** `Ref` nem sempre retorna um ARN. Seu valor de retorno depende do tipo de recurso.
+> **Pegadinha:** Ref nem sempre retorna um ARN. Seu valor de retorno depende do tipo de recurso.

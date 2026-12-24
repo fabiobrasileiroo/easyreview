@@ -15,16 +15,16 @@ facts:
   event-delivery: O Config emite eventos para o EventBridge com base no melhor esforço.
   sns-target: Uma regra do EventBridge pode enviar eventos correspondentes para um tópico do Amazon SNS.
   key-rotation-rule: A regra periódica access-keys-rotated verifica se as chaves de acesso ativas do IAM excedem maxAccessKeyAge, cujo padrão é 90 dias.
-  root-key-exclusion: A regra access-keys-rotated não avalia chaves de acesso do usuário raiz.
+  root-key-exclusion: A regra access-keys-rotated não avalia chaves de acesso do usuário-raiz.
   ssh-rule: A regra restricted-ssh sinaliza acesso SSH de entrada irrestrito de 0.0.0.0/0 ou ::/0 como NON_COMPLIANT e usa acionadores por alteração de configuração e periódicos.
-  organization-pack: Um organization conformance pack implanta regras do Config e ações de remediação em conjunto nas contas membro.
+  organization-pack: Um organization conformance pack implanta regras do Config e ações de remediação em conjunto nas contas-membro.
   recording-flow: O AWS Config grava apenas os tipos de recursos compatíveis selecionados; a gravação contínua captura alterações à medida que ocorrem, enquanto a gravação diária mantém o estado mais recente em um período de 24 horas apenas se ele diferir do estado gravado anteriormente.
   rule-triggers: As avaliações de regras do Config podem seguir alterações de configuração, uma programação periódica ou ambos.
   aggregation-flow: Um aggregator fornece uma cópia somente leitura dos dados de configuração e conformidade das contas e Regiões de origem.
   runbook-definition: Um runbook do Automation define as ações que o Systems Manager executa em etapas sequenciais.
   role-definition: Um perfil do IAM é uma identidade assumível com permissões que regem as ações que ela pode executar.
   configure-passrole: PutRemediationConfigurations lista iam:PassRole para ssm.amazonaws.com como uma permissão dependente.
-  passrole-definition: iam:PassRole permite que um chamador passe um perfil do IAM para um serviço da AWS para que esse serviço a assuma posteriormente.
+  passrole-definition: iam:PassRole permite que um chamador passe um perfil do IAM para um serviço da AWS para que esse serviço o assuma posteriormente.
   topic-definition: Um tópico do SNS é um canal de comunicação que entrega mensagens a endpoints inscritos.
   s3-logging-remediation: A regra gerenciada s3-bucket-logging-enabled sinaliza buckets sem registro de acesso ao servidor, e o runbook AWS-ConfigureS3BucketLogging pode remediá-los automaticamente.
   lambda-target: Uma regra do EventBridge pode invocar uma função do AWS Lambda como destino.
@@ -32,7 +32,7 @@ facts:
 cards:
   config-001:
     q: Uma equipe quer que o AWS Config detecte chaves de acesso ativas antigas de usuários do IAM, alerte os operadores e dê suporte a uma resposta automatizada. Quais componentes se adequam?
-    a: Use access-keys-rotated com maxAccessKeyAge, uma regra de alteração de conformidade do EventBridge com destino ao SNS e um runbook de remediação do Automation adequado, caso seja necessária uma correção. A idade padrão é de 90 dias; chaves do usuário raiz são excluídas.
+    a: Use access-keys-rotated com maxAccessKeyAge, uma regra de alteração de conformidade do EventBridge com destino ao SNS e um runbook de remediação do Automation adequado, caso seja necessária uma correção. A idade padrão é de 90 dias; chaves do usuário-raiz são excluídas.
   config-008:
     q: Como uma regra do AWS Config corrige automaticamente um recurso não conforme?
     a: Configure a remediação automática com um runbook do Systems Manager Automation, seus parâmetros e AutomationAssumeRole. Um parâmetro pode receber o ID do recurso dinamicamente.
@@ -40,7 +40,7 @@ cards:
     q: O que inicia a remediação manual em comparação com a remediação automática do AWS Config?
     a: Um operador inicia a remediação manual para recursos selecionados. A remediação automática inicia para não conformidades relatadas e pode repetir ações com falha dentro da janela configurada.
   config-020:
-    q: Uma equipe de segurança precisa de regras do AWS Config e correções automáticas para acesso público indesejado ao S3 em contas membro. Como ela deve empacotar a implantação?
+    q: Uma equipe de segurança precisa de regras do AWS Config e correções automáticas para acesso público indesejado ao S3 em contas-membro. Como ela deve empacotar a implantação?
     a: Use um organization conformance pack contendo a regra e a remediação do Automation adequada. Adicione a remediação da regra do pacote por meio do modelo do pacote, em vez de anexá-la diretamente a uma regra da organização.
   config-021:
     q: Uma equipe quer um alerta quando o AWS Config detectar SSH de entrada irrestrito em grupos de segurança, mas quer que uma pessoa decida sobre a correção. O que ela deve configurar?
@@ -111,13 +111,13 @@ A **remediação** do AWS Config corrige um recurso que uma regra relata como n�
 - Se a questão mencionar corrigir automaticamente recursos não conformes, pense em remediação do Config mais um runbook do Automation, pois a avaliação e a ação corretiva têm responsabilidades separadas.
 - Se a questão mencionar alertar sobre SSH de entrada irrestrito, mas deixar uma pessoa decidir a correção, pense em `restricted-ssh`, EventBridge, SNS e remediação manual, pois a correção automática não é necessária para notificação.
 - Se a questão mencionar detectar chaves de acesso ativas antigas de usuários do IAM, pense na regra periódica `access-keys-rotated` com `maxAccessKeyAge`, pois ela compara a idade da chave com o limite configurado.
-- Se a questão mencionar implantar verificações e correções em contas membro, pense em um organization conformance pack, pois ele empacota ambos no modelo de implantação.
+- Se a questão mencionar implantar verificações e correções em contas-membro, pense em um organization conformance pack, pois ele empacota ambos no modelo de implantação.
 - Se a questão mencionar habilitar o registro de acesso ao servidor S3 para buckets sem ele, pense em `s3-bucket-logging-enabled` e `AWS-ConfigureS3BucketLogging`, pois a regra detecta a ausência de registro e o runbook pode remediá-la automaticamente.
 
 ### Para lembrar
 
 - A gravação abrange os tipos de recursos compatíveis selecionados. A gravação contínua captura alterações à medida que ocorrem; a gravação diária retém apenas o estado alterado mais recente em 24 horas.
-- `access-keys-rotated` tem padrão de 90 dias e exclui chaves do usuário raiz.
+- `access-keys-rotated` tem padrão de 90 dias e exclui chaves do usuário-raiz.
 - `restricted-ssh` verifica SSH irrestrito de `0.0.0.0/0` ou `::/0`, ou seja, qualquer endereço IPv4 ou IPv6. Possui acionadores por alteração e periódicos.
 - A remediação automática exige `AutomationAssumeRole`.
 - A entrega de eventos do Config para o EventBridge é feita com base no melhor esforço.

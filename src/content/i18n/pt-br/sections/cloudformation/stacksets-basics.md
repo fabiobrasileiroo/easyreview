@@ -4,8 +4,8 @@ title: Conceitos básicos de StackSets
 facts:
   stackset-definition: Um CloudFormation StackSet cria, atualiza ou exclui stacks em várias contas da AWS e Regiões a partir de um único template.
   stack-instance: Cada instância de stack aponta para a stack que um StackSet gerencia em uma conta de destino e Região.
-  self-managed-permissions: Permissões autogerenciadas exigem criar manualmente roles de administração e execução do IAM com relações de confiança entre contas nas contas administradora e de destino.
-  service-managed-permissions: Permissões gerenciadas por serviço integram-se ao AWS Organizations para gerenciar automaticamente as perfis do IAM necessárias e direcionar a organização ou OUs e Regiões específicas.
+  self-managed-permissions: Permissões autogerenciadas exigem criar manualmente perfis de administração e execução do IAM com relações de confiança entre contas nas contas administradora e de destino.
+  service-managed-permissions: Permissões gerenciadas por serviço integram-se ao AWS Organizations para gerenciar automaticamente os perfis do IAM necessários e direcionar a organização ou OUs e Regiões específicas.
   automatic-deployment: Com permissões gerenciadas por serviço, a implantação automática cria instâncias de stack para novas contas adicionadas às OUs de destino e pode reter ou excluir stacks quando contas saem.
   rollout-options: Operações de StackSet configuram o máximo de contas simultâneas, a tolerância a falhas por Região e a ordem de simultaneidade de Regiões, que usa Sequential por padrão e pode ser definida como Parallel.
   instance-status-troubleshooting: Após uma falha de StackSet, operadores inspecionam os status das instâncias de stack (CURRENT, OUTDATED, INOPERABLE) e usam list-stack-set-operation-results ou list-stack-instances para identificar os motivos de falha por conta.
@@ -13,10 +13,10 @@ facts:
 cards:
   cloudformation-170:
     q: Uma organização quer que CloudFormation StackSets implantem recursos de linha de base em contas-membro atuais e futuras em OUs específicas sem gerenciar manualmente perfis do IAM entre contas. Qual modelo de permissão ela deve escolher?
-    a: Permissões gerenciadas por serviço com implantação automática habilitada. O AWS Organizations gerencia as perfis do IAM necessárias e implanta instâncias de stack automaticamente quando novas contas ingressam nas OUs de destino.
+    a: Permissões gerenciadas por serviço com implantação automática habilitada. O AWS Organizations gerencia os perfis do IAM necessários e implanta instâncias de stack automaticamente quando novas contas ingressam nas OUs de destino.
   cloudformation-171:
     q: Uma equipe precisa implantar um CloudFormation StackSet em duas contas da AWS independentes que não fazem parte do AWS Organizations. Qual modelo de permissão é necessário?
-    a: Permissões autogerenciadas. O administrador deve criar manualmente a role de administração do StackSet e as roles de execução de destino com relações de confiança entre contas.
+    a: Permissões autogerenciadas. O administrador deve criar manualmente o perfil de administração do StackSet e os perfis de execução de destino com relações de confiança entre contas.
   cloudformation-172:
     q: Como os CloudFormation StackSets controlam o raio de impacto e a velocidade de implantação em várias Regiões e contas?
     a: Use **ordem de Regiões** (Sequential por padrão, ou Parallel), **máximo de contas simultâneas** por Região e **tolerância a falhas** para interromper a implantação se muitas instâncias falharem em uma Região.
@@ -31,14 +31,14 @@ Os CloudFormation StackSets estendem templates de conta única para implantaçõ
 
 ### Como funciona
 
-1. Escolha um modelo de permissão: **autogerenciado** ao implantar em contas independentes com roles de administração e execução do IAM manuais, ou **gerenciado por serviço** ao implantar em OUs do AWS Organizations com gerenciamento automático de roles.
+1. Escolha um modelo de permissão: **autogerenciado** ao implantar em contas independentes com perfis de administração e execução do IAM manuais, ou **gerenciado por serviço** ao implantar em OUs do AWS Organizations com gerenciamento automático de perfis.
 2. Selecione os destinos: IDs de conta individuais para StackSets autogerenciados, ou a organização ou OUs específicas para StackSets gerenciados por serviço, além das Regiões de destino.
 3. Configure as opções de implantação: defina o máximo de contas simultâneas, a tolerância a falhas por Região e a simultaneidade de Regiões (`Sequential` por padrão, ou `Parallel`), além da implantação automática para novas contas na OU.
 4. Monitore e solucione problemas: após uma falha, inspecione os status das instâncias de stack (`CURRENT`, `OUTDATED` ou `INOPERABLE`) e verifique `list-stack-set-operation-results` para diagnosticar erros por conta.
 
 | Opção | Autogerenciado | Gerenciado por serviço |
 |---|---|---|
-| Perfis do IAM | Administração e execução manuais | Gerenciamento automático via AWS Organizations |
+| Perfis do IAM | Perfis de administração e execução manuais | Gerenciados automaticamente via AWS Organizations |
 | Destinos | IDs específicos de contas AWS | Organização ou OUs |
 | Implantação automática em OU | Não disponível | Suportada para contas novas e removidas |
 
@@ -46,7 +46,7 @@ Os CloudFormation StackSets estendem templates de conta única para implantaçõ
 ### Dicas para a prova
 
 - Se a questão pedir para encontrar alterações manuais em recursos implantados por um StackSet, pense em detecção de drift de StackSet, pois ela compara cada instância de stack com seu template.
-- Se a questão pedir para implantar o mesmo template do CloudFormation automaticamente sempre que uma nova conta entrar em uma OU, pense em StackSets gerenciados por serviço com implantação automática, pois o AWS Organizations cuida da criação de roles e da inclusão de novas contas.
+- Se a questão pedir para implantar o mesmo template do CloudFormation automaticamente sempre que uma nova conta entrar em uma OU, pense em StackSets gerenciados por serviço com implantação automática, pois o AWS Organizations cuida da criação de perfis e da inclusão de novas contas.
 - Se a questão pedir para limitar quantas contas ou Regiões são atualizadas ao mesmo tempo ou interromper a implantação após N falhas, pense em máximo de contas simultâneas, ordem de Regiões e tolerância a falhas, pois essas opções do StackSet controlam o raio de impacto da implantação.
 - Se a questão pedir para descobrir por que contas específicas falharam durante uma operação de StackSet, pense no status da instância de stack e em `list-stack-set-operation-results`, pois eles informam os motivos de status por conta e por Região.
 

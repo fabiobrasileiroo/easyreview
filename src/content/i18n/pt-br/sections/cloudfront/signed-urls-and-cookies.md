@@ -6,7 +6,7 @@ facts:
   signed-url-choice: Use URLs assinadas para arquivos individuais ou clientes que não suportam cookies.
   signed-cookie-choice: Use cookies assinados para vários arquivos restritos ou para preservar URLs existentes.
   signed-key-group: A AWS recomenda grupos de chaves confiáveis (trusted key groups) para especificar quais chaves públicas o CloudFront aceita para acesso assinado.
-  signed-key-management: Os grupos de chaves confiáveis permitem que usuários autorizados pelo IAM gerenciem e alternem chaves de assinatura do CloudFront pela API; pares de chaves legados da conta exigem o usuário raiz e gerenciamento pelo console.
+  signed-key-management: Os grupos de chaves confiáveis permitem que usuários autorizados pelo IAM gerenciem e alternem chaves de assinatura do CloudFront pela API; pares de chaves legados da conta exigem o usuário-raiz e gerenciamento pelo console.
   signed-application: A aplicação determina se um visualizador tem direito ao conteúdo e retorna URLs assinadas ou cookies assinados.
   signed-keys: A aplicação assina URLs do CloudFront com uma chave privada.
   signed-public-key: O CloudFront valida uma URL assinada com a chave pública correspondente em um grupo de chaves confiáveis.
@@ -25,7 +25,7 @@ facts:
   signed-precedence: Quando uma solicitação contém tanto uma URL assinada quanto cookies assinados, o CloudFront usa apenas a URL assinada para decidir o acesso.
   signed-options: O CloudFront não exige assinatura para solicitações OPTIONS permitidas em comportamentos que exigem acesso assinado; portanto, a origem não deve retornar conteúdo protegido para OPTIONS.
   signed-cookie-definition: Um cliente armazena valores de cookie e os retorna em um cabeçalho Cookie nas solicitações seguintes.
-  legacy-active-key-limit: Uma conta da AWS pode ter no máximo dois pares de chaves de assinatura legados do CloudFront ativos gerenciados pelo usuário raiz.
+  legacy-active-key-limit: Uma conta da AWS pode ter no máximo dois pares de chaves de assinatura legados do CloudFront ativos gerenciados pelo usuário-raiz.
   legacy-trusted-signer: Um signatário confiável legado do CloudFront é uma conta da AWS que contém um par de chaves do CloudFront; um comportamento de cache confia nessa conta para emitir URLs assinadas ou cookies assinados.
   signed-query-fields: "Uma URL assinada do CloudFront com política personalizada transporta os parâmetros de consulta Policy, Signature, Key-Pair-Id e Hash-Algorithm: a política codificada, sua assinatura, o identificador da chave pública e SHA1 ou SHA256."
 cards:
@@ -48,8 +48,8 @@ cards:
     q: Um ALB voltado para a internet atrás do CloudFront aceita um cabeçalho secreto de origem. Esse cabeçalho sozinho comprova qual distribuição do CloudFront enviou a solicitação?
     a: Não. Um cliente que descubra o cabeçalho pode enviá-lo diretamente. Mantenha o cabeçalho secreto e restrinja o grupo de segurança do ALB aos endereços do CloudFront voltados para a origem.
   cloudfront-077:
-    q: Uma equipe do CloudFront precisa delegar o gerenciamento de chaves de assinatura e automatizar a rotação sem acesso do usuário raiz. Qual configuração de signatário é adequada?
-    a: Grupos de chaves confiáveis. Permissões do IAM e a API do CloudFront suportam gerenciamento delegado e rotação; pares de chaves legados da conta exigem acesso do usuário raiz ao console.
+    q: Uma equipe do CloudFront precisa delegar o gerenciamento de chaves de assinatura e automatizar a rotação sem acesso do usuário-raiz. Qual configuração de signatário é adequada?
+    a: Grupos de chaves confiáveis. Permissões do IAM e a API do CloudFront suportam gerenciamento delegado e rotação; pares de chaves legados da conta exigem acesso do usuário-raiz ao console.
   cloudfront-109:
     q: Qual principal uma política de bucket do S3 deve permitir quando o Amazon CloudFront usa OAC para ler uma origem privada?
     a: O principal de serviço do CloudFront, cloudfront.amazonaws.com. Limite a permissão a solicitações em nome da distribuição pretendida.
@@ -87,7 +87,7 @@ URLs assinadas e cookies assinados permitem que o CloudFront aplique a decisão 
 
 ### Como funciona
 
-1. Configure um grupo de chaves confiáveis, uma coleção de chaves públicas aceitas para acesso assinado, no comportamento de cache relevante, que é a regra para aquele caminho de URL. A AWS recomenda grupos de chaves porque as chaves podem ser gerenciadas por APIs e permissões do IAM sem o usuário raiz da conta.
+1. Configure um grupo de chaves confiáveis, uma coleção de chaves públicas aceitas para acesso assinado, no comportamento de cache relevante, que é a regra para aquele caminho de URL. A AWS recomenda grupos de chaves porque as chaves podem ser gerenciadas por APIs e permissões do IAM sem o usuário-raiz da conta.
 2. A aplicação determina se um visualizador pode acessar o conteúdo. Ela usa sua chave privada para assinar uma URL ou política de cookie, as regras que definem o recurso permitido e o período de acesso.
 3. Para uma URL assinada, o visualizador solicita o link retornado. Com uma política personalizada, sua string de consulta transporta `Policy`, `Signature` e `Key-Pair-Id` para a política codificada, a assinatura e o identificador da chave pública. Para cookies assinados, a aplicação envia três cabeçalhos `Set-Cookie`; o cliente armazena esses valores e os retorna nas solicitações de conteúdo. Um cookie é um valor que o cliente armazena e envia em solicitações posteriores.
 4. O CloudFront usa a chave pública para verificar a assinatura e avalia a política. Quando o acesso é permitido, ele serve uma cópia em cache ou busca o arquivo na origem.
@@ -100,9 +100,9 @@ Use URLs assinadas para downloads individuais ou clientes que não conseguem arm
 | Horário de expiração | Sim | Sim |
 | Horário de início opcional | Não | Sim |
 | Faixa de IP do cliente opcional | Não | Sim |
-| Curinga para vários arquivos | Não | Sim |
+| Recurso com curinga para vários arquivos | Não | Sim |
 
-Um signatário confiável legado é uma conta da AWS com um par de chaves do CloudFront confiável pelo comportamento de cache. Pares de chaves legados da conta exigem gerenciamento pelo usuário raiz no console. Grupos de chaves confiáveis suportam delegação via IAM e rotação baseada em API.
+Um signatário confiável legado é uma conta da AWS com um par de chaves do CloudFront confiável pelo comportamento de cache. Pares de chaves legados da conta exigem gerenciamento pelo usuário-raiz no console. Grupos de chaves confiáveis suportam delegação via IAM e rotação baseada em API.
 
 ### Dicas para a prova
 

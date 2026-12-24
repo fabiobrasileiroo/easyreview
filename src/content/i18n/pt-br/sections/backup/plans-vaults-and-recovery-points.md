@@ -86,7 +86,7 @@ O AWS Backup agenda e retém backups para os recursos AWS atribuídos. Um plano 
 |---|---|
 | Janela de início | Tempo permitido para o trabalho começar |
 | Janela de conclusão | Tempo permitido para o trabalho terminar |
-| Ciclo de vida | Prazos de transição e exclusão |
+| Ciclo de vida | Prazos de transição de armazenamento e de exclusão |
 | Ação de cópia | Backup adicional em cofre de destino |
 
 ### Dicas para a prova

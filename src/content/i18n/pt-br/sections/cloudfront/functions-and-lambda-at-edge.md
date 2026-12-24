@@ -122,10 +122,10 @@ O CloudFront Functions e o Lambda@Edge executam código em eventos do CloudFront
 
 ### Como funciona
 
-1. No caminho normal da solicitação, o evento `viewer request` ocorre antes da consulta ao cache. Use esse ponto para normalizar, ou tornar consistentes, os valores da solicitação que formam uma chave de cache, o identificador do conteúdo armazenado.
-2. Um acerto de cache ignora eventos de origem. Quando o CloudFront encaminha para a origem, o evento `origin request` pode alterar a solicitação ou chamar um serviço externo. Um token de autorização é uma informação enviada por um cliente para comprovar acesso; o Lambda@Edge pode inspecioná-lo ou chamar um serviço de identidade para confirmar credenciais.
-3. Um evento `origin response` é executado após a origem responder e antes do armazenamento em cache. Ele também é executado para erros da origem, mas não para uma resposta gerada por uma função `origin-request`.
-4. O evento `viewer response` é executado antes da entrega para respostas normais em cache e da origem. O Lambda@Edge o ignora para respostas da origem de `400` ou superior, páginas de erro personalizadas, respostas geradas por `viewer-request` e redirecionamentos automáticos de HTTP para HTTPS. O `viewer request` também é ignorado para buscas de páginas de erro personalizadas e redirecionamentos automáticos.
+1. No caminho normal da solicitação, o evento viewer request ocorre antes da consulta ao cache. Use esse ponto para normalizar, ou tornar consistentes, os valores da solicitação que formam uma chave de cache, o identificador do conteúdo armazenado.
+2. Um acerto de cache ignora eventos de origem. Quando o CloudFront encaminha para a origem, o evento origin request pode alterar a solicitação ou chamar um serviço externo. Um token de autorização é uma informação enviada por um cliente para comprovar acesso; o Lambda@Edge pode inspecioná-lo ou chamar um serviço de identidade para confirmar credenciais.
+3. Um evento origin response é executado após a origem responder e antes do armazenamento em cache. Ele também é executado para erros da origem, mas não para uma resposta gerada por uma função origin-request.
+4. O evento viewer response é executado antes da entrega para respostas normais em cache e da origem. O Lambda@Edge o ignora para respostas da origem de `400` ou superior, páginas de erro personalizadas, respostas geradas por viewer-request e redirecionamentos automáticos de HTTP para HTTPS. O viewer request também é ignorado para buscas de páginas de erro personalizadas e redirecionamentos automáticos.
 5. Para implantar o Lambda@Edge, crie a função em `us-east-1`, publique uma versão numerada e associe-a ao evento do comportamento. A AWS a replica globalmente; ela processa eventos após a implantação da distribuição.
 
 A tabela a seguir compara as funções de solicitação e resposta HTTP.
@@ -138,22 +138,22 @@ A tabela a seguir compara as funções de solicitação e resposta HTTP.
 | Rede | Uma chamada por invocação, para uma origem da mesma distribuição | Qualquer destino |
 | Sistema de arquivos, corpo da solicitação | Sem acesso | Acesso suportado |
 
-Para expor o corpo da solicitação, os dados enviados com uma solicitação, ao Lambda@Edge, selecione `Include Body`. O CloudFront o expõe como base64, uma codificação de texto para dados binários, e o trunca em 40 KB para `viewer request` ou 1 MB para `origin request`. Ler sem substituir ainda encaminha o corpo original completo para a origem.
+Para expor o corpo da solicitação, os dados enviados com uma solicitação, ao Lambda@Edge, selecione `Include Body`. O CloudFront o expõe como base64, uma codificação de texto para dados binários, e o trunca em 40 KB para viewer request ou 1 MB para origin request. Ler sem substituir ainda encaminha o corpo original completo para a origem.
 
-Para grupos de usuários do Amazon Cognito, uma função `viewer-request` pode verificar um JSON web token (JWT), um token assinado que carrega declarações de identidade, antes que o conteúdo protegido seja entregue. Verifique sua assinatura e o pool de usuários. Para seleção de resposta baseada em país com o Lambda@Edge, use `origin request`: o CloudFront adiciona seu cabeçalho de país após o `viewer request`. O Lambda@Edge não pode usar anexação à VPC nem Lambda layers.
+Para grupos de usuários do Amazon Cognito, uma função viewer-request pode verificar um JSON web token (JWT), um token assinado que carrega declarações de identidade, antes que o conteúdo protegido seja entregue. Verifique sua assinatura e o pool de usuários. Para seleção de resposta baseada em país com o Lambda@Edge, use origin request: o CloudFront adiciona seu cabeçalho de país após o viewer request. O Lambda@Edge não pode usar anexação à VPC nem Lambda layers.
 
 ### Dicas para a prova
 
-- Se a questão pedir para rotear solicitações de origem do CloudFront por país, pense em uma função `origin-request` do Lambda@Edge, pois o CloudFront adiciona seu cabeçalho de país após o `viewer request`.
-- Se a questão pedir para validar um JWT antes que o CloudFront entregue conteúdo em cache, pense em uma CloudFront Function de `viewer-request`, pois ela é executada antes da consulta ao cache.
-- Se a questão pedir redirecionamentos leves ou chaves de cache consistentes, pense no CloudFront Functions em `viewer request`, pois esses são usos suportados antes da consulta ao cache.
-- Se a questão pedir para chamar um serviço externo apenas antes do encaminhamento à origem, pense em `origin request` do Lambda@Edge, pois o CloudFront Functions só pode chamar uma origem da mesma distribuição, uma vez por invocação, e o `origin request` ignora acertos de cache.
-- Se a questão pedir para consultar um serviço de identidade antes de entregar conteúdo privado em cache, pense em `viewer request` do Lambda@Edge, pois a autorização em `origin-request` nunca vê acertos de cache.
+- Se a questão pedir para rotear solicitações de origem do CloudFront por país, pense em uma função origin-request do Lambda@Edge, pois o CloudFront adiciona seu cabeçalho de país após o viewer request.
+- Se a questão pedir para validar um JWT antes que o CloudFront entregue conteúdo em cache, pense em uma CloudFront Function de viewer-request, pois ela é executada antes da consulta ao cache.
+- Se a questão pedir redirecionamentos leves ou chaves de cache consistentes, pense no CloudFront Functions em viewer request, pois esses são usos suportados antes da consulta ao cache.
+- Se a questão pedir para chamar um serviço externo apenas antes do encaminhamento à origem, pense em origin request do Lambda@Edge, pois o CloudFront Functions só pode chamar uma origem da mesma distribuição, uma vez por invocação, e o origin request ignora acertos de cache.
+- Se a questão pedir para consultar um serviço de identidade antes de entregar conteúdo privado em cache, pense em viewer request do Lambda@Edge, pois a autorização em origin-request nunca vê acertos de cache.
 
 ### Para lembrar
 
 - O Lambda@Edge usa `us-east-1` e uma versão numerada, não `$LATEST` nem um alias.
-- Uma função `origin-request` pode ser executada duas vezes durante o failover de grupo de origens.
-- Funções `viewer-response` do Lambda@Edge não podem alterar o código de status HTTP.
+- Uma função origin-request pode ser executada duas vezes durante o failover de grupo de origens.
+- Funções viewer-response do Lambda@Edge não podem alterar o código de status HTTP.
 
-> **Pegadinha:** A autenticação em `origin-request` protege o encaminhamento para a origem. Ela não é executada quando o CloudFront entrega um acerto de cache.
+> **Pegadinha:** A autenticação em origin-request protege o encaminhamento para a origem. Ela não é executada quando o CloudFront entrega um acerto de cache.

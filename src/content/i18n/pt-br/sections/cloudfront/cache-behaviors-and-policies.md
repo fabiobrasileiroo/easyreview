@@ -28,7 +28,7 @@ facts:
   flat-rate-plans: Os planos de preços fixos do CloudFront (Free, Pro, Business e Premium) combinam a CDN com AWS WAF, proteção contra DDoS, um certificado TLS e créditos de armazenamento do S3 por um preço mensal único por distribuição, com franquias de uso e sem cobranças por excedente.
   default-root-object: Um objeto raiz padrão é o objeto que o CloudFront retorna quando um visualizador solicita a URL raiz da distribuição, o que evita expor uma listagem de seu conteúdo.
   custom-error-pages: O CloudFront pode retornar uma página de erro personalizada para códigos de status HTTP escolhidos; você paga as cobranças padrão pela página de erro em vez do objeto solicitado.
-  price-class: Uma classe de preço diferente de PriceClass_All limita quais locais da borda atendem a uma distribuição para reduzir custos; visualizadores em regiões excluídas podem observar desempenho mais lento.
+  price-class: Uma classe de preço diferente de PriceClass_All limita quais locais de borda atendem a uma distribuição para reduzir custos; visualizadores em regiões excluídas podem observar desempenho mais lento.
   standard-log-destinations: O registro de logs padrão do CloudFront (v2) pode enviar logs de acesso para o Amazon S3, CloudWatch Logs ou Data Firehose, com campos selecionáveis.
   dynamic-origin-headers: O Lambda@Edge pode selecionar uma origem do CloudFront usando valores de cabeçalhos de solicitação.
   response-policy-headers: Uma política de cabeçalhos de resposta do CloudFront adiciona ou remove cabeçalhos HTTP nas respostas aos visualizadores.
@@ -109,7 +109,7 @@ cards:
       **O CloudFront armazena em cache cada variação de maiúsculas/minúsculas e ordem como um objeto separado.**
       Faça os clientes usarem um único formato ou normalize a query string em uma função de solicitação do visualizador quando a origem tratar os formatos como iguais.
 ---
-O CloudFront entrega conteúdo da web por meio de locais da borda (edge locations), que são servidores que mantêm cópias próximas aos visualizadores, os clientes que solicitam o conteúdo. Uma origem armazena o conteúdo original. Uma distribuição é a configuração que conecta essas origens aos visualizadores; seus comportamentos de cache são regras ordenadas para diferentes caminhos de URL.
+O CloudFront entrega conteúdo da web por meio de locais de borda (edge locations), que são servidores que mantêm cópias próximas aos visualizadores, os clientes que solicitam o conteúdo. Uma origem armazena o conteúdo original. Uma distribuição é a configuração que conecta essas origens aos visualizadores; seus comportamentos de cache são regras ordenadas para diferentes caminhos de URL.
 
 O CloudFront fornece um nome de host `cloudfront.net` para a distribuição; um nome de domínio alternativo fornece a ela um nome de host da aplicação.
 
@@ -128,7 +128,7 @@ Para solicitações elegíveis armazenáveis em cache, uma falha de cache na bor
 | Política | Controla | Uso típico |
 |---|---|---|
 | Política de cache | Chave de cache e TTLs | Manter variantes de idioma |
-| Política de solicitação de origem | Valores extras à origem | Encaminhar rastreamento |
+| Política de solicitação de origem | Valores extras enviados à origem | Encaminhar informações de rastreamento |
 
 Para arquivos selecionados ou regras em nível de cidade, uma aplicação pode consultar um serviço de geolocalização e emitir uma URL assinada, um link que carrega uma prova de permissão. Use o controle de acesso à origem (OAC) com uma origem do S3 para impedir o acesso direto contornando essa verificação. Restrições geográficas integradas aplicam-se a toda a distribuição em nível de país.
 
@@ -149,7 +149,7 @@ O CloudFront mapeia os endereços IP dos visualizadores para países em sua rest
 ### Para lembrar
 
 - O primeiro comportamento correspondente vence; a regra padrão `*` fica por último.
-- Origens: S3, load balancers, API Gateway, URLs de função do Lambda, EC2 ou qualquer servidor HTTP público.
+- Origens: S3, balanceadores de carga, API Gateway, URLs de função do Lambda, EC2 ou qualquer servidor HTTP público.
 - Os TTLs mínimo, padrão e máximo devem ser todos zero para desativar o cache.
 - A política `CachingOptimized` tem TTL mínimo de um segundo, mesmo com diretivas `private`, `no-cache` ou `no-store` da origem.
 - Os valores da chave de cache são encaminhados automaticamente.

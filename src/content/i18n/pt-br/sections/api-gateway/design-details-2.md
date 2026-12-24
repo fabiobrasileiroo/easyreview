@@ -12,7 +12,7 @@ cards:
     q: Uma distribuição Amazon CloudFront fica na frente de um endpoint Regional do API Gateway para conteúdo dinâmico sem cache. Como você deve configurar o comportamento de cache?
     a: Configure o CloudFront para encaminhar todos os cabeçalhos da requisição para a origem Regional do API Gateway.
   api-gateway-056:
-    q: Uma VPC possui um VPC endpoint de interface `execute-api` com DNS privado habilitado, e cargas de trabalho dentro dela não conseguem mais acessar a URL padrão de uma API pública do API Gateway. Por quê, e qual é uma solução alternativa?
+    q: Uma VPC possui um VPC endpoint de interface execute-api com DNS privado habilitado, e cargas de trabalho dentro dela não conseguem mais acessar a URL padrão de uma API pública do API Gateway. Por quê, e qual é uma solução alternativa?
     a: |-
       O DNS privado sobrescreve `*.execute-api.<region>.amazonaws.com` na VPC para apontar para o VPC endpoint de interface.
       Coloque um nome de domínio personalizado público na frente da API pública ou desabilite o DNS privado no endpoint.

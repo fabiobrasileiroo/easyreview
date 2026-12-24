@@ -40,7 +40,7 @@
     "Appium": {
       "term": "Appium",
       "aliases": [],
-      "definition": "Uma ferramenta de código aberto para automatizar aplicações nativos e web móveis."
+      "definition": "Uma ferramenta de código aberto para automatizar aplicações nativas e web móveis."
     }
   }
 }

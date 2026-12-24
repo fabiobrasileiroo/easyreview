@@ -23,8 +23,8 @@ O AWS SCT converte um esquema de banco de dados existente de um mecanismo de ban
 
 | Necessidade | Ferramenta | Função |
 |---|---|---|
-| Converter esquema | AWS SCT ou DMS Schema Conversion | Converter o esquema para o mecanismo de destino |
-| Mover dados | AWS DMS | Migrar os dados |
+| Converter um esquema de banco de dados | AWS SCT ou DMS Schema Conversion | Converter o esquema para o mecanismo de destino |
+| Mover dados do banco de dados | AWS DMS | Migrar os dados |
 
 ### Dicas para a prova
 

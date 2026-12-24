@@ -40,7 +40,7 @@ Um orçamento de inatividade é a quantidade de indisponibilidade compatível co
 
 - Se a questão mencionar cerca de 50 minutos de inatividade por ano, pense em 99,99%, porque a AWS lista cerca de 52 minutos nesse nível.
 - Se a questão mencionar cerca de cinco minutos por ano, pense em cinco noves, porque esse é o orçamento anual listado para 99,999%.
-- Se a questão mencionar em remover a manutenção do cálculo, pense na medição acordada da carga de trabalho e na recomendação da AWS de incluí-la, pois os usuários podem precisar do serviço durante trabalhos planejados.
+- Se a questão mencionar remover a manutenção do cálculo, pense na medição acordada da carga de trabalho e na recomendação da AWS de incluí-la, pois os usuários podem precisar do serviço durante trabalhos planejados.
 
 ### Para lembrar
 

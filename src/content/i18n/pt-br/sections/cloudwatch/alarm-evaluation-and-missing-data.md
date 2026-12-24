@@ -48,9 +48,9 @@ Um alarme de métrica do CloudWatch compara uma medição ou expressão com um l
 3. Com a janela deslizante padrão, o CloudWatch busca mais atrás por pontos reais antes de preencher dados ausentes. A configuração de dados ausentes só importa quando ele não consegue obter pontos reais suficientes.
 4. Avalia como OK, ALARM ou INSUFFICIENT_DATA, significando íntegro, em violação ou impossível decidir a partir dos dados disponíveis.
 
-| Dados ausentes | Significado ao preencher lacunas |
+| Configuração de dados ausentes | Significado quando é preciso preencher lacunas |
 | --- | --- |
-| `missing` | Padrão; intervalo todo ausente gera INSUFFICIENT_DATA |
+| `missing` | Padrão; um intervalo de avaliação totalmente ausente gera INSUFFICIENT_DATA |
 | `notBreaching` | Trata lacunas como íntegras |
 | `breaching` | Trata lacunas como problema |
 | `ignore` | Mantém o estado atual |

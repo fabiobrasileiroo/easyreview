@@ -48,10 +48,10 @@ O DNS, Domain Name System, responde a consultas sobre nomes de domínio. Um serv
 
 | Medida ou compromisso | Escopo | O que verificar |
 |---|---|---|
-| Meta de disponibilidade da carga de trabalho | Operação de toda a carga de trabalho | Função e período de medição |
-| EC2 Region-Level SLA | Implantação qualificada do EC2 | 99,99% mensal; instâncias em ao menos 2 AZs (exceção para Região com 1 AZ) |
+| Meta de disponibilidade da carga de trabalho | Operação bem-sucedida de toda a carga de trabalho | Função e período de medição |
+| EC2 Region-Level SLA | Implantação qualificada do EC2 | 99,99% mensal; instâncias em pelo menos duas AZs, com a exceção para Regiões com uma única AZ |
 | EC2 Instance-Level SLA | Instância individual do EC2 | 99,5% mensal |
-| Route 53 Authoritative DNS SLA | Respostas DNS da zona hospedada | Servidores de nomes e exclusões do SLA |
+| Route 53 Authoritative DNS SLA | Respostas DNS da zona hospedada | Servidores de nomes atribuídos e exclusões do SLA |
 
 A indisponibilidade do EC2 Region-Level SLA exige que todas as instâncias em execução nas AZs qualificadas fiquem sem conectividade externa simultaneamente. Uma solicitação de crédito de serviço qualificada é feita por meio do AWS Support e deve ser enviada até o final do segundo ciclo de faturamento após o incidente.
 

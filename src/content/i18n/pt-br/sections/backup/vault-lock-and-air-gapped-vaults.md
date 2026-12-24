@@ -53,7 +53,7 @@ diagrams:
       - Compartilhe o cofre logicamente isolado via AWS RAM.
       - A conta receptora restaura a partir do ponto de recuperação compartilhado.
 ---
-O Vault Lock protege os pontos de recuperação do AWS Backup contra exclusão antecipada ou alterações no ciclo de vida. Seu modelo de gravação única e leitura múltipla significa que os backups permanecem legíveis enquanto o período de retenção — o tempo pelo qual devem ser mantidos — é imposto.
+O Vault Lock protege os pontos de recuperação do AWS Backup contra exclusão antecipada ou alterações no ciclo de vida. Seu modelo de gravação única e leitura múltipla significa que os backups permanecem legíveis enquanto o período de retenção, o tempo pelo qual devem ser mantidos, é imposto.
 
 ### Como funciona
 
@@ -64,8 +64,8 @@ O Vault Lock protege os pontos de recuperação do AWS Backup contra exclusão a
 
 | Proteção | Remoção do bloqueio | Caminho de recuperação |
 |---|---|---|
-| Cofre padrão, governança | Usuários autorizados podem remover | Restauração ou cópia padrão |
-| Cofre padrão, conformidade | Imutável após período de carência | Restauração ou cópia padrão |
+| Cofre padrão, governança | Usuários autorizados podem remover o bloqueio | Fluxo padrão de restauração ou cópia |
+| Cofre padrão, conformidade | Imutável após o período de carência | Fluxo padrão de restauração ou cópia |
 | Cofre logicamente isolado | Modo de conformidade integrado | Restauração direta via AWS RAM |
 
 ### Dicas para a prova

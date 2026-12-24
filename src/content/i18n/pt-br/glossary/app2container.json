@@ -4,7 +4,7 @@
     "Container image": {
       "term": "Imagem de contêiner",
       "aliases": [],
-      "definition": "Uma aplicação empacotado e suas dependências que fornecem os arquivos necessários para iniciar um contêiner."
+      "definition": "Uma aplicação empacotada e suas dependências que fornecem os arquivos necessários para iniciar um contêiner."
     },
     "Runtime dependency": {
       "term": "Dependência de tempo de execução",
@@ -19,7 +19,7 @@
     "Inventory": {
       "term": "Inventário",
       "aliases": [],
-      "definition": "Uma lista que identifica aplicações em execução que podem ser analisados para conteinerização."
+      "definition": "Uma lista que identifica aplicações em execução que podem ser analisadas para conteinerização."
     },
     "Worker machine": {
       "term": "Máquina de trabalho",
@@ -51,7 +51,7 @@
       "aliases": [
         "Stack"
       ],
-      "definition": "Uma coleção de recursos da AWS gerenciada em conjunto usando um modelo do CloudFormation."
+      "definition": "Uma coleção de recursos da AWS gerenciada em conjunto usando um template do CloudFormation."
     },
     "Delivery pipeline": {
       "term": "Pipeline de entrega",
@@ -63,7 +63,7 @@
     "Kubernetes manifest": {
       "term": "Manifesto do Kubernetes",
       "aliases": [],
-      "definition": "Um arquivo de configuração que descreve recursos de implantação do Kubernetes para a aplicação conteinerizado."
+      "definition": "Um arquivo de configuração que descreve recursos de implantação do Kubernetes para a aplicação conteinerizada."
     }
   }
 }

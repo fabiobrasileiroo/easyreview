@@ -59,8 +59,8 @@ O Amazon MQ é a resposta para "migrar o broker sem alterações": aplicações 
 
 | Mecanismo | Protocolos | Alta disponibilidade |
 |---|---|---|
-| ActiveMQ Classic | AMQP, MQTT, MQTT over WebSocket, OpenWire, STOMP | Ativo/em espera em 2 AZs no EFS compartilhado |
-| RabbitMQ | AMQP 0-9-1 | Cluster de 3 nós entre AZs atrás de um NLB |
+| ActiveMQ Classic | AMQP, MQTT, MQTT over WebSocket, OpenWire, STOMP | Ativo/em espera em duas AZs no EFS compartilhado |
+| RabbitMQ | AMQP 0-9-1 | Cluster de três nós entre AZs atrás de um NLB |
 
 ### Dicas para a prova
 

@@ -6,7 +6,7 @@ facts:
   aws-integration: Uma API REST do API Gateway pode se integrar diretamente com serviços da AWS, por exemplo como um proxy para o Amazon Kinesis, sem uma função Lambda intermediária.
   websocket-cost: A definição de preço de APIs WebSocket do API Gateway inclui minutos de conexão.
   cache-cost: O armazenamento em cache opcional de APIs do API Gateway é cobrado por hora de acordo com o tamanho do cache.
-  serverless-part: O Amazon API Gateway e o AWS Lambda juntos formam a parte da infraestrutura sem servidor da AWS voltada para as aplicações.
+  serverless-part: O Amazon API Gateway e o AWS Lambda juntos formam a parte da infraestrutura serverless da AWS voltada para as aplicações.
   pay-per-use: O API Gateway não tem taxa mínima. APIs HTTP e REST custam por chamada de API recebida mais os dados transferidos para fora; APIs WebSocket custam por mensagem e por minuto de conexão.
 cards:
   api-gateway-048:
@@ -20,7 +20,7 @@ cards:
     a: APIs REST, HTTP e WebSocket em qualquer escala.
   api-gateway-160:
     q: Uma equipe precisa executar servidores para publicar uma API com o Amazon API Gateway?
-    a: Não. O API Gateway faz parte da infraestrutura sem servidor da AWS, junto com o AWS Lambda.
+    a: Não. O API Gateway faz parte da infraestrutura serverless da AWS, junto com o AWS Lambda.
   api-gateway-161:
     q: Como é cobrada uma API HTTP ou REST no Amazon API Gateway?
     a: |-

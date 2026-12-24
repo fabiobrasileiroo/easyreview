@@ -29,7 +29,7 @@ cards:
       Ele testa apenas uma pequena parte dos recursos do CloudFront.
       Use clientes em várias regiões, com solicitações de DNS separadas, e distribua a carga por todos os endereços retornados.
 ---
-Uma distribuição do CloudFront recebe seu próprio hostname, pode compactar arquivos para visualizadores que aceitam compactação e adiciona uma camada de cache regional entre os locais de borda (edge locations) e a origem.
+Uma distribuição do CloudFront recebe seu próprio hostname, pode compactar arquivos para visualizadores que aceitam compactação e adiciona uma camada de cache regional entre os locais de borda e a origem.
 
 ### Como funciona
 

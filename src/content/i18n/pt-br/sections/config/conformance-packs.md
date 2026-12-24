@@ -4,7 +4,7 @@ title: Pacotes de conformidade
 facts:
   pack-entity: Um pacote de conformidade agrupa regras do AWS Config com suas ações de correção, permitindo implantar e gerenciar o conjunto como uma única unidade.
   sample-templates: O AWS Config fornece modelos YAML de exemplo de pacotes de conformidade para frameworks operacionais e de segurança comuns, e as equipes também podem criar modelos YAML personalizados.
-  pack-deployment-scope: Pacotes de conformidade organizacionais podem ser implantados em contas membro a partir da conta de gerenciamento ou de um administrador delegado, com uma chamada de API separada por Região.
+  pack-deployment-scope: Pacotes de conformidade organizacionais podem ser implantados em contas-membro a partir da conta de gerenciamento ou de um administrador delegado, com uma chamada de API separada por Região.
   compliance-score: A pontuação de conformidade de um pacote de conformidade expressa os pares regra-recurso em conformidade como uma porcentagem de todos os pares regra-recurso possíveis no pacote.
   compliance-score-no-data: Um pacote de conformidade sem resultados de avaliação apresenta uma pontuação de conformidade de INSUFFICIENT_DATA.
   aggregator-read-only: Um agregador do AWS Config apenas lê dados de configuração e conformidade das contas e Regiões de origem; ele não pode implantar regras nelas.
@@ -16,7 +16,7 @@ cards:
     q: Como um operador pode começar rapidamente a usar pacotes de conformidade do AWS Config para práticas recomendadas comuns de segurança e operação sem escrever regras do zero?
     a: Implante um dos **modelos YAML de exemplo de pacotes de conformidade** fornecidos pela AWS diretamente no console do AWS Config ou personalize um modelo de exemplo para o ambiente.
   config-070:
-    q: Um agregador do AWS Config pode implantar um pacote de conformidade em contas membro?
+    q: Um agregador do AWS Config pode implantar um pacote de conformidade em contas-membro?
     a: Não. Um agregador apenas lê dados de configuração e conformidade. Implante o pacote de conformidade a partir da conta de gerenciamento ou de um administrador delegado em cada Região necessária.
 ---
 Um pacote de conformidade do AWS Config agrupa regras do Config e ações de correção em um único pacote definido em YAML. Em vez de implantar e acompanhar regras uma a uma, os operadores implantam e medem toda uma linha de base de conformidade de uma só vez.
@@ -37,4 +37,4 @@ Um pacote de conformidade do AWS Config agrupa regras do Config e ações de cor
 - Pacotes de conformidade podem ser implantados por conta e Região ou em toda a organização.
 - Um pacote de conformidade sem avaliações concluídas informa `INSUFFICIENT_DATA` em vez de uma pontuação numérica.
 
-> **Pegadinha:** Um agregador do AWS Config fornece uma visualização somente leitura dos dados de conformidade entre contas e Regiões; ele não pode implantar pacotes de conformidade ou regras em contas membro.
+> **Pegadinha:** Um agregador do AWS Config fornece uma visualização somente leitura dos dados de conformidade entre contas e Regiões; ele não pode implantar pacotes de conformidade ou regras em contas-membro.

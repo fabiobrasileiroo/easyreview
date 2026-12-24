@@ -19,7 +19,7 @@ facts:
 cards:
   api-gateway-040:
     q: Qual tipo de integração de REST API você deve usar para chamar uma função Lambda com o mínimo de configuração?
-    a: Integração proxy do Lambda (`AWS_PROXY`). O API Gateway repassa toda a requisição para a função, sem mapeamentos de requisição ou resposta de integração para configurar.
+    a: Integração proxy do Lambda (AWS_PROXY). O API Gateway repassa toda a requisição para a função, sem mapeamentos de requisição ou resposta de integração para configurar.
   api-gateway-043:
     q: O backend de uma REST API continua recebendo requisições malformadas. Como o API Gateway pode bloqueá-las antes de chegarem à integração?
     a: Ative a validação de requisição para o método. Requisições inválidas recebem uma resposta 400 e nunca chegam ao backend.
@@ -35,14 +35,14 @@ cards:
       Use uma integração HTTP personalizada (ou integração Lambda personalizada para o Lambda) com templates de mapeamento.
       Você pode reutilizar esses mapeamentos entre backends com formatos semelhantes.
   api-gateway-042:
-    q: A métrica `Latency` de uma API está alta, mas `IntegrationLatency` está baixa. Onde o tempo está sendo gasto?
-    a: No próprio API Gateway em vez do backend, já que `Latency` inclui `IntegrationLatency` mais a sobrecarga do API Gateway.
+    q: A métrica Latency de uma API está alta, mas IntegrationLatency está baixa. Onde o tempo está sendo gasto?
+    a: No próprio API Gateway em vez do backend, já que Latency inclui IntegrationLatency mais a sobrecarga do API Gateway.
   api-gateway-045:
     q: Como você mede se o cache do API Gateway está sendo eficaz?
-    a: Monitore `CacheHitCount` e `CacheMissCount`. A estatística `Average` delas fornece as taxas de acerto e falha de cache.
+    a: Monitore CacheHitCount e CacheMissCount. A estatística Average delas fornece as taxas de acerto e falha de cache.
   api-gateway-082:
     q: Uma REST API do Amazon API Gateway retorna 403. A resposta pode vir tanto de uma falha de autorização quanto de um bloqueio do AWS WAF?
-    a: Sim. `ACCESS_DENIED` e `WAF_FILTERED` têm 403 como padrão; o status por si só não os diferencia.
+    a: Sim. ACCESS_DENIED e WAF_FILTERED têm 403 como padrão; o status por si só não os diferencia.
   api-gateway-083:
     q: Uma resposta de gateway padrão 400 de uma REST API do Amazon API Gateway identifica apenas uma falha de validação do corpo da requisição?
     a: Não. Falhas de validação de parâmetros da requisição e falhas de validação do corpo da requisição têm 400 como padrão.
@@ -78,7 +78,7 @@ Uma integração conecta um método de API ao seu backend. O tipo de integraçã
 - Se a questão mencionar rejeitar entradas inválidas antes de chegarem ao backend, pense em validação de requisição.
 - Se um navegador falhar em uma requisição preflight de uma HTTP API, configure o CORS para que o API Gateway responda automaticamente às requisições OPTIONS.
 - Se a questão mencionar que `Latency` está alta, mas `IntegrationLatency` está baixa, pense em tempo gasto no próprio API Gateway em vez do backend, porque `Latency` inclui o tempo da integração mais o trabalho do próprio gateway.
-- Se a questão mencionar medir a eficácia do cache de uma API, pense em `CacheHitCount` e `CacheMissCount`, pois suas médias (`Average`) fornecem as taxas de acerto e falha de cache.
+- Se a questão mencionar medir a eficácia do cache de uma API, pense em `CacheHitCount` e `CacheMissCount`, pois suas médias (Average) fornecem as taxas de acerto e falha de cache.
 - Se a questão mencionar descobrir por que o API Gateway falhou ou atingiu timeout em uma requisição, pense em logs de execução, pois eles rastreiam cada etapa do processamento.
 
 ### Para lembrar

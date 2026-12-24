@@ -5,7 +5,7 @@ facts:
   purpose: O AWS Device Farm testa aplicações Android, iOS e web em celulares e tablets físicos reais hospedados pela AWS.
   region: O Device Farm está disponível na Região US West (Oregon), us-west-2.
   remote: O acesso remoto permite o uso interativo de um dispositivo no navegador ou testes locais com Appium por meio de um endpoint gerenciado.
-  automated: O Device Farm executa testes de aplicações enviados em vários dispositivos em paralelo em um ambiente de testes gerenciado.
+  automated: O Device Farm executa testes de aplicações enviadas em vários dispositivos em paralelo em um ambiente de testes gerenciado.
   results: Os relatórios de testes automatizados incluem resultados, logs, capturas de tela e artefatos de teste.
   run: Uma execução combina um build específico da aplicação, um conjunto de testes e um conjunto de dispositivos, e contém um ou mais jobs.
   job: Um job testa uma aplicação em um dispositivo.
@@ -15,7 +15,7 @@ facts:
   fuzz-events: O teste fuzz integrado do Device Farm envia eventos aleatórios de interface de usuário aos dispositivos e relata os resultados.
   selenium: O Selenium é um framework de testes que usa scripts para controlar um navegador web e simular a interação do usuário.
   frameworks: O Device Farm oferece suporte a Appium e Android Instrumentation para testes Android, e a Appium, XCTest e XCTest UI para testes iOS.
-  appium: O Appium é uma ferramenta de código aberto para automatizar aplicações nativos e web móveis.
+  appium: O Appium é uma ferramenta de código aberto para automatizar aplicações nativas e web móveis.
   retention: O Device Farm armazena aplicações e arquivos enviados por 30 dias, e resultados de execuções, logs e capturas de tela por 400 dias.
   job-timeout: O console do Device Farm define por padrão o tempo limite do job por dispositivo como 150 minutos.
   recording: O console do Device Farm oferece uma opção para habilitar a gravação de vídeo durante uma execução de teste.
@@ -47,7 +47,7 @@ cards:
     q: Uma equipe quer testar uma aplicação iOS sem escrever scripts de teste. Qual teste do AWS Device Farm ela pode usar?
     a: Use o teste fuzz integrado. Ele envia eventos aleatórios de interface de usuário e relata os resultados.
   device-farm-009:
-    q: Uma aplicação Android precisa ser testado em celulares reais com o Wi-Fi desligado, em outro idioma e em uma localização específica. O AWS Device Farm consegue preparar os dispositivos dessa forma?
+    q: Uma aplicação Android precisa ser testada em celulares reais com o Wi-Fi desligado, em outro idioma e em uma localização específica. O AWS Device Farm consegue preparar os dispositivos dessa forma?
     a: |-
       Sim. Uma execução pode predefinir a localização do dispositivo e, para testes nativos Android, também os estados de rádio e a localidade.
       Ela também pode instalar outras aplicações de que o teste precise.
@@ -59,7 +59,7 @@ O AWS Device Farm testa aplicações móveis e web em celulares e tablets físic
 1. Para testes móveis automatizados, envie a aplicação e os testes. Selecione um pool de dispositivos, uma coleção de dispositivos com características compartilhadas.
 2. Uma execução combina um build específico da aplicação, testes e dispositivos. Ela contém jobs, cada um testando uma aplicação em um dispositivo.
 3. O Device Farm executa os testes em paralelo nos dispositivos disponíveis e gera um relatório com resultados, logs, capturas de tela e artefatos de teste. A gravação de vídeo pode ser habilitada para uma execução.
-4. Para depuração interativa, use o acesso remoto a um dispositivo físico em um navegador. Como alternativa, execute testes Appium locais em um endpoint gerenciado. O Appium é uma ferramenta para automatizar aplicações nativos e web móveis.
+4. Para depuração interativa, use o acesso remoto a um dispositivo físico em um navegador. Como alternativa, execute testes Appium locais em um endpoint gerenciado. O Appium é uma ferramenta para automatizar aplicações nativas e web móveis.
 
 ### Dicas para a prova
 

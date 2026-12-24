@@ -85,7 +85,7 @@ O CloudWatch Synthetics executa canaries, scripts que exercitam endpoints, os en
 | Blueprint | O que verifica |
 |---|---|
 | Heartbeat | Carrega uma URL e armazena captura de tela, arquivo HAR e logs de URL |
-| Canary de API | Testa uma API (interface chamada por outros programas), inclusive múltiplas chamadas |
+| Canary de API | Exercita uma interface de programação de aplicações (API), a interface que outros programas chamam, inclusive com várias chamadas |
 | Verificador de links quebrados | Segue links até a contagem configurada, incluindo a URL inicial |
 | Monitoramento visual | Compara capturas de tela com uma linha de base e falha acima do limite configurado |
 

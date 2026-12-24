@@ -111,12 +111,12 @@ O AD Connector pode ingressar uma instância EC2 no domínio existente na inicia
 ### Dicas para a prova
 
 - Se a questão mencionar que o AD Connector não consegue autenticar no AD local, pense em privilégios da conta de serviço e conectividade a partir de ambas as sub-redes do conector, pois ele depende do diretório existente.
-- Se a questão mencionar para adicionar MFA a aplicações AWS compatíveis usando o AWS Managed Microsoft AD, pense em uma solução RADIUS existente, pois o diretório gerenciado pode usá-la para o segundo fator.
-- Se a questão mencionar para atribuir permissões da AWS a usuários do diretório, pense em um perfil do IAM que confie no Directory Service, pois usuários e grupos do diretório podem receber esse perfil.
+- Se a questão mencionar adicionar MFA a aplicações AWS compatíveis usando o AWS Managed Microsoft AD, pense em uma solução RADIUS existente, pois o diretório gerenciado pode usá-la para o segundo fator.
+- Se a questão mencionar atribuir permissões da AWS a usuários do diretório, pense em um perfil do IAM que confie no Directory Service, pois usuários e grupos do diretório podem receber esse perfil.
 - Se uma ação do Directory Service não oferecer suporte a permissões no nível de recurso, use um recurso curinga na política.
-- Se a questão mencionar para usar credenciais locais sem copiar dados do diretório, pense no AD Connector, pois ele encaminha solicitações para o diretório existente.
+- Se a questão mencionar usar credenciais locais sem copiar dados do diretório, pense no AD Connector, pois ele encaminha solicitações para o diretório existente.
 - Se a questão mencionar que o RDS for SQL Server precisa do Active Directory, pense no AWS Managed Microsoft AD, pois as outras duas opções não oferecem suporte a essa integração.
-- Se a questão mencionar para conectar um diretório existente ao IAM Identity Center, pense no Managed Microsoft AD ou no AD Connector, não no Simple AD.
+- Se a questão mencionar conectar um diretório existente ao IAM Identity Center, pense no Managed Microsoft AD ou no AD Connector, não no Simple AD.
 
 ### Para lembrar
 

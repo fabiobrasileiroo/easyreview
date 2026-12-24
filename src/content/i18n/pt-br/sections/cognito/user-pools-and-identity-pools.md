@@ -66,7 +66,7 @@ cards:
     q: Qual serviço da AWS gerencia de forma centralizada o acesso da força de trabalho a contas e aplicações da AWS?
     a: IAM Identity Center.
 ---
-O Amazon Cognito gerencia a identidade dos usuários dos suas aplicações web e móveis: cadastro, login, logins sociais e corporativos e acesso a recursos da AWS a partir da aplicação.
+O Amazon Cognito gerencia a identidade dos usuários das suas aplicações web e móveis: cadastro, login, logins sociais e corporativos e acesso a recursos da AWS a partir da aplicação.
 
 ### Como funciona
 
@@ -82,8 +82,8 @@ Para clientes existentes, o Cognito Sync pode sincronizar dados associados a ide
 
 - Se a questão mencionar que funcionários precisam de acesso a contas e aplicações da AWS, pense no IAM Identity Center, pois ele gerencia o acesso da força de trabalho.
 - Se a questão mencionar que uma identidade existente precisa ter dados sincronizados entre dispositivos, pense no Cognito Sync, pois ele armazena conjuntos de dados associados a identidades e pode notificar dispositivos inscritos.
-- Se a questão mencionar para desafiar logins arriscados, pense na autenticação adaptativa com um fator de MFA disponível, pois as respostas a riscos podem exigir MFA.
-- Se a questão mencionar para adicionar um segundo fator para usuários locais da aplicação, pense na MFA do grupo de usuários, pois ela pode ser opcional ou obrigatória.
+- Se a questão mencionar desafiar logins arriscados, pense na autenticação adaptativa com um fator de MFA disponível, pois as respostas a riscos podem exigir MFA.
+- Se a questão mencionar adicionar um segundo fator para usuários locais da aplicação, pense na MFA do grupo de usuários, pois ela pode ser opcional ou obrigatória.
 - Se a questão mencionar que uma aplicação já possui um provedor SAML, mas precisa de credenciais da AWS, pense em um grupo de identidades, pois ele pode aceitar identidades externas diretamente.
 - Se a questão mencionar páginas de login com identidade visual própria sem precisar criá-las, pense no login gerenciado, pois o Cognito fornece páginas personalizáveis.
 - Se a questão mencionar cadastro e login para uma aplicação web ou móvel, pense nos grupos de usuários do Amazon Cognito.
@@ -97,4 +97,4 @@ Para clientes existentes, o Cognito Sync pode sincronizar dados associados a ide
 - A verificação de e-mail usa um código ou link; a verificação de telefone usa um código por SMS.
 - A MFA do grupo de usuários se aplica a usuários locais; a autenticação federada permanece com o provedor de identidade.
 
-> **Pegadinha:** O Cognito é para clientes do sua aplicação, não para a sua força de trabalho no console da AWS.
+> **Pegadinha:** O Cognito é para clientes da sua aplicação, não para a sua força de trabalho no console da AWS.

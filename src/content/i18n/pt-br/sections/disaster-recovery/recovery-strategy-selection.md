@@ -58,7 +58,7 @@ cards:
     a: Não. Verifique se a implantação sobrevivente suporta a carga de failover e se a sincronização de dados e o tratamento de conflitos de gravação atendem aos requisitos.
   disaster-recovery-035:
     q: Uma empresa quer o DR de menor custo para uma camada web em EC2 e um banco de dados RDS cujo RTO permite minutos para reconstruir servidores. O que deve existir na Região de recuperação antes de um desastre e o que acontece no failover?
-    a: Mantenha lá uma réplica de leitura do RDS entre Regiões e cópias das golden AMIs. No failover, implante a camada web a partir de um modelo do CloudFormation, promova a réplica e aponte o DNS para a nova pilha.
+    a: Mantenha lá uma réplica de leitura do RDS entre Regiões e cópias das golden AMIs. No failover, implante a camada web a partir de um template do CloudFormation, promova a réplica e aponte o DNS para a nova pilha.
   disaster-recovery-057:
     q: Um balanceador de carga distribui tráfego entre instâncias EC2 em duas Zonas de Disponibilidade, e cada instância mantém dados de usuário em seu próprio volume. A carga de trabalho está preparada para a perda de uma zona?
     a: |-
@@ -110,7 +110,7 @@ Uma estratégia de recuperação de desastres define quanto de uma carga de trab
 | Estratégia | Pronto antes da falha | Ação de recuperação | RPO / RTO indicativos |
 |---|---|---|---|
 | Backup e restauração | Backups e material de implantação | Reconstruir e restaurar | Horas / até um dia |
-| Pilot light | Replicação de dados e infraestrutura principal | Implantar ou iniciar recursos ausentes e escalar | Minutos / dezenas de minutos |
+| Pilot light | Replicação de dados e infraestrutura principal | Implantar ou iniciar os recursos de aplicação ausentes e depois escalar | Minutos / dezenas de minutos |
 | Warm standby | Carga de trabalho funcional em capacidade reduzida | Escalar para cima | Segundos / minutos |
 | Multi-site active-active | Cargas atendendo tráfego em múltiplas Regiões | Usar Regiões sobreviventes | Próximo a zero / próximo a zero, com maior custo |
 

@@ -81,7 +81,7 @@ O AWS DataSync copia arquivos e objetos pela rede, de forma rápida e com verifi
 
 - Se a questão mencionar migrar ou sincronizar grandes compartilhamentos de arquivos para S3, EFS ou FSx online, com agendamento e verificação de integridade, pense em AWS DataSync.
 - Se a questão mencionar que a transferência não pode usar a internet pública, pense em DataSync com um endpoint de serviço de VPC sobre Direct Connect ou VPN.
-- Se a questão mencionar em copiar entre dois serviços de armazenamento da AWS, pense em DataSync sem agente.
+- Se a questão mencionar copiar entre dois serviços de armazenamento da AWS, pense em DataSync sem agente.
 
 ### Para lembrar
 

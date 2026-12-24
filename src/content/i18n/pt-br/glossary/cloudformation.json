@@ -4,7 +4,7 @@
     "stack": {
       "term": "pilha",
       "aliases": [],
-      "definition": "Um grupo de recursos criados e gerenciados em conjunto a partir de um modelo do CloudFormation."
+      "definition": "Um grupo de recursos criados e gerenciados em conjunto a partir de um template do CloudFormation."
     },
     "template": {
       "term": "modelo",
@@ -76,7 +76,7 @@
       "definition": "Recuperação que tenta retornar uma pilha à sua configuração funcional anterior após uma operação com falha."
     },
     "drift": {
-      "term": "desvio",
+      "term": "drift",
       "aliases": [],
       "definition": "Uma diferença entre a configuração real de um recurso e sua configuração esperada de modelo e parâmetros."
     },

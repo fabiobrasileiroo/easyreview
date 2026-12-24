@@ -4,7 +4,7 @@ title: Destinos escaláveis e políticas
 facts:
   service-scope: O Application Auto Scaling escala dimensões de recursos compatíveis, incluindo contagem de tarefas de serviço do ECS, capacidade de tabelas e índices do DynamoDB, réplicas do Aurora e simultaneidade provisionada do Lambda.
   ec2-distinction: Grupos do EC2 Auto Scaling usam o Amazon EC2 Auto Scaling em vez do Application Auto Scaling.
-  ecs-capacity: O escalonamento automático de clusters do ECS usa o escalonamento gerenciado em provedores de capacidade do Auto Scaling group para ajustar as instâncias EC2 disponíveis para as tarefas.
+  ecs-capacity: O escalonamento automático de clusters do ECS usa o escalonamento gerenciado em provedores de capacidade do Grupo do Auto Scaling para ajustar as instâncias EC2 disponíveis para as tarefas.
   target-id: Um destino escalável é identificado de forma exclusiva pelo namespace do serviço, ID do recurso e dimensão escalável.
   bounds: Registrar um destino escalável exige capacidade mínima e máxima; as políticas de escalonamento operam dentro desses limites.
   ecs-dimension: Para o escalonamento de serviço do ECS, o namespace é ecs, o ID do recurso é service/cluster-name/service-name e a dimensão é ecs:service:DesiredCount.
@@ -44,7 +44,7 @@ cards:
     q: Duas políticas de rastreamento de destino do Application Auto Scaling discordam sobre o scale-in. O que acontece?
     a: O scale-in aguarda até que todas as políticas com scale-in habilitado concordem. Qualquer uma das políticas pode solicitar scale-out.
   application-auto-scaling-008:
-    q: Aumentar a contagem de tarefas de um serviço ECS pelo Application Auto Scaling também escala diretamente seu EC2 Auto Scaling group?
+    q: Aumentar a contagem de tarefas de um serviço ECS pelo Application Auto Scaling também escala diretamente seu Grupo do EC2 Auto Scaling?
     a: Não. O escalonamento de tarefas do serviço e o escalonamento de instâncias do cluster são separados. Use o escalonamento gerenciado do ECS em um provedor de capacidade de ASG para a capacidade EC2 subjacente.
   application-auto-scaling-009:
     q: Uma aplicação tem um pico diário de tráfego previsível. Como o Application Auto Scaling pode preparar a capacidade?
@@ -83,9 +83,9 @@ O Application Auto Scaling altera a capacidade de um recurso compatível conform
 
 | Requisito | Mecanismo | Controle |
 |---|---|---|
-| Manter utilização média | Rastreamento de destino | Alarmes e ajustes do serviço |
-| Incrementos por violação de alarme | Escalonamento por etapas | Alarmes do cliente e ajustes por etapa |
-| Preparar janela de tempo conhecida | Escalonamento programado | Alterações de mín./máx. por horário |
+| Manter a utilização média escolhida | Rastreamento de destino | Alarmes e ajustes gerenciados pelo serviço |
+| Incrementos diferentes conforme o tamanho da violação do alarme | Escalonamento por etapas | Alarmes gerenciados pelo cliente e ajustes por etapa |
+| Preparar-se para uma janela de tempo conhecida | Escalonamento programado | Alterações programadas de mínimo ou máximo |
 | Prever demanda recorrente do ECS | Escalonamento preditivo | Previsões de demanda histórica |
 
 O scale-out adiciona capacidade; o scale-in a remove. O rastreamento de destino precisa de uma métrica que reflita a utilização da capacidade, como CPU média ou solicitações por destino. Dados ausentes podem deixar o alarme em `INSUFFICIENT_DATA` e impedir o escalonamento. Deixe os alarmes gerenciados por política sob o controle do Application Auto Scaling.
@@ -106,4 +106,4 @@ O scale-out adiciona capacidade; o scale-in a remove. O rastreamento de destino 
 - O escalonamento preditivo usa `ForecastOnly` por padrão. `ForecastAndScale` habilita o escalonamento orientado por previsão. O escalonamento preditivo sozinho não remove tarefas do ECS.
 - O suporte das políticas varia. O escalonamento por etapas não oferece suporte a todos os destinos do Application Auto Scaling.
 
-> **Pegadinha:** O Application Auto Scaling é um serviço separado do EC2 Auto Scaling. Registrar um destino de serviço ECS altera a contagem de tarefas, não o tamanho do EC2 Auto Scaling group que hospeda essas tarefas.
+> **Pegadinha:** O Application Auto Scaling é um serviço separado do EC2 Auto Scaling. Registrar um destino de serviço ECS altera a contagem de tarefas, não o tamanho do Grupo do EC2 Auto Scaling que hospeda essas tarefas.

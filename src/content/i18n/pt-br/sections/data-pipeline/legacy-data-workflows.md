@@ -6,7 +6,7 @@ facts:
   ec2: Um pipeline do Data Pipeline agenda e executa tarefas criando instâncias do Amazon EC2, nas quais o Task Runner consulta e executa o trabalho, como copiar logs para o S3 ou iniciar clusters do EMR.
   closed: O AWS Data Pipeline está em modo de manutenção e não está mais disponível para novos clientes (registrado no guia em 25 de julho de 2025); clientes existentes continuam utilizando normalmente.
   migrate: A AWS recomenda migrar cargas de trabalho do Data Pipeline para AWS Glue, AWS Step Functions ou Amazon MWAA, dependendo da carga de trabalho.
-  glue-fit: O AWS Glue atende a cargas de trabalho migradas do Data Pipeline que exigem integração de dados sem servidor, trabalhos em Spark ou Python e crawlers, como exportar uma tabela do DynamoDB para o Amazon S3.
+  glue-fit: O AWS Glue atende a cargas de trabalho migradas do Data Pipeline que exigem integração de dados serverless, trabalhos em Spark ou Python e crawlers, como exportar uma tabela do DynamoDB para o Amazon S3.
   sfn-fit: O AWS Step Functions atende a cargas de trabalho migradas do Data Pipeline que orquestram tarefas entre serviços como EMR, Lambda, Glue e DynamoDB; os fluxos de trabalho Standard são cobrados por transições de estado e os fluxos de trabalho Express, por solicitações e duração.
 cards:
   data-pipeline-001:
@@ -16,12 +16,12 @@ cards:
       O Data Pipeline está fechado para novos clientes e em modo de manutenção.
   data-pipeline-002:
     q: Uma equipe está migrando um trabalho de integração de dados do AWS Data Pipeline que usa Spark e Python. Qual serviço é um substituto adequado?
-    a: O AWS Glue oferece integração de dados sem servidor com trabalhos em Spark e Python.
+    a: O AWS Glue oferece integração de dados serverless com trabalhos em Spark e Python.
   data-pipeline-003:
     q: Um fluxo de trabalho existente do AWS Data Pipeline move e transforma dados por meio de tarefas dependentes. O que o serviço automatiza?
     a: O AWS Data Pipeline automatiza a movimentação e a transformação de dados, com tarefas que podem depender do sucesso de tarefas anteriores.
   data-pipeline-004:
-    q: Um fluxo de trabalho do Data Pipeline coordena etapas do EMR, funções do Lambda e gravações no DynamoDB. Qual serviço é o substituto sem servidor recomendado para a orquestração?
+    q: Um fluxo de trabalho do Data Pipeline coordena etapas do EMR, funções do Lambda e gravações no DynamoDB. Qual serviço é o substituto serverless recomendado para a orquestração?
     a: AWS Step Functions.
 ---
 O AWS Data Pipeline ainda aparece em questões mais antigas da prova sobre cópias agendadas e trabalhos do EMR. Hoje ele atende apenas a clientes existentes, portanto novos projetos usam AWS Glue, AWS Step Functions ou Amazon MWAA.

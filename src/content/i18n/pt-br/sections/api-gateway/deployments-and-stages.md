@@ -18,8 +18,8 @@ facts:
   stage-cache: Com um cache de estágio de API REST do API Gateway provisionado e o cache de método habilitado, respostas em cache podem ser retornadas em vez de chamar o endpoint, reduzindo as chamadas.
   stage-rollback: Um estágio de API REST pode ser apontado para uma implantação anterior para reverter o snapshot da API.
   stage-cache-keys: As chaves de cache de API REST podem incluir parâmetros de solicitação, como cabeçalhos, caminhos ou strings de consulta; solicitações que compartilham a chave selecionada podem reutilizar uma resposta em cache.
-  stage-logging-role: O CloudWatch Logs para um estágio de API REST exige um perfil do IAM configurada na conta do API Gateway que permita ao API Gateway gravar logs.
-  stage-cfn-dependency: Quando um modelo do CloudFormation cria uma API REST, seus métodos e sua implantação juntos, a implantação deve depender dos métodos.
+  stage-logging-role: O CloudWatch Logs para um estágio de API REST exige um perfil do IAM configurado na conta do API Gateway que permita ao API Gateway gravar logs.
+  stage-cfn-dependency: Quando um template do CloudFormation cria uma API REST, seus métodos e sua implantação juntos, a implantação deve depender dos métodos.
   front-door: O Amazon API Gateway cria, publica e protege APIs REST, HTTP e WebSocket e atua como porta de entrada para backends como funções do Lambda, EC2 e aplicações web.
   stage-cache-ttl: O TTL padrão do cache de API REST é de 300 segundos, o máximo é de 3600 segundos e zero desabilita o cache.
   stage-cache-method: O cache padrão em nível de método se aplica a métodos GET; outros métodos exigem uma substituição de método.

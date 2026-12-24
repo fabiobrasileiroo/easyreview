@@ -15,7 +15,7 @@ facts:
   update-multi-region: Uma trilha de Região única existente pode ser atualizada para se aplicar a todas as Regiões habilitadas usando update-trail com --is-multi-region-trail a partir de sua Região de origem.
   management-exclusions: Uma trilha do CloudTrail pode omitir eventos de gerenciamento do AWS KMS ou da Amazon RDS Data API; essas exclusões não afetam o Event history.
   org-admin: A conta de gerenciamento ou um administrador delegado do CloudTrail gerencia uma trilha da organização.
-  org-members: Usuários com permissões do CloudTrail em contas membro podem visualizar uma trilha da organização, mas não podem alterá-la nem interrompê-la.
+  org-members: Usuários com permissões do CloudTrail em contas-membro podem visualizar uma trilha da organização, mas não podem alterá-la nem interrompê-la.
   org-delivery: Uma trilha da organização entrega a atividade selecionada das contas da organização para um bucket compartilhado do S3.
   global-service-sources: IAM, AWS STS e Amazon CloudFront produzem eventos de serviços globais, que o CloudTrail entrega apenas às trilhas que os incluem. Para esses serviços, os eventos são registrados em us-east-1.
   kms-volume: Chamadas do AWS KMS como Encrypt, Decrypt e GenerateDataKey normalmente representam mais de 99% dos eventos do KMS e são registradas como eventos de leitura; chamadas raras como Disable, Delete e ScheduleKey são eventos de gravação.
@@ -46,10 +46,10 @@ cards:
     q: Uma trilha do AWS CloudTrail exclui eventos de gerenciamento do AWS KMS. Esses eventos também são excluídos do CloudTrail Event history?
     a: Não. A exclusão na trilha não afeta o Event history. Trilhas podem excluir eventos de gerenciamento do AWS KMS ou da Amazon RDS Data API.
   cloudtrail-074:
-    q: Quem pode gerenciar uma trilha da organização do AWS CloudTrail e o que as contas membro podem fazer?
-    a: A conta de gerenciamento ou um administrador delegado a gerencia. Usuários autorizados de contas membro podem visualizar a trilha, mas não podem alterá-la nem interrompê-la.
+    q: Quem pode gerenciar uma trilha da organização do AWS CloudTrail e o que as contas-membro podem fazer?
+    a: A conta de gerenciamento ou um administrador delegado a gerencia. Usuários autorizados de contas-membro podem visualizar a trilha, mas não podem alterá-la nem interrompê-la.
   cloudtrail-075:
-    q: Como o AWS CloudTrail pode coletar a atividade selecionada de contas membro da organização em um único bucket do S3?
+    q: Como o AWS CloudTrail pode coletar a atividade selecionada de contas-membro da organização em um único bucket do S3?
     a: Crie uma trilha da organização que entregue os eventos selecionados para o bucket compartilhado.
   cloudtrail-078:
     q: Uma trilha de Região única do CloudTrail em eu-west-1 registra alterações do EC2, mas nenhuma alteração do IAM. Por quê, e o que resolve isso?
@@ -83,7 +83,7 @@ Seleção de eventos de dados da AWS · Campos do seletor avançado
 
 ### Dicas para a prova
 
-- Se a questão mencionar coletar centralmente a atividade das contas membro, pense em uma trilha da organização, porque ela entrega os eventos selecionados para um bucket compartilhado do S3.
+- Se a questão mencionar coletar centralmente a atividade das contas-membro, pense em uma trilha da organização, porque ela entrega os eventos selecionados para um bucket compartilhado do S3.
 - Se a questão mencionar que um membro quer interromper uma trilha da organização, pense em conta de gerenciamento ou administrador delegado, porque membros podem visualizar a trilha, mas não podem alterá-la.
 - Se a questão mencionar auditar um prefixo do S3, pense em seletores avançados de eventos de dados, porque um filtro de ARN do recurso limita a coleta a esse prefixo.
 - Se a questão mencionar auditar uma invocação do Lambda, pense em seletores de eventos de dados, porque invocações de funções exigem seleção explícita.

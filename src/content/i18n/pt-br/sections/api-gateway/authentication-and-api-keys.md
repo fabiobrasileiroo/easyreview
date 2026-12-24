@@ -83,17 +83,17 @@ Os controles de acesso do API Gateway decidem quem pode invocar uma API. A auten
 | IAM | REST e HTTP | Autorizar chamadas com identidades AWS |
 | Autorizador Lambda | REST e HTTP | Executar lógica de acesso personalizada |
 | Autorizador de grupo de usuários do Cognito | REST | Controlar acesso de usuários do grupo |
-| Autorizador JWT | REST e HTTP | Validar JSON Web Tokens e escopos sem função |
+| Autorizador JWT | REST e HTTP | Validar JSON Web Tokens e os escopos exigidos sem uma função |
 | Chave de API e plano de uso | REST | Identificar clientes e aplicar metas |
 
 ### Dicas para a prova
 
-- Se a questão mencionar para usar um autorizador Lambda em outra conta, pense em permissão de função entre contas, pois o API Gateway precisa ter permissão para invocá-la.
-- Se a questão mencionar para adicionar uma chave de API existente a um plano de uso, pense em `CreateUsagePlanKey`, pois ela cria a associação.
+- Se a questão mencionar usar um autorizador Lambda em outra conta, pense em permissão de função entre contas, pois o API Gateway precisa ter permissão para invocá-la.
+- Se a questão mencionar adicionar uma chave de API existente a um plano de uso, pense em `CreateUsagePlanKey`, pois ela cria a associação.
 - Se a questão mencionar que uma carga de trabalho da AWS deve invocar uma API com suas credenciais de perfil, pense em autorização IAM e solicitações assinadas, pois a permissão de invocação pertence à identidade AWS do chamador.
 - Se a questão mencionar que uma HTTP API deve aceitar tokens de um provedor de identidade e exigir um escopo de permissão, pense em um autorizador JWT com escopos de rota, pois a validação do token e a verificação de escopo ocorrem antes da integração.
-- Se a questão mencionar para medir o uso por cliente, pense em chaves de API e planos de uso, pois uma chave identifica o tráfego do cliente nos estágios desse plano.
-- Se a questão mencionar para filtrar chamadores de REST API por intervalo de IP público, pense em uma política de recursos com `aws:SourceIp`; para uma API privada por meio de um VPC endpoint, pense em `aws:VpcSourceIp`, pois o VPC endpoint oculta o IP de origem original.
+- Se a questão mencionar medir o uso por cliente, pense em chaves de API e planos de uso, pois uma chave identifica o tráfego do cliente nos estágios desse plano.
+- Se a questão mencionar filtrar chamadores de REST API por intervalo de IP público, pense em uma política de recursos com `aws:SourceIp`; para uma API privada por meio de um VPC endpoint, pense em `aws:VpcSourceIp`, pois o VPC endpoint oculta o IP de origem original.
 
 ### Para lembrar
 

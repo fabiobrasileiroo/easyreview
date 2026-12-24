@@ -10,7 +10,7 @@ facts:
   tag-prefixes: "Tags de alocação de custos geradas pela AWS carregam o prefixo reservado aws:, como aws:createdBy, enquanto tags definidas pelo usuário aparecem com o prefixo user: no relatório de alocação de custos."
   backfill: A conta de gerenciamento pode solicitar um backfill que aplica o status de ativação atual das tags de alocação de custos a até doze meses anteriores.
   creator-identity: A tag de alocação de custos gerada pela AWS aws:createdBy identifica o criador dos recursos compatíveis.
-  creator-activation: A conta de gerenciamento ativa aws:createdBy para contas membro; a AWS a aplica aos recursos compatíveis criados após a ativação.
+  creator-activation: A conta de gerenciamento ativa aws:createdBy para contas-membro; a AWS a aplica aos recursos compatíveis criados após a ativação.
   creator-limits: A AWS adiciona tags de alocação de custos geradas pela AWS com base no melhor esforço e preenche aws:createdBy apenas nas Regiões compatíveis.
   tag-editor-search: O Tag Editor pode localizar recursos marcáveis com tags, incluindo recursos sem tags, em Regiões selecionadas e adicionar tags.
 cards:

@@ -31,7 +31,7 @@ cards:
     q: Qual é a cota padrão de taxa de requisições do API Gateway por conta e Região?
     a: 10.000 requisições por segundo com burst de 5.000, compartilhados por todas as APIs na conta e Região (aumentável mediante solicitação).
   api-gateway-036:
-    q: Uma API ruidosa em uma conta consome toda a vazão do API Gateway da Região e prejudica outras APIs. O que a limita?
+    q: Uma API ruidosa em uma conta consome toda a taxa de transferência do API Gateway da Região e prejudica outras APIs. O que a limita?
     a: Defina throttling de estágio ou de método (ou limites de plano de uso por cliente) nessa API, abaixo da cota em nível de conta.
   api-gateway-037:
     q: Qual tipo de API do API Gateway mantém uma conexão stateful e bidirecional entre cliente e servidor?

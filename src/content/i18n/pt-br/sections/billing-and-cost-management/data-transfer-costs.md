@@ -54,7 +54,7 @@ O preço de transferência de dados depende da direção e da distância. Os dad
 | Trajeto | Cobrado? |
 |---|---|
 | Internet para a AWS | Gratuito |
-| AWS para a internet | Cobrado; primeiros 100 GB/mês gratuitos em todos os serviços |
+| Da AWS para a internet | Cobrado; os primeiros 100 GB por mês são gratuitos, somando todos os serviços |
 | Entre Regiões | Cobrado na saída da Região de origem; gratuito na entrada |
 | Entre AZs na mesma Região | Cobrado em cada direção (0.01 USD/GB no EC2, RDS e similares); alguns serviços são gratuitos na Região |
 

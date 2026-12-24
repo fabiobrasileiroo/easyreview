@@ -4,7 +4,7 @@ title: Cópias entre contas
 facts:
   copy-organization: Cópias padrão de backup entre contas exigem que as contas de origem e de destino pertençam à mesma organização do AWS Organizations.
   copy-enabled: Somente a conta de gerenciamento do AWS Organizations pode habilitar ou desabilitar o backup entre contas do AWS Backup.
-  copy-role-permissions: A role de cópia de origem precisa de backup:CopyFromBackupVault e backup:CopyIntoBackupVault em sua política de identidade.
+  copy-role-permissions: O perfil de cópia de origem precisa de backup:CopyFromBackupVault e backup:CopyIntoBackupVault em sua política de identidade.
   copy-vault-policy: A política de recurso do cofre de destino deve permitir backup:CopyIntoBackupVault para o chamador de origem.
   source-key-sharing: Uma chave gerenciada pelo cliente que criptografa o recurso de origem deve permitir que a conta de destino a utilize para uma cópia entre contas.
   destination-key: Para tipos de recurso totalmente gerenciados, o destino pode usar aws/backup ou uma chave gerenciada pelo cliente; outros tipos de recurso exigem uma chave gerenciada pelo cliente para cópias entre contas.
@@ -20,7 +20,7 @@ facts:
 cards:
   backup-004:
     q: Quais pré-requisitos permitem uma cópia padrão entre contas do AWS Backup?
-    a: Use contas na mesma organização, habilite o backup entre contas pela conta de gerenciamento, permita que a role de origem copie para fora e para dentro e permita CopyIntoBackupVault na política do cofre de destino. Use um cofre de destino que não seja o cofre default.
+    a: Use contas na mesma organização, habilite o backup entre contas pela conta de gerenciamento, permita que o perfil de origem copie para fora e para dentro e permita CopyIntoBackupVault na política do cofre de destino. Use um cofre de destino que não seja o cofre default.
   backup-005:
     q: Uma cópia criptografada entre contas do AWS Backup falha mesmo com a política do cofre permitindo a cópia. Quais configurações de chave devem ser verificadas?
     a: Verifique o compartilhamento da chave de origem e o tipo de chave de destino. Políticas de chaves gerenciadas pela AWS não podem ser compartilhadas; tipos de recurso não totalmente gerenciados pelo AWS Backup exigem chaves gerenciadas pelo cliente para cópias entre contas.
@@ -32,7 +32,7 @@ cards:
     a: Cópias entre contas podem proteger os dados de recuperação caso a conta de produção seja comprometida. Uma SCP que negue organizations:LeaveOrganization restringe a saída; uma conta que sai mantém seus backups.
   backup-022:
     q: Uma cópia entre contas do AWS Backup tem um Allow na política do cofre de destino, mas ainda recebe uma falha de autorização. Quais permissões de identidade devem ser verificadas?
-    a: A role de cópia de origem precisa de backup:CopyFromBackupVault e backup:CopyIntoBackupVault. O Allow no destino não substitui a política de identidade de origem.
+    a: O perfil de cópia de origem precisa de backup:CopyFromBackupVault e backup:CopyIntoBackupVault. O Allow no destino não substitui a política de identidade de origem.
   backup-071:
     q: Um trabalho de cópia do AWS Backup para pontos de recuperação do EBS para outra conta falha, e o cofre de destino usa a chave `aws/backup`. Qual é a correção?
     a: |-
@@ -45,7 +45,7 @@ diagrams:
       source:
         label: Cofre de origem
         sub: Conta A
-        info: A role de cópia de origem precisa de permissões para copiar para fora e para dentro do cofre de destino.
+        info: O perfil de cópia de origem precisa de permissões para copiar para fora e para dentro do cofre de destino.
       destination:
         label: Cofre de destino
         sub: Conta B
@@ -53,7 +53,7 @@ diagrams:
       restore:
         label: Trabalho de restauração
         sub: Conta B
-        info: Restaure o ponto de recuperação copiado na conta de destino com a service-linked role necessária.
+        info: Restaure o ponto de recuperação copiado na conta de destino com o perfil vinculado ao serviço necessário.
     edges:
       source>destination: copiar
       destination>restore: restaurar
@@ -67,13 +67,13 @@ Cópias entre contas colocam pontos de recuperação do AWS Backup, ou backups s
 
 1. A conta de gerenciamento do AWS Organizations habilita o backup entre contas. Confirme se o tipo de recurso e as Regiões são compatíveis com a cópia.
 2. Crie um cofre de destino que não seja o cofre default. Sua política de recurso, que controla o acesso a esse cofre, deve permitir que o chamador de origem use `backup:CopyIntoBackupVault`.
-3. Conceda à perfil do IAM de origem, uma identidade com permissões de backup, `backup:CopyFromBackupVault` e `backup:CopyIntoBackupVault` em sua política de identidade.
+3. Conceda ao perfil do IAM de origem, uma identidade com permissões de backup, `backup:CopyFromBackupVault` e `backup:CopyIntoBackupVault` em sua política de identidade.
 4. Permita o acesso da conta de destino à chave de criptografia gerenciada pelo cliente de origem, cuja política você controla. Para recursos totalmente gerenciados, o destino pode usar `aws/backup` ou uma chave gerenciada pelo cliente; outros tipos exigem uma chave gerenciada pelo cliente.
 5. Copie o backup e, em seguida, restaure na conta de destino.
 
 ### Dicas para a prova
 
-- Se a questão mencionar que uma política de cofre permite a cópia, mas a operação é negada, pense nas permissões da role de origem e no acesso à chave de criptografia, pois a política do cofre é apenas um dos requisitos de autorização.
+- Se a questão mencionar que uma política de cofre permite a cópia, mas a operação é negada, pense nas permissões do perfil de origem e no acesso à chave de criptografia, pois a política do cofre é apenas um dos requisitos de autorização.
 - Se a questão pedir para restaurar um backup de um cofre padrão em outra conta, pense em copiar primeiro, pois cofres padrão não oferecem restauração direta entre contas.
 - Se a questão mencionar que uma conta de destino pode sair da organização levando backups, pense em uma política de controle de serviços (SCP) negando `organizations:LeaveOrganization`, pois a conta mantém suas cópias após a saída.
 

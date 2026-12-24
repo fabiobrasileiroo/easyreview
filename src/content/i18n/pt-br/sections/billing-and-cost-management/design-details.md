@@ -25,8 +25,8 @@ As previsões do AWS Budgets exigem histórico de uso, e os orçamentos podem al
 ### Dicas para a prova
 
 - Se a questão mencionar que uma conta nova não consegue obter uma previsão de orçamento, pense em histórico de uso, porque o AWS Budgets precisa de cerca de cinco semanas de dados.
-- Se a questão mencionar para alertar quando o gasto previsto atingir um limite, pense em um alerta de previsão do AWS Budgets, porque os orçamentos podem alertar sobre gastos previstos.
-- Se a questão mencionar para alertar sobre horas de uso por dia, pense em um orçamento de uso diário, porque ele mede uso e não dinheiro.
+- Se a questão mencionar alertar quando o gasto previsto atingir um limite, pense em um alerta de previsão do AWS Budgets, porque os orçamentos podem alertar sobre gastos previstos.
+- Se a questão mencionar alertar sobre horas de uso por dia, pense em um orçamento de uso diário, porque ele mede uso e não dinheiro.
 
 ### Para lembrar
 

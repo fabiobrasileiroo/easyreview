@@ -104,9 +104,9 @@ Uma **regra** do AWS Config compara as configurações de recursos com as condi�
 2. Defina o **escopo** da regra, os recursos cujas alterações iniciam avaliações: tipos de recurso, um tipo e ID de recurso, uma chave e valor de tag ou todas as alterações registradas. Uma **tag** é uma chave com um valor opcional usada para rotular um recurso.
 3. O AWS Config avalia os recursos existentes quando uma regra é adicionada. Avaliações posteriores seguem o acionador da regra. Regras personalizadas detetives do Guard usam alterações de configuração.
 
-| Acionador | Quando avalia |
+| Acionador | Quando a avaliação é executada |
 |---|---|
-| Alterações de config. | Após notificação de CI no escopo |
+| Alterações de configuração | Após uma notificação de alteração de CI de um recurso que corresponde ao escopo |
 | Periódico | Na frequência selecionada |
 | Híbrido | Em alterações e periodicamente |
 

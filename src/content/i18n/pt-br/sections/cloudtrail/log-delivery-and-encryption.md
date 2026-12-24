@@ -3,9 +3,9 @@ source: bc46761b7b35
 title: Entrega e criptografia de logs
 facts:
   cw-account: Uma trilha do CloudTrail deve usar um grupo do CloudWatch Logs na conta atual; a configuração pelo console seleciona um grupo na Região de origem da trilha.
-  cw-trust: A função de entrega confia em cloudtrail.amazonaws.com para assumi-la.
-  cw-permissions: A função de entrega precisa de logs:CreateLogStream e logs:PutLogEvents nos fluxos de logs de destino.
-  cw-org-policy: Uma trilha da organização exige permissões na função de entrega para os fluxos de logs da organização.
+  cw-trust: O perfil de entrega confia em cloudtrail.amazonaws.com para assumi-lo.
+  cw-permissions: O perfil de entrega precisa de logs:CreateLogStream e logs:PutLogEvents nos fluxos de logs de destino.
+  cw-org-policy: Uma trilha da organização exige permissões no perfil de entrega para os fluxos de logs da organização.
   console-encryption: O console de criação de trilhas habilita SSE-KMS por padrão; desabilitá-lo usa criptografia SSE-S3 para arquivos de log e digest.
   kms-region: A chave do KMS para criptografia de logs do CloudTrail no S3 deve estar na mesma Região do bucket de destino.
   kms-encrypt: A política da chave do KMS deve autorizar o CloudTrail a gerar chaves de dados e descrever a chave.
@@ -19,7 +19,7 @@ facts:
 cards:
   cloudtrail-011:
     q: Uma trilha do CloudTrail deve entregar eventos ao CloudWatch Logs. Quais configurações de destino e de IAM são necessárias?
-    a: Um grupo de logs na conta atual e na Região de origem da trilha, além de uma função com confiança para cloudtrail.amazonaws.com e permissões logs:CreateLogStream e logs:PutLogEvents. Fluxos da organização exigem permissões correspondentes na política.
+    a: Um grupo de logs na conta atual e na Região de origem da trilha, além de um perfil com confiança para cloudtrail.amazonaws.com e permissões logs:CreateLogStream e logs:PutLogEvents. Fluxos da organização exigem permissões correspondentes na política.
   cloudtrail-018:
     q: Um auditor consegue ler o bucket S3 do CloudTrail, mas não consegue abrir seus arquivos de log com SSE-KMS. Qual permissão adicional é necessária?
     a: Permissão de descriptografia no KMS para a chave de criptografia. Apenas a permissão de leitura no S3 é insuficiente.
@@ -50,7 +50,7 @@ O CloudTrail envia logs de auditoria para o S3 e também pode enviar eventos sel
 
 1. Configure o destino e a criptografia da trilha. O console de criação de trilhas habilita SSE-KMS por padrão; desabilitá-lo seleciona SSE-S3.
 2. Para SSE-KMS, escolha uma chave na Região do bucket e autorize o CloudTrail a gerar chaves de dados e descrever a chave. Leitores precisam de acesso de leitura no S3 e permissão de descriptografia no KMS. Uma chave desabilitada ou uma política de chave incorreta bloqueia a entrega.
-3. Para o CloudWatch Logs, selecione um grupo de logs na conta atual e na Região de origem da trilha. Um grupo de logs reúne fluxos de eventos relacionados. Conceda ao CloudTrail uma função que ele possa assumir com `logs:CreateLogStream` e `logs:PutLogEvents` nesses fluxos, e inclua permissões para fluxos da organização em uma trilha da organização. A trilha entrega os eventos de gerenciamento, de dados e do Insights que está configurada para registrar.
+3. Para o CloudWatch Logs, selecione um grupo de logs na conta atual e na Região de origem da trilha. Um grupo de logs reúne fluxos de eventos relacionados. Conceda ao CloudTrail um perfil que ele possa assumir com `logs:CreateLogStream` e `logs:PutLogEvents` nesses fluxos, e inclua permissões para fluxos da organização em uma trilha da organização. A trilha entrega os eventos de gerenciamento, de dados e do Insights que está configurada para registrar.
 
 ### Dicas para a prova
 

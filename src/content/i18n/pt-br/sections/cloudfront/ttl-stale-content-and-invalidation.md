@@ -49,7 +49,7 @@ cards:
     q: Como uma política de cache do CloudFront desativa completamente o armazenamento em cache?
     a: Defina os TTLs mínimo, padrão e máximo todos como 0.
   cloudfront-063:
-    q: Como uma equipe pode aumentar a taxa de acertos de cache (acerto de cache ratio) do CloudFront quando seu conteúdo pode permanecer em cache por mais tempo?
+    q: Como uma equipe pode aumentar a taxa de acertos de cache (cache hit ratio) do CloudFront quando seu conteúdo pode permanecer em cache por mais tempo?
     a: Aumente a duração prática do cache para que mais solicitações possam usar o conteúdo em cache.
   cloudfront-067:
     q: Como o CloudFront pode armazenar em cache um objeto do S3 maior que 50 GB?

@@ -52,15 +52,15 @@ cards:
     q: Uma equipe precisa de um sinal do EventBridge quando um certificado do ACM é renovado e está pronto para implantação. Qual evento ela deve corresponder?
     a: "`ACM Certificate Available`. O ACM também envia `ACM Certificate Approaching Expiration` para certificados públicos, privados e importados ativos."
   acm-022:
-    q: Administradores devem receber um e-mail com bastante antecedência antes que qualquer certificado do ACM em seus load balancers expire, com o mínimo de código personalizado. O que devem construir?
+    q: Administradores devem receber um e-mail com bastante antecedência antes que qualquer certificado do ACM em seus balanceadores de carga expire, com o mínimo de código personalizado. O que devem construir?
     a: Uma regra do EventBridge correspondendo a eventos ACM Certificate Approaching Expiration, que o ACM envia diariamente a partir de 30 ou 45 dias antes da expiração, com um tópico SNS como destino.
   acm-026:
-    q: Um certificado importado do AWS Certificate Manager protege um load balancer. Qual evento do EventBridge avisa antes da expiração e seu período de aviso pode ser alterado?
+    q: Um certificado importado do AWS Certificate Manager protege um balanceador de carga. Qual evento do EventBridge avisa antes da expiração e seu período de aviso pode ser alterado?
     a: Use `ACM Certificate Approaching Expiration`. Ele chega diariamente a partir de 45 dias antes de um certificado importado expirar por padrão; altere a antecedência com `PutAccountConfiguration`.
   acm-041:
-    q: Um load balancer na conta B precisa de um certificado para um domínio que já possui um certificado do ACM não exportável na conta A. O que você faz?
+    q: Um balanceador de carga na conta B precisa de um certificado para um domínio que já possui um certificado do ACM não exportável na conta A. O que você faz?
     a: |-
-      Solicite um novo certificado do ACM na conta B, na Região do load balancer, e valide o domínio.
+      Solicite um novo certificado do ACM na conta B, na Região do balanceador de carga, e valide o domínio.
       Somente um certificado exportável pode ser exportado da conta A e importado.
   acm-042:
     q: O ACM envia um evento para cada certificado próximo da expiração, mas uma equipe quer um e-mail semanal único com todos eles. Como fazer?
@@ -105,7 +105,7 @@ A renovação gerenciada do ACM substitui certificados elegíveis antes da expir
 - Se a questão mencionar que um certificado importado está expirando, pense em renovar com o emissor e reimportar, pois importações ficam fora da renovação gerenciada do ACM.
 - Se a questão mencionar que uma exportação renovada ainda entrega um certificado antigo, pense em exportar e instalar a substituição, pois a renovação sozinha não atualiza o host.
 - Se a questão mencionar que uma emissão direta do Private CA deve ser renovada pelo ACM, pense em solicitar pelo ACM e depois exportar ou associar, pois `IssueCertificate` direto não é elegível.
-- Se a questão mencionar para evitar alterar referências de certificado, pense em renovação gerenciada ou reimportação no ARN existente, pois ambos preservam esse identificador.
+- Se a questão mencionar evitar alterar referências de certificado, pense em renovação gerenciada ou reimportação no ARN existente, pois ambos preservam esse identificador.
 
 ### Para lembrar
 

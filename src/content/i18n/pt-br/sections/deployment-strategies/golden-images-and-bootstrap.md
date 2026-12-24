@@ -122,7 +122,7 @@ Uma golden AMI é uma imagem reutilizável de inicialização do EC2 preparada c
 
 - Se a questão mencionar que downloads grandes atrasam o escalonamento do EC2, pense em prebaking, pois o software é instalado antes de as instâncias iniciarem.
 - Se a questão mencionar que uma nova AMI do Image Builder precisa chegar a uma frota existente, pense em launch template mais instance refresh, pois a publicação da imagem e a substituição da frota são operações separadas.
-- Se a questão mencionar para publicar a AMI testada para implantação posterior de infraestrutura, pense em um valor de saída do Parameter Store ou em uma versão de launch template, pois a distribuição pode expor o identificador da imagem aos consumidores.
+- Se a questão mencionar publicar a AMI testada para implantação posterior de infraestrutura, pense em um valor de saída do Parameter Store ou em uma versão de launch template, pois a distribuição pode expor o identificador da imagem aos consumidores.
 - Se uma conta só precisar iniciar uma AMI criptografada compartilhada, conceda acesso de execução e à chave KMS; os snapshots não precisam de compartilhamento separado para a execução. Uma AMI criptografada com a chave padrão gerenciada pela AWS não pode ser compartilhada.
 - Se um script de bootstrap no Linux chamar APIs da AWS, use um perfil de instância com as permissões necessárias e inspecione `/var/log/cloud-init-output.log` para ver a saída.
 - Se o diagnóstico de compilação do Image Builder precisar da instância com falha, desative o encerramento em caso de falha na configuração de infraestrutura.

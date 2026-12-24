@@ -5,9 +5,9 @@ facts:
   cad-root-cause: O Cost Anomaly Detection classifica as causas raiz de uma anomalia por impacto em dólares por serviço da AWS, conta, Região e tipo de uso, e é executado cerca de três vezes ao dia.
   cad-cost-explorer-delay: O Cost Anomaly Detection avalia os dados do Cost Explorer, que podem ter um atraso de até 24 horas em relação ao uso.
   hub-savings: O Cost Optimization Hub estima a economia usando seus próprios preços e descontos e remove recomendações sobrepostas duplicadas.
-  cad-monitor-scope: O AWS Cost Anomaly Detection pode analisar serviços da AWS separadamente ou focar em contas membro selecionadas, tags de alocação de custos ou categorias de custo.
+  cad-monitor-scope: O AWS Cost Anomaly Detection pode analisar serviços da AWS separadamente ou focar em contas-membro selecionadas, tags de alocação de custos ou categorias de custo.
   cad-alert-frequency: As assinaturas do AWS Cost Anomaly Detection enviam alertas individuais por meio de um tópico do SNS ou resumos diários e semanais por e-mail.
-  hub-delegated-admin: A conta de gerenciamento pode designar uma conta membro como administrador delegado do Cost Optimization Hub, permitindo que essa conta trabalhe com as recomendações da organização.
+  hub-delegated-admin: A conta de gerenciamento pode designar uma conta-membro como administrador delegado do Cost Optimization Hub, permitindo que essa conta trabalhe com as recomendações da organização.
   hub-admin-limit: O administrador delegado do Cost Optimization Hub não pode habilitar nem desabilitar a participação da conta de gerenciamento.
 cards:
   billing-and-cost-management-060:
@@ -23,7 +23,7 @@ cards:
       Após o processamento, a detecção de anomalias é executada cerca de três vezes ao dia.
   billing-and-cost-management-059:
     q: O AWS Cost Anomaly Detection deve focar em uma equipe de negócios identificada por uma tag de alocação de custos. Qual escopo de monitoramento é adequado?
-    a: Escolha um escopo de tag de alocação de custos. As outras opções analisam serviços da AWS separadamente, contas membro selecionadas ou categorias de custo.
+    a: Escolha um escopo de tag de alocação de custos. As outras opções analisam serviços da AWS separadamente, contas-membro selecionadas ou categorias de custo.
   billing-and-cost-management-124:
     q: Uma equipe de FinOps precisa visualizar recomendações de economia da AWS para toda a organização, mas não pode usar a conta de gerenciamento. O que deve ser configurado?
     a: |-
@@ -34,7 +34,7 @@ O AWS Cost Anomaly Detection ajuda a investigar gastos incomuns. O Cost Optimiza
 
 ### Como funciona
 
-1. Escolha um escopo de monitor do Cost Anomaly Detection: serviços da AWS analisados separadamente, contas membro selecionadas, tags de alocação de custos ou categorias de custo.
+1. Escolha um escopo de monitor do Cost Anomaly Detection: serviços da AWS analisados separadamente, contas-membro selecionadas, tags de alocação de custos ou categorias de custo.
 2. O Cost Anomaly Detection avalia os dados do Cost Explorer e é executado cerca de três vezes ao dia.
 3. Analise as causas raiz classificadas por impacto em dólares por serviço, conta, Região e tipo de uso.
 4. O Cost Optimization Hub estima a economia com seus preços e descontos e remove economias duplicadas de recomendações sobrepostas.

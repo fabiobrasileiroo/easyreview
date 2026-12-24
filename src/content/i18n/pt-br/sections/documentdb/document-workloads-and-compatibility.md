@@ -15,7 +15,7 @@ facts:
   backup: Backups contínuos retêm dados de 1 a 35 dias para recuperação pontual (point-in-time recovery).
   encryption: A criptografia em repouso usa chaves do AWS KMS e cobre backups, snapshots e réplicas no cluster.
   mongodb-api: "O Amazon DocumentDB executa bancos de dados compatíveis com MongoDB: as aplicações podem manter o código, os drivers e as ferramentas usados com o MongoDB."
-  mysql-aurora: Uma aplicação MySQL se encaixa em um mecanismo compatível com MySQL, como o Amazon Aurora MySQL, que funciona com o código, as ferramentas e as aplicações usados com bancos de dados MySQL.
+  mysql-aurora: Uma aplicação MySQL se encaixa em um mecanismo compatível com MySQL, como o Amazon Aurora MySQL, que funciona com o código, as ferramentas e as aplicações usadas com bancos de dados MySQL.
   use-cases: A AWS lista perfis de usuário e gerenciamento de conteúdo entre os casos de uso de bancos de dados de documentos, porque os documentos podem conter atributos diferentes sem um esquema fixo.
   field-queries: Um banco de dados de documentos pode ser consultado por valores de campos, incluindo valores dentro de objetos aninhados, e índices podem acelerar essas leituras; já um banco de dados chave-valor retorna o valor inteiro correspondente a uma chave.
 cards:

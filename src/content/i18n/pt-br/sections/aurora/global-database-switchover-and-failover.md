@@ -117,9 +117,9 @@ O objetivo de ponto de recuperação (RPO) mede quantos dados recentes podem ser
 | Opção de recuperação | Comportamento dos dados e da operação |
 |---|---|
 | Switchover | Sincroniza antes; troca planejada com RPO zero |
-| Failover gerenciado | Promove sem sincronizar; possível perda de dados |
+| Failover gerenciado | Promove sem esperar a sincronização; possível perda de dados |
 | Snapshot de cluster copiado | Restaura dados de backup em outra Região |
-| Cópia entre Regiões do AWS Backup | Gera ponto copiado; contínuas viram snapshots sem PITR |
+| Cópia entre Regiões do AWS Backup | Gera um ponto de recuperação copiado; cópias contínuas viram snapshots sem PITR |
 
 A recuperação pontual (PITR) significa restaurar para um horário selecionado dentro do histórico de backup retido. O Aurora não pode replicar nativamente backups automatizados entre Regiões. Use snapshots de cluster copiados, cópias compatíveis do AWS Backup ou replicação de banco de dados para recuperação regional.
 
@@ -128,7 +128,7 @@ Para notificações de eventos, configure uma assinatura de eventos do Aurora co
 ### Dicas para a prova
 
 - Se a questão mencionar que os dados devem permanecer em Regiões permitidas, pense em cada secundária do Aurora Global Database, pois cada uma recebe uma cópia dos dados primários.
-- Se a questão mencionar para combinar o Parallel Query do Aurora MySQL 5.7 com um banco de dados global, pense em uma configuração compatível, pois a AWS oferece suporte a esses recursos juntos.
+- Se a questão mencionar combinar o Parallel Query do Aurora MySQL 5.7 com um banco de dados global, pense em uma configuração compatível, pois a AWS oferece suporte a esses recursos juntos.
 - Se a questão mencionar que a replicação por binlog entre Regiões está ficando para trás, pense em carga de trabalho e atraso de rede, pois o atraso da replicação lógica pode crescer sem limite.
 - Se a questão mencionar que o Aurora Global Database deve replicar entre Regiões, pense em replicação baseada em armazenamento, pois sua latência típica é inferior a um segundo, mas não é um máximo garantido.
 - Se a questão mencionar que uma movimentação planejada da Região primária deve evitar perda de dados, pense em switchover, pois o destino sincroniza primeiro.
@@ -138,7 +138,7 @@ Para notificações de eventos, configure uma assinatura de eventos do Aurora co
 
 ### Para lembrar
 
-- RPO do switchover: 0. O failover pode perder gravações não replicadas; `--allow-data-loss` aceita isso.
+- RPO do switchover: 0. O failover pode perder gravações não replicadas; --allow-data-loss aceita isso.
 - Grupos de parâmetros, alarmes e integrações de serviço precisam de alinhamento regional.
 - RPO de failover não planejado: normalmente segundos.
 - A replicação do Global Database ocorre na camada de armazenamento e tem pouco impacto no cluster primário.

@@ -32,7 +32,7 @@ cards:
     q: Uma imagem EC2 não possui os scripts auxiliares do CloudFormation e o bootstrap não consegue executar o cfn-init. O que o bootstrap do modelo deve fazer?
     a: Instalar aws-cfn-bootstrap antes de chamar o helper. Os scripts auxiliares não são executados automaticamente e não estão incluídos em todas as imagens.
   cloudformation-262:
-    q: Um modelo do CloudFormation configura instâncias EC2 com um script de user data longo. O que muda ao mover a configuração para AWS::CloudFormation::Init?
+    q: Um template do CloudFormation configura instâncias EC2 com um script de user data longo. O que muda ao mover a configuração para AWS::CloudFormation::Init?
     a: |-
       O modelo **declara** pacotes, arquivos e serviços, e o `cfn-init` os aplica, em vez de um script que lista cada etapa.
       O user data passa a precisar apenas chamar o `cfn-init`.

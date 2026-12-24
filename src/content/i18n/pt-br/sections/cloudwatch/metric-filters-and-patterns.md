@@ -2,7 +2,7 @@
 source: d99858d6df97
 title: Filtros de métrica e padrões
 facts:
-  filter-purpose: Um filtro de métrica do CloudWatch Logs transforma eventos de log ingeridos correspondentes em dados numéricos de métrica do CloudWatch.
+  filter-purpose: Um filtro de métrica do CloudWatch Logs transforma eventos de log ingeridos correspondentes em números que um alarme pode monitorar.
   filter-standard: Filtros de métrica são compatíveis apenas com grupos da classe de log Standard.
   filter-new: Filtros de métrica publicam dados apenas para eventos após a criação do filtro; eles não preenchem retroativamente eventos armazenados.
   filter-config: Um filtro de métrica especifica um padrão, um namespace de métrica, um nome de métrica e um valor de métrica.
@@ -43,7 +43,7 @@ diagrams:
       - Eventos correspondentes publicam valores de métrica.
       - O alarme de métrica avalia a métrica gerada.
 ---
-Um filtro de métrica do CloudWatch Logs converte eventos de log recebidos correspondentes em dados numéricos de métrica do CloudWatch. Pense nele como um contador de eventos que chegam, em vez de uma busca no histórico armazenado.
+Um filtro de métrica do CloudWatch Logs converte eventos de log recebidos correspondentes em números que um alarme pode monitorar. Pense nele como um contador de eventos que chegam, em vez de uma busca no histórico armazenado.
 
 ### Como funciona
 

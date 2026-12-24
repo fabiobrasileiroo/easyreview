@@ -117,7 +117,7 @@
       "definition": "Uma conta-membro registrada com permissão para executar tarefas administrativas em toda uma organização."
     },
     "Service control policy": {
-      "term": "Política de controle de serviço",
+      "term": "Política de controle de serviços",
       "aliases": [
         "SCP"
       ],

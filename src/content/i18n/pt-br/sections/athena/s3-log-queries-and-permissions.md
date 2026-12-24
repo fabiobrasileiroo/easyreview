@@ -118,7 +118,7 @@ O Athena executa SQL, a linguagem usada para selecionar e agregar dados em tabel
 ### Como funciona
 
 1. Armazene logs suportados no S3. A documentação do Athena cobre CloudTrail, CloudFront, VPC flow logs e logs do Classic, Application e Network Load Balancer.
-2. Defina uma tabela no Glue Data Catalog, o repositório de metadados para definições de tabela. Crie-a com SQL ou use um Glue crawler, que infere o esquema a partir dos dados. Para o CloudTrail, aponte o `LOCATION` da tabela externa para os arquivos de log.
+2. Defina uma tabela no Glue Data Catalog, o repositório de metadados para definições de tabela. Crie-a com SQL ou use um Glue crawler, que infere o esquema a partir dos dados. Para o CloudTrail, aponte o LOCATION da tabela externa para os arquivos de log.
 3. Autorize chamadas de API do Athena, os dados de origem e os recursos do catálogo. Políticas do Identity and Access Management (IAM) governam essas permissões. Se chaves do KMS, o serviço de chaves de criptografia da AWS, protegerem os dados, autorize as chaves também.
 4. Ao preparar um conjunto de dados derivado com CREATE TABLE AS SELECT (CTAS), considere os arquivos de dados de saída da consulta gravados no S3, bem como a nova tabela. Para um conjunto de dados do QuickSight, autorize o bucket do S3 correspondente e conceda ao perfil do IAM do QuickSight a permissão KMS Decrypt para arquivos criptografados.
 5. Selecione o armazenamento de resultados por meio de um workgroup, o limite de configuração e acesso da consulta. Use um local de resultados do S3 pertencente ao cliente ou resultados gerenciados pelo Athena.
@@ -132,9 +132,9 @@ O Athena executa SQL, a linguagem usada para selecionar e agregar dados em tabel
 | Bucket de resultados do cliente | Acesso de gravação e leitura aos arquivos de resultado |
 | Dados e resultados do S3 com KMS | Decrypt para dados; GenerateDataKey e Decrypt para resultados |
 
-A configuração `Override client-side settings` do workgroup impõe sua configuração de resultados. Um limite de verificação por consulta cancela uma consulta que exceda o limite, a qual ainda gera cobranças. Um alerta de verificação em todo o workgroup usa CloudWatch e SNS sem cancelar consultas automaticamente.
+A configuração Override client-side settings do workgroup impõe sua configuração de resultados. Um limite de verificação por consulta cancela uma consulta que exceda o limite, a qual ainda gera cobranças. Um alerta de verificação em todo o workgroup usa CloudWatch e SNS sem cancelar consultas automaticamente.
 
-Os resultados gerenciados de consulta ficaram disponíveis em junho de 2025. Essa opção dispensa um bucket de resultados do cliente e exclui os resultados após 24 horas. Autorize `GetQueryResults` no workgroup para recuperação paginada. Para streaming, a versão 3 do mecanismo usa `GetQueryResultsStream` (Results no plural); workgroups DuckDB usam `GetQueryResultStream` (Result no singular) e não suportam a ação no plural.
+Os resultados gerenciados de consulta ficaram disponíveis em junho de 2025. Essa opção dispensa um bucket de resultados do cliente e exclui os resultados após 24 horas. Autorize GetQueryResults no workgroup para recuperação paginada. Para streaming, a versão 3 do mecanismo usa GetQueryResultsStream (Results no plural); workgroups DuckDB usam GetQueryResultStream (Result no singular) e não suportam a ação no plural.
 
 Consultas federadas usam conectores para ler fontes suportadas fora do S3 diretamente no local. A partir de 21 de abril de 2026, certos conectores recém-criados do Glue Data Catalog não usam função Lambda na sua conta. Conectores de catálogo de dados do Athena, incluindo conectores personalizados, ainda exigem uma função Lambda. Para clientes existentes do CloudTrail Lake, a federação do repositório de dados de eventos usa metadados do Glue e controle de acesso do Lake Formation. O CloudTrail Lake foi encerrado para novos clientes em 31 de maio de 2026.
 
@@ -146,17 +146,17 @@ Consultas federadas usam conectores para ler fontes suportadas fora do S3 direta
 - Se a questão mencionar acesso negado apesar de ter permissões do Athena, pense em permissões nos dados de origem, no catálogo, nos resultados e no KMS, pois a permissão de consulta sozinha não concede esses outros acessos.
 - Se a questão mencionar consultar bancos de dados suportados fora do S3 diretamente no local, pense em Federated Query, pois seus conectores acessam fontes externas.
 - Se a questão mencionar cancelar uma consulta que verifica dados em excesso, pense no limite por consulta, pois alertas agregados de workgroup apenas notificam.
-- Se a questão mencionar encontrar chamadas de API com falha ou negadas em logs do CloudTrail com o Athena, pense em filtrar por `errorCode`, pois ele fica vazio para chamadas bem-sucedidas.
+- Se a questão mencionar encontrar chamadas de API com falha ou negadas em logs do CloudTrail com o Athena, pense em filtrar por errorCode, pois ele fica vazio para chamadas bem-sucedidas.
 
 ### Para lembrar
 
 - CTAS cria uma nova tabela e grava arquivos de dados no S3.
-- Dados de origem criptografados com KMS exigem `kms:Decrypt`.
-- Resultados no S3 criptografados com KMS exigem `kms:GenerateDataKey` e `kms:Decrypt`.
+- Dados de origem criptografados com KMS exigem kms:Decrypt.
+- Resultados no S3 criptografados com KMS exigem kms:GenerateDataKey e kms:Decrypt.
 - Resultados gerenciados expiram após 24 horas.
 - O SQL da prévia do DuckDB é cobrado por tempo de computação; a versão 3 do mecanismo oferece preços por dados verificados ou Capacity Reservations.
-- O streaming do DuckDB usa `GetQueryResultStream` (Result no singular), não `GetQueryResultsStream`.
-- As configurações de resultado do workgroup substituem as do cliente apenas quando `Override client-side settings` está habilitado.
+- O streaming do DuckDB usa GetQueryResultStream (Result no singular), não GetQueryResultsStream.
+- As configurações de resultado do workgroup substituem as do cliente apenas quando Override client-side settings está habilitado.
 - O Athena não suporta `START TRANSACTION`, `COMMIT` ou `ROLLBACK`.
 
-> **Pegadinha:** Negar `GetQueryResults` não bloqueia o acesso direto aos arquivos de resultado no S3 pertencentes ao cliente. Um usuário com `GetObject` no S3 ainda pode ler esses arquivos.
+> **Pegadinha:** Negar GetQueryResults não bloqueia o acesso direto aos arquivos de resultado no S3 pertencentes ao cliente. Um usuário com GetObject no S3 ainda pode ler esses arquivos.

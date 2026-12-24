@@ -73,6 +73,7 @@ diagrams:
         label: Visualizador
         info: Solicita conteúdo por meio do CloudFront.
       edge:
+        sub: "OAC: sempre"
         info: Assina solicitações do S3 com Signature Version 4 e usa HTTPS.
       bucket:
         label: S3 privado
@@ -95,11 +96,11 @@ O Origin access control (OAC) permite que o CloudFront se autentique em um bucke
 4. Anexe o OAC e selecione `Sign requests`. O OAC configura a assinatura das solicitações; a política de bucket fornece a permissão de leitura dos objetos. O CloudFront assina as solicitações de origem com Signature Version 4 (SigV4), o formato de autenticação de solicitações da AWS, e usa HTTPS para o S3.
 5. Para criptografia do lado do servidor com AWS KMS (SSE-KMS), criptografia de objetos armazenados usando uma chave do KMS, conceda também acesso à chave para a entidade principal de serviço do CloudFront na política de chave do KMS, com `AWS:SourceArn` definido como o ARN da distribuição.
 
-| Assinatura | Valor da API | Efeito |
+| Comportamento de assinatura | Valor da API | Efeito |
 |---|---|---|
 | Sign requests | `always` | Assina toda solicitação e usa HTTPS ao S3 |
 | Do not sign requests | `never` | Desativa assinatura nas origens com este OAC |
-| Do not override authorization header | `no-override` | Preserva Authorization se enviado; senão assina |
+| Do not override authorization header | `no-override` | Preserva o Authorization do visualizador quando enviado; caso contrário, assina |
 
 Para `no-override`, adicione `Authorization` à política de cache nos comportamentos relevantes do S3 para que o CloudFront encaminhe o cabeçalho do visualizador.
 
@@ -111,12 +112,12 @@ Quando o OAC é anexado, o CloudFront propaga a configuração da distribuição
 
 - Se a questão mencionar que uma origem de ALB deve rejeitar solicitações sem um cabeçalho do CloudFront, pense em uma regra de listener verificando o cabeçalho, porque o CloudFront o adiciona às solicitações de origem.
 - Se a questão mencionar que um cabeçalho personalizado de origem foi exposto, pense que solicitações diretas podem reutilizá-lo, porque o cabeçalho sozinho não prova que a solicitação veio do CloudFront.
-- Se a questão mencionar para restringir visualizadores de conteúdo privado do CloudFront, pense em URLs assinadas ou cookies assinados, porque eles controlam o acesso dos visualizadores.
+- Se a questão mencionar restringir visualizadores de conteúdo privado do CloudFront, pense em URLs assinadas ou cookies assinados, porque eles controlam o acesso dos visualizadores.
 
 
-- Se a questão mencionar para manter o S3 privado enquanto serve pelo CloudFront, pense em OAC mais uma política de bucket com escopo na distribuição, porque o S3 precisa autorizar as solicitações assinadas do CloudFront.
+- Se a questão mencionar manter o S3 privado enquanto serve pelo CloudFront, pense em OAC mais uma política de bucket com escopo na distribuição, porque o S3 precisa autorizar as solicitações assinadas do CloudFront.
 - Se a questão mencionar que o OAC consegue ler objetos comuns, mas precisa acessar objetos SSE-KMS, pense na política de chave do KMS, porque a distribuição também precisa de permissão para usar a chave.
-- Se a questão mencionar para migrar da OAI sem interromper o acesso, pense em permitir ambas as identidades, alternar para OAC, aguardar a implantação completa e só então remover a OAI, porque a política precisa cobrir a transição.
+- Se a questão mencionar migrar da OAI sem interromper o acesso, pense em permitir ambas as identidades, alternar para OAC, aguardar a implantação completa e só então remover a OAI, porque a política precisa cobrir a transição.
 
 ### Para lembrar
 

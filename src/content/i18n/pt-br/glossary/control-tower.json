@@ -26,7 +26,7 @@
       "definition": "Uma regra contínua de governança aplicada a um ambiente da AWS."
     },
     "Service control policy": {
-      "term": "Política de controle de serviço",
+      "term": "Política de controle de serviços",
       "aliases": [
         "SCP"
       ],
@@ -82,14 +82,14 @@
       "definition": "Uma opção de configuração que habilita explicitamente um comportamento opcional do AFT."
     },
     "Drift": {
-      "term": "Desvio",
+      "term": "Drift",
       "aliases": [
-        "Desvio de governança"
+        "Drift de governança"
       ],
       "definition": "Uma divergência entre uma configuração de governança esperada e o ambiente gerenciado atual."
     },
     "Inheritance drift": {
-      "term": "Desvio de herança",
+      "term": "Drift de herança",
       "aliases": [],
       "definition": "Uma divergência entre a configuração de uma conta e a linha de base ou os controles associados à sua OU pai."
     },

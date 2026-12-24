@@ -2,6 +2,7 @@
 // "Continue" and pages without a cert (home, search) can link straight back to it.
 import { KEYS, readJson, writeJson } from './storage';
 import { badgeUrl } from './badge';
+import { withBase } from './format';
 
 export interface Recent {
   cert: string;
@@ -11,9 +12,10 @@ export interface Recent {
   at: number;
 }
 
+// The path can come from an imported link, so it must stay inside this site ("//host" would leave it).
 export function readRecent(): Recent | null {
   const value = readJson<Recent | null>(KEYS.recent, null);
-  return value && typeof value.path === 'string' && value.path.startsWith('/') ? value : null;
+  return value && typeof value.path === 'string' && value.path.startsWith(withBase('/')) ? value : null;
 }
 
 // Record the current page when it belongs to a cert (Base.astro sets data-cert on <body>).

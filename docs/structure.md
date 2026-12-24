@@ -47,4 +47,4 @@ src/
 public/aws-icons/          icons copied by scripts/sync-aws-icons.mjs, only the ones content uses
 ```
 
-Browser storage keys start with `easyreview:` (`src/lib/storage.ts`). `src/lib/transfer.ts` packs them into the progress code; a new key added to `KEYS` travels with it.
+Browser storage keys start with `easyreview:` (`src/lib/storage.ts`). `src/lib/transfer.ts` packs them into the progress code, which also travels as a link or QR code; a new key added to `KEYS` travels with it.

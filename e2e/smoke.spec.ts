@@ -307,3 +307,36 @@ test('the theme toggle switches between dark and light themes and persists acros
   await expect(meta).toHaveAttribute('content', 'light dark');
   expect(await page.evaluate(() => localStorage.getItem('easyreview:theme:v1'))).toBeNull();
 });
+
+test('transfer panel shows a scannable QR code and imports progress from a #import= link', async ({ page, isMobile }) => {
+  await page.goto('pt-br/aif-c01/ai-ml-fundamentals/');
+  await page.getByRole('button', { name: /Marcar tudo como sabido/ }).click();
+
+  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await page.locator('[data-transfer] summary').click();
+  await page.locator('[data-transfer-qr]').click();
+  await expect(page.locator('[data-transfer-qr-art] svg')).toBeVisible();
+
+  const code = await page.evaluate(async () => {
+    const raw = JSON.stringify({ known: { 'ai-ml-fundamentals/ai-ml-and-deep-learning': 1000 } });
+    const stream = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return 'ER1.' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  });
+
+  // Keep a separate local topic so we verify non-destructive merge.
+  await page.evaluate(() => localStorage.setItem('easyreview:known:v1', JSON.stringify({ 'bedrock/guardrails': 500 })));
+  await page.goto(`pt-br/aif-c01/#import=${code}`);
+
+  const dialog = page.locator('[data-import-dialog]');
+  await expect(dialog).toBeVisible();
+  await expect(page).not.toHaveURL(/#import=/);
+  await dialog.locator('[data-import-merge]').click();
+  await page.waitForLoadState('networkidle');
+
+  const known = await page.evaluate(() => JSON.parse(localStorage.getItem('easyreview:known:v1') ?? '{}'));
+  expect(known['ai-ml-fundamentals/ai-ml-and-deep-learning']).toBe(1000);
+  expect(known['bedrock/guardrails']).toBe(500);
+});

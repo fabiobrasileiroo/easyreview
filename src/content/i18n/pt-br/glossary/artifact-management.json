@@ -1,0 +1,67 @@
+{
+  "source": "056c53e11077",
+  "terms": {
+    "Artifact": {
+      "term": "Artefato",
+      "aliases": [],
+      "definition": "Um artefato é um arquivo ou coleção de arquivos consumidos ou produzidos por uma ação de pipeline."
+    },
+    "Repository": {
+      "term": "Repositório",
+      "aliases": [],
+      "definition": "Um repositório armazena uma coleção de arquivos-fonte, pacotes ou imagens para que as ferramentas os recuperem e gerenciem."
+    },
+    "Pull request": {
+      "term": "Pull request",
+      "aliases": [],
+      "definition": "Um pull request permite que colaboradores revisem e comentem alterações no código-fonte antes de mesclá-las em um branch."
+    },
+    "Package manager": {
+      "term": "Gerenciador de pacotes",
+      "aliases": [],
+      "definition": "Um gerenciador de pacotes publica e recupera dependências de software com versão a partir de um repositório de pacotes."
+    },
+    "Domain": {
+      "term": "Domínio",
+      "aliases": [],
+      "definition": "Um domínio do CodeArtifact contém repositórios que podem compartilhar pacotes."
+    },
+    "Upstream repository": {
+      "term": "Repositório upstream",
+      "aliases": [
+        "upstream"
+      ],
+      "definition": "Um repositório upstream disponibiliza seus pacotes do CodeArtifact por meio de um endpoint de repositório downstream."
+    },
+    "External connection": {
+      "term": "Conexão externa",
+      "aliases": [],
+      "definition": "Uma conexão externa permite que o CodeArtifact recupere pacotes de um repositório público."
+    },
+    "Registry": {
+      "term": "Registro",
+      "aliases": [],
+      "definition": "Um registro armazena imagens de contêiner que ferramentas de contêiner podem enviar (push) e baixar (pull)."
+    },
+    "Tag immutability": {
+      "term": "Imutabilidade de tags",
+      "aliases": [],
+      "definition": "A imutabilidade de tags impede que uma tag de imagem protegida existente seja sobrescrita."
+    },
+    "Buildspec": {
+      "term": "Buildspec",
+      "aliases": [],
+      "definition": "Um buildspec contém os comandos e as configurações que o CodeBuild usa para executar um build."
+    },
+    "Noncurrent version": {
+      "term": "Versão não atual",
+      "aliases": [],
+      "definition": "Uma versão não atual é uma versão mais antiga de um objeto do S3 mantida depois que uma versão mais recente se torna a atual."
+    },
+    "Symmetric key": {
+      "term": "Chave simétrica",
+      "aliases": [],
+      "definition": "Uma chave KMS simétrica é o tipo de chave compatível com o CodePipeline para criptografar e descriptografar artefatos do S3."
+    }
+  }
+}

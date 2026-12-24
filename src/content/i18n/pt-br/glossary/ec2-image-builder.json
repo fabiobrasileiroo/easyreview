@@ -1,0 +1,94 @@
+{
+  "source": "0730e2dac910",
+  "terms": {
+    "AMI": {
+      "term": "AMI",
+      "aliases": [
+        "Amazon Machine Image"
+      ],
+      "definition": "Uma imagem de sistema operacional e software pré-configurada usada para iniciar instâncias do EC2."
+    },
+    "Base image": {
+      "term": "Imagem base",
+      "aliases": [],
+      "definition": "A imagem inicial à qual uma receita aplica seus componentes."
+    },
+    "Recipe": {
+      "term": "Receita",
+      "aliases": [
+        "receita de imagem",
+        "receita de contêiner"
+      ],
+      "definition": "Um documento que seleciona uma imagem base e componentes para uma imagem de saída."
+    },
+    "Component": {
+      "term": "Componente",
+      "aliases": [],
+      "definition": "Uma sequência reutilizável de etapas de personalização ou teste de imagem."
+    },
+    "Workflow": {
+      "term": "Fluxo de trabalho",
+      "aliases": [],
+      "definition": "Um conjunto ordenado de etapas que o Image Builder executa durante um estágio de criação de imagem."
+    },
+    "Instance profile": {
+      "term": "Perfil de instância",
+      "aliases": [],
+      "definition": "Um contêiner que fornece um perfil do IAM a uma instância do EC2."
+    },
+    "Snapshot": {
+      "term": "Snapshot",
+      "aliases": [],
+      "definition": "Uma cópia salva de um volume de disco usada para preservar seus dados."
+    },
+    "Launch template": {
+      "term": "Modelo de execução",
+      "aliases": [],
+      "definition": "Um conjunto salvo de configurações de execução do EC2 que pode incluir um identificador de AMI."
+    },
+    "Instance refresh": {
+      "term": "Atualização de instância",
+      "aliases": [],
+      "definition": "Uma operação do Auto Scaling que implanta uma nova configuração para as instâncias do grupo."
+    },
+    "Dependency": {
+      "term": "Dependência",
+      "aliases": [],
+      "definition": "Uma entrada de compilação de imagem cuja atualização pode tornar necessária uma recompilação agendada."
+    },
+    "Semantic version filter": {
+      "term": "Filtro de versão semântica",
+      "aliases": [],
+      "definition": "Um padrão de versão que seleciona versões correspondentes de um recurso do Image Builder."
+    },
+    "Parameter": {
+      "term": "Parâmetro",
+      "aliases": [
+        "parâmetro do SSM"
+      ],
+      "definition": "Um valor nomeado no Parameter Store que pode armazenar um identificador de AMI."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um grupo de contas dentro de uma organização da AWS."
+    },
+    "Trust policy": {
+      "term": "Política de confiança",
+      "aliases": [],
+      "definition": "Uma política de perfil que identifica quem pode assumir o perfil."
+    },
+    "Resource share": {
+      "term": "Compartilhamento de recursos",
+      "aliases": [],
+      "definition": "Uma coleção de recursos e os consumidores autorizados a usá-los."
+    },
+    "Block-device mapping": {
+      "term": "Mapeamento de dispositivo de bloco",
+      "aliases": [],
+      "definition": "Uma definição dos dispositivos de armazenamento anexados a uma instância iniciada a partir de uma AMI."
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "source": "f1195d351e0a",
+  "terms": {
+    "buildspec": {
+      "term": "buildspec",
+      "aliases": [],
+      "definition": "Um buildspec é um documento YAML que contém os comandos e as configurações de um build."
+    },
+    "YAML": {
+      "term": "YAML",
+      "aliases": [],
+      "definition": "YAML é o formato de texto estruturado usado para expressar um buildspec do CodeBuild."
+    },
+    "build environment": {
+      "term": "ambiente de build",
+      "aliases": [],
+      "definition": "Um ambiente de build combina um sistema operacional, runtime de linguagem e ferramentas usadas para executar comandos de build."
+    },
+    "container image": {
+      "term": "imagem de contêiner",
+      "aliases": [
+        "imagem de build"
+      ],
+      "definition": "Uma imagem de contêiner fornece o ambiente de software no qual os comandos de build são executados."
+    },
+    "runtime": {
+      "term": "runtime",
+      "aliases": [],
+      "definition": "Um runtime fornece o ambiente de linguagem selecionado para executar o software de build."
+    },
+    "phase": {
+      "term": "fase",
+      "aliases": [],
+      "definition": "Uma fase é um estágio nomeado de execução de build com seus próprios comandos e resultado."
+    },
+    "shell": {
+      "term": "shell",
+      "aliases": [],
+      "definition": "Um shell executa texto de comando e mantém o estado do comando, como o diretório atual."
+    },
+    "exit status": {
+      "term": "status de saída",
+      "aliases": [
+        "código de saída"
+      ],
+      "definition": "Um status de saída é o resultado retornado por um comando e incluído no contexto de erro de build quando disponível."
+    },
+    "regular expression": {
+      "term": "expressão regular",
+      "aliases": [
+        "regex"
+      ],
+      "definition": "Uma expressão regular é um padrão de texto usado para corresponder a mensagens de erro ou campos de webhook."
+    },
+    "environment variable": {
+      "term": "variável de ambiente",
+      "aliases": [],
+      "definition": "Uma variável de ambiente é um valor nomeado disponível para comandos de build."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um ARN é um identificador que nomeia um recurso da AWS."
+    },
+    "artifact": {
+      "term": "artefato",
+      "aliases": [
+        "artefato de saída"
+      ],
+      "definition": "Um artefato é um conjunto de arquivos passado entre ações em um pipeline."
+    },
+    "namespace": {
+      "term": "namespace",
+      "aliases": [],
+      "definition": "Um namespace agrupa as variáveis de saída de uma ação de pipeline para que ações posteriores possam referenciá-las."
+    },
+    "report group": {
+      "term": "grupo de relatórios",
+      "aliases": [],
+      "definition": "Um grupo de relatórios reúne execuções de relatórios e compartilha configurações, como permissões e configuração de exportação."
+    },
+    "line coverage": {
+      "term": "cobertura de linhas",
+      "aliases": [],
+      "definition": "A cobertura de linhas mede as instruções exercitadas pelos testes."
+    },
+    "branch coverage": {
+      "term": "cobertura de ramificações",
+      "aliases": [],
+      "definition": "A cobertura de ramificações mede as ramificações de fluxo de controle exercitadas pelos testes."
+    },
+    "cache": {
+      "term": "cache",
+      "aliases": [],
+      "definition": "Um cache armazena componentes de build para reutilização em builds posteriores."
+    },
+    "cache key": {
+      "term": "chave de cache",
+      "aliases": [],
+      "definition": "Uma chave de cache identifica uma cópia de cache armazenada no S3."
+    },
+    "service role": {
+      "term": "perfil de serviço",
+      "aliases": [],
+      "definition": "Um perfil de serviço é um perfil do IAM que um serviço usa para executar operações autorizadas em seu nome."
+    },
+    "trust policy": {
+      "term": "política de confiança",
+      "aliases": [],
+      "definition": "Uma política de confiança especifica quais entidades principais podem assumir um perfil do IAM."
+    },
+    "VPC": {
+      "term": "VPC",
+      "aliases": [
+        "nuvem privada virtual"
+      ],
+      "definition": "Uma VPC é uma rede virtual isolada de outras redes virtuais na AWS."
+    },
+    "subnet": {
+      "term": "sub-rede",
+      "aliases": [],
+      "definition": "Uma sub-rede é um intervalo de endereços IP dentro de uma VPC."
+    },
+    "security group": {
+      "term": "grupo de segurança",
+      "aliases": [],
+      "definition": "Um grupo de segurança controla o tráfego permitido de entrada e saída para recursos associados."
+    },
+    "NAT": {
+      "term": "NAT",
+      "aliases": [
+        "tradução de endereços de rede"
+      ],
+      "definition": "O NAT fornece acesso de saída à internet para interfaces de build da VPC sem endereços IP públicos."
+    },
+    "gateway endpoint": {
+      "term": "endpoint de gateway",
+      "aliases": [],
+      "definition": "Um endpoint de gateway adiciona uma rota para um serviço da AWS compatível sem exigir um dispositivo NAT."
+    },
+    "webhook": {
+      "term": "webhook",
+      "aliases": [],
+      "definition": "Um webhook entrega informações de eventos do repositório que o CodeBuild pode filtrar para iniciar um build."
+    },
+    "pull request": {
+      "term": "pull request",
+      "aliases": [
+        "PR"
+      ],
+      "definition": "Um pull request propõe alterações em um branch de origem para revisão antes da mesclagem."
+    },
+    "fork": {
+      "term": "fork",
+      "aliases": [],
+      "definition": "Um fork é uma cópia de um repositório usada para propor alterações de volta ao repositório original."
+    },
+    "commit SHA": {
+      "term": "SHA do commit",
+      "aliases": [
+        "identificador de commit"
+      ],
+      "definition": "Um SHA do commit identifica a revisão de código-fonte aprovada para um build de pull request."
+    },
+    "Docker daemon": {
+      "term": "daemon do Docker",
+      "aliases": [],
+      "definition": "O daemon do Docker é o processo usado para criar e executar contêineres Docker."
+    },
+    "privileged mode": {
+      "term": "modo privilegiado",
+      "aliases": [],
+      "definition": "O modo privilegiado concede as permissões do Docker necessárias para builds do Docker em VPC e cache local de camadas do Docker."
+    },
+    "Docker layer": {
+      "term": "camada do Docker",
+      "aliases": [],
+      "definition": "Uma camada do Docker é uma parte reutilizável de uma imagem de contêiner que o cache local do Docker pode reter."
+    },
+    "key policy": {
+      "term": "política de chave",
+      "aliases": [],
+      "definition": "Uma política de chave controla o acesso a uma chave do KMS usada para criptografia de artefatos."
+    },
+    "SecureString": {
+      "term": "SecureString",
+      "aliases": [],
+      "definition": "Um parâmetro SecureString tem um nome de parâmetro em texto simples e um valor criptografado."
+    },
+    "metric dimension": {
+      "term": "dimensão de métrica",
+      "aliases": [],
+      "definition": "Uma dimensão de métrica identifica o projeto cujas métricas do CodeBuild você deseja inspecionar."
+    }
+  }
+}

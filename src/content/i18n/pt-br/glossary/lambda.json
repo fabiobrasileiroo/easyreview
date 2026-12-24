@@ -1,0 +1,249 @@
+{
+  "source": "668541ea06a1",
+  "terms": {
+    "Invocation": {
+      "term": "Invocação",
+      "aliases": [],
+      "definition": "Uma solicitação para executar uma função."
+    },
+    "Handler": {
+      "term": "Manipulador",
+      "aliases": [],
+      "definition": "O ponto de entrada da função que processa um evento de invocação."
+    },
+    "Synchronous invocation": {
+      "term": "Invocação síncrona",
+      "aliases": [],
+      "definition": "Uma invocação de função na qual o chamador aguarda o resultado."
+    },
+    "Asynchronous invocation": {
+      "term": "Invocação assíncrona",
+      "aliases": [],
+      "definition": "Uma invocação de função que coloca um evento em uma fila gerenciada pelo Lambda para processamento posterior."
+    },
+    "Event source mapping": {
+      "term": "Mapeamento de origem de evento",
+      "aliases": [],
+      "definition": "Um recurso do Lambda que lê registros de fila ou stream e invoca uma função com lotes."
+    },
+    "Batch": {
+      "term": "Lote",
+      "aliases": [
+        "tamanho do lote"
+      ],
+      "definition": "Um grupo de registros passados para uma função em uma única invocação."
+    },
+    "Batching window": {
+      "term": "Janela de envio em lote",
+      "aliases": [],
+      "definition": "O tempo máximo que um mapeamento reúne registros antes de invocar uma função."
+    },
+    "Visibility timeout": {
+      "term": "Tempo limite de visibilidade",
+      "aliases": [],
+      "definition": "O período durante o qual uma mensagem recebida da fila fica oculta de outros consumidores."
+    },
+    "Dead-letter queue": {
+      "term": "Fila de mensagens mortas",
+      "aliases": [
+        "DLQ"
+      ],
+      "definition": "Um destino que retém eventos ou mensagens que não puderam ser processados com êxito."
+    },
+    "Redrive policy": {
+      "term": "Política de redirecionamento",
+      "aliases": [],
+      "definition": "Uma configuração da fila de origem do SQS que move mensagens para uma fila de mensagens mortas após uma contagem de recebimentos configurada."
+    },
+    "Execution environment": {
+      "term": "Ambiente de execução",
+      "aliases": [],
+      "definition": "O espaço de runtime isolado que contém uma função e seus recursos."
+    },
+    "Cold start": {
+      "term": "Inicialização a frio",
+      "aliases": [],
+      "definition": "O trabalho de inicialização necessário antes que um ambiente de execução não preparado possa processar uma solicitação."
+    },
+    "Concurrency": {
+      "term": "Simultaneidade",
+      "aliases": [],
+      "definition": "O número de solicitações de função sendo tratadas ao mesmo tempo."
+    },
+    "Reserved concurrency": {
+      "term": "Simultaneidade reservada",
+      "aliases": [],
+      "definition": "Capacidade dedicada a uma função que também limita suas execuções simultâneas."
+    },
+    "Provisioned concurrency": {
+      "term": "Simultaneidade provisionada",
+      "aliases": [],
+      "definition": "Ambientes de execução inicializados antes da chegada das solicitações."
+    },
+    "Throttling": {
+      "term": "Limitação de taxa",
+      "aliases": [],
+      "definition": "Rejeição de solicitações porque um limite de capacidade ou de taxa de solicitações foi atingido."
+    },
+    "Backoff": {
+      "term": "Recuo",
+      "aliases": [],
+      "definition": "Um atraso crescente entre tentativas de repetição."
+    },
+    "Idempotency": {
+      "term": "Idempotência",
+      "aliases": [
+        "idempotente"
+      ],
+      "definition": "A propriedade de que repetir a mesma operação não causa efeitos colaterais adicionais."
+    },
+    "Idempotency key": {
+      "term": "Chave de idempotência",
+      "aliases": [],
+      "definition": "Um identificador estável usado para reconhecer tentativas repetidas da mesma operação de negócio."
+    },
+    "Conditional write": {
+      "term": "Gravação condicional",
+      "aliases": [],
+      "definition": "Uma alteração no banco de dados executada somente quando a condição especificada corresponde."
+    },
+    "Execution role": {
+      "term": "Perfil de execução",
+      "aliases": [],
+      "definition": "Um perfil do IAM que o Lambda assume para acessar outros recursos da AWS."
+    },
+    "Trust policy": {
+      "term": "Política de confiança",
+      "aliases": [],
+      "definition": "Uma política de perfil que identifica quem pode assumir o perfil."
+    },
+    "Resource-based policy": {
+      "term": "Política baseada em recurso",
+      "aliases": [],
+      "definition": "Uma política anexada a um recurso que concede acesso a ele para entidades principais especificadas."
+    },
+    "Principal": {
+      "term": "Entidade principal",
+      "aliases": [],
+      "definition": "A identidade ou serviço ao qual uma instrução de permissão se aplica."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Um identificador para um recurso da AWS, como uma função, versão ou alias."
+    },
+    "Alias": {
+      "term": "Alias",
+      "aliases": [],
+      "definition": "Um recurso nomeado do Lambda que direciona os chamadores para versões publicadas."
+    },
+    "Canary release": {
+      "term": "Lançamento canário",
+      "aliases": [
+        "implantação canário"
+      ],
+      "definition": "Um lançamento que expõe uma nova versão a apenas uma parcela das solicitações."
+    },
+    "Layer": {
+      "term": "Camada",
+      "aliases": [],
+      "definition": "Um recurso pai para versões de código ou dados suplementares de função extraídos em /opt."
+    },
+    "Environment variable": {
+      "term": "Variável de ambiente",
+      "aliases": [],
+      "definition": "Uma configuração em string literal disponibilizada para o código da função."
+    },
+    "Runtime": {
+      "term": "Runtime",
+      "aliases": [],
+      "definition": "O componente de execução de linguagem que executa o código da função."
+    },
+    "Runtime interface client": {
+      "term": "Cliente de interface de runtime",
+      "aliases": [],
+      "definition": "Um componente que implementa a Lambda Runtime API para uma imagem de contêiner."
+    },
+    "Runtime interface emulator": {
+      "term": "Emulador de interface de runtime",
+      "aliases": [],
+      "definition": "Uma ferramenta incluída nas imagens base do Lambda para testar localmente o tratamento de invocações."
+    },
+    "Extension": {
+      "term": "Extensão",
+      "aliases": [],
+      "definition": "Um componente que é executado com uma função para fornecer recursos como monitoramento."
+    },
+    "Ephemeral storage": {
+      "term": "Armazenamento efêmero",
+      "aliases": [
+        "armazenamento temporário"
+      ],
+      "definition": "Arquivos temporários pertencentes a um único ambiente de execução."
+    },
+    "Shard": {
+      "term": "Fragmento",
+      "aliases": [],
+      "definition": "Uma parcela de um stream lida e processada por um consumidor."
+    },
+    "Partition key": {
+      "term": "Chave de partição",
+      "aliases": [],
+      "definition": "Um valor de registro usado para agrupar registros de stream relacionados cuja ordem de processamento é preservada."
+    },
+    "Hyperplane ENI": {
+      "term": "Hyperplane ENI",
+      "aliases": [
+        "ENI",
+        "interface de rede elástica"
+      ],
+      "definition": "Uma interface de rede gerenciada pelo Lambda que conecta uma função a recursos da VPC do cliente."
+    },
+    "Dual stack": {
+      "term": "Pilha dupla",
+      "aliases": [],
+      "definition": "Uma configuração de rede que oferece suporte a IPv4 e IPv6."
+    },
+    "NAT gateway": {
+      "term": "NAT gateway",
+      "aliases": [],
+      "definition": "Um componente de rede que traduz endereços privados para conexões IPv4 de saída."
+    },
+    "Access point": {
+      "term": "Ponto de acesso",
+      "aliases": [],
+      "definition": "Um ponto de entrada do EFS que fornece um caminho do sistema de arquivos e configurações de acesso para um cliente."
+    },
+    "Mount target": {
+      "term": "Destino de montagem",
+      "aliases": [],
+      "definition": "Um endpoint de rede por meio do qual um cliente alcança um sistema de arquivos EFS."
+    },
+    "Log group": {
+      "term": "Grupo de logs",
+      "aliases": [],
+      "definition": "Um contêiner do CloudWatch Logs para streams de logs relacionados."
+    },
+    "Log stream": {
+      "term": "Stream de logs",
+      "aliases": [],
+      "definition": "Uma sequência de eventos de log associados a um ambiente de execução de função."
+    },
+    "Software development kit": {
+      "term": "Kit de desenvolvimento de software",
+      "aliases": [
+        "SDK"
+      ],
+      "definition": "Uma biblioteca de linguagem usada pelo código para chamar APIs de serviço."
+    },
+    "First-in, first-out": {
+      "term": "Primeiro a entrar, primeiro a sair",
+      "aliases": [
+        "FIFO"
+      ],
+      "definition": "Uma ordem de processamento que mantém os itens na ordem em que foram enviados."
+    }
+  }
+}

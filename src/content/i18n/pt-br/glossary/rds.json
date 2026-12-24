@@ -1,0 +1,137 @@
+{
+  "source": "d2e6f443c0ff",
+  "terms": {
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Um local isolado dentro de uma Região da AWS usado para separar cópias do banco de dados contra uma falha local."
+    },
+    "Synchronous replication": {
+      "term": "Replicação síncrona",
+      "aliases": [],
+      "definition": "As alterações são copiadas para uma instância em espera como parte da confirmação de gravações na instância primária."
+    },
+    "Semisynchronous replication": {
+      "term": "Replicação semissíncrona",
+      "aliases": [],
+      "definition": "Uma réplica confirma o recebimento de uma alteração antes que todas as réplicas a tenham aplicado."
+    },
+    "Asynchronous replication": {
+      "term": "Replicação assíncrona",
+      "aliases": [],
+      "definition": "Uma origem pode confirmar uma alteração no banco de dados antes que uma réplica a receba e aplique."
+    },
+    "Failover": {
+      "term": "Failover",
+      "aliases": [],
+      "definition": "O serviço de banco de dados passa de uma instância primária ou gravadora com falha para uma instância em espera ou leitora."
+    },
+    "Endpoint": {
+      "term": "Endpoint",
+      "aliases": [],
+      "definition": "Um nome de rede que os clientes usam para se conectar a um banco de dados ou proxy."
+    },
+    "Domain Name System": {
+      "term": "Sistema de Nomes de Domínio",
+      "aliases": [
+        "DNS"
+      ],
+      "definition": "O sistema de nomenclatura que resolve o nome de um endpoint de banco de dados para seu endereço de rede."
+    },
+    "Time-to-live": {
+      "term": "Tempo de vida",
+      "aliases": [
+        "TTL"
+      ],
+      "definition": "A duração pela qual uma resposta DNS em cache pode ser mantida antes de ser consultada novamente."
+    },
+    "Replica lag": {
+      "term": "Atraso de réplica",
+      "aliases": [],
+      "definition": "O atraso entre uma alteração no banco de dados na origem e sua chegada ou aplicação em uma réplica."
+    },
+    "Promotion": {
+      "term": "Promoção",
+      "aliases": [],
+      "definition": "Uma réplica de leitura se torna um banco de dados independente e para de replicar de sua origem original."
+    },
+    "Snapshot": {
+      "term": "Snapshot",
+      "aliases": [],
+      "definition": "Um backup armazenado do armazenamento da instância de banco de dados em um momento específico."
+    },
+    "Transaction log": {
+      "term": "Log de transações",
+      "aliases": [],
+      "definition": "Um registro das alterações no banco de dados usado com backups para recuperação pontual."
+    },
+    "Point-in-time recovery": {
+      "term": "Recuperação pontual",
+      "aliases": [
+        "PITR"
+      ],
+      "definition": "A restauração cria uma nova instância de banco de dados em um momento disponível dentro da janela de retenção de backups."
+    },
+    "Backup retention period": {
+      "term": "Período de retenção de backups",
+      "aliases": [],
+      "definition": "A janela configurada durante a qual os backups automatizados permanecem disponíveis para recuperação."
+    },
+    "I/O": {
+      "term": "I/O",
+      "aliases": [
+        "Entrada/saída"
+      ],
+      "definition": "Operações de leitura e gravação em disco executadas para um banco de dados."
+    },
+    "IOPS": {
+      "term": "IOPS",
+      "aliases": [
+        "Operações de entrada/saída por segundo"
+      ],
+      "definition": "O número de operações de leitura ou gravação em disco concluídas a cada segundo."
+    },
+    "Throughput": {
+      "term": "Taxa de transferência",
+      "aliases": [],
+      "definition": "O número de bytes lidos do disco ou gravados nele por segundo."
+    },
+    "Switchover": {
+      "term": "Switchover",
+      "aliases": [],
+      "definition": "Uma transferência planejada da função de produção do ambiente de banco de dados azul (blue) para o verde (green)."
+    },
+    "Guardrail": {
+      "term": "Guardrail",
+      "aliases": [],
+      "definition": "Uma verificação de prontidão que pode interromper um switchover inseguro de banco de dados."
+    },
+    "Connection pool": {
+      "term": "Pool de conexões",
+      "aliases": [],
+      "definition": "Um conjunto de conexões abertas de banco de dados compartilhadas e reutilizadas entre solicitações de clientes."
+    },
+    "Session pinning": {
+      "term": "Fixação de sessão",
+      "aliases": [],
+      "definition": "Uma sessão de cliente mantém uma conexão de banco de dados de backend até que essa sessão termine."
+    },
+    "Query cache": {
+      "term": "Cache de consultas",
+      "aliases": [],
+      "definition": "Resultados de consultas armazenados permitem que leituras repetidas evitem executar a mesma consulta no banco de dados."
+    },
+    "Strong consistency": {
+      "term": "Consistência forte",
+      "aliases": [],
+      "definition": "Uma leitura deve refletir os dados confirmados mais recentes em vez de um resultado em cache mais antigo."
+    },
+    "Option group": {
+      "term": "Grupo de opções",
+      "aliases": [],
+      "definition": "Uma coleção de recursos e configurações do mecanismo de banco de dados associada a uma instância de banco de dados do RDS."
+    }
+  }
+}

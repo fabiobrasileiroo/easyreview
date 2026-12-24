@@ -1,0 +1,186 @@
+{
+  "source": "34769d1b15ac",
+  "terms": {
+    "cluster volume": {
+      "term": "volume do cluster",
+      "aliases": [
+        "volume compartilhado"
+      ],
+      "definition": "O armazenamento compartilhado que armazena os dados da instância de gravação e das instâncias de leitura de um cluster Aurora."
+    },
+    "writer": {
+      "term": "instância de gravação",
+      "aliases": [
+        "instância primária"
+      ],
+      "definition": "A instância de banco de dados que modifica os dados compartilhados do cluster."
+    },
+    "reader": {
+      "term": "instância de leitura",
+      "aliases": [
+        "réplica",
+        "Aurora Replica"
+      ],
+      "definition": "Uma instância de banco de dados somente leitura que compartilha o armazenamento da instância de gravação e pode ser promovida após uma falha dela."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Um local isolado em uma Região da AWS usado para separar falhas de instâncias."
+    },
+    "endpoint": {
+      "term": "endpoint",
+      "aliases": [],
+      "definition": "Um endereço de conexão ao banco de dados que seleciona a instância ou o grupo de instâncias apropriado."
+    },
+    "cluster endpoint": {
+      "term": "endpoint do cluster",
+      "aliases": [
+        "endpoint de gravação"
+      ],
+      "definition": "O endereço de conexão que acompanha a instância de gravação atual em um cluster Aurora."
+    },
+    "reader endpoint": {
+      "term": "endpoint de leitura",
+      "aliases": [],
+      "definition": "O endereço que balanceia novas conexões somente leitura entre as instâncias de leitura disponíveis."
+    },
+    "promotion tier": {
+      "term": "nível de promoção",
+      "aliases": [
+        "prioridade de failover"
+      ],
+      "definition": "Uma prioridade de 0 a 15 que influencia qual instância de leitura assume como instância de gravação."
+    },
+    "connection pool": {
+      "term": "pool de conexões",
+      "aliases": [
+        "pooling"
+      ],
+      "definition": "Um conjunto de conexões de banco de dados mantidas para reutilização por solicitações de clientes."
+    },
+    "target tracking": {
+      "term": "rastreamento de destino",
+      "aliases": [],
+      "definition": "Uma política de escalabilidade que ajusta a contagem de instâncias de leitura para manter uma métrica próxima a um valor escolhido."
+    },
+    "scalable dimension": {
+      "term": "dimensão escalável",
+      "aliases": [],
+      "definition": "A quantidade de recursos que um serviço de escalabilidade altera, como a contagem de instâncias de leitura."
+    },
+    "asynchronous replication": {
+      "term": "replicação assíncrona",
+      "aliases": [],
+      "definition": "A cópia de gravações para outra Região depois que elas já podem ser confirmadas na primária."
+    },
+    "replication lag": {
+      "term": "atraso de replicação",
+      "aliases": [],
+      "definition": "O quanto um banco de dados secundário está atrasado em relação ao primário no recebimento de alterações."
+    },
+    "recovery point objective": {
+      "term": "objetivo de ponto de recuperação",
+      "aliases": [
+        "RPO"
+      ],
+      "definition": "A quantidade aceitável de perda de dados recentes expressa como um intervalo de tempo."
+    },
+    "recovery time objective": {
+      "term": "objetivo de tempo de recuperação",
+      "aliases": [
+        "RTO"
+      ],
+      "definition": "O tempo permitido para que um sistema volte ao serviço após uma interrupção."
+    },
+    "switchover": {
+      "term": "switchover",
+      "aliases": [
+        "failover gerenciado planejado"
+      ],
+      "definition": "Uma alteração planejada de Região primária que sincroniza a secundária antes da promoção."
+    },
+    "failover": {
+      "term": "failover",
+      "aliases": [],
+      "definition": "A promoção de uma instância de gravação ou de um cluster primário substituto para se recuperar de uma falha."
+    },
+    "write fencing": {
+      "term": "write fencing",
+      "aliases": [],
+      "definition": "Uma tentativa de interromper gravações no primário antigo durante um failover global."
+    },
+    "split-brain": {
+      "term": "split-brain",
+      "aliases": [],
+      "definition": "Uma condição em que o cluster primário antigo e o novo podem aceitar gravações simultaneamente."
+    },
+    "DNS": {
+      "term": "DNS",
+      "aliases": [
+        "Domain Name System"
+      ],
+      "definition": "O mecanismo de resolução de nomes por meio do qual um endpoint acompanha um novo primário."
+    },
+    "global writer endpoint": {
+      "term": "endpoint de gravação global",
+      "aliases": [],
+      "definition": "Um nome de host de conexão estável que acompanha a Região primária de um banco de dados global."
+    },
+    "headless secondary": {
+      "term": "secundário headless",
+      "aliases": [],
+      "definition": "Um cluster secundário que possui armazenamento, mas não possui instâncias de banco de dados."
+    },
+    "parameter group": {
+      "term": "grupo de parâmetros",
+      "aliases": [],
+      "definition": "Uma coleção de definições de configuração de banco de dados aplicada a um cluster ou a uma instância."
+    },
+    "snapshot": {
+      "term": "snapshot",
+      "aliases": [],
+      "definition": "Uma imagem salva do armazenamento do banco de dados a partir da qual um novo cluster pode ser restaurado."
+    },
+    "point-in-time recovery": {
+      "term": "recuperação pontual",
+      "aliases": [
+        "PITR"
+      ],
+      "definition": "A restauração de um banco de dados para um momento escolhido dentro do seu histórico de backup retido."
+    },
+    "event subscription": {
+      "term": "assinatura de eventos",
+      "aliases": [],
+      "definition": "Uma configuração que publica eventos selecionados de recursos de banco de dados em um tópico do SNS."
+    },
+    "Aurora capacity unit": {
+      "term": "Aurora capacity unit",
+      "aliases": [
+        "ACU"
+      ],
+      "definition": "Uma medida de capacidade computacional que combina aproximadamente 2 GiB de memória com CPU e rede."
+    },
+    "provisioned instance": {
+      "term": "instância provisionada",
+      "aliases": [
+        "capacidade provisionada"
+      ],
+      "definition": "Uma instância de banco de dados com uma classe selecionada que fixa sua capacidade de memória, CPU e rede."
+    },
+    "platform version": {
+      "term": "versão da plataforma",
+      "aliases": [],
+      "definition": "A versão da infraestrutura do Aurora Serverless que ajuda a determinar os limites de capacidade e os recursos disponíveis."
+    },
+    "auto-pause": {
+      "term": "pausa automática",
+      "aliases": [
+        "pausa e retomada automáticas"
+      ],
+      "definition": "A pausa de instâncias Serverless ociosas elegíveis em zero ACUs e a retomada delas quando uma conexão chega."
+    }
+  }
+}

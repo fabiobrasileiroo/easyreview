@@ -1,0 +1,130 @@
+{
+  "source": "baca0cdd7325",
+  "terms": {
+    "Subnet": {
+      "term": "Sub-rede",
+      "aliases": [],
+      "definition": "Um intervalo de endereços dentro de uma VPC cujo tráfego segue uma tabela de rotas associada."
+    },
+    "CIDR block": {
+      "term": "Bloco CIDR",
+      "aliases": [
+        "CIDR"
+      ],
+      "definition": "Um intervalo de endereços de rede escrito com um comprimento de prefixo que indica seu tamanho."
+    },
+    "Route table": {
+      "term": "Tabela de rotas",
+      "aliases": [],
+      "definition": "Um conjunto de regras de destino e alvo que direciona o tráfego de rede."
+    },
+    "Longest prefix match": {
+      "term": "Correspondência de prefixo mais longo",
+      "aliases": [],
+      "definition": "Seleção da rota mais específica cujo intervalo de endereços contém o destino."
+    },
+    "Network interface": {
+      "term": "Interface de rede",
+      "aliases": [
+        "ENI"
+      ],
+      "definition": "Um anexo de rede virtual que envia e recebe tráfego para um recurso."
+    },
+    "Stateful filtering": {
+      "term": "Filtragem com estado",
+      "aliases": [
+        "stateful"
+      ],
+      "definition": "Filtragem que memoriza conexões permitidas e autoriza seu tráfego de resposta."
+    },
+    "Stateless filtering": {
+      "term": "Filtragem sem estado",
+      "aliases": [
+        "stateless"
+      ],
+      "definition": "Filtragem que avalia solicitações e respostas de forma independente."
+    },
+    "Ephemeral port": {
+      "term": "Porta efêmera",
+      "aliases": [],
+      "definition": "Uma porta temporária selecionada por um cliente ao iniciar uma conexão."
+    },
+    "Network access control list": {
+      "term": "Lista de controle de acesso à rede",
+      "aliases": [
+        "ACL de rede",
+        "NACL"
+      ],
+      "definition": "Um conjunto numerado de regras de permissão e negação para o tráfego que entra ou sai de uma sub-rede."
+    },
+    "Prefix list": {
+      "term": "Lista de prefixos",
+      "aliases": [],
+      "definition": "Uma coleção nomeada de intervalos de endereços que pode ser referenciada por regras de rede."
+    },
+    "Endpoint policy": {
+      "term": "Política de endpoint",
+      "aliases": [],
+      "definition": "Uma política de recurso que controla quais solicitações podem usar um endpoint da VPC."
+    },
+    "Network address translation": {
+      "term": "Tradução de endereços de rede",
+      "aliases": [
+        "NAT"
+      ],
+      "definition": "Tradução de endereços de origem para que recursos privados possam iniciar conexões por meio de um gateway."
+    },
+    "Egress": {
+      "term": "Saída",
+      "aliases": [
+        "tráfego de saída"
+      ],
+      "definition": "Tráfego que sai de um recurso ou de uma rede."
+    },
+    "Peering": {
+      "term": "Emparelhamento",
+      "aliases": [],
+      "definition": "Um relacionamento direto de roteamento privado entre duas VPCs."
+    },
+    "Transitive routing": {
+      "term": "Roteamento transitivo",
+      "aliases": [],
+      "definition": "Roteamento entre redes por meio de uma rede intermediária conectada."
+    },
+    "Aggregation interval": {
+      "term": "Intervalo de agregação",
+      "aliases": [
+        "janela de captura"
+      ],
+      "definition": "O período durante o qual o tráfego é combinado em um registro de log de fluxo."
+    },
+    "Packet payload": {
+      "term": "Carga útil do pacote",
+      "aliases": [
+        "conteúdo do pacote"
+      ],
+      "definition": "Os dados da aplicação transportados dentro de um pacote de rede."
+    },
+    "Elastic IP address": {
+      "term": "Endereço IP elástico",
+      "aliases": [
+        "EIP"
+      ],
+      "definition": "Um endereço IPv4 público associado a um NAT gateway público para acesso à internet."
+    },
+    "DNS": {
+      "term": "DNS",
+      "aliases": [
+        "Domain Name System"
+      ],
+      "definition": "Resolução de nomes que mapeia nomes para endereços de rede."
+    },
+    "DHCP": {
+      "term": "DHCP",
+      "aliases": [
+        "Dynamic Host Configuration Protocol"
+      ],
+      "definition": "Um protocolo que fornece configuração de rede aos clientes."
+    }
+  }
+}

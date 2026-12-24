@@ -1,0 +1,404 @@
+{
+  "source": "41b4643653f8",
+  "terms": {
+    "Object": {
+      "term": "Objeto",
+      "aliases": [
+        "objeto S3"
+      ],
+      "definition": "Um objeto é um conjunto de dados armazenados junto com os metadados que os descrevem."
+    },
+    "Bucket": {
+      "term": "Bucket",
+      "aliases": [],
+      "definition": "Um bucket é um contêiner para objetos armazenados no S3."
+    },
+    "Object key": {
+      "term": "Chave do objeto",
+      "aliases": [
+        "chave"
+      ],
+      "definition": "A chave do objeto é o nome usado para identificar um objeto dentro de seu bucket."
+    },
+    "Version ID": {
+      "term": "ID de versão",
+      "aliases": [],
+      "definition": "Um ID de versão identifica uma versão específica salva de um objeto."
+    },
+    "Current version": {
+      "term": "Versão atual",
+      "aliases": [],
+      "definition": "A versão atual é a versão mais recente retornada quando uma solicitação não especifica um ID de versão."
+    },
+    "Noncurrent version": {
+      "term": "Versão não atual",
+      "aliases": [
+        "versão antiga"
+      ],
+      "definition": "Uma versão não atual é uma versão salva de um objeto que não é mais a atual."
+    },
+    "Delete marker": {
+      "term": "Marcador de exclusão",
+      "aliases": [],
+      "definition": "Um marcador de exclusão é uma versão que faz um objeto parecer excluído enquanto versões anteriores podem permanecer armazenadas."
+    },
+    "MFA": {
+      "term": "MFA",
+      "aliases": [
+        "autenticação multifator"
+      ],
+      "definition": "A autenticação multifator exige uma prova de identidade adicional além das credenciais de segurança."
+    },
+    "MFA delete": {
+      "term": "MFA Delete",
+      "aliases": [],
+      "definition": "O MFA Delete exige um código de autenticação para exclusão permanente de versões e alterações no estado de versionamento do bucket."
+    },
+    "Asynchronous replication": {
+      "term": "Replicação assíncrona",
+      "aliases": [],
+      "definition": "A replicação assíncrona copia os dados separadamente da gravação original, portanto a cópia pode ficar disponível mais tarde."
+    },
+    "Replica": {
+      "term": "Réplica",
+      "aliases": [],
+      "definition": "Uma réplica é uma cópia de objeto que o S3 cria em um bucket de destino da replicação."
+    },
+    "Cross-Region Replication": {
+      "term": "Cross-Region Replication",
+      "aliases": [
+        "CRR"
+      ],
+      "definition": "O Cross-Region Replication copia objetos correspondentes para buckets em uma Região da AWS diferente."
+    },
+    "Same-Region Replication": {
+      "term": "Same-Region Replication",
+      "aliases": [
+        "SRR"
+      ],
+      "definition": "O Same-Region Replication copia objetos correspondentes para buckets na mesma Região da AWS."
+    },
+    "Two-way replication": {
+      "term": "Replicação bidirecional",
+      "aliases": [
+        "replicação nos dois sentidos"
+      ],
+      "definition": "A replicação bidirecional usa regras em ambas as direções para que gravações em qualquer um dos buckets possam ser copiadas para o outro."
+    },
+    "IAM role": {
+      "term": "Perfil do IAM",
+      "aliases": [
+        "perfil",
+        "role"
+      ],
+      "definition": "Um perfil do IAM é uma identidade com permissões que um serviço confiável ou chamador pode assumir."
+    },
+    "Bucket policy": {
+      "term": "Política de bucket",
+      "aliases": [],
+      "definition": "Uma política de bucket é uma política baseada em recursos que concede ou nega acesso a um bucket e seus objetos."
+    },
+    "Manifest": {
+      "term": "Manifesto",
+      "aliases": [],
+      "definition": "Um manifesto lista as chaves de objeto e, quando necessário, os IDs de versão que um trabalho em lote processa."
+    },
+    "Completion report": {
+      "term": "Relatório de conclusão",
+      "aliases": [],
+      "definition": "Um relatório de conclusão lista os resultados do trabalho em lote para os objetos processados."
+    },
+    "Service-level agreement": {
+      "term": "Acordo de nível de serviço",
+      "aliases": [
+        "SLA"
+      ],
+      "definition": "Um acordo de nível de serviço define o compromisso do serviço e as condições para créditos de serviço."
+    },
+    "Replication latency": {
+      "term": "Latência de replicação",
+      "aliases": [
+        "atraso de replicação"
+      ],
+      "definition": "A latência de replicação é o atraso máximo em segundos entre a origem e o destino de uma regra de replicação."
+    },
+    "Active-passive": {
+      "term": "Ativo-passivo",
+      "aliases": [],
+      "definition": "No roteamento ativo-passivo, as Regiões ativas recebem solicitações enquanto as Regiões passivas não."
+    },
+    "Active-active": {
+      "term": "Ativo-ativo",
+      "aliases": [],
+      "definition": "No roteamento ativo-ativo, todas as Regiões configuradas podem receber solicitações."
+    },
+    "Failover": {
+      "term": "Failover",
+      "aliases": [],
+      "definition": "O failover desvia as solicitações de uma Região para outra Região capaz de atendê-las."
+    },
+    "Storage class": {
+      "term": "Classe de armazenamento",
+      "aliases": [],
+      "definition": "Uma classe de armazenamento determina uma opção de armazenamento de objetos com características específicas de acesso, posicionamento e cobrança."
+    },
+    "Availability Zone": {
+      "term": "Zona de disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Uma Zona de disponibilidade é um local isolado dentro de uma Região da AWS."
+    },
+    "Lifecycle rule": {
+      "term": "Regra de ciclo de vida",
+      "aliases": [],
+      "definition": "Uma regra de ciclo de vida seleciona objetos e agenda ações como transições de armazenamento ou expiração."
+    },
+    "Minimum storage duration": {
+      "term": "Duração mínima de armazenamento",
+      "aliases": [],
+      "definition": "A duração mínima de armazenamento é o período de retenção cobrado que ainda pode gerar encargos quando os dados saem de uma classe de armazenamento antecipadamente."
+    },
+    "Restore": {
+      "term": "Restauração",
+      "aliases": [],
+      "definition": "Uma restauração torna os dados de objetos arquivados legíveis, temporariamente para Glacier Flexible Retrieval e Deep Archive."
+    },
+    "Provisioned capacity": {
+      "term": "Capacidade provisionada",
+      "aliases": [],
+      "definition": "A capacidade provisionada reserva capacidade para recuperações Expedited no Glacier Flexible Retrieval."
+    },
+    "Write once, read many": {
+      "term": "Gravar uma vez, ler várias vezes",
+      "aliases": [
+        "WORM"
+      ],
+      "definition": "Gravar uma vez, ler várias vezes é um modelo de armazenamento que protege dados salvos contra sobrescrita ou exclusão, permitindo leituras."
+    },
+    "Retention period": {
+      "term": "Período de retenção",
+      "aliases": [],
+      "definition": "Um período de retenção protege uma versão de objeto até sua data de retenção definida."
+    },
+    "Governance mode": {
+      "term": "Modo de governança",
+      "aliases": [],
+      "definition": "O modo de governança protege uma versão enquanto permite que solicitações explicitamente autorizadas ignorem a retenção."
+    },
+    "Compliance mode": {
+      "term": "Modo de conformidade",
+      "aliases": [],
+      "definition": "O modo de conformidade impede que qualquer usuário da conta, incluindo o usuário raiz, exclua uma versão protegida ou encurte sua retenção."
+    },
+    "Legal hold": {
+      "term": "Retenção legal",
+      "aliases": [],
+      "definition": "Uma retenção legal protege uma versão de objeto sem data de expiração até que um chamador autorizado a remova."
+    },
+    "Encryption at rest": {
+      "term": "Criptografia em repouso",
+      "aliases": [],
+      "definition": "A criptografia em repouso protege os dados enquanto estão armazenados em disco."
+    },
+    "Server-side encryption": {
+      "term": "Criptografia do lado do servidor",
+      "aliases": [
+        "SSE"
+      ],
+      "definition": "A criptografia do lado do servidor permite que o S3 criptografe os dados do objeto durante o armazenamento e os descriptografe para acesso autorizado."
+    },
+    "SSE-S3": {
+      "term": "SSE-S3",
+      "aliases": [],
+      "definition": "SSE-S3 é a criptografia de objeto do lado do servidor com chaves gerenciadas pelo S3."
+    },
+    "SSE-KMS": {
+      "term": "SSE-KMS",
+      "aliases": [],
+      "definition": "SSE-KMS é a criptografia de objeto do lado do servidor usando chaves gerenciadas no AWS KMS."
+    },
+    "DSSE-KMS": {
+      "term": "DSSE-KMS",
+      "aliases": [],
+      "definition": "DSSE-KMS aplica duas camadas de criptografia do lado do servidor usando chaves do KMS."
+    },
+    "SSE-C": {
+      "term": "SSE-C",
+      "aliases": [],
+      "definition": "SSE-C é a criptografia do lado do servidor usando uma chave que o chamador deve fornecer e manter."
+    },
+    "Customer managed key": {
+      "term": "Chave gerenciada pelo cliente",
+      "aliases": [],
+      "definition": "Uma chave gerenciada pelo cliente é uma chave do KMS cujas políticas e ciclo de vida são controlados pelo cliente."
+    },
+    "Encryption context": {
+      "term": "Contexto de criptografia",
+      "aliases": [],
+      "definition": "O contexto de criptografia é uma informação de identificação adicional fornecida ao KMS e disponível para condições de política."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um ARN é um identificador da AWS para um recurso."
+    },
+    "Access control list": {
+      "term": "Lista de controle de acesso",
+      "aliases": [
+        "ACL"
+      ],
+      "definition": "Uma lista de controle de acesso é um conjunto de permissões anexado a um bucket ou objeto."
+    },
+    "Principal": {
+      "term": "Entidade principal",
+      "aliases": [
+        "principal"
+      ],
+      "definition": "Uma entidade principal é a pessoa, identidade de aplicação ou serviço que faz uma solicitação na AWS."
+    },
+    "VPC": {
+      "term": "VPC",
+      "aliases": [
+        "nuvem privada virtual"
+      ],
+      "definition": "Uma VPC é uma rede virtual logicamente isolada na AWS."
+    },
+    "VPC endpoint": {
+      "term": "Endpoint da VPC",
+      "aliases": [],
+      "definition": "Um endpoint da VPC permite conectividade privada de uma VPC para serviços da AWS compatíveis."
+    },
+    "CORS": {
+      "term": "CORS",
+      "aliases": [
+        "compartilhamento de recursos de origem cruzada"
+      ],
+      "definition": "O CORS usa cabeçalhos HTTP para informar aos navegadores quais solicitações de origem cruzada um servidor permite."
+    },
+    "Origin": {
+      "term": "Origem",
+      "aliases": [],
+      "definition": "Uma origem é a combinação de protocolo, host e porta de uma URL."
+    },
+    "Preflight request": {
+      "term": "Solicitação preflight",
+      "aliases": [
+        "preflight OPTIONS"
+      ],
+      "definition": "Uma solicitação preflight pergunta se um método de origem cruzada e seus cabeçalhos são permitidos antes que o navegador envie a solicitação real."
+    },
+    "Presigned URL": {
+      "term": "URL pré-assinada",
+      "aliases": [],
+      "definition": "Uma URL pré-assinada delega acesso por tempo limitado a uma operação de objeto específica usando as permissões de quem a assinou."
+    },
+    "Bearer token": {
+      "term": "Token de portador",
+      "aliases": [
+        "bearer token"
+      ],
+      "definition": "Um token de portador concede seu acesso permitido a qualquer pessoa que o possua enquanto permanecer válido."
+    },
+    "Prefix": {
+      "term": "Prefixo",
+      "aliases": [],
+      "definition": "Um prefixo é o início da chave de um objeto usado para selecionar nomes de objetos relacionados."
+    },
+    "Suffix": {
+      "term": "Sufixo",
+      "aliases": [],
+      "definition": "Um sufixo é o final da chave de um objeto usado para selecionar nomes de objetos correspondentes."
+    },
+    "Idempotent processing": {
+      "term": "Processamento idempotente",
+      "aliases": [
+        "idempotência"
+      ],
+      "definition": "O processamento idempotente evita repetir efeitos colaterais quando o mesmo evento é recebido mais de uma vez."
+    },
+    "FIFO": {
+      "term": "FIFO",
+      "aliases": [
+        "primeiro a entrar, primeiro a sair"
+      ],
+      "definition": "FIFO é um modelo de fila que preserva a ordem das mensagens dentro de cada grupo de mensagens."
+    },
+    "Artifact": {
+      "term": "Artefato",
+      "aliases": [],
+      "definition": "Um artefato é um arquivo produzido ou consumido durante um pipeline de software."
+    },
+    "Multipart upload": {
+      "term": "Upload multipart",
+      "aliases": [],
+      "definition": "O upload multipart envia um objeto em partes independentes e as monta quando o upload é concluído."
+    },
+    "Upload ID": {
+      "term": "ID de upload",
+      "aliases": [],
+      "definition": "Um ID de upload identifica o upload multipart usado para enviar, listar, concluir ou cancelar suas partes."
+    },
+    "Checksum": {
+      "term": "Checksum",
+      "aliases": [
+        "soma de verificação"
+      ],
+      "definition": "Um checksum é um valor calculado usado para detectar se os dados mudaram durante a transferência ou o armazenamento."
+    },
+    "ETag": {
+      "term": "ETag",
+      "aliases": [
+        "entity tag"
+      ],
+      "definition": "Uma ETag é um identificador de conteúdo de objeto que corresponde a um resumo MD5 apenas para determinadas combinações de upload e criptografia."
+    },
+    "MD5": {
+      "term": "MD5",
+      "aliases": [],
+      "definition": "MD5 é um algoritmo de resumo criptográfico que produz um valor usado para comparar o conteúdo dos dados."
+    },
+    "Edge location": {
+      "term": "Local da borda",
+      "aliases": [
+        "edge location"
+      ],
+      "definition": "Um local da borda é um ponto de entrada de rede próximo aos usuários que pode rotear uploads acelerados em direção ao S3."
+    },
+    "CSV": {
+      "term": "CSV",
+      "aliases": [
+        "valores separados por vírgula"
+      ],
+      "definition": "CSV é um formato de relatório em texto cujos valores são separados por vírgulas."
+    },
+    "ORC": {
+      "term": "ORC",
+      "aliases": [
+        "Apache optimized row columnar"
+      ],
+      "definition": "ORC é um formato de dados orientado a colunas compatível com o S3 Inventory."
+    },
+    "Parquet": {
+      "term": "Parquet",
+      "aliases": [
+        "Apache Parquet"
+      ],
+      "definition": "Parquet é um formato de dados orientado a colunas compatível com o S3 Inventory."
+    },
+    "Data event": {
+      "term": "Evento de dados",
+      "aliases": [],
+      "definition": "Um evento de dados registra atividades de recursos, como leitura ou gravação de um objeto do S3."
+    },
+    "Signature Version 4": {
+      "term": "Signature Version 4",
+      "aliases": [
+        "SigV4"
+      ],
+      "definition": "O Signature Version 4 adiciona informações de autenticação às solicitações da API da AWS."
+    }
+  }
+}

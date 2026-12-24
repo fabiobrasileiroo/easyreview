@@ -1,0 +1,48 @@
+{
+  "source": "4f6082e841d8",
+  "terms": {
+    "document": {
+      "term": "documento",
+      "aliases": [],
+      "definition": "Registro de dados estruturado com pares chave-valor que podem ser aninhados."
+    },
+    "replica": {
+      "term": "réplica",
+      "aliases": [
+        "réplica de leitura"
+      ],
+      "definition": "Instância de banco de dados que atende a leituras e pode atuar como destino de failover."
+    },
+    "endpoint": {
+      "term": "endpoint",
+      "aliases": [],
+      "definition": "Endereço de host e porta usados para conectar-se a uma instância de banco de dados."
+    },
+    "point-in-time recovery": {
+      "term": "recuperação pontual",
+      "aliases": [
+        "PITR"
+      ],
+      "definition": "Restauração de dados do banco de dados para um momento selecionado dentro do período de retenção de backup."
+    },
+    "eventual consistency": {
+      "term": "consistência eventual",
+      "aliases": [],
+      "definition": "Uma leitura pode retornar dados que ainda não acompanharam uma gravação recente."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Localização distinta em uma Região projetada para ser isolada de falhas em outras zonas."
+    },
+    "snapshot": {
+      "term": "snapshot",
+      "aliases": [
+        "snapshot manual"
+      ],
+      "definition": "Cópia salva dos dados do cluster que pode ser mantida além do período de retenção de backup."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "source": "0cf71c5df2aa",
+  "terms": {
+    "Dataset": {
+      "term": "Conjunto de dados",
+      "aliases": [],
+      "definition": "Dados preparados que podem ser usados para criar uma análise."
+    },
+    "Analysis": {
+      "term": "Análise",
+      "aliases": [],
+      "definition": "Um espaço de trabalho para analisar e visualizar dados que pode ser publicado como um painel."
+    },
+    "Visual": {
+      "term": "Visual",
+      "aliases": [],
+      "definition": "Uma representação gráfica de dados em uma análise."
+    },
+    "Manifest": {
+      "term": "Manifesto",
+      "aliases": [
+        "manifesto do S3"
+      ],
+      "definition": "Um arquivo que identifica os arquivos do S3 a serem importados para um conjunto de dados do Quick Sight."
+    },
+    "SPICE": {
+      "term": "SPICE",
+      "aliases": [
+        "Super-fast, Parallel, In-memory Calculation Engine"
+      ],
+      "definition": "O mecanismo em memória que o Quick Sight usa para dados de conjuntos de dados importados."
+    },
+    "Dashboard": {
+      "term": "Painel",
+      "aliases": [],
+      "definition": "Uma análise publicada com a qual os usuários podem interagir e que podem compartilhar."
+    }
+  }
+}

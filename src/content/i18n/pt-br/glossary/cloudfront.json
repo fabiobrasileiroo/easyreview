@@ -1,0 +1,360 @@
+{
+  "source": "306759add46e",
+  "terms": {
+    "viewer": {
+      "term": "visualizador",
+      "aliases": [
+        "cliente"
+      ],
+      "definition": "Um visualizador é o navegador ou outro cliente que solicita conteúdo ao CloudFront."
+    },
+    "edge location": {
+      "term": "local da borda",
+      "aliases": [
+        "servidor de borda"
+      ],
+      "definition": "Um local da borda é um data center do CloudFront que entrega conteúdo aos visualizadores e armazena cópias de objetos em cache."
+    },
+    "origin": {
+      "term": "origem",
+      "aliases": [
+        "servidor de origem"
+      ],
+      "definition": "Uma origem é o servidor ou bucket que armazena o conteúdo original recuperado pelo CloudFront."
+    },
+    "distribution": {
+      "term": "distribuição",
+      "aliases": [],
+      "definition": "Uma distribuição é a configuração do CloudFront que descreve suas origens e como o conteúdo é entregue."
+    },
+    "cache behavior": {
+      "term": "comportamento de cache",
+      "aliases": [],
+      "definition": "Um comportamento de cache é um conjunto de regras de entrega aplicado a solicitações que correspondem a um padrão de caminho de URL."
+    },
+    "path pattern": {
+      "term": "padrão de caminho",
+      "aliases": [],
+      "definition": "Um padrão de caminho especifica a quais caminhos de URL solicitados um comportamento de cache corresponde."
+    },
+    "cache key": {
+      "term": "chave de cache",
+      "aliases": [],
+      "definition": "Uma chave de cache é o identificador usado pelo CloudFront para decidir qual resposta armazenada corresponde a uma solicitação."
+    },
+    "cache hit": {
+      "term": "acerto de cache",
+      "aliases": [],
+      "definition": "Um acerto de cache ocorre quando uma solicitação corresponde a um objeto válido já armazenado em cache."
+    },
+    "cache miss": {
+      "term": "erro de cache",
+      "aliases": [],
+      "definition": "Um erro de cache ocorre quando o objeto solicitado não está disponível no cache e precisa ser recuperado."
+    },
+    "cache hit ratio": {
+      "term": "taxa de acertos de cache",
+      "aliases": [],
+      "definition": "A taxa de acertos de cache é a proporção de solicitações atendidas por um acerto de cache."
+    },
+    "time to live": {
+      "term": "tempo de vida",
+      "aliases": [
+        "TTL"
+      ],
+      "definition": "O tempo de vida é a duração durante a qual um objeto em cache permanece válido antes de uma verificação de atualidade na origem."
+    },
+    "HTTP header": {
+      "term": "cabeçalho HTTP",
+      "aliases": [
+        "cabeçalho de resposta",
+        "cabeçalho de solicitação"
+      ],
+      "definition": "Um cabeçalho HTTP é um valor nomeado enviado com uma solicitação ou resposta para transmitir informações, como instruções de cache."
+    },
+    "cookie": {
+      "term": "cookie",
+      "aliases": [],
+      "definition": "Um cookie é um valor armazenado por um cliente e enviado em solicitações posteriores."
+    },
+    "query string": {
+      "term": "query string",
+      "aliases": [
+        "parâmetro de consulta"
+      ],
+      "definition": "Uma query string é a parte de uma URL que contém valores de solicitação nomeados após o caminho."
+    },
+    "stale content": {
+      "term": "conteúdo desatualizado",
+      "aliases": [
+        "conteúdo expirado"
+      ],
+      "definition": "Conteúdo desatualizado é um objeto em cache cuja duração de atualidade expirou."
+    },
+    "revalidation": {
+      "term": "revalidação",
+      "aliases": [
+        "revalidar"
+      ],
+      "definition": "A revalidação verifica na origem se um objeto em cache expirado ainda é atual."
+    },
+    "eviction": {
+      "term": "remoção",
+      "aliases": [],
+      "definition": "A remoção exclui um arquivo em cache antes da expiração para liberar espaço para outro conteúdo."
+    },
+    "invalidation": {
+      "term": "invalidação",
+      "aliases": [],
+      "definition": "A invalidação remove o conteúdo selecionado dos caches de borda do CloudFront antes de sua expiração normal."
+    },
+    "versioned file name": {
+      "term": "nome de arquivo com versão",
+      "aliases": [
+        "versionamento de arquivo"
+      ],
+      "definition": "Um nome de arquivo com versão atribui a uma nova revisão um nome diferente para que as solicitações selecionem essa revisão."
+    },
+    "caching proxy": {
+      "term": "proxy de cache",
+      "aliases": [
+        "proxy corporativo"
+      ],
+      "definition": "Um proxy de cache é um intermediário que pode reter e entregar uma cópia de um arquivo para clientes."
+    },
+    "allowlist": {
+      "term": "lista de permissões",
+      "aliases": [
+        "lista de liberação"
+      ],
+      "definition": "Uma lista de permissões identifica os países autorizados a acessar uma distribuição."
+    },
+    "denylist": {
+      "term": "lista de bloqueios",
+      "aliases": [
+        "lista de negação"
+      ],
+      "definition": "Uma lista de bloqueios identifica os países impedidos de acessar uma distribuição."
+    },
+    "geolocation": {
+      "term": "geolocalização",
+      "aliases": [],
+      "definition": "A geolocalização determina a localização geográfica de um solicitante a partir de informações como seu endereço IP."
+    },
+    "origin group": {
+      "term": "grupo de origens",
+      "aliases": [],
+      "definition": "Um grupo de origens combina uma origem primária e uma secundária para failover de solicitações qualificadas."
+    },
+    "failover": {
+      "term": "failover",
+      "aliases": [],
+      "definition": "O failover envia uma solicitação qualificada para uma origem secundária após uma falha configurada na origem primária."
+    },
+    "connection timeout": {
+      "term": "tempo limite de conexão",
+      "aliases": [],
+      "definition": "Um tempo limite de conexão limita por quanto tempo o CloudFront aguarda para estabelecer uma conexão com a origem."
+    },
+    "response timeout": {
+      "term": "tempo limite de resposta",
+      "aliases": [
+        "tempo limite de leitura da origem"
+      ],
+      "definition": "Um tempo limite de resposta limita por quanto tempo o CloudFront aguarda uma resposta da origem."
+    },
+    "replication": {
+      "term": "replicação",
+      "aliases": [],
+      "definition": "A replicação copia objetos entre buckets, incluindo buckets em diferentes Regiões."
+    },
+    "regional edge cache": {
+      "term": "cache de borda regional",
+      "aliases": [],
+      "definition": "Um cache de borda regional é um cache intermediário do CloudFront que atende a erros de cache dos locais da borda."
+    },
+    "latency": {
+      "term": "latência",
+      "aliases": [],
+      "definition": "A latência é o atraso envolvido na entrega de uma solicitação ou resposta pela rede."
+    },
+    "content delivery network": {
+      "term": "rede de entrega de conteúdo",
+      "aliases": [
+        "CDN"
+      ],
+      "definition": "Uma rede de entrega de conteúdo entrega conteúdo por meio de locais distribuídos geograficamente próximos aos visualizadores."
+    },
+    "service principal": {
+      "term": "entidade principal de serviço",
+      "aliases": [],
+      "definition": "Uma entidade principal de serviço é a identidade de um serviço da AWS usada em uma política de recursos."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Um ARN identifica um recurso da AWS, como a distribuição nomeada em uma política de acesso à origem."
+    },
+    "Object Ownership": {
+      "term": "Object Ownership",
+      "aliases": [],
+      "definition": "Object Ownership é uma configuração do S3 que controla a propriedade de objetos e o uso de listas de controle de acesso."
+    },
+    "access control list": {
+      "term": "lista de controle de acesso",
+      "aliases": [
+        "ACL"
+      ],
+      "definition": "Uma lista de controle de acesso atribui permissões para um bucket ou objeto do S3."
+    },
+    "Signature Version 4": {
+      "term": "Signature Version 4",
+      "aliases": [
+        "SigV4",
+        "sigv4"
+      ],
+      "definition": "Signature Version 4 é o formato de assinatura de solicitações da AWS usado pelo OAC para autenticar solicitações à origem."
+    },
+    "server-side encryption with AWS KMS": {
+      "term": "criptografia do lado do servidor com o AWS KMS",
+      "aliases": [
+        "SSE-KMS"
+      ],
+      "definition": "A SSE-KMS criptografa objetos em repouso usando uma chave do AWS KMS."
+    },
+    "trusted key group": {
+      "term": "grupo de chaves confiáveis",
+      "aliases": [],
+      "definition": "Um grupo de chaves confiáveis contém chaves públicas que o CloudFront aceita para validar URLs ou cookies assinados."
+    },
+    "signature": {
+      "term": "assinatura",
+      "aliases": [
+        "assinatura digital"
+      ],
+      "definition": "Uma assinatura é uma prova gerada com uma chave privada e validada com a chave pública correspondente."
+    },
+    "canned policy": {
+      "term": "política predefinida",
+      "aliases": [],
+      "definition": "Uma política de acesso assinado predefinida especifica uma expiração sem as restrições opcionais de horário de início e IP de uma política personalizada."
+    },
+    "custom policy": {
+      "term": "política personalizada",
+      "aliases": [],
+      "definition": "Uma política de acesso assinado personalizada pode adicionar restrições de horário de início e IP e abranger vários arquivos com um recurso curinga."
+    },
+    "range request": {
+      "term": "solicitação de intervalo",
+      "aliases": [
+        "Range GET"
+      ],
+      "definition": "Uma solicitação de intervalo pede parte de um arquivo em vez do objeto completo."
+    },
+    "Transport Layer Security": {
+      "term": "Transport Layer Security",
+      "aliases": [
+        "TLS"
+      ],
+      "definition": "O TLS protege os dados enquanto trafegam por uma conexão HTTPS."
+    },
+    "HTTPS": {
+      "term": "HTTPS",
+      "aliases": [],
+      "definition": "HTTPS é a comunicação HTTP protegida por TLS."
+    },
+    "certificate authority": {
+      "term": "autoridade certificadora",
+      "aliases": [
+        "CA"
+      ],
+      "definition": "Uma autoridade certificadora emite certificados usados para estabelecer confiança em um endpoint TLS."
+    },
+    "subject alternative name": {
+      "term": "nome alternativo do sujeito",
+      "aliases": [
+        "SAN"
+      ],
+      "definition": "Um nome alternativo do sujeito é um campo de certificado que lista os nomes de domínio cobertos pelo certificado."
+    },
+    "alternate domain name": {
+      "term": "nome de domínio alternativo",
+      "aliases": [
+        "domínio personalizado"
+      ],
+      "definition": "Um nome de domínio alternativo é um domínio personalizado associado a uma distribuição do CloudFront."
+    },
+    "Server Name Indication": {
+      "term": "Server Name Indication",
+      "aliases": [
+        "SNI"
+      ],
+      "definition": "O SNI permite que um cliente inclua o domínio solicitado em seu handshake TLS para que o CloudFront possa selecionar o certificado."
+    },
+    "ClientHello": {
+      "term": "ClientHello",
+      "aliases": [],
+      "definition": "ClientHello é a mensagem inicial de negociação TLS na qual um cliente SNI fornece o domínio solicitado."
+    },
+    "cipher": {
+      "term": "cifra",
+      "aliases": [],
+      "definition": "Uma cifra é um algoritmo de criptografia permitido por uma política de segurança TLS do CloudFront."
+    },
+    "public key encryption": {
+      "term": "criptografia de chave pública",
+      "aliases": [
+        "criptografia assimétrica"
+      ],
+      "definition": "A criptografia de chave pública usa uma chave pública para criptografar dados e a chave privada correspondente para descriptografá-los."
+    },
+    "chunked encoding": {
+      "term": "codificação em blocos",
+      "aliases": [],
+      "definition": "A codificação em blocos transfere o corpo de uma mensagem como uma sequência de blocos."
+    },
+    "trigger": {
+      "term": "gatilho",
+      "aliases": [
+        "associação de função"
+      ],
+      "definition": "Um gatilho associa uma função do Lambda@Edge a um evento em um comportamento de cache do CloudFront."
+    },
+    "cache key normalization": {
+      "term": "normalização da chave de cache",
+      "aliases": [
+        "normalização"
+      ],
+      "definition": "A normalização da chave de cache transforma os valores da solicitação em um formato consistente para melhorar a reutilização do cache."
+    },
+    "authorization token": {
+      "term": "token de autorização",
+      "aliases": [],
+      "definition": "Um token de autorização é uma informação da solicitação que uma função inspeciona para decidir se o acesso é permitido."
+    },
+    "request body": {
+      "term": "corpo da solicitação",
+      "aliases": [],
+      "definition": "O corpo da solicitação é o conjunto de dados enviado com uma solicitação que uma função do Lambda@Edge pode inspecionar ou substituir."
+    },
+    "base64": {
+      "term": "base64",
+      "aliases": [],
+      "definition": "Base64 é uma codificação que representa dados binários como texto."
+    },
+    "gRPC": {
+      "term": "gRPC",
+      "aliases": [],
+      "definition": "gRPC é um protocolo para chamar funções de aplicativos remotos."
+    },
+    "mutual TLS": {
+      "term": "TLS mútuo",
+      "aliases": [
+        "mTLS"
+      ],
+      "definition": "O TLS mútuo usa certificados para autenticar tanto o cliente quanto o servidor."
+    }
+  }
+}

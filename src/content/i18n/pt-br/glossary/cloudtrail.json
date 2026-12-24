@@ -1,0 +1,181 @@
+{
+  "source": "e514e11aa27b",
+  "terms": {
+    "API": {
+      "term": "API",
+      "aliases": [
+        "interface de programação de aplicações"
+      ],
+      "definition": "Interface por meio da qual um software solicita uma ação a um serviço."
+    },
+    "Control plane": {
+      "term": "Plano de controle",
+      "aliases": [
+        "operação de gerenciamento"
+      ],
+      "definition": "Operações que criam, configuram ou gerenciam recursos."
+    },
+    "Data plane": {
+      "term": "Plano de dados",
+      "aliases": [
+        "operação de dados"
+      ],
+      "definition": "Operações executadas em um recurso ou dentro dele, como a leitura de um objeto."
+    },
+    "Event selector": {
+      "term": "Seletor de eventos",
+      "aliases": [
+        "seletor de eventos avançado"
+      ],
+      "definition": "Filtro que determina quais eventos o CloudTrail registra."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Identificador exclusivo de um recurso da AWS."
+    },
+    "VPC endpoint": {
+      "term": "Endpoint da VPC",
+      "aliases": [],
+      "definition": "Ponto de entrada privado usado para acessar serviços compatíveis da AWS a partir de uma VPC."
+    },
+    "Delegated administrator": {
+      "term": "Administrador delegado",
+      "aliases": [],
+      "definition": "Conta-membro autorizada a gerenciar recursos da organização para um serviço."
+    },
+    "Service-linked role": {
+      "term": "Perfil vinculado ao serviço",
+      "aliases": [],
+      "definition": "Perfil do IAM vinculado a um serviço da AWS para que ele possa executar as tarefas necessárias."
+    },
+    "Log group": {
+      "term": "Grupo de logs",
+      "aliases": [],
+      "definition": "Contêiner do CloudWatch Logs para fluxos de logs relacionados."
+    },
+    "Metric filter": {
+      "term": "Filtro de métricas",
+      "aliases": [],
+      "definition": "Padrão que transforma eventos de log correspondentes em valores de métricas."
+    },
+    "Event bus": {
+      "term": "Barramento de eventos",
+      "aliases": [],
+      "definition": "Destino do EventBridge onde os eventos chegam antes de serem roteados pelas regras para os alvos."
+    },
+    "Subscription filter": {
+      "term": "Filtro de assinatura",
+      "aliases": [],
+      "definition": "Configuração que encaminha continuamente eventos de log correspondentes para um destino compatível."
+    },
+    "Server-side encryption": {
+      "term": "Criptografia do lado do servidor",
+      "aliases": [
+        "SSE",
+        "SSE-KMS",
+        "SSE-S3"
+      ],
+      "definition": "Criptografia aplicada aos dados armazenados pelo serviço de destino usando chaves gerenciadas pelo KMS ou pelo S3."
+    },
+    "Hash": {
+      "term": "Hash",
+      "aliases": [],
+      "definition": "Impressão digital calculada a partir do conteúdo de um arquivo para detectar alterações."
+    },
+    "Digest file": {
+      "term": "Arquivo de resumo",
+      "aliases": [
+        "resumo assinado"
+      ],
+      "definition": "Arquivo assinado que lista os logs entregues e seus hashes para validação de integridade."
+    },
+    "Write once read many": {
+      "term": "Gravação única, leitura múltipla",
+      "aliases": [
+        "WORM"
+      ],
+      "definition": "Modelo de armazenamento que protege versões retidas de objetos contra substituição ou exclusão."
+    },
+    "Legal hold": {
+      "term": "Retenção legal",
+      "aliases": [],
+      "definition": "Proteção que mantém uma versão de objeto bloqueada até que a retenção seja removida."
+    },
+    "Baseline": {
+      "term": "Linha de base",
+      "aliases": [],
+      "definition": "Padrão normal de atividade de API aprendido a partir de eventos anteriores."
+    },
+    "Event data store": {
+      "term": "Armazenamento de dados de eventos",
+      "aliases": [
+        "EDS"
+      ],
+      "definition": "Coleção imutável de eventos selecionados retidos para análise."
+    },
+    "Columnar format": {
+      "term": "Formato colunar",
+      "aliases": [
+        "Apache ORC"
+      ],
+      "definition": "Formato de armazenamento que organiza dados por colunas para consultas."
+    },
+    "SQL": {
+      "term": "SQL",
+      "aliases": [
+        "Structured Query Language"
+      ],
+      "definition": "Linguagem usada para selecionar e analisar registros armazenados."
+    },
+    "Retention": {
+      "term": "Retenção",
+      "aliases": [],
+      "definition": "Período durante o qual os eventos armazenados são mantidos."
+    },
+    "Home Region": {
+      "term": "Região inicial",
+      "aliases": [],
+      "definition": "Região da AWS onde uma trilha foi criada."
+    },
+    "Opt-in Region": {
+      "term": "Região opt-in",
+      "aliases": [],
+      "definition": "Região da AWS que uma conta deve habilitar explicitamente antes de utilizá-la."
+    },
+    "Management account": {
+      "term": "Conta de gerenciamento",
+      "aliases": [],
+      "definition": "Conta que gerencia uma organização do AWS Organizations."
+    },
+    "Member account": {
+      "term": "Conta-membro",
+      "aliases": [],
+      "definition": "Conta da AWS que pertence a uma organização do AWS Organizations."
+    },
+    "Digital signature": {
+      "term": "Assinatura digital",
+      "aliases": [
+        "assinatura RSA"
+      ],
+      "definition": "Evidência criptográfica que permite a um validador verificar alterações em um arquivo de resumo assinado."
+    },
+    "SHA-256": {
+      "term": "SHA-256",
+      "aliases": [],
+      "definition": "Algoritmo de hash que o CloudTrail usa para calcular impressões digitais de arquivos de log."
+    },
+    "IAM role": {
+      "term": "Perfil do IAM",
+      "aliases": [],
+      "definition": "Identidade com permissões que outra identidade ou serviço pode assumir para executar tarefas."
+    },
+    "Remediation": {
+      "term": "Remediação",
+      "aliases": [],
+      "definition": "Ação configurada para corrigir um recurso que falha em uma regra de conformidade."
+    }
+  }
+}

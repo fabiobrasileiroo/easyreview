@@ -1,0 +1,250 @@
+{
+  "source": "84d219020384",
+  "terms": {
+    "Pod": {
+      "term": "Pod",
+      "aliases": [],
+      "definition": "Um Pod é uma unidade do Kubernetes que executa um ou mais contêineres em conjunto."
+    },
+    "Node": {
+      "term": "Nó",
+      "aliases": [
+        "nó de trabalho"
+      ],
+      "definition": "Um nó é uma máquina que executa aplicações em contêineres para um cluster do Kubernetes."
+    },
+    "Control plane": {
+      "term": "Plano de controle",
+      "aliases": [],
+      "definition": "O plano de controle mantém o estado do cluster e agenda cargas de trabalho do Kubernetes."
+    },
+    "Deployment": {
+      "term": "Deployment",
+      "aliases": [],
+      "definition": "Um Deployment mantém réplicas de aplicações e gerencia atualizações de sua versão."
+    },
+    "Replica": {
+      "term": "Réplica",
+      "aliases": [],
+      "definition": "Uma réplica é uma cópia de um Pod de aplicação."
+    },
+    "Service": {
+      "term": "Service",
+      "aliases": [],
+      "definition": "Um Service do Kubernetes roteia o tráfego para Pods de aplicação."
+    },
+    "Service selector": {
+      "term": "Seletor de Service",
+      "aliases": [
+        "seletor"
+      ],
+      "definition": "Um seletor de Service escolhe os Pods de destino por meio de seus rótulos."
+    },
+    "Namespace": {
+      "term": "Namespace",
+      "aliases": [],
+      "definition": "Um namespace agrupa recursos nomeados do Kubernetes dentro de um cluster."
+    },
+    "Label": {
+      "term": "Rótulo",
+      "aliases": [],
+      "definition": "Um rótulo é um atributo chave-valor usado para identificar ou selecionar recursos do Kubernetes."
+    },
+    "DaemonSet": {
+      "term": "DaemonSet",
+      "aliases": [],
+      "definition": "Um DaemonSet executa cópias de um Pod entre os nós."
+    },
+    "Readiness probe": {
+      "term": "Sonda de prontidão",
+      "aliases": [],
+      "definition": "Uma sonda de prontidão verifica se um Pod pode receber tráfego de Service."
+    },
+    "Liveness probe": {
+      "term": "Sonda de atividade",
+      "aliases": [],
+      "definition": "Uma sonda de atividade detecta uma aplicação sem resposta que precisa ser reiniciada."
+    },
+    "Startup probe": {
+      "term": "Sonda de inicialização",
+      "aliases": [],
+      "definition": "Uma sonda de inicialização permite que uma aplicação conclua a inicialização antes da execução das verificações de atividade e prontidão."
+    },
+    "Resource request": {
+      "term": "Solicitação de recurso",
+      "aliases": [],
+      "definition": "Uma solicitação de recurso reserva CPU ou memória para decisões de posicionamento do Kubernetes."
+    },
+    "Taint": {
+      "term": "Taint",
+      "aliases": [],
+      "definition": "Um taint restringe quais Pods um nó aceita."
+    },
+    "Persistent volume": {
+      "term": "Volume persistente",
+      "aliases": [
+        "PV"
+      ],
+      "definition": "Um volume persistente fornece armazenamento de forma independente de um Pod individual."
+    },
+    "Persistent volume claim": {
+      "term": "Reivindicação de volume persistente",
+      "aliases": [
+        "PVC"
+      ],
+      "definition": "Uma reivindicação de volume persistente é uma solicitação de armazenamento do Kubernetes."
+    },
+    "StorageClass": {
+      "term": "StorageClass",
+      "aliases": [
+        "classe de armazenamento"
+      ],
+      "definition": "Uma StorageClass define como o armazenamento do Kubernetes é provisionado."
+    },
+    "Container Storage Interface": {
+      "term": "Container Storage Interface",
+      "aliases": [
+        "CSI"
+      ],
+      "definition": "A Container Storage Interface conecta operações de volume do Kubernetes a um driver de armazenamento."
+    },
+    "Static provisioning": {
+      "term": "Provisionamento estático",
+      "aliases": [],
+      "definition": "O provisionamento estático disponibiliza um recurso de armazenamento existente como um volume persistente."
+    },
+    "Dynamic provisioning": {
+      "term": "Provisionamento dinâmico",
+      "aliases": [],
+      "definition": "O provisionamento dinâmico cria armazenamento em resposta a uma solicitação de armazenamento do Kubernetes."
+    },
+    "Service account": {
+      "term": "Conta de serviço",
+      "aliases": [],
+      "definition": "Uma conta de serviço é uma identidade do Kubernetes usada por aplicações em Pods."
+    },
+    "Credential chain": {
+      "term": "Cadeia de credenciais",
+      "aliases": [
+        "cadeia de provedores de credenciais"
+      ],
+      "definition": "Uma cadeia de credenciais pesquisa fontes de credenciais em ordem e usa as primeiras credenciais válidas encontradas."
+    },
+    "OpenID Connect": {
+      "term": "OpenID Connect",
+      "aliases": [
+        "OIDC"
+      ],
+      "definition": "O OpenID Connect fornece tokens de identidade nos quais o IAM pode confiar para autenticação de cargas de trabalho do Kubernetes."
+    },
+    "Instance Metadata Service": {
+      "term": "Instance Metadata Service",
+      "aliases": [
+        "IMDS"
+      ],
+      "definition": "O Instance Metadata Service expõe informações da instância EC2 e credenciais de perfil da instância para o software em execução na instância."
+    },
+    "Ingress": {
+      "term": "Ingress",
+      "aliases": [],
+      "definition": "Um Ingress é um recurso do Kubernetes que descreve o roteamento de tráfego de aplicações."
+    },
+    "CIDR block": {
+      "term": "Bloco CIDR",
+      "aliases": [
+        "CIDR"
+      ],
+      "definition": "Um bloco CIDR descreve um intervalo de endereços IP usado para restringir o acesso ao endpoint público."
+    },
+    "Node affinity": {
+      "term": "Afinidade de nó",
+      "aliases": [],
+      "definition": "Uma regra que restringe quais nós podem hospedar um Pod."
+    },
+    "Toleration": {
+      "term": "Tolerância",
+      "aliases": [],
+      "definition": "Uma configuração de Pod que permite o posicionamento apesar de um taint de nó correspondente."
+    },
+    "Image reference": {
+      "term": "Referência de imagem",
+      "aliases": [
+        "URI de imagem"
+      ],
+      "definition": "O local do registro e o identificador de versão usados para recuperar uma imagem de contêiner."
+    },
+    "Audit log": {
+      "term": "Log de auditoria",
+      "aliases": [],
+      "definition": "Um registro das ações executadas por usuários e componentes que afetam o cluster do Kubernetes."
+    },
+    "Controller": {
+      "term": "Controlador",
+      "aliases": [],
+      "definition": "Um componente que observa objetos do Kubernetes e altera recursos para corresponder à sua configuração."
+    },
+    "NodePort": {
+      "term": "NodePort",
+      "aliases": [],
+      "definition": "Uma porta de Service em um nó de trabalho que encaminha o tráfego de entrada para os Pods de aplicação."
+    },
+    "ClusterIP": {
+      "term": "ClusterIP",
+      "aliases": [],
+      "definition": "O endereço interno usado por um Service do Kubernetes."
+    },
+    "Target group": {
+      "term": "Grupo de destino",
+      "aliases": [],
+      "definition": "Um conjunto de destinos registrados do balanceador de carga usado para roteamento e verificações de integridade."
+    },
+    "IP target": {
+      "term": "Destino de IP",
+      "aliases": [],
+      "definition": "Um destino de balanceador de carga registrado por endereço IP, como o endereço de um Pod."
+    },
+    "Annotation": {
+      "term": "Anotação",
+      "aliases": [],
+      "definition": "Metadados de configuração anexados a um recurso do Kubernetes e interpretados por um controlador."
+    },
+    "Readiness gate": {
+      "term": "Readiness gate",
+      "aliases": [
+        "Pod readiness gate"
+      ],
+      "definition": "Uma condição adicional que um Pod deve satisfazer antes que o Kubernetes o considere pronto."
+    },
+    "Layer 4": {
+      "term": "Camada 4",
+      "aliases": [
+        "L4"
+      ],
+      "definition": "A camada de transporte usada para tráfego de rede como TCP e UDP."
+    },
+    "Layer 7": {
+      "term": "Camada 7",
+      "aliases": [
+        "L7"
+      ],
+      "definition": "A camada de aplicação usada para tráfego como HTTP e HTTPS."
+    },
+    "Session policy": {
+      "term": "Política de sessão",
+      "aliases": [],
+      "definition": "Uma política que restringe as permissões disponíveis durante uma sessão temporária de perfil."
+    },
+    "Role chaining": {
+      "term": "Encadeamento de perfis",
+      "aliases": [],
+      "definition": "Usar credenciais de um perfil assumido para assumir outro perfil."
+    },
+    "Pod disruption budget": {
+      "term": "Orçamento de interrupção de Pod",
+      "aliases": [
+        "PDB"
+      ],
+      "definition": "Uma configuração do Kubernetes que limita interrupções voluntárias simultâneas em uma carga de trabalho."
+    }
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "source": "5e10db9515d3",
+  "terms": {
+    "principal": {
+      "term": "entidade principal",
+      "aliases": [],
+      "definition": "A identidade que faz uma solicitação ou recebe uma concessão de permissão."
+    },
+    "policy": {
+      "term": "política",
+      "aliases": [],
+      "definition": "Um documento que define permissões ou limites de permissão para solicitações."
+    },
+    "identity-based policy": {
+      "term": "política baseada em identidade",
+      "aliases": [
+        "política de identidade"
+      ],
+      "definition": "Uma política anexada a uma identidade para definir suas ações permitidas."
+    },
+    "resource-based policy": {
+      "term": "política baseada em recurso",
+      "aliases": [
+        "política de recurso"
+      ],
+      "definition": "Uma política anexada a um recurso que especifica quais entidades principais podem acessá-lo."
+    },
+    "trust policy": {
+      "term": "política de confiança",
+      "aliases": [],
+      "definition": "A política de recurso em uma função que controla quem pode assumi-la."
+    },
+    "permissions policy": {
+      "term": "política de permissões",
+      "aliases": [],
+      "definition": "Uma política que define as ações e os recursos que uma identidade pode usar."
+    },
+    "instance profile": {
+      "term": "perfil de instância",
+      "aliases": [],
+      "definition": "Um contêiner que passa uma função do IAM para uma instância do EC2."
+    },
+    "instance metadata": {
+      "term": "metadados da instância",
+      "aliases": [],
+      "definition": "Informações disponíveis para aplicações em uma instância do EC2, incluindo suas credenciais temporárias de função."
+    },
+    "SDK": {
+      "term": "SDK",
+      "aliases": [
+        "kit de desenvolvimento de software"
+      ],
+      "definition": "Uma biblioteca de programação que ajuda uma aplicação a chamar APIs de serviços da AWS."
+    },
+    "session": {
+      "term": "sessão",
+      "aliases": [],
+      "definition": "Um período de acesso temporário representado por credenciais com tempo de expiração."
+    },
+    "session token": {
+      "term": "token de sessão",
+      "aliases": [],
+      "definition": "O token de segurança usado com o par de chaves de acesso em credenciais temporárias da AWS."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um identificador que nomeia exclusivamente um recurso da AWS."
+    },
+    "implicit deny": {
+      "term": "negação implícita",
+      "aliases": [],
+      "definition": "A ausência de uma instrução Allow aplicável na política para uma solicitação."
+    },
+    "explicit deny": {
+      "term": "negação explícita",
+      "aliases": [],
+      "definition": "Uma instrução Deny correspondente que substitui uma instrução Allow."
+    },
+    "permissions boundary": {
+      "term": "limite de permissões",
+      "aliases": [],
+      "definition": "Uma política gerenciada que limita o que as políticas de identidade podem conceder a um usuário ou função."
+    },
+    "session policy": {
+      "term": "política de sessão",
+      "aliases": [],
+      "definition": "Uma política passada em uma solicitação de sessão temporária para limitar suas permissões de política de identidade."
+    },
+    "managed policy": {
+      "term": "política gerenciada",
+      "aliases": [],
+      "definition": "Uma política de identidade autônoma reutilizável em várias identidades."
+    },
+    "inline policy": {
+      "term": "política em linha",
+      "aliases": [],
+      "definition": "Uma política de identidade incorporada e vinculada a uma única identidade."
+    },
+    "service control policy": {
+      "term": "política de controle de serviço",
+      "aliases": [
+        "SCP"
+      ],
+      "definition": "Uma política da organização que limita as permissões de entidades principais nas contas afetadas."
+    },
+    "resource control policy": {
+      "term": "política de controle de recurso",
+      "aliases": [
+        "RCP"
+      ],
+      "definition": "Uma política da organização que limita as permissões disponíveis para recursos nas contas afetadas."
+    },
+    "partition": {
+      "term": "partição",
+      "aliases": [],
+      "definition": "Um ambiente separado da AWS que contém um grupo de Regiões."
+    },
+    "AMI": {
+      "term": "AMI",
+      "aliases": [
+        "Amazon Machine Image",
+        "imagem de máquina"
+      ],
+      "definition": "Uma imagem usada como origem para iniciar uma instância do EC2."
+    },
+    "VPC": {
+      "term": "VPC",
+      "aliases": [
+        "nuvem privada virtual"
+      ],
+      "definition": "Uma rede virtual logicamente isolada para recursos da AWS."
+    },
+    "VPC endpoint": {
+      "term": "endpoint da VPC",
+      "aliases": [],
+      "definition": "Uma conexão usada para alcançar um serviço compatível a partir de uma VPC sem exigir um internet gateway."
+    },
+    "role chaining": {
+      "term": "encadeamento de funções",
+      "aliases": [],
+      "definition": "Uso de uma sessão de função para assumir outra função."
+    },
+    "source identity": {
+      "term": "identidade de origem",
+      "aliases": [],
+      "definition": "Um identificador de origem anexado a uma sessão de função que persiste durante o encadeamento de funções."
+    },
+    "transitive session tag": {
+      "term": "tag de sessão transitiva",
+      "aliases": [],
+      "definition": "Uma tag de sessão configurada para persistir em sessões de função posteriores."
+    },
+    "external ID": {
+      "term": "ID externo",
+      "aliases": [],
+      "definition": "Um valor específico do cliente verificado quando um fornecedor assume uma função do cliente."
+    },
+    "confused deputy": {
+      "term": "representante confundido",
+      "aliases": [],
+      "definition": "Um serviço confiável enganado para usar sua autoridade em nome de alguém diferente do cliente pretendido."
+    },
+    "MFA": {
+      "term": "MFA",
+      "aliases": [
+        "autenticação multifator"
+      ],
+      "definition": "Autenticação que usa um fator independente adicional além da credencial de login inicial."
+    },
+    "service principal": {
+      "term": "entidade principal de serviço",
+      "aliases": [],
+      "definition": "A identidade de um serviço da AWS usada em uma política de confiança de função."
+    },
+    "service role": {
+      "term": "função de serviço",
+      "aliases": [],
+      "definition": "Uma função que um serviço da AWS assume para executar tarefas para um cliente."
+    },
+    "service-linked role": {
+      "term": "função vinculada ao serviço",
+      "aliases": [],
+      "definition": "Uma função vinculada a um serviço da AWS cuja confiança e permissões esse serviço define."
+    },
+    "privilege escalation": {
+      "term": "escalonamento de privilégios",
+      "aliases": [],
+      "definition": "Obtenção de autoridade além das permissões pretendidas, por exemplo, por meio de um serviço que usa uma função passada com privilégios excessivos."
+    },
+    "federation": {
+      "term": "federação",
+      "aliases": [],
+      "definition": "Uso da autenticação de um sistema de identidade externo para obter acesso à AWS."
+    },
+    "identity provider": {
+      "term": "provedor de identidade",
+      "aliases": [
+        "IdP"
+      ],
+      "definition": "Um sistema que autentica identidades e fornece evidências dessa autenticação."
+    },
+    "SAML": {
+      "term": "SAML",
+      "aliases": [
+        "Security Assertion Markup Language"
+      ],
+      "definition": "Um padrão para trocar asserções de autenticação de identidade entre sistemas."
+    },
+    "assertion": {
+      "term": "asserção",
+      "aliases": [],
+      "definition": "Uma declaração assinada de um provedor de identidade usada como evidência de autenticação."
+    },
+    "OIDC": {
+      "term": "OIDC",
+      "aliases": [
+        "OpenID Connect"
+      ],
+      "definition": "Um padrão de identidade cujos tokens de provedor podem ser trocados por credenciais de função da AWS."
+    },
+    "claim": {
+      "term": "declaração",
+      "aliases": [],
+      "definition": "Um campo nomeado em um token de identidade que descreve seu sujeito ou contexto de autenticação."
+    },
+    "audience": {
+      "term": "público-alvo",
+      "aliases": [
+        "aud"
+      ],
+      "definition": "O destinatário pretendido identificado por um token de identidade."
+    },
+    "subject": {
+      "term": "sujeito",
+      "aliases": [
+        "sub"
+      ],
+      "definition": "A identidade representada por um token."
+    },
+    "identity broker": {
+      "term": "agente de identidade",
+      "aliases": [],
+      "definition": "Uma aplicação que troca informações de identidade por credenciais temporárias para seus usuários."
+    },
+    "RBAC": {
+      "term": "RBAC",
+      "aliases": [
+        "controle de acesso baseado em função"
+      ],
+      "definition": "Autorização baseada na função de trabalho de uma pessoa."
+    },
+    "ABAC": {
+      "term": "ABAC",
+      "aliases": [
+        "controle de acesso baseado em atributos"
+      ],
+      "definition": "Autorização baseada em atributos, como tags correspondentes de entidade principal e recurso."
+    },
+    "tag": {
+      "term": "tag",
+      "aliases": [],
+      "definition": "Um rótulo chave-valor usado para descrever uma identidade ou um recurso."
+    },
+    "session tag": {
+      "term": "tag de sessão",
+      "aliases": [],
+      "definition": "Um atributo chave-valor temporário passado para uma sessão para decisões de controle de acesso."
+    },
+    "policy variable": {
+      "term": "variável de política",
+      "aliases": [],
+      "definition": "Um marcador de posição resolvido a partir do contexto da solicitação quando uma política é avaliada."
+    },
+    "prefix": {
+      "term": "prefixo",
+      "aliases": [],
+      "definition": "O início de uma chave de objeto do S3 usado para selecionar um conjunto de objetos."
+    },
+    "permission set": {
+      "term": "conjunto de permissões",
+      "aliases": [],
+      "definition": "Uma coleção de políticas que define as permissões atribuídas à conta no IAM Identity Center."
+    },
+    "zone of trust": {
+      "term": "zona de confiança",
+      "aliases": [],
+      "definition": "A conta ou organização tratada como confiável por um analisador de acesso externo."
+    },
+    "finding": {
+      "term": "descoberta",
+      "aliases": [],
+      "definition": "Um relatório de acesso identificado por um analisador para revisão."
+    },
+    "least privilege": {
+      "term": "privilégio mínimo",
+      "aliases": [],
+      "definition": "Conceder apenas as permissões necessárias para a tarefa."
+    },
+    "data event": {
+      "term": "evento de dados",
+      "aliases": [],
+      "definition": "Um registro de uma operação executada em ou dentro de um recurso, como a leitura de um objeto do S3."
+    }
+  }
+}

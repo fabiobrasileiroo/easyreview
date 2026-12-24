@@ -1,0 +1,46 @@
+{
+  "source": "d561e90021bc",
+  "terms": {
+    "Data warehouse": {
+      "term": "Data warehouse",
+      "aliases": [
+        "warehouse"
+      ],
+      "definition": "Um repositório usado para analisar dados com SQL e ferramentas de business intelligence."
+    },
+    "Enhanced VPC routing": {
+      "term": "Enhanced VPC routing",
+      "aliases": [],
+      "definition": "Uma configuração do Redshift que roteia o tráfego de COPY e UNLOAD por meio de uma VPC."
+    },
+    "Virtual private cloud": {
+      "term": "Nuvem privada virtual",
+      "aliases": [
+        "VPC"
+      ],
+      "definition": "Uma rede virtual logicamente isolada para recursos da AWS."
+    },
+    "External table": {
+      "term": "Tabela externa",
+      "aliases": [],
+      "definition": "Uma definição de tabela que permite ao Redshift consultar dados armazenados fora do data warehouse."
+    },
+    "External schema": {
+      "term": "Esquema externo",
+      "aliases": [],
+      "definition": "Uma coleção de tabelas externas que faz referência a um banco de dados em um catálogo de dados externo."
+    },
+    "Data catalog": {
+      "term": "Catálogo de dados",
+      "aliases": [],
+      "definition": "Um repositório de descrições de dados, como definições de tabelas."
+    },
+    "Gateway endpoint": {
+      "term": "Endpoint de gateway",
+      "aliases": [
+        "endpoint de gateway do S3"
+      ],
+      "definition": "Um destino de rota da VPC que conecta a VPC ao S3 sem um internet gateway ou dispositivo NAT."
+    }
+  }
+}

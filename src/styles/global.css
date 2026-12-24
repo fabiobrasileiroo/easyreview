@@ -1,23 +1,40 @@
-/* Design tokens: ink greys, purple/mint/magenta/amber accents, IBM Plex Mono. */
+/* Design tokens: ink greys, purple/mint/magenta/amber accents, IBM Plex Mono.
+   Follows the system color scheme by default (`light dark`) and respects manual overrides
+   reflected on <meta name="color-scheme"> (src/lib/theme.ts). */
 :root {
-  color-scheme: dark;
-  --ink-900: #06090d;
-  --ink-850: #0b1017;
-  --ink-800: #161d26;
-  --ink-700: #1f2833;
-  --ink-500: #3a4757;
-  /* Lightest muted text: kept at >= 4.5:1 (WCAG AA) on ink-900, ink-850 and ink-800. */
-  --ink-400: #74869e;
-  --ink-300: #97a4b3;
-  --ink-100: #e6ebf2;
-  --purple: #ad5cff;
-  --mint: #00e582;
-  --magenta: #ff57e9;
-  --amber: #ff9900;
-  --yellow: #ffd60a;
+  color-scheme: light dark;
+  --ink-900: light-dark(#fafbfc, #06090d);
+  --ink-850: light-dark(#f1f4f8, #0b1017);
+  --ink-800: light-dark(#e5eaf0, #161d26);
+  --ink-700: light-dark(#cfd8e3, #1f2833);
+  --ink-500: light-dark(#6d7d91, #3a4757);
+  /* Lightest muted text: kept at >= 4.5:1 (WCAG AA) on ink-900, ink-850 and ink-800 in both themes. */
+  --ink-400: light-dark(#526071, #74869e);
+  --ink-300: light-dark(#394656, #97a4b3);
+  --ink-100: light-dark(#0f1722, #e6ebf2);
+  --purple: light-dark(#6d28d9, #ad5cff);
+  --mint: light-dark(#047857, #00e582);
+  --magenta: light-dark(#b81d7e, #ff57e9);
+  --amber: light-dark(#a94a06, #ff9900);
+  --yellow: light-dark(#945600, #ffd60a);
   /* Gold: a cert whose every topic is marked known. */
-  --gold: #f2c14e;
-  --gold-sheen: linear-gradient(135deg, #fff2bf, #f2c14e 45%, #a8761c);
+  --gold: light-dark(#8c5a08, #f2c14e);
+  --gold-sheen: linear-gradient(135deg, light-dark(#8c5a08, #fff2bf), light-dark(#946008, #f2c14e) 45%, light-dark(#6b4505, #a8761c));
+  --shadow: light-dark(rgb(15 23 34 / 0.14), rgb(0 0 0 / 0.5));
+  --shadow-strong: light-dark(rgb(15 23 34 / 0.22), rgb(0 0 0 / 0.6));
+  --backdrop: light-dark(rgb(15 23 34 / 0.45), rgb(6 9 13 / 0.7));
+  /* Architecture diagram tones (Diagram.astro): >= 4.5:1 on ink-850 in both themes. */
+  --diag-line: light-dark(#526071, #9aa7b6);
+  --diag-compute: light-dark(#a94a06, #f59e0b);
+  --diag-storage: light-dark(#166534, #22c55e);
+  --diag-network: light-dark(#6d28d9, #a78bfa);
+  --diag-security: light-dark(#b91c1c, #ef4444);
+  --diag-mgmt: light-dark(#be185d, #ec4899);
+  --diag-database: light-dark(#1d4ed8, #3b82f6);
+  --diag-devtools: light-dark(#0e7490, #06b6d4);
+  --diag-integration: light-dark(#945600, #eab308);
+  --diag-user: light-dark(#334155, #cbd5e1);
+  --diag-neutral: light-dark(#475569, #74869e);
   --cell: 3.25rem;
   --sidebar: 17rem;
   --topbar: 3.5rem;
@@ -25,6 +42,26 @@
   --display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --script: var(--font-script), 'Snell Roundhand', 'Brush Script MT', cursive;
 }
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+/* Non-color theme branching (e.g. theme toggle icons & accessible text): hides the inactive option
+   so assistive tech and visual state stay accurate even without JS. */
+.if-dark { display: none !important; }
+:root:has(> head > meta[name='color-scheme'][content='dark']) .if-dark { display: inline-grid !important; }
+:root:has(> head > meta[name='color-scheme'][content='dark']) .if-light { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .if-dark { display: inline-grid !important; }
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .if-light { display: none !important; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -91,7 +128,7 @@ input[type='search'] { width: 100%; }
 select {
   appearance: none;
   padding-right: 2.4rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2397a4b3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%237d8c9f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   background-size: 12px 8px;
@@ -137,7 +174,7 @@ select:hover { border-color: var(--ink-400); }
 .term:hover .term-def, .term:focus-within .term-def { display: block; }
 /* Narrow screens: a term near the right edge would push its tooltip off-screen, so show it as a bottom sheet. */
 @media (max-width: 40rem) {
-  .term-def { position: fixed; top: auto; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.6); }
+  .term-def { position: fixed; top: auto; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; box-shadow: 0 0.5rem 2rem var(--shadow-strong); }
 }
 .unit-link { text-decoration-color: var(--amber); }
 

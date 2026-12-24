@@ -16,8 +16,11 @@ export function confetti(host: HTMLElement = document.body) {
   canvas.height = innerHeight * dpr;
   ctx.scale(dpr, dpr);
 
-  const style = getComputedStyle(document.documentElement);
-  const colors = COLORS.map((c) => style.getPropertyValue(c).trim()).filter(Boolean);
+  // Canvas does not accept light-dark(), so read each token back as a resolved color.
+  const colors = COLORS.map((c) => {
+    canvas.style.color = `var(${c})`;
+    return getComputedStyle(canvas).color;
+  });
   const pieces = Array.from({ length: 160 }, (_, i) => ({
     x: innerWidth / 2 + (Math.random() - 0.5) * innerWidth * 0.4,
     y: innerHeight * 0.35,
@@ -26,7 +29,7 @@ export function confetti(host: HTMLElement = document.body) {
     size: 5 + Math.random() * 6,
     rot: Math.random() * Math.PI,
     spin: (Math.random() - 0.5) * 0.3,
-    color: colors[i % colors.length] || '#f5b301',
+    color: colors[i % colors.length],
   }));
 
   const start = performance.now();

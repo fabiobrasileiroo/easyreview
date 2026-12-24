@@ -1,0 +1,42 @@
+{
+  "source": "fecfd275023d",
+  "terms": {
+    "change data capture": {
+      "term": "captura de dados de alteração",
+      "aliases": [
+        "CDC",
+        "replicação contínua"
+      ],
+      "definition": "A captura de dados de alteração lê alterações contínuas de um armazenamento de dados de origem para que possam ser replicadas."
+    },
+    "endpoint": {
+      "term": "endpoint",
+      "aliases": [],
+      "definition": "Um endpoint do DMS contém informações de conexão, tipo e localização de um armazenamento de dados."
+    },
+    "full load": {
+      "term": "carga completa",
+      "aliases": [],
+      "definition": "Uma carga completa copia os dados existentes da origem para um destino."
+    },
+    "replication latency": {
+      "term": "latência de replicação",
+      "aliases": [
+        "latência de CDC"
+      ],
+      "definition": "A latência de replicação é o atraso entre alterações em uma origem e sua replicação."
+    },
+    "schema": {
+      "term": "esquema",
+      "aliases": [
+        "esquema de banco de dados"
+      ],
+      "definition": "Um esquema de banco de dados define objetos de banco de dados, como tabelas, views e funções."
+    },
+    "replication instance": {
+      "term": "instância de replicação",
+      "aliases": [],
+      "definition": "Uma instância de replicação do DMS lê dados da origem e os carrega no destino."
+    }
+  }
+}

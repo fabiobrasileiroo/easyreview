@@ -1,0 +1,69 @@
+{
+  "source": "30b6fbafc6b3",
+  "terms": {
+    "Container image": {
+      "term": "Imagem de contêiner",
+      "aliases": [],
+      "definition": "Uma aplicação empacotado e suas dependências que fornecem os arquivos necessários para iniciar um contêiner."
+    },
+    "Runtime dependency": {
+      "term": "Dependência de tempo de execução",
+      "aliases": [],
+      "definition": "Um arquivo, processo ou conexão de rede necessário enquanto a aplicação está em execução."
+    },
+    "Artifact": {
+      "term": "Artefato",
+      "aliases": [],
+      "definition": "Um arquivo ou imagem gerado usado para compilar ou implantar a aplicação."
+    },
+    "Inventory": {
+      "term": "Inventário",
+      "aliases": [],
+      "definition": "Uma lista que identifica aplicações em execução que podem ser analisados para conteinerização."
+    },
+    "Worker machine": {
+      "term": "Máquina de trabalho",
+      "aliases": [],
+      "definition": "Uma máquina compatível separada que executa a conteinerização e a implantação para um servidor de aplicações."
+    },
+    "Dockerfile": {
+      "term": "Dockerfile",
+      "aliases": [],
+      "definition": "Um arquivo que contém as instruções usadas para compilar uma imagem de contêiner."
+    },
+    "Container registry": {
+      "term": "Registro de contêineres",
+      "aliases": [],
+      "definition": "Um serviço de repositório que armazena imagens de contêiner para implantação posterior."
+    },
+    "Application mode": {
+      "term": "Modo de aplicação",
+      "aliases": [],
+      "definition": "A conteinerização inclui os arquivos de aplicação selecionados e as dependências para um framework compatível."
+    },
+    "Process mode": {
+      "term": "Modo de processo",
+      "aliases": [],
+      "definition": "A conteinerização inclui todos os arquivos não pertencentes ao sistema quando a descoberta de dependências exige um escopo mais amplo."
+    },
+    "Stack": {
+      "term": "Pilha",
+      "aliases": [
+        "Stack"
+      ],
+      "definition": "Uma coleção de recursos da AWS gerenciada em conjunto usando um modelo do CloudFormation."
+    },
+    "Delivery pipeline": {
+      "term": "Pipeline de entrega",
+      "aliases": [
+        "pipeline de CI/CD"
+      ],
+      "definition": "Uma sequência automatizada que compila e implanta atualizações de aplicações."
+    },
+    "Kubernetes manifest": {
+      "term": "Manifesto do Kubernetes",
+      "aliases": [],
+      "definition": "Um arquivo de configuração que descreve recursos de implantação do Kubernetes para a aplicação conteinerizado."
+    }
+  }
+}

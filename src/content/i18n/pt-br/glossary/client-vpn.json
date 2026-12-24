@@ -1,0 +1,77 @@
+{
+  "source": "ea8003a85ced",
+  "terms": {
+    "Virtual private network": {
+      "term": "Rede privada virtual",
+      "aliases": [
+        "VPN"
+      ],
+      "definition": "Uma VPN fornece uma conexão criptografada sobre uma rede para alcançar recursos privados."
+    },
+    "Transport Layer Security": {
+      "term": "Transport Layer Security",
+      "aliases": [
+        "TLS"
+      ],
+      "definition": "O TLS criptografa a conexão entre um cliente VPN remoto e seu endpoint."
+    },
+    "IPsec": {
+      "term": "IPsec",
+      "aliases": [],
+      "definition": "IPsec é a suíte de protocolos de criptografia de rede usada pela Site-to-Site VPN."
+    },
+    "Endpoint": {
+      "term": "Endpoint",
+      "aliases": [],
+      "definition": "Um endpoint do Client VPN encerra e gerencia sessões de clientes remotos."
+    },
+    "CIDR": {
+      "term": "CIDR",
+      "aliases": [],
+      "definition": "A notação CIDR descreve um intervalo de endereços IP usando um endereço e um comprimento de prefixo."
+    },
+    "Mutual authentication": {
+      "term": "Autenticação mútua",
+      "aliases": [],
+      "definition": "A autenticação mútua usa certificados de cliente para autenticar clientes VPN."
+    },
+    "SAML": {
+      "term": "SAML",
+      "aliases": [
+        "Security Assertion Markup Language"
+      ],
+      "definition": "SAML habilita a autenticação federada de usuários por meio de um provedor de identidade."
+    },
+    "Authorization rule": {
+      "term": "Regra de autorização",
+      "aliases": [],
+      "definition": "Uma regra de autorização concede a usuários selecionados acesso a uma rede de destino."
+    },
+    "Split tunnel": {
+      "term": "Túnel dividido",
+      "aliases": [
+        "split-tunnel"
+      ],
+      "definition": "O túnel dividido envia o tráfego que corresponde às rotas de destino configuradas da VPN pelo túnel, enquanto o restante do tráfego usa o roteamento local."
+    },
+    "Security group": {
+      "term": "Grupo de segurança",
+      "aliases": [],
+      "definition": "Um grupo de segurança controla qual tráfego de rede pode alcançar um recurso."
+    },
+    "Source network address translation": {
+      "term": "Tradução de endereço de rede de origem",
+      "aliases": [
+        "SNAT"
+      ],
+      "definition": "O SNAT substitui o endereço IP de origem do tráfego de saída por outro endereço."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Uma Zona de Disponibilidade é um local de implantação separado usado para associações redundantes de sub-redes VPN."
+    }
+  }
+}

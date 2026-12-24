@@ -1,0 +1,149 @@
+{
+  "source": "0b000c85a2a2",
+  "terms": {
+    "TLS": {
+      "term": "TLS",
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "definition": "O TLS autentica um servidor e criptografa a comunicação entre um cliente e o servidor."
+    },
+    "certificate": {
+      "term": "certificado",
+      "aliases": [
+        "certificado digital"
+      ],
+      "definition": "Um certificado vincula uma identidade a uma chave pública usando uma assinatura digital."
+    },
+    "public key": {
+      "term": "chave pública",
+      "aliases": [],
+      "definition": "Uma chave pública é a metade compartilhável de um par de chaves assimétrico e pode ser incluída em um certificado."
+    },
+    "private key": {
+      "term": "chave privada",
+      "aliases": [],
+      "definition": "Uma chave privada é a metade secreta de um par de chaves assimétrico que deve ser mantida segura."
+    },
+    "certificate authority": {
+      "term": "autoridade certificadora",
+      "aliases": [
+        "CA"
+      ],
+      "definition": "Uma autoridade certificadora assina certificados que vinculam uma identidade a uma chave pública."
+    },
+    "root certificate": {
+      "term": "certificado raiz",
+      "aliases": [
+        "certificado de CA raiz"
+      ],
+      "definition": "Um certificado raiz identifica uma autoridade confiável no topo de uma cadeia de certificados."
+    },
+    "trust store": {
+      "term": "repositório de confiança",
+      "aliases": [],
+      "definition": "Um repositório de confiança é a coleção de certificados de CA que um cliente aceita como confiáveis."
+    },
+    "PKI": {
+      "term": "PKI",
+      "aliases": [
+        "infraestrutura de chave pública"
+      ],
+      "definition": "Uma PKI é o sistema de autoridades, certificados, chaves e políticas usado para estabelecer confiança em certificados."
+    },
+    "DNS": {
+      "term": "DNS",
+      "aliases": [
+        "Domain Name System"
+      ],
+      "definition": "O DNS é o sistema de diretório que armazena registros para nomes em um domínio."
+    },
+    "CNAME": {
+      "term": "CNAME",
+      "aliases": [
+        "registro de nome canônico"
+      ],
+      "definition": "Um registro CNAME aponta um nome DNS para outro e pode conter a comprovação de controle de domínio do ACM."
+    },
+    "domain validation": {
+      "term": "validação de domínio",
+      "aliases": [],
+      "definition": "A validação de domínio comprova que o solicitante de um certificado controla cada nome de domínio solicitado."
+    },
+    "hosted zone": {
+      "term": "zona hospedada",
+      "aliases": [],
+      "definition": "Uma zona hospedada é um contêiner de registros DNS para um domínio e seus subdomínios."
+    },
+    "wildcard certificate": {
+      "term": "certificado curinga",
+      "aliases": [],
+      "definition": "Um certificado curinga abrange nomes em um nível de subdomínio usando um asterisco no rótulo mais à esquerda."
+    },
+    "base domain": {
+      "term": "domínio base",
+      "aliases": [
+        "domínio apex"
+      ],
+      "definition": "Um domínio base é o nome de domínio sem um prefixo de subdomínio."
+    },
+    "HTTP": {
+      "term": "HTTP",
+      "aliases": [
+        "Hypertext Transfer Protocol"
+      ],
+      "definition": "O HTTP é o protocolo de comunicação web usado para recuperar a comprovação de validação baseada em redirecionamento."
+    },
+    "HTTP redirect": {
+      "term": "redirecionamento HTTP",
+      "aliases": [],
+      "definition": "Um redirecionamento HTTP envia uma solicitação de uma URL para outra URL."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um ARN identifica um recurso da AWS, como um certificado do ACM."
+    },
+    "managed renewal": {
+      "term": "renovação gerenciada",
+      "aliases": [],
+      "definition": "A renovação gerenciada é o processo do ACM para substituir certificados elegíveis antes que expirem."
+    },
+    "certificate chain": {
+      "term": "cadeia de certificados",
+      "aliases": [],
+      "definition": "Uma cadeia de certificados lista os certificados emissores em ordem, de modo que cada um certifica o anterior."
+    },
+    "PEM": {
+      "term": "PEM",
+      "aliases": [
+        "Privacy Enhanced Mail"
+      ],
+      "definition": "PEM é uma codificação de texto usada para representar certificados, cadeias e chaves."
+    },
+    "passphrase": {
+      "term": "frase secreta",
+      "aliases": [],
+      "definition": "Uma frase secreta protege a chave privada retornada pela exportação de um certificado do ACM."
+    },
+    "reimport": {
+      "term": "reimportação",
+      "aliases": [],
+      "definition": "A reimportação substitui um certificado importado mantendo seu ARN e suas associações de serviço existentes."
+    },
+    "ACME": {
+      "term": "ACME",
+      "aliases": [
+        "Automated Certificate Management Environment"
+      ],
+      "definition": "ACME é um protocolo que automatiza a emissão de certificados e o gerenciamento do ciclo de vida entre clientes e autoridades certificadoras."
+    },
+    "integrated service": {
+      "term": "serviço integrado",
+      "aliases": [],
+      "definition": "Um serviço integrado pode usar um certificado do ACM diretamente para seu endpoint."
+    }
+  }
+}

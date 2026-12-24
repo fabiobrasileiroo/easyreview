@@ -1,0 +1,46 @@
+{
+  "source": "4a9977bbde5a",
+  "terms": {
+    "Device pool": {
+      "term": "Pool de dispositivos",
+      "aliases": [],
+      "definition": "Uma coleção de dispositivos que geralmente compartilham características como plataforma ou modelo."
+    },
+    "Run": {
+      "term": "Execução",
+      "aliases": [
+        "execução de teste"
+      ],
+      "definition": "Uma compilação específica da aplicação e um conjunto de testes para executar em um conjunto de dispositivos."
+    },
+    "Job": {
+      "term": "Trabalho",
+      "aliases": [],
+      "definition": "Uma solicitação para testar uma aplicação em um dispositivo."
+    },
+    "Test artifact": {
+      "term": "Artefato de teste",
+      "aliases": [
+        "artefato"
+      ],
+      "definition": "Um registro, como um log ou gravação, produzido durante um teste."
+    },
+    "Fuzz test": {
+      "term": "Teste fuzz",
+      "aliases": [
+        "fuzzing"
+      ],
+      "definition": "Um teste que envia eventos aleatórios de interface de usuário para um dispositivo e relata os resultados."
+    },
+    "Selenium": {
+      "term": "Selenium",
+      "aliases": [],
+      "definition": "Um framework de testes que usa scripts para controlar um navegador e simular interações do usuário."
+    },
+    "Appium": {
+      "term": "Appium",
+      "aliases": [],
+      "definition": "Uma ferramenta de código aberto para automatizar aplicações nativos e web móveis."
+    }
+  }
+}

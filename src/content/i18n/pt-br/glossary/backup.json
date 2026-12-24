@@ -1,0 +1,148 @@
+{
+  "source": "f56d112647cf",
+  "terms": {
+    "Recovery point": {
+      "term": "Ponto de recuperação",
+      "aliases": [],
+      "definition": "Um backup salvo que o AWS Backup pode usar para restaurar um recurso."
+    },
+    "Backup vault": {
+      "term": "Cofre de backup",
+      "aliases": [
+        "cofre"
+      ],
+      "definition": "Um contêiner que armazena e organiza pontos de recuperação."
+    },
+    "Retention period": {
+      "term": "Período de retenção",
+      "aliases": [
+        "retenção"
+      ],
+      "definition": "O período pelo qual um backup é mantido antes de expirar."
+    },
+    "Lifecycle": {
+      "term": "Ciclo de vida",
+      "aliases": [],
+      "definition": "As configurações que determinam quando um backup muda de camada de armazenamento e expira."
+    },
+    "Incremental backup": {
+      "term": "Backup incremental",
+      "aliases": [],
+      "definition": "Um backup que salva as alterações desde backups anteriores após um backup completo inicial."
+    },
+    "Snapshot": {
+      "term": "Snapshot",
+      "aliases": [],
+      "definition": "Um backup dos dados de um recurso capturados em um momento específico."
+    },
+    "Point-in-time recovery": {
+      "term": "Recuperação pontual",
+      "aliases": [
+        "PITR"
+      ],
+      "definition": "Restaurar dados para um horário escolhido dentro de um período de retenção de backup contínuo."
+    },
+    "Start window": {
+      "term": "Janela de início",
+      "aliases": [],
+      "definition": "O período no qual um trabalho de backup agendado tem permissão para começar."
+    },
+    "Completion window": {
+      "term": "Janela de conclusão",
+      "aliases": [],
+      "definition": "O tempo permitido para que um trabalho de backup termine após ser iniciado."
+    },
+    "Tag": {
+      "term": "Tag",
+      "aliases": [],
+      "definition": "Um rótulo de chave-valor usado para selecionar ou descrever um recurso."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Um identificador de um recurso da AWS que pode ser usado em uma atribuição de recursos."
+    },
+    "IAM role": {
+      "term": "Perfil do IAM",
+      "aliases": [
+        "perfil de restauração",
+        "perfil de cópia"
+      ],
+      "definition": "Uma identidade da AWS que um serviço assume para executar operações permitidas."
+    },
+    "Customer managed key": {
+      "term": "Chave gerenciada pelo cliente",
+      "aliases": [],
+      "definition": "Uma chave de criptografia cuja política de acesso o cliente pode gerenciar."
+    },
+    "Resource policy": {
+      "term": "Política de recurso",
+      "aliases": [
+        "política baseada em recurso",
+        "política de cofre"
+      ],
+      "definition": "Uma política anexada a um recurso que especifica quem pode acessá-lo."
+    },
+    "Identity policy": {
+      "term": "Política de identidade",
+      "aliases": [
+        "política baseada em identidade"
+      ],
+      "definition": "Uma política anexada a uma identidade chamadora que concede suas ações permitidas."
+    },
+    "Service-linked role": {
+      "term": "Perfil vinculado ao serviço",
+      "aliases": [
+        "SLR"
+      ],
+      "definition": "Um perfil vinculado a um serviço da AWS que permite que esse serviço atue em uma conta."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um grupo de contas dentro de uma organização da AWS ao qual políticas podem ser aplicadas."
+    },
+    "Effective policy": {
+      "term": "Política efetiva",
+      "aliases": [],
+      "definition": "A política produzida pela combinação das políticas herdadas aplicáveis e das políticas anexadas diretamente."
+    },
+    "Delegated administrator": {
+      "term": "Administrador delegado",
+      "aliases": [],
+      "definition": "Uma conta-membro registrada com permissão para executar tarefas administrativas em toda uma organização."
+    },
+    "Service control policy": {
+      "term": "Política de controle de serviço",
+      "aliases": [
+        "SCP"
+      ],
+      "definition": "Uma política organizacional que limita as permissões disponíveis para contas-membro."
+    },
+    "Write once, read many": {
+      "term": "Gravação única, leitura múltipla",
+      "aliases": [
+        "WORM"
+      ],
+      "definition": "Um modelo de retenção que permite leituras enquanto impede exclusão antecipada ou alterações."
+    },
+    "Grace time": {
+      "term": "Período de carência",
+      "aliases": [
+        "período de reflexão"
+      ],
+      "definition": "O período no qual um bloqueio de cofre de conformidade ainda pode ser alterado ou removido."
+    },
+    "Service-level agreement": {
+      "term": "Acordo de nível de serviço",
+      "aliases": [
+        "SLA"
+      ],
+      "definition": "Uma garantia contratual de serviço, como um compromisso com um tempo de conclusão."
+    }
+  }
+}

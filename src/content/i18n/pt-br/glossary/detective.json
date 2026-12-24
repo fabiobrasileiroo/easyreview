@@ -1,0 +1,27 @@
+{
+  "source": "1e0183890266",
+  "terms": {
+    "Behavior graph": {
+      "term": "Grafo de comportamento",
+      "aliases": [],
+      "definition": "Um conjunto vinculado de dados analisados de uma ou mais contas da AWS."
+    },
+    "Indicator of compromise": {
+      "term": "Indicador de comprometimento",
+      "aliases": [
+        "IOC"
+      ],
+      "definition": "Um artefato observado que pode indicar atividade maliciosa ou um incidente de segurança."
+    },
+    "Finding group": {
+      "term": "Grupo de descobertas",
+      "aliases": [],
+      "definition": "Uma coleção de descobertas e entidades relacionadas associadas a um possível evento de segurança."
+    },
+    "Source package": {
+      "term": "Pacote de origem",
+      "aliases": [],
+      "definition": "Um grupo de fontes de dados que o Detective usa para um grafo de comportamento."
+    }
+  }
+}

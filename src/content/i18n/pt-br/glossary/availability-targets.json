@@ -1,0 +1,159 @@
+{
+  "source": "41a9d856bd98",
+  "terms": {
+    "Availability": {
+      "term": "Disponibilidade",
+      "aliases": [],
+      "definition": "A porcentagem de um período de medição durante a qual uma carga de trabalho executa com sucesso sua função acordada."
+    },
+    "Downtime budget": {
+      "term": "Orçamento de inatividade",
+      "aliases": [
+        "tempo de inatividade permitido"
+      ],
+      "definition": "A indisponibilidade compatível com uma meta ao longo de seu período de medição."
+    },
+    "Nines": {
+      "term": "Noves",
+      "aliases": [],
+      "definition": "Forma abreviada para uma porcentagem de disponibilidade, como cinco noves significando 99,999%."
+    },
+    "Service-level agreement": {
+      "term": "Acordo de nível de serviço",
+      "aliases": [
+        "SLA"
+      ],
+      "definition": "Um compromisso de serviço que define a medição e as compensações caso não seja cumprido."
+    },
+    "Service-level objective": {
+      "term": "Objetivo de nível de serviço",
+      "aliases": [
+        "SLO"
+      ],
+      "definition": "Um nível de serviço alvo usado como meta de disponibilidade."
+    },
+    "Service credit": {
+      "term": "Crédito de serviço",
+      "aliases": [],
+      "definition": "Um crédito aplicado a cobranças de serviço elegíveis sob uma compensação de SLA."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Um local isolado dentro de uma AWS Region."
+    },
+    "Recovery time objective": {
+      "term": "Objetivo de tempo de recuperação",
+      "aliases": [
+        "RTO"
+      ],
+      "definition": "O atraso máximo aceitável entre a interrupção do serviço e a restauração."
+    },
+    "Recovery point objective": {
+      "term": "Objetivo de ponto de recuperação",
+      "aliases": [
+        "RPO"
+      ],
+      "definition": "O tempo máximo aceitável desde o último ponto de dados recuperável."
+    },
+    "Authoritative DNS": {
+      "term": "DNS autoritativo",
+      "aliases": [],
+      "definition": "O serviço de DNS que responde usando os registros mantidos para um domínio."
+    },
+    "Hosted zone": {
+      "term": "Zona hospedada",
+      "aliases": [],
+      "definition": "Um contêiner para registros DNS que descrevem o roteamento de tráfego para um domínio e seus subdomínios."
+    },
+    "Hard dependency": {
+      "term": "Dependência rígida",
+      "aliases": [],
+      "definition": "Um componente cuja falha impede a carga de trabalho de executar sua função."
+    },
+    "Soft dependency": {
+      "term": "Dependência flexível",
+      "aliases": [],
+      "definition": "Um componente cuja falha a aplicação consegue tolerar ou compensar."
+    },
+    "Redundancy": {
+      "term": "Redundância",
+      "aliases": [],
+      "definition": "Componentes alternativos que mantêm uma carga de trabalho em operação quando outro componente falha."
+    },
+    "Failure boundary": {
+      "term": "Limite de falha",
+      "aliases": [
+        "domínio de falha"
+      ],
+      "definition": "Um escopo dentro do qual múltiplos recursos podem falhar juntos."
+    },
+    "Mean time between failures": {
+      "term": "Tempo médio entre falhas",
+      "aliases": [
+        "MTBF"
+      ],
+      "definition": "O intervalo médio entre falhas de componentes."
+    },
+    "Mean time to recover": {
+      "term": "Tempo médio para recuperação",
+      "aliases": [
+        "MTTR"
+      ],
+      "definition": "O tempo médio necessário para recuperar após uma falha."
+    },
+    "Domain Name System": {
+      "term": "Sistema de Nomes de Domínio",
+      "aliases": [
+        "DNS"
+      ],
+      "definition": "O sistema que retorna informações sobre recursos associados a nomes de domínio."
+    },
+    "Name server": {
+      "term": "Servidor de nomes",
+      "aliases": [
+        "servidor de nomes autoritativo"
+      ],
+      "definition": "Um servidor que responde a consultas DNS com informações sobre nomes de domínio."
+    },
+    "Static stability": {
+      "term": "Estabilidade estática",
+      "aliases": [],
+      "definition": "A capacidade de continuar operando durante uma falha usando recursos e configurações preparados previamente."
+    },
+    "Control plane": {
+      "term": "Plano de controle",
+      "aliases": [],
+      "definition": "A parte de um serviço que cria, altera ou exclui recursos."
+    },
+    "Data plane": {
+      "term": "Plano de dados",
+      "aliases": [],
+      "definition": "A parte de um serviço que executa o trabalho usando recursos existentes."
+    },
+    "Quota headroom": {
+      "term": "Folga de cota",
+      "aliases": [
+        "margem de cota"
+      ],
+      "definition": "Cota não utilizada que permite que recursos substitutos coexistam com recursos afetados por uma falha."
+    },
+    "Subnet": {
+      "term": "Sub-rede",
+      "aliases": [],
+      "definition": "Um intervalo de endereços de rede alocado dentro de uma nuvem privada virtual."
+    },
+    "Block storage": {
+      "term": "Armazenamento em blocos",
+      "aliases": [],
+      "definition": "Armazenamento apresentado a uma instância como um dispositivo usado como um disco."
+    },
+    "Fault injection": {
+      "term": "Injeção de falhas",
+      "aliases": [],
+      "definition": "Introduzir falhas deliberadamente para observar como uma carga de trabalho responde."
+    }
+  }
+}

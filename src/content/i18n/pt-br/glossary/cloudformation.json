@@ -1,0 +1,314 @@
+{
+  "source": "43af857c99b1",
+  "terms": {
+    "stack": {
+      "term": "pilha",
+      "aliases": [],
+      "definition": "Um grupo de recursos criados e gerenciados em conjunto a partir de um modelo do CloudFormation."
+    },
+    "template": {
+      "term": "modelo",
+      "aliases": [],
+      "definition": "Um documento JSON ou YAML que descreve os recursos que o CloudFormation deve gerenciar."
+    },
+    "logical ID": {
+      "term": "ID lógico",
+      "aliases": [
+        "nome lógico"
+      ],
+      "definition": "Um nome usado para identificar e referenciar um recurso dentro do seu modelo."
+    },
+    "physical ID": {
+      "term": "ID físico",
+      "aliases": [
+        "PhysicalResourceId"
+      ],
+      "definition": "O identificador de um recurso provisionado real, que muda quando o CloudFormation o substitui."
+    },
+    "intrinsic function": {
+      "term": "função intrínseca",
+      "aliases": [],
+      "definition": "Uma função integrada do modelo que calcula um valor quando o CloudFormation processa um modelo."
+    },
+    "parameter": {
+      "term": "parâmetro",
+      "aliases": [],
+      "definition": "Uma entrada tipada fornecida para personalizar uma pilha quando ela é criada ou atualizada."
+    },
+    "pseudo parameter": {
+      "term": "pseudoparâmetro",
+      "aliases": [],
+      "definition": "Um valor integrado fornecido pelo CloudFormation, como o ID da conta atual ou a Região."
+    },
+    "mapping": {
+      "term": "mapeamento",
+      "aliases": [],
+      "definition": "Uma tabela de pesquisa de valores literais recuperados com Fn::FindInMap."
+    },
+    "condition": {
+      "term": "condição",
+      "aliases": [],
+      "definition": "Lógica de modelo que determina se um recurso é criado ou se o valor de uma propriedade se aplica."
+    },
+    "metadata": {
+      "term": "metadados",
+      "aliases": [],
+      "definition": "Informações adicionais anexadas a um modelo ou recurso, incluindo configurações lidas por scripts auxiliares."
+    },
+    "dependency": {
+      "term": "dependência",
+      "aliases": [],
+      "definition": "Um relacionamento que exige que a operação de um recurso seja concluída antes que outro possa prosseguir."
+    },
+    "change set": {
+      "term": "conjunto de alterações",
+      "aliases": [],
+      "definition": "Uma pré-visualização das alterações propostas na pilha que deve ser executada antes que o CloudFormation as aplique."
+    },
+    "replacement": {
+      "term": "substituição",
+      "aliases": [],
+      "definition": "Uma atualização que provisiona um novo recurso físico no lugar do anterior."
+    },
+    "rollback": {
+      "term": "reversão",
+      "aliases": [],
+      "definition": "Recuperação que tenta retornar uma pilha à sua configuração funcional anterior após uma operação com falha."
+    },
+    "drift": {
+      "term": "desvio",
+      "aliases": [],
+      "definition": "Uma diferença entre a configuração real de um recurso e sua configuração esperada de modelo e parâmetros."
+    },
+    "immutable property": {
+      "term": "propriedade imutável",
+      "aliases": [],
+      "definition": "Uma propriedade de recurso cuja alteração exige substituição em vez de atualizar o recurso físico existente."
+    },
+    "write-only property": {
+      "term": "propriedade somente gravação",
+      "aliases": [],
+      "definition": "Uma propriedade cujo valor pode ser fornecido, mas não pode ser lido de volta do serviço do recurso."
+    },
+    "resource import": {
+      "term": "importação de recursos",
+      "aliases": [],
+      "definition": "Uma operação que coloca um recurso físico existente sob o gerenciamento de uma pilha usando sua definição de modelo."
+    },
+    "snapshot": {
+      "term": "snapshot",
+      "aliases": [],
+      "definition": "Uma cópia salva de dados de recursos compatíveis criada antes que o recurso seja excluído."
+    },
+    "tag": {
+      "term": "tag",
+      "aliases": [],
+      "definition": "Um rótulo de chave-valor anexado a um recurso para organização ou rastreamento de custos."
+    },
+    "service role": {
+      "term": "perfil de serviço",
+      "aliases": [],
+      "definition": "Um perfil do IAM que o CloudFormation assume para executar operações de recursos em nome de uma pilha."
+    },
+    "trust policy": {
+      "term": "política de confiança",
+      "aliases": [],
+      "definition": "Uma política de perfil que especifica quais entidades principais podem assumir esse perfil."
+    },
+    "least privilege": {
+      "term": "privilégio mínimo",
+      "aliases": [],
+      "definition": "Conceder apenas as permissões necessárias para executar o trabalho pretendido."
+    },
+    "capability": {
+      "term": "capacidade",
+      "aliases": [],
+      "definition": "Uma confirmação explícita de que um modelo pode afetar recursos do IAM ou expandir macros."
+    },
+    "dynamic reference": {
+      "term": "referência dinâmica",
+      "aliases": [],
+      "definition": "Uma expressão de modelo que recupera um valor armazenado em outro serviço durante uma operação de pilha."
+    },
+    "SecureString": {
+      "term": "SecureString",
+      "aliases": [],
+      "definition": "Um parâmetro do Parameter Store que armazena um valor confidencial criptografado."
+    },
+    "rotation": {
+      "term": "rotação",
+      "aliases": [],
+      "definition": "O processo de atualizar um segredo e as credenciais no serviço que o utiliza."
+    },
+    "export": {
+      "term": "exportação",
+      "aliases": [],
+      "definition": "Uma saída de pilha nomeada disponibilizada para pilhas importadoras na mesma conta e Região."
+    },
+    "weak reference": {
+      "term": "referência fraca",
+      "aliases": [],
+      "definition": "Uma consulta de saída que não impede alterações ou exclusão na origem nem atualiza automaticamente os consumidores."
+    },
+    "partition": {
+      "term": "partição",
+      "aliases": [],
+      "definition": "Um grupo separado de Regiões da AWS, como Regiões padrão da AWS ou Regiões do AWS GovCloud."
+    },
+    "organizational unit": {
+      "term": "unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um grupo de contas do AWS Organizations que pode ser selecionado como destino de implantação."
+    },
+    "stack instance": {
+      "term": "instância de pilha",
+      "aliases": [],
+      "definition": "Uma associação entre um StackSet e uma conta e Região de destino."
+    },
+    "delegated administrator": {
+      "term": "administrador delegado",
+      "aliases": [],
+      "definition": "Uma conta-membro autorizada a iniciar operações de serviço compatíveis em toda a organização."
+    },
+    "trusted access": {
+      "term": "acesso confiável",
+      "aliases": [],
+      "definition": "Uma integração do Organizations que permite que um serviço execute ações compatíveis nas contas da organização."
+    },
+    "parameter override": {
+      "term": "substituição de parâmetro",
+      "aliases": [],
+      "definition": "Um valor de parâmetro de instância de pilha que tem precedência sobre o valor do StackSet para destinos selecionados."
+    },
+    "failure tolerance": {
+      "term": "tolerância a falhas",
+      "aliases": [],
+      "definition": "O número ou porcentagem de falhas em operações de instância de pilha permitidas por Região antes que uma operação do StackSet pare."
+    },
+    "concurrency": {
+      "term": "simultaneidade",
+      "aliases": [],
+      "definition": "O número de operações de destino com permissão para serem executadas ao mesmo tempo."
+    },
+    "bootstrap": {
+      "term": "bootstrap",
+      "aliases": [
+        "bootstrapping"
+      ],
+      "definition": "A instalação e a configuração realizadas para preparar uma instância para executar seu software."
+    },
+    "user data": {
+      "term": "dados do usuário",
+      "aliases": [
+        "UserData"
+      ],
+      "definition": "Instruções fornecidas a uma instância do EC2 para executar tarefas quando ela é iniciada."
+    },
+    "configset": {
+      "term": "configset",
+      "aliases": [
+        "configSets"
+      ],
+      "definition": "Uma lista ordenada de chaves de configuração que o cfn-init deve processar."
+    },
+    "resource signal": {
+      "term": "sinal de recurso",
+      "aliases": [],
+      "definition": "Um relatório de sucesso ou falha usado pelo CloudFormation para coordenar a prontidão dos recursos."
+    },
+    "presigned URL": {
+      "term": "URL pré-assinada",
+      "aliases": [
+        "ResponseURL"
+      ],
+      "definition": "Uma URL que concede autorização temporária para uma solicitação específica a um objeto do S3."
+    },
+    "custom resource provider": {
+      "term": "provedor de recursos personalizados",
+      "aliases": [],
+      "definition": "O código que trata solicitações de ciclo de vida de recursos personalizados e envia a resposta necessária."
+    },
+    "macro": {
+      "term": "macro",
+      "aliases": [],
+      "definition": "Um processador apoiado pelo Lambda que reescreve o conteúdo do modelo antes que o CloudFormation provisione os recursos."
+    },
+    "transform": {
+      "term": "transformação",
+      "aliases": [],
+      "definition": "Uma instrução de modelo que invoca o processamento em todo o modelo ou em parte dele."
+    },
+    "hook": {
+      "term": "hook",
+      "aliases": [],
+      "definition": "Uma verificação invocada antes de operações de provisionamento selecionadas ou durante a criação do conjunto de alterações."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um identificador que nomeia exclusivamente um recurso da AWS."
+    },
+    "AMI": {
+      "term": "AMI",
+      "aliases": [
+        "Amazon Machine Image"
+      ],
+      "definition": "Uma imagem que contém a configuração de software usada para iniciar uma instância do EC2."
+    },
+    "CIDR": {
+      "term": "CIDR",
+      "aliases": [
+        "Classless Inter-Domain Routing"
+      ],
+      "definition": "Uma notação que identifica um intervalo de endereços IP pelo seu prefixo de rede."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Um local isolado dentro de uma Região da AWS onde os recursos podem ser posicionados."
+    },
+    "VPC": {
+      "term": "VPC",
+      "aliases": [
+        "nuvem privada virtual"
+      ],
+      "definition": "Uma rede virtual logicamente isolada na qual os recursos da AWS podem ser executados."
+    },
+    "Module": {
+      "term": "Módulo",
+      "aliases": [],
+      "definition": "Um pacote reutilizável de configurações de recursos e entradas expandido em um modelo de pilha."
+    },
+    "Registry": {
+      "term": "Registry",
+      "aliases": [],
+      "definition": "O repositório da conta e da Região para registros e versões de extensões do CloudFormation."
+    },
+    "Template fragment": {
+      "term": "Fragmento de modelo",
+      "aliases": [],
+      "definition": "A parte de um pacote de módulo que define seus recursos e a configuração relacionada."
+    },
+    "Schema": {
+      "term": "Esquema",
+      "aliases": [],
+      "definition": "Um contrato que descreve as entradas aceitas e as definições de recursos de um módulo."
+    },
+    "Processed template": {
+      "term": "Modelo processado",
+      "aliases": [],
+      "definition": "O modelo após o CloudFormation ter resolvido os módulos incluídos em recursos."
+    },
+    "Immutable version": {
+      "term": "Versão imutável",
+      "aliases": [],
+      "definition": "Uma revisão de módulo registrada que não pode ser editada e deve ser substituída pelo registro de uma nova revisão."
+    }
+  }
+}

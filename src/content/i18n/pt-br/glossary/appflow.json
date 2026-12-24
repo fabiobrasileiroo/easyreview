@@ -1,0 +1,93 @@
+{
+  "source": "ddea0910f806",
+  "terms": {
+    "Software as a service": {
+      "term": "Software como serviço",
+      "aliases": [
+        "SaaS"
+      ],
+      "definition": "Uma aplicação hospedada e operado por seu provedor que os clientes acessam como serviço."
+    },
+    "Flow": {
+      "term": "Fluxo",
+      "aliases": [],
+      "definition": "Uma transferência de dados configurada entre uma origem e um destino."
+    },
+    "Connector": {
+      "term": "Conector",
+      "aliases": [],
+      "definition": "Uma integração que define como o AppFlow se comunica com uma origem ou um destino compatível."
+    },
+    "Connection": {
+      "term": "Conexão",
+      "aliases": [],
+      "definition": "Configurações de acesso à aplicação armazenadas que um fluxo usa para alcançar sua origem ou destino."
+    },
+    "Connector profile": {
+      "term": "Perfil de conector",
+      "aliases": [],
+      "definition": "Um recurso de conexão reutilizável que o criador de um fluxo precisa ter permissão para usar."
+    },
+    "Trigger": {
+      "term": "Gatilho",
+      "aliases": [],
+      "definition": "A condição que inicia a execução de um fluxo."
+    },
+    "Field mapping": {
+      "term": "Mapeamento de campos",
+      "aliases": [],
+      "definition": "Uma associação entre um campo de dados de origem e seu campo de destino."
+    },
+    "Incremental transfer": {
+      "term": "Transferência incremental",
+      "aliases": [],
+      "definition": "Uma transferência de registros adicionados ou alterados desde a última execução bem-sucedida."
+    },
+    "Full transfer": {
+      "term": "Transferência completa",
+      "aliases": [],
+      "definition": "Uma transferência de um snapshot de todos os registros de origem no momento da execução."
+    },
+    "Time offset": {
+      "term": "Deslocamento de tempo",
+      "aliases": [],
+      "definition": "Um atraso aplicado a uma janela de transferência incremental para acomodar timestamps de origem atrasados."
+    },
+    "CSV": {
+      "term": "CSV",
+      "aliases": [
+        "valores separados por vírgula"
+      ],
+      "definition": "Um formato de texto que separa valores de campo com vírgulas."
+    },
+    "Masking": {
+      "term": "Mascaramento",
+      "aliases": [],
+      "definition": "Alteração de valores de campo para ocultar seu conteúdo original durante a transferência."
+    },
+    "Change data capture": {
+      "term": "Captura de dados de alteração",
+      "aliases": [
+        "CDC"
+      ],
+      "definition": "Captura contínua de alterações em um banco de dados de origem para replicação."
+    },
+    "TLS": {
+      "term": "TLS",
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "definition": "Um protocolo que criptografa dados enquanto trafegam entre endpoints."
+    },
+    "Customer managed key": {
+      "term": "Chave gerenciada pelo cliente",
+      "aliases": [],
+      "definition": "Uma chave de criptografia do KMS gerenciada pelo cliente para proteger os dados do fluxo."
+    },
+    "Private transfer": {
+      "term": "Transferência privada",
+      "aliases": [],
+      "definition": "Movimentação de dados de fluxo por meio de endpoints do PrivateLink sem expor esse caminho de dados à internet pública."
+    }
+  }
+}

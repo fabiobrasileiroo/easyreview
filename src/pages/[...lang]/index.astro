@@ -209,9 +209,9 @@ const rows = [[byId('foundational'), byId('business')], ...levels.filter((l) => 
   .faces:hover .face { transform: translateY(-2px); }
   /* Same tier frames as components/PersonCard.astro. */
   .face.tier-golden { border-color: var(--gold); }
-  .face.tier-alumni { border-color: #a8761c; border-style: dashed; }
-  .face.tier-challenger { border-color: #c9d3df; }
-  .face.tier-rising { border-color: #cd8a4b; }
+  .face.tier-alumni { border-color: light-dark(#945600, #a8761c); border-style: dashed; }
+  .face.tier-challenger { border-color: light-dark(#475569, #c9d3df); }
+  .face.tier-rising { border-color: light-dark(#9a4c14, #cd8a4b); }
   .face.more { font-size: 0.8rem; color: var(--ink-300); }
 
   .catalog { padding-top: 2.5rem; border-top: 1px solid var(--ink-700); }

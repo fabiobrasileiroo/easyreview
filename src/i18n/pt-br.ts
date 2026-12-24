@@ -15,6 +15,8 @@ const ptBr: Partial<Record<Key, string>> = {
   'nav.search': 'Buscar',
   'nav.more': 'Mais ferramentas',
   'nav.language': 'Idioma',
+  'theme.toLight': 'Mudar para o tema claro',
+  'theme.toDark': 'Mudar para o tema escuro',
   'side.weight': '{n}% do exame',
 
   'footer.label': 'Rodapé',

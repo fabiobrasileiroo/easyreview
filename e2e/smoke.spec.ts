@@ -279,3 +279,31 @@ test('the Portuguese site renders in Portuguese and switches back to English', a
   await expect(page).toHaveURL(/\/easyreview\/dop-c02\/codedeploy\/?$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
+
+test('the theme toggle switches between dark and light themes and persists across navigation', async ({ page, isMobile }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('pt-br/aif-c01/ai-ml-fundamentals/');
+  const meta = page.locator('meta[name="color-scheme"]');
+  await expect(meta).toHaveAttribute('content', 'light dark');
+  const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await page.getByRole('button', { name: 'Mudar para o tema claro' }).click();
+  await expect(meta).toHaveAttribute('content', 'light');
+  const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(lightBg).not.toBe(darkBg);
+
+  // Persists across reload and client-side (ClientRouter) navigation.
+  await page.reload();
+  await expect(meta).toHaveAttribute('content', 'light');
+  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await page.getByRole('link', { name: 'Flashcards' }).first().click();
+  await expect(page).toHaveURL(/\/pt-br\/aif-c01\/flashcards\/?$/);
+  await expect(meta).toHaveAttribute('content', 'light');
+
+  // Toggling back to match the OS scheme clears the stored override.
+  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await page.getByRole('button', { name: 'Mudar para o tema escuro' }).click();
+  await expect(meta).toHaveAttribute('content', 'light dark');
+  expect(await page.evaluate(() => localStorage.getItem('easyreview:theme:v1'))).toBeNull();
+});

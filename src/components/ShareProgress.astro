@@ -31,7 +31,7 @@ const t = useTranslations(localeOf(Astro.currentLocale));
   .share summary { list-style: none; }
   .share summary::-webkit-details-marker { display: none; }
   .share summary:hover, .share[open] summary { color: var(--ink-100); border-color: var(--amber); }
-  .panel { position: absolute; left: 0; top: calc(100% + 6px); z-index: 40; width: min(18rem, calc(100vw - 2rem)); padding: 0.8rem; background: var(--ink-900); border: 1px solid var(--ink-500); box-shadow: 0 12px 30px rgb(0 0 0 / 0.5); display: grid; gap: 0.45rem; }
+  .panel { position: absolute; left: 0; top: calc(100% + 6px); z-index: 40; width: min(18rem, calc(100vw - 2rem)); padding: 0.8rem; background: var(--ink-900); border: 1px solid var(--ink-500); box-shadow: 0 12px 30px var(--shadow); display: grid; gap: 0.45rem; }
   .title { margin: 0; font-weight: 700; }
   .note { margin: 0; font-size: 0.78rem; line-height: 1.45; }
   .panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; }

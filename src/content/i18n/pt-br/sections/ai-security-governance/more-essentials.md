@@ -45,9 +45,9 @@ A matriz descreve cinco escopos:
 
 | Escopo | Carga de trabalho |
 |---|---|
-| 1 | App público de consumo |
-| 2 | App corporativo com IA generativa |
-| 3 | Seu app em modelo de terceiros pré-treinado |
+| 1 | Aplicação pública para o consumidor |
+| 2 | Aplicação corporativa com IA generativa incorporada |
+| 3 | Sua própria aplicação em um modelo de terceiros pré-treinado |
 | 4 | Modelo de terceiros com ajuste fino |
 | 5 | Modelo treinado do zero |
 

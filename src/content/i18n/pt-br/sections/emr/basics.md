@@ -33,7 +33,7 @@ O Amazon EMR executa frameworks de big data, como Hadoop e Spark, em clusters ge
 - Se a questão mencionar processar um stream do Kinesis com um framework em um cluster EMR, pense em Apache Flink, pois ele oferece suporte a um conector do Kinesis.
 - Se a questão mencionar processamento e transformação de dados com Spark, pense em Amazon EMR, pois ele executa o Spark e pode transformar dados.
 - Se a questão mencionar Hadoop ou Spark, pense em EMR.
-- Se a questão mencionar executar análises sem gerenciar clusters, pense em EMR Serverless, pois ele fornece um ambiente de execução sem servidor.
+- Se a questão mencionar executar análises sem gerenciar clusters, pense em EMR Serverless, pois ele fornece um ambiente de execução serverless.
 
 ### Para lembrar
 

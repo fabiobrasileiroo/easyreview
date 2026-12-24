@@ -40,9 +40,9 @@ Um modelo que memoriza o conjunto de treinamento sofre overfitting, e um simples
 
 ### Dicas para a prova
 
-- Se a questão disser ótimo nos dados de treinamento, ruim em dados novos, pense em overfitting, porque o modelo aprendeu os exemplos de treino de forma excessiva.
-- Se a questão disser ruim em tudo, pense em underfitting, porque o modelo não capturou a relação.
-- Se a questão citar poucos dados e uma estimativa confiável, pense em validação cruzada k-fold, porque ela valida k vezes em partições diferentes.
+- Se a questão mencionar ótimo nos dados de treinamento, ruim em dados novos, pense em overfitting, porque o modelo aprendeu os exemplos de treino de forma excessiva.
+- Se a questão mencionar ruim em tudo, pense em underfitting, porque o modelo não capturou a relação.
+- Se a questão mencionar poucos dados e uma estimativa confiável, pense em validação cruzada k-fold, porque ela valida k vezes em partições diferentes.
 
 ### Para lembrar
 

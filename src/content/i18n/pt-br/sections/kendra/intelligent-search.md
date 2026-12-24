@@ -17,7 +17,7 @@ cards:
     a: Amazon Kendra, um serviço gerenciado de busca inteligente sobre os documentos da empresa. Ele foi fechado para novos clientes em 30 de julho de 2026, portanto novas implantações usam o Amazon Bedrock Managed Knowledge Base.
   kendra-002:
     q: Como a busca do Amazon Kendra difere de um mecanismo de busca por palavras-chave?
-    a: Ele classifica o texto por relevância semântica e contextual usando PLN e deep learning, podendo responder a uma pergunta em linguagem natural com uma frase, um trecho ou um documento.
+    a: Ele classifica o texto por relevância semântica e contextual usando NLP e deep learning, podendo responder a uma pergunta em linguagem natural com uma frase, um trecho ou um documento.
   kendra-003:
     q: Como o Amazon Kendra ajuda os usuários a encontrar informações relevantes em documentos?
     a: O Amazon Kendra usa processamento de linguagem natural e deep learning para classificar documentos e trechos por significado e contexto.
@@ -31,7 +31,7 @@ O Amazon Kendra busca nos documentos de uma organização e responde a perguntas
 
 1. Crie um índice e conecte fontes de dados, como Amazon S3, Confluence ou Microsoft SharePoint, para que o Kendra rastreie e ingira os documentos.
    Defina um agendamento de sincronização para cada fonte de dados a fim de manter o índice atualizado.
-2. Os usuários fazem uma pergunta pela API de busca a partir de um site ou aplicativo.
+2. Os usuários fazem uma pergunta pela API de busca a partir de um site ou aplicação.
 3. O Kendra retorna a frase, o trecho ou o documento mais relevante, filtrado pelo que aquele usuário tem permissão de acessar.
 
 ### Dicas para a prova

@@ -48,9 +48,9 @@
       "definition": "Um acerto de cache ocorre quando uma solicitação corresponde a um objeto válido já armazenado em cache."
     },
     "cache miss": {
-      "term": "erro de cache",
+      "term": "falha de cache",
       "aliases": [],
-      "definition": "Um erro de cache ocorre quando o objeto solicitado não está disponível no cache e precisa ser recuperado."
+      "definition": "Uma falha de cache ocorre quando o objeto solicitado não está disponível no cache e precisa ser recuperado."
     },
     "cache hit ratio": {
       "term": "taxa de acertos de cache",
@@ -347,7 +347,7 @@
     "gRPC": {
       "term": "gRPC",
       "aliases": [],
-      "definition": "gRPC é um protocolo para chamar funções de aplicativos remotos."
+      "definition": "gRPC é um protocolo para chamar funções de aplicações remotas."
     },
     "mutual TLS": {
       "term": "TLS mútuo",

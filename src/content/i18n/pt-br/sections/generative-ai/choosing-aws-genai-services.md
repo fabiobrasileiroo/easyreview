@@ -2,7 +2,7 @@
 source: 4a3a105016fb
 title: Escolhendo um serviço de IA generativa da AWS
 facts:
-  three-paths: Produtividade dos funcionários e ajuda no desenvolvimento de software apontam para um assistente de IA como AWS Quick ou Kiro; construir seu próprio aplicativo ou agente aponta para Amazon Bedrock e Amazon Bedrock AgentCore; hospedar, personalizar ou treinar modelos por conta própria aponta para Amazon SageMaker AI, SageMaker HyperPod ou infraestrutura autogerenciada.
+  three-paths: Produtividade dos funcionários e ajuda no desenvolvimento de software apontam para um assistente de IA como AWS Quick ou Kiro; construir sua própria aplicação ou agente aponta para Amazon Bedrock e Amazon Bedrock AgentCore; hospedar, personalizar ou treinar modelos por conta própria aponta para Amazon SageMaker AI, SageMaker HyperPod ou infraestrutura autogerenciada.
   bedrock-default: Para inferência em modelos disponíveis, o Amazon Bedrock é o ponto de partida padrão; ele é totalmente gerenciado e serverless, com modelos da Amazon e de provedores líderes por meio de uma única API.
   sagemaker-when: O Amazon SageMaker AI se encaixa quando você precisa de um modelo que o Amazon Bedrock não oferece, de personalização além do que o Bedrock suporta ou de controle sobre como o modelo é servido.
   cost-model: A inferência sob demanda do Amazon Bedrock cobra por token sem custo de ociosidade, o que é ideal para tráfego variável ou com picos; opções baseadas em instâncias cobram pela computação sendo usada ou não e só compensam com alta utilização sustentada.
@@ -11,13 +11,13 @@ facts:
   q-business: O Amazon Q Business deixou de aceitar novos clientes em 31 de julho de 2026; o AWS Quick, anteriormente chamado de Amazon Quick Suite, é sua próxima evolução, e clientes existentes podem continuar usando o Q Business.
 cards:
   generative-ai-033:
-    q: Uma empresa quer adicionar um recurso de IA generativa ao seu próprio aplicativo usando um modelo hospedado, sem servidores para gerenciar. Qual serviço da AWS é o ponto de partida padrão?
+    q: Uma empresa quer adicionar um recurso de IA generativa à sua própria aplicação usando um modelo hospedado, sem servidores para gerenciar. Qual serviço da AWS é o ponto de partida padrão?
     a: Amazon Bedrock, que disponibiliza modelos de base de vários provedores por meio de uma única API serverless.
   generative-ai-034:
     q: Uma equipe precisa de um modelo de pesos abertos que não está no Amazon Bedrock e quer controle sobre a pilha de serviço (serving stack). Qual serviço se encaixa?
     a: Amazon SageMaker AI, que hospeda, personaliza e treina modelos quando o Bedrock não oferece o modelo ou o controle necessários.
   generative-ai-035:
-    q: Um aplicativo de IA generativa tem tráfego imprevisível, com picos e longos períodos ociosos. Qual modelo de preços evita pagar por capacidade ociosa?
+    q: Uma aplicação de IA generativa tem tráfego imprevisível, com picos e longos períodos ociosos. Qual modelo de preços evita pagar por capacidade ociosa?
     a: Inferência sob demanda do Amazon Bedrock, cobrada por token e sem custo durante a ociosidade.
   generative-ai-036:
     q: Funcionários querem um assistente de IA para responder perguntas sobre os dados da empresa, sem precisar desenvolver nada. Qual oferta da AWS se encaixa?
@@ -29,7 +29,7 @@ cards:
     q: Qual serviço da AWS é um ponto de partida gerenciado para construir uma aplicação de IA generativa com modelos disponíveis de vários provedores?
     a: O Amazon Bedrock fornece acesso serverless a modelos da Amazon e de outros provedores.
 ---
-A AWS oferece IA generativa em três níveis: assistentes prontos para uso, uma plataforma gerenciada para criar seus próprios aplicativos e agentes e infraestrutura para hospedar ou treinar modelos por conta própria. Escolha a opção mais gerenciada que atenda à necessidade.
+A AWS oferece IA generativa em três níveis: assistentes prontos para uso, uma plataforma gerenciada para criar suas próprias aplicações e agentes e infraestrutura para hospedar ou treinar modelos por conta própria. Escolha a opção mais gerenciada que atenda à necessidade.
 
 ### Como funciona
 

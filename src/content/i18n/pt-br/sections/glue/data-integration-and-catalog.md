@@ -71,10 +71,10 @@ O EMRFS dá ao Amazon EMR acesso a arquivos no S3. A partir do EMR 7.10.0, o S3A
 
 ### Dicas para a prova
 
-- Se a questão falar em ETL, catálogo de dados ou preparação de dados, pense em AWS Glue.
-- Se a questão falar em descobrir o esquema de um dataset no S3, pense em crawler do Glue, pois ele atualiza os metadados do catálogo.
-- Se a questão falar em converter CSV para Parquet, pense em trabalho ETL do Glue, pois o trabalho transforma os arquivos.
-- Se a questão falar em iniciar um trabalho do Glue na chegada de um objeto no S3, pense em EventBridge e um gatilho de evento de workflow, pois o evento pode iniciar o workflow.
+- Se a questão mencionar ETL, catálogo de dados ou preparação de dados, pense em AWS Glue.
+- Se a questão mencionar descobrir o esquema de um conjunto de dados no S3, pense em crawler do Glue, pois ele atualiza os metadados do catálogo.
+- Se a questão mencionar converter CSV para Parquet, pense em trabalho ETL do Glue, pois o trabalho transforma os arquivos.
+- Se a questão mencionar iniciar um trabalho do Glue na chegada de um objeto no S3, pense em EventBridge e um gatilho de evento de workflow, pois o evento pode iniciar o workflow.
 - Se a questão falar que um trabalho Spark do Glue roda por pouco tempo, verifique a duração mínima de faturamento, pois ela depende da versão do Glue.
 
 ### Para lembrar

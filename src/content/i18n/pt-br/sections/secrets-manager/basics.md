@@ -19,7 +19,7 @@ O AWS Secrets Manager mantém segredos fora do código: as aplicações os busca
 
 ### Dicas para a prova
 
-- Se a questão disser que um perfil de configuração do AppConfig deve ler um segredo, pense no Secrets Manager como origem, pois o AppConfig pode recuperar um segredo por meio da role de seu perfil de configuração.
+- Se a questão mencionar que um perfil de configuração do AppConfig deve ler um segredo, pense no Secrets Manager como origem, pois o AppConfig pode recuperar um segredo por meio do perfil do IAM de seu perfil de configuração.
 - Se a questão mencionar rotacionar credenciais de banco de dados ou remover segredos fixos no código, pense em Secrets Manager.
 
 ### Para lembrar

@@ -2,7 +2,7 @@
 source: 5faded332a1b
 title: Criando agentes com Strands
 facts:
-  what: O Strands Agents é um SDK de código aberto, lançado inicialmente pela AWS, para criar agentes de IA autônomos com uma abordagem orientada a modelos, na qual o foundation model é o núcleo do raciocínio do agente.
+  what: O Strands Agents é um SDK de código aberto, lançado inicialmente pela AWS, para criar agentes de IA autônomos com uma abordagem orientada a modelos, na qual o modelo de base é o núcleo do raciocínio do agente.
   features: O Strands Agents possui padrões multiagente integrados (Swarm, Graph e Workflow), suporte nativo a MCP, integração com Amazon Bedrock, AWS Lambda e AWS Step Functions, e suporte a modelos como Anthropic Claude e Amazon Nova.
   with-agentcore: Para tarefas que exigem raciocínio, ferramentas ou várias etapas, a AWS recomenda executar o agente no AgentCore e definir sua lógica com um framework como o Strands.
   multimodal: O Strands Agents pode processar vários tipos de entrada, incluindo texto, imagens e fala.

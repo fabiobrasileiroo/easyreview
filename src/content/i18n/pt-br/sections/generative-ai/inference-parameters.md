@@ -52,11 +52,11 @@ Parâmetros de inferência são ajustes configurados por solicitação. Temperat
 
 ### Dicas para a prova
 
-- Se a questão falar em respostas consistentes, determinísticas ou factuais, pense em temperatura mais baixa.
-- Se a questão falar em saída criativa ou variada, pense em temperatura mais alta ou Top P.
-- Se a questão falar em uma contagem de tokens candidatos, pense em Top K; em uma porcentagem, pense em Top P.
-- Se a questão falar em limitar custo ou tamanho da resposta, pense em tamanho máximo (tokens).
-- Se a questão falar em interromper a geração em um marcador específico, pense em sequências de parada (`stop sequences`).
+- Se a questão mencionar respostas consistentes, determinísticas ou factuais, pense em temperatura mais baixa.
+- Se a questão mencionar saída criativa ou variada, pense em temperatura mais alta ou Top P.
+- Se a questão mencionar uma contagem de tokens candidatos, pense em Top K; em uma porcentagem, pense em Top P.
+- Se a questão mencionar limitar custo ou tamanho da resposta, pense em tamanho máximo (tokens).
+- Se a questão mencionar interromper a geração em um marcador específico, pense em sequências de parada (stop sequences).
 
 ### Para lembrar
 

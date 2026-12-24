@@ -218,7 +218,7 @@
       "definition": "Uma coleção de fluxos de logs que compartilham configurações de acesso, monitoramento e retenção."
     },
     "Log stream": {
-      "term": "Fluxo de logs",
+      "term": "Stream de logs",
       "aliases": [],
       "definition": "Eventos de log de uma origem, organizados em sequência."
     },

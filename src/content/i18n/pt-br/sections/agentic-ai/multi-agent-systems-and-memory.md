@@ -48,10 +48,10 @@ Quando um único agente não consegue concentrar todas as habilidades ou o conte
 
 ### Dicas para a prova
 
-- Se a questão disser que um agente divide solicitações e delega para especialistas, pense no padrão supervisor (orquestrador).
-- Se a questão disser que um agente falha ou não retorna nada, pense em um fallback planejado no coordenador, pois uma falha não deve interromper nem falsear o resultado completo.
-- Se a questão falar em lembrar dentro de uma sessão versus entre sessões, pense em memória de curto prazo versus longo prazo.
-- Se a questão falar em agentes se comunicando com agentes, pense em A2A; agentes com ferramentas, pense em MCP.
+- Se a questão mencionar que um agente divide solicitações e delega para especialistas, pense no padrão supervisor (orquestrador).
+- Se a questão mencionar que um agente falha ou não retorna nada, pense em um fallback planejado no coordenador, pois uma falha não deve interromper nem falsear o resultado completo.
+- Se a questão mencionar lembrar dentro de uma sessão versus entre sessões, pense em memória de curto prazo versus longo prazo.
+- Se a questão mencionar agentes se comunicando com agentes, pense em A2A; agentes com ferramentas, pense em MCP.
 
 ### Para lembrar
 

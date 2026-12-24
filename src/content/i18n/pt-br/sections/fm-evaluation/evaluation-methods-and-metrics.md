@@ -3,7 +3,7 @@ source: 30d7d73eba1b
 title: Métodos e métricas de avaliação
 facts:
   combine: Uma estratégia de avaliação de IA generativa normalmente combina avaliação automatizada baseada em métricas, baseada em modelo (LLM-as-a-judge) e avaliação humana.
-  golden: Um conjunto de dados de avaliação "golden" de alta qualidade, curado por humanos, com perguntas e respostas — construído a partir de logs reais, exemplos de especialistas e casos extremos sintéticos — é a base dos testes de IA generativa.
+  golden: Um conjunto de dados de avaliação "golden" de alta qualidade, curado por humanos, com perguntas e respostas, construído a partir de logs reais, exemplos de especialistas e casos extremos sintéticos, é a base dos testes de IA generativa.
   rouge: ROUGE (Recall-Oriented Understudy for Gisting Evaluation) mede a sobreposição de n-gramas entre o texto gerado e o texto de referência, com foco em recall, e é normalmente usado para sumarização e resposta a perguntas.
   bleu: BLEU (Bilingual Evaluation Understudy) mede a sobreposição de n-gramas com foco em precisão, penaliza saídas muito curtas e é normalmente usado para tradução automática.
   bertscore: BERTScore compara embeddings do texto gerado e do texto de referência, capturando a similaridade semântica mesmo quando a redação é diferente.
@@ -60,10 +60,10 @@ Avaliar IA generativa exige várias perspectivas ao mesmo tempo: métricas autom
 
 ### Dicas para a prova
 
-- Se a questão citar qualidade de tradução, pense em BLEU.
-- Se a questão citar qualidade de sumarização, pense em ROUGE (ou BERTScore para significado).
-- Se a questão citar pontuação de qualidade escalável e automatizada com explicações, pense em LLM-as-a-judge.
-- Se a questão citar qualidade subjetiva ou aprovação final, pense em avaliação humana.
+- Se a questão mencionar qualidade de tradução, pense em BLEU.
+- Se a questão mencionar qualidade de sumarização, pense em ROUGE (ou BERTScore para significado).
+- Se a questão mencionar pontuação de qualidade escalável e automatizada com explicações, pense em LLM-as-a-judge.
+- Se a questão mencionar qualidade subjetiva ou aprovação final, pense em avaliação humana.
 
 ### Para lembrar
 

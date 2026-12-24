@@ -36,8 +36,8 @@ Prompts fazem parte do código de uma aplicação e merecem o mesmo cuidado: o A
 
 ### Dicas para a prova
 
-- Se a questão falar em reutilizar, versionar e gerenciar prompts centralmente, pense em Prompt Management.
-- Se a questão falar em fluxo de trabalho visual conectando prompts, bases de conhecimento e Lambda, pense em Bedrock Flows.
+- Se a questão mencionar reutilizar, versionar e gerenciar prompts centralmente, pense em Prompt Management.
+- Se a questão mencionar fluxo de trabalho visual conectando prompts, bases de conhecimento e Lambda, pense em Bedrock Flows.
 
 ### Para lembrar
 

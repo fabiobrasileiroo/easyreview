@@ -11,7 +11,7 @@ cards:
     q: Uma empresa deseja os chips projetados pela AWS com melhor custo-benefício para treinar seus próprios modelos grandes. Qual opção se encaixa?
     a: AWS Trainium (instâncias Amazon EC2 Trn2 ou Trn3).
   ec2-058:
-    q: Uma empresa deseja inferência de baixo custo e alto throughput para um modelo de deep learning em chips projetados pela AWS. Quais instâncias EC2 se encaixam?
+    q: Uma empresa deseja inferência de baixo custo e alta taxa de transferência para um modelo de deep learning em chips projetados pela AWS. Quais instâncias EC2 se encaixam?
     a: Instâncias Amazon EC2 Inf2, equipadas com AWS Inferentia.
   ec2-059:
     q: Uma aplicação gráfica precisa de aceleração NVIDIA no Amazon EC2. Qual tipo de computação a empresa deve escolher?
@@ -26,7 +26,7 @@ Treinar e servir modelos grandes exige aceleradores. A AWS oferece seus próprio
 
 | Acelerador | Instâncias | Função principal |
 |---|---|---|
-| AWS Trainium | Trn2, Trn3 | Treinamento (e serviço) |
+| AWS Trainium | Trn2, Trn3 | Treinamento (e inferência) |
 | AWS Inferentia | Inf2 | Inferência econômica |
 | GPUs NVIDIA | P5, P6, G6e | Treino, inferência e gráficos |
 

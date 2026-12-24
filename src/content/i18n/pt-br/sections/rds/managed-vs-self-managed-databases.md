@@ -3,7 +3,7 @@ source: 14a48cf63bd0
 title: Bancos de dados gerenciados vs. autogerenciados
 facts:
   rds: O Amazon RDS é um serviço gerenciado que facilita a configuração, a operação e a escalabilidade de um banco de dados relacional e gerencia tarefas comuns de administração de banco de dados.
-  rds-custom: O Amazon RDS Custom dá aos administradores de banco de dados acesso para personalizar o ambiente do banco de dados e o sistema operacional para aplicativos legados, personalizados e empacotados, enquanto automatiza tarefas de administração.
+  rds-custom: O Amazon RDS Custom dá aos administradores de banco de dados acesso para personalizar o ambiente do banco de dados e o sistema operacional para aplicações legadas, personalizadas e empacotadas, enquanto automatiza tarefas de administração.
   nosql-types: Bancos de dados NoSQL são desenvolvidos especificamente para modelos de dados como chave-valor, documento e grafo, e armazenam dados em esquemas flexíveis.
   timestream: O Amazon Timestream é o banco de dados de séries temporais desenvolvido para esse fim; o Timestream for LiveAnalytics é serverless, com armazenamento em memória para dados recentes e armazenamento magnético para histórico, e o Timestream for InfluxDB executa InfluxDB gerenciado.
   timestream-closed: O Amazon Timestream for LiveAnalytics encerrou a aceitação de novos clientes em 20 de junho de 2025; a AWS direciona novas cargas de trabalho para o Timestream for InfluxDB.
@@ -22,17 +22,17 @@ cards:
     q: Que tipo de banco de dados o Amazon RDS gerencia e qual é um benefício de usá-lo?
     a: O Amazon RDS gerencia bancos de dados relacionais e cuida de tarefas comuns de administração de banco de dados.
   rds-165:
-    q: Um aplicativo que está escolhendo entre o Amazon RDS e um banco de dados NoSQL precisa de relacionamentos impostos entre tabelas e um esquema definido. Qual modelo de dados se encaixa?
+    q: Uma aplicação que está escolhendo entre o Amazon RDS e um banco de dados NoSQL precisa de relacionamentos impostos entre tabelas e um esquema definido. Qual modelo de dados se encaixa?
     a: Um modelo relacional, como o Amazon RDS. Escolha um modelo NoSQL desenvolvido especificamente quando estruturas flexíveis e seus padrões de acesso atenderem melhor à carga de trabalho.
   rds-166:
-    q: Um aplicativo que está escolhendo entre Amazon DynamoDB, Amazon DocumentDB e Amazon Neptune tem dados cuja estrutura muda ao longo do tempo. O que esses modelos NoSQL oferecem?
+    q: Uma aplicação que está escolhendo entre Amazon DynamoDB, Amazon DocumentDB e Amazon Neptune tem dados cuja estrutura muda ao longo do tempo. O que esses modelos NoSQL oferecem?
     a: "Esquemas flexíveis. Eles usam modelos diferentes: chave-valor, documento e grafo, respectivamente."
 ---
 A AWS oferece serviços gerenciados para bancos de dados relacionais, bancos de dados NoSQL e redes blockchain. O Amazon RDS cuida das tarefas comuns de administração para bancos de dados relacionais, enquanto o RDS Custom permite acesso ao ambiente do banco de dados e ao sistema operacional.
 
 ### Como funciona
 
-1. Escolha um modelo de banco de dados para os padrões de acesso do aplicativo. Serviços relacionais como Amazon RDS e Amazon Aurora são adequados para esquemas definidos e relacionamentos impostos entre tabelas. Modelos NoSQL geralmente oferecem esquemas flexíveis; escolha acesso por chave-valor, documento ou grafo de acordo com a carga de trabalho.
+1. Escolha um modelo de banco de dados para os padrões de acesso da aplicação. Serviços relacionais como Amazon RDS e Amazon Aurora são adequados para esquemas definidos e relacionamentos impostos entre tabelas. Modelos NoSQL geralmente oferecem esquemas flexíveis; escolha acesso por chave-valor, documento ou grafo de acordo com a carga de trabalho.
 2. Use o Amazon RDS Custom quando um banco de dados gerenciado precisar de personalização do ambiente do banco de dados ou do sistema operacional.
 3. Antes de personalizar um host do RDS Custom for SQL Server, pause a automação para a alteração, de modo que o monitoramento e a recuperação não interfiram. A automação é retomada quando a pausa termina.
 

@@ -18,14 +18,14 @@ facts:
   pipelines: Um pipeline do SageMaker AI é uma série de etapas conectadas em um grafo acíclico direcionado (DAG), criado com uma interface de arrastar e soltar ou com o Pipelines SDK, que automatiza fluxos de trabalho de ML.
   registry: O SageMaker Model Registry cataloga modelos para produção e gerencia versões de modelos.
   registry-approval: No SageMaker Model Registry, definir o status de aprovação de uma versão de modelo como Approved pode acionar a implantação de CI/CD; o status pode ser definido manualmente ou por uma etapa de condição em um pipeline.
-  model-monitor: O SageMaker Model Monitor monitora modelos em produção quanto a desvio (drift) na qualidade dos dados, qualidade do modelo (como acurácia), viés e atribuição de features, em endpoints em tempo real ou trabalhos de batch transform.
+  model-monitor: O SageMaker Model Monitor monitora modelos em produção quanto a drift na qualidade dos dados, qualidade do modelo (como acurácia), viés e atribuição de features, em endpoints em tempo real ou trabalhos de transformação em lote.
   monitor-closed: O SageMaker Model Monitor não está mais aberto a novos clientes; clientes existentes podem continuar usando-o, mas não há novos recursos planejados.
   drift: Data drift é uma mudança significativa nos dados de entrada em comparação com os dados de treinamento; concept drift é uma mudança nas propriedades do alvo; ambos degradam o modelo e acionam o retreinamento.
   mlflow: O MLflow totalmente gerenciado no SageMaker AI rastreia experimentos e monitora o desempenho de modelos e aplicações de IA em uma única ferramenta.
   real-time: A inferência em tempo real (real-time inference) do SageMaker AI atende cargas de trabalho interativas com requisitos de baixa latência.
-  serverless: O SageMaker AI Serverless Inference implanta modelos sem gerenciar infraestrutura e atende cargas de trabalho com períodos ociosos entre picos de tráfego que toleram cold starts.
+  serverless: O SageMaker AI Serverless Inference implanta modelos sem gerenciar infraestrutura e atende cargas de trabalho com períodos ociosos entre picos de tráfego que toleram inicializações a frio.
   async: A Asynchronous inference enfileira solicitações e as processa de forma assíncrona, para payloads de até 1 GB, tempos de processamento de até uma hora e necessidades de latência quase em tempo real.
-  batch: O Batch transform obtém inferências para grandes conjuntos de dados quando você não precisa de um endpoint persistente e também pode pré-processar conjuntos de dados.
+  batch: A transformação em lote obtém inferências para grandes conjuntos de dados quando você não precisa de um endpoint persistente e também pode pré-processar conjuntos de dados.
   ops-burden: O Amazon Bedrock tem a menor carga operacional, o SageMaker AI gerencia instâncias enquanto você gerencia a pilha do modelo, e EC2, EKS ou ECS autogerenciados dão controle total e responsabilidade total; escolha a opção mais gerenciada que ofereça o controle necessário.
 cards:
   reference-architectures-206:
@@ -45,7 +45,7 @@ cards:
     a: "**Real-time**, **Serverless Inference**, **Asynchronous inference** e **Batch transform**."
   reference-architectures-211:
     q: A acurácia de um modelo cai meses após a implantação porque o comportamento dos clientes mudou. O que é isso e o que detecta?
-    a: "**Drift**: os dados de produção não correspondem mais aos dados de treinamento. O monitoramento, como o SageMaker Model Monitor, detecta o desvio para que o modelo possa ser retreinado."
+    a: "**Drift**: os dados de produção não correspondem mais aos dados de treinamento. O monitoramento, como o SageMaker Model Monitor, detecta o drift para que o modelo possa ser retreinado."
   reference-architectures-212:
     q: Quais recursos do SageMaker AI tornam o trabalho de ML repetível e governado?
     a: "**SageMaker Pipelines** automatiza as etapas como um DAG, **Model Registry** versiona e aprova modelos, e o **MLflow gerenciado** rastreia experimentos."
@@ -106,7 +106,7 @@ Questões da certificação AI Practitioner citam uma etapa de um projeto de mac
 2. O Data Wrangler prepara os dados, e o Feature Store mantém as features para treinamento e inferência.
 3. Um trabalho de treinamento constrói o modelo, avaliado em um conjunto de holdout; o MLflow rastreia os experimentos.
 4. O Model Registry versiona o modelo, e uma versão aprovada é implantada em um endpoint.
-5. O monitoramento observa desvios (drift), e o SageMaker Pipelines executa novamente as etapas para retreinar.
+5. O monitoramento observa drift, e o SageMaker Pipelines executa novamente as etapas para retreinar.
 
 | Fase do ciclo | Na AWS |
 |---|---|
@@ -125,11 +125,11 @@ Questões da certificação AI Practitioner citam uma etapa de um projeto de mac
 
 ### Dicas para a prova
 
-- Se a questão disser decidir se ML é necessário, pense na fase do objetivo de negócio.
-- Se a questão disser reutilizar as mesmas features para treinamento e inferência, pense no Feature Store.
-- Se a questão disser ótimo nos dados de treinamento, ruim em dados novos, pense em overfitting.
-- Se a questão disser a qualidade do modelo cai ao longo do tempo, pense em drift e monitoramento.
-- Se a questão disser fluxos de trabalho de ML repetíveis, pense no SageMaker Pipelines.
+- Se a questão mencionar decidir se ML é necessário, pense na fase do objetivo de negócio.
+- Se a questão mencionar reutilizar as mesmas features para treinamento e inferência, pense no Feature Store.
+- Se a questão mencionar ótimo nos dados de treinamento, ruim em dados novos, pense em overfitting.
+- Se a questão mencionar a qualidade do modelo cai ao longo do tempo, pense em drift e monitoramento.
+- Se a questão mencionar fluxos de trabalho de ML repetíveis, pense no SageMaker Pipelines.
 
 ### Para lembrar
 

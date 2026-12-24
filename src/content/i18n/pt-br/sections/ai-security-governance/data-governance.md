@@ -34,7 +34,7 @@ A governança de dados ajuda a controlar quais dados a IA usa, onde são process
 
 - Se a questão perguntar onde os dados são processados, pense em residência; se perguntar por quanto tempo são mantidos, pense em retenção.
 - Se a questão perguntar como treinar sem expor identidades, pense em mascaramento, tokenização ou remoção de identificadores.
-- Se a questão disser que os dados são mantidos indefinidamente, pense em minimização e gerenciamento do ciclo de vida.
+- Se a questão mencionar que os dados são mantidos indefinidamente, pense em minimização e gerenciamento do ciclo de vida.
 
 ### Para lembrar
 

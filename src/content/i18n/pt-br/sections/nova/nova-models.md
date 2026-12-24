@@ -18,7 +18,7 @@ cards:
     q: Um chatbot lida apenas com texto e precisa das respostas mais rápidas e baratas. Qual modelo Amazon Nova se encaixa?
     a: Amazon Nova Micro, o modelo apenas de texto com a menor latência.
   nova-002:
-    q: Um aplicativo precisa responder a perguntas sobre fotos de produtos e vídeos curtos a um custo muito baixo. Qual modelo Amazon Nova se encaixa?
+    q: Uma aplicação precisa responder a perguntas sobre fotos de produtos e vídeos curtos a um custo muito baixo. Qual modelo Amazon Nova se encaixa?
     a: Amazon Nova Lite, um modelo multimodal de baixo custo para entradas de texto, imagem e vídeo.
   nova-003:
     q: Uma equipe de marketing quer gerar videoclipes promocionais curtos a partir de prompts de texto e imagem. Qual modelo Amazon Nova se encaixa?
@@ -33,7 +33,7 @@ cards:
     q: Em um fluxo de trabalho do Amazon Nova que aceita entrada de imagem, quais modelos suportam essa entrada e qual limitação de entrada se aplica ao Nova Micro?
     a: O Nova Micro é apenas de texto; Nova Lite, Pro e Premier aceitam imagens e vídeo.
   nova-007:
-    q: Um aplicativo de busca semântica precisa encontrar correspondências entre texto, imagens, vídeo e áudio com um único modelo de embedding. Qual modelo Amazon Nova se encaixa?
+    q: Uma aplicação de busca semântica precisa encontrar correspondências entre texto, imagens, vídeo e áudio com um único modelo de embedding. Qual modelo Amazon Nova se encaixa?
     a: Amazon Nova Multimodal Embeddings, que transforma texto, imagens, documentos, vídeo e áudio em embeddings para busca semântica e correspondência por similaridade.
   nova-008:
     q: Um profissional de marketing quer que o Nova Canvas mantenha a foto de um produto, mas substitua tudo atrás do produto. Qual modo de edição se encaixa?

@@ -54,7 +54,7 @@ As avaliações do Amazon Bedrock comparam modelos e pipelines RAG com seus pró
 ### Dicas para a prova
 
 - Se a questão mencionar comparar FMs rapidamente em métricas predefinidas de qualidade e responsabilidade, pense em avaliação automática.
-- Se a questão disser que os próprios especialistas da empresa devem julgar, pense em avaliação com trabalhadores humanos.
+- Se a questão mencionar que os próprios especialistas da empresa devem julgar, pense em avaliação com trabalhadores humanos.
 - Se a questão pedir para verificar a relevância da recuperação e a exatidão das respostas de uma base de conhecimento, pense em avaliação de RAG.
 - Se a questão mencionar verificar viés em um modelo com pouco esforço, pense em avaliação automática com um conjunto de dados integrado, como o BOLD.
 

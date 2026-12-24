@@ -32,7 +32,7 @@ cards:
   generative-ai-013:
     q: É possível alterar os parâmetros de um modelo de base editando seu prompt?
     a: |-
-      Não. Os parâmetros (pesos) só mudam por meio da personalização do modelo, como fine-tuning, que cria um novo modelo personalizado.
+      Não. Os parâmetros (pesos) só mudam por meio da personalização do modelo, como ajuste fino, que cria um novo modelo personalizado.
       Prompts apenas orientam uma resposta.
   generative-ai-039:
     q: Um modelo precisa ler um contrato de 400 páginas em uma única solicitação. Qual propriedade do modelo decide se ele cabe?

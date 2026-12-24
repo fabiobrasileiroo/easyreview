@@ -64,10 +64,10 @@ As métricas do modelo indicam quão bem ele prevê; as métricas de negócio in
 
 ### Dicas para a prova
 
-- Se a questão disser que perder um caso positivo é perigoso (fraude, doença), pense em revocação.
-- Se a questão disser que alarmes falsos são caros, pense em precisão.
-- Se a questão disser equilibrar ambas ou classes desbalanceadas, pense em F1.
-- Se a questão citar custo por usuário, ROI ou feedback de clientes, pense em métricas de negócio, não de modelo.
+- Se a questão mencionar que perder um caso positivo é perigoso (fraude, doença), pense em revocação.
+- Se a questão mencionar que alarmes falsos são caros, pense em precisão.
+- Se a questão mencionar equilibrar ambas ou classes desbalanceadas, pense em F1.
+- Se a questão mencionar custo por usuário, ROI ou feedback de clientes, pense em métricas de negócio, não de modelo.
 - Se a questão pedir para avaliar um modelo que prevê um número, pense em MAE, RMSE ou R2, não em precisão ou revocação.
 
 ### Para lembrar

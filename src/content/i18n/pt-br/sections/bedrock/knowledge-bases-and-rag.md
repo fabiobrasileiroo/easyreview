@@ -2,12 +2,12 @@
 source: e0bcec349265
 title: Knowledge Bases e RAG
 facts:
-  rag: "A geração aumentada por recuperação (RAG) tem três etapas: recuperar informações de uma fonte de dados, aumentar o prompt com elas e obter uma resposta mais bem fundamentada do modelo de fundação."
+  rag: "A geração aumentada por recuperação (RAG) tem três etapas: recuperar informações de uma fonte de dados, aumentar o prompt com elas e obter uma resposta mais bem fundamentada do modelo de base."
   kb: O Amazon Bedrock Knowledge Bases traz informações proprietárias para aplicações de IA generativa com RAG, sem treinar o modelo novamente.
   citations: O Knowledge Bases pode incluir citações na resposta gerada, para que os leitores verifiquem a fonte original e sua precisão.
   ingestion: Para preparar dados não estruturados para RAG, os documentos são convertidos em texto, divididos em fragmentos (chunks), transformados em embeddings por um modelo de embedding e gravados em um índice vetorial que mantém um link para o documento original.
   runtime: No momento da consulta, um modelo de embedding transforma a pergunta do usuário em um vetor, o índice vetorial retorna fragmentos semanticamente semelhantes e esses fragmentos são adicionados ao prompt.
-  chunking: A fragmentação (chunking) divide arquivos grandes em partes pequenas para que o modelo de fundação consiga ajustar os dados em sua janela de contexto.
+  chunking: A fragmentação (chunking) divide arquivos grandes em partes pequenas para que o modelo de base consiga ajustar os dados em sua janela de contexto.
   apis: A API Retrieve retorna os fragmentos de origem mais relevantes, e RetrieveAndGenerate recupera os fragmentos e chama o modelo para gerar uma resposta em uma única etapa.
 cards:
   bedrock-020:
@@ -20,7 +20,7 @@ cards:
     q: Por que os documentos são divididos em fragmentos antes de serem convertidos em embeddings para RAG?
     a: Para que as partes relevantes caibam na janela de contexto do modelo e a recuperação retorne trechos focados em vez de arquivos inteiros.
   bedrock-026:
-    q: O RAG altera os pesos do modelo de fundação?
+    q: O RAG altera os pesos do modelo de base?
     a: Não. O RAG adiciona o contexto recuperado ao prompt no momento da consulta; o ajuste fino (fine-tuning) é o que altera os pesos.
   bedrock-058:
     q: Por que uma aplicação de IA generativa usaria o Amazon Bedrock Knowledge Bases?

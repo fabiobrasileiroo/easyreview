@@ -4,7 +4,7 @@ title: MLOps, monitoramento e governança
 facts:
   pipelines: Um pipeline do SageMaker AI é uma série de etapas conectadas em um grafo acíclico dirigido (DAG), criado com uma interface de arrastar e soltar ou com o Pipelines SDK, que automatiza fluxos de trabalho de ML.
   registry: O SageMaker Model Registry cataloga modelos para produção e gerencia versões de modelos.
-  model-monitor: O SageMaker Model Monitor monitora modelos em produção em busca de desvios (drift) na qualidade dos dados, qualidade do modelo (como acurácia), viés e atribuição de features, em endpoints em tempo real ou trabalhos de batch transform.
+  model-monitor: O SageMaker Model Monitor monitora modelos em produção em busca de drift na qualidade dos dados, qualidade do modelo (como acurácia), viés e atribuição de features, em endpoints em tempo real ou trabalhos de transformação em lote.
   monitor-closed: O SageMaker Model Monitor não está mais aberto para novos clientes; clientes existentes podem continuar usando, mas não há novos recursos planejados.
   model-cards: Os SageMaker Model Cards documentam o uso pretendido e a classificação de risco de um modelo, detalhes e métricas de treinamento, resultados de avaliação e outras considerações em um só lugar, para governança e IA responsável.
   dashboard: O SageMaker Model Dashboard reúne monitoramento de modelos, model cards, linhagem de fluxos de trabalho e desempenho de endpoints em uma única visualização.
@@ -27,7 +27,7 @@ cards:
     q: Qual recurso do SageMaker AI armazena versões de modelos aprovadas prontas para implantação?
     a: SageMaker Model Registry.
   sagemaker-ai-024:
-    q: Qual recurso do SageMaker AI foi criado para detectar desvios (drift) na qualidade dos dados, qualidade do modelo, viés e atribuição de features em produção?
+    q: Qual recurso do SageMaker AI foi criado para detectar drift na qualidade dos dados, qualidade do modelo, viés e atribuição de features em produção?
     a: SageMaker Model Monitor. Ele não está mais aberto para novos clientes.
   sagemaker-ai-025:
     q: Treinar um modelo uma única vez é suficiente para MLOps?
@@ -58,9 +58,9 @@ MLOps aplica práticas de DevOps ao ML: pipelines automatizados e repetíveis, m
 
 ### Dicas para a prova
 
-- Se a questão disser que um fluxo de trabalho deve automatizar etapas repetidas de ML, pense em SageMaker Pipelines, pois ele conecta etapas do fluxo em um grafo acíclico dirigido.
-- Se a questão disser documentar uso pretendido e risco para governança, pense em SageMaker Model Cards.
-- Se a questão disser que o desempenho degrada conforme os dados mudam, pense em drift; monitore e retreine.
+- Se a questão mencionar que um fluxo de trabalho deve automatizar etapas repetidas de ML, pense em SageMaker Pipelines, pois ele conecta etapas do fluxo em um grafo acíclico dirigido.
+- Se a questão mencionar documentar uso pretendido e risco para governança, pense em SageMaker Model Cards.
+- Se a questão mencionar que o desempenho degrada conforme os dados mudam, pense em drift; monitore e retreine.
 
 ### Para lembrar
 

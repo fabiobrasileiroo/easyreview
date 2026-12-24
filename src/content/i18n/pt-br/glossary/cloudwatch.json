@@ -138,11 +138,11 @@
       "definition": "Um encaminhador de logs coleta registros de log e os encaminha para um destino."
     },
     "IAM role": {
-      "term": "Função do IAM",
+      "term": "Perfil do IAM",
       "aliases": [
-        "função"
+        "perfil"
       ],
-      "definition": "Uma função do IAM é uma identidade com permissões que um usuário, aplicação ou serviço autorizado pode assumir."
+      "definition": "Um perfil do IAM é uma identidade com permissões que um usuário, aplicação ou serviço autorizado pode assumir."
     },
     "Amazon Resource Name": {
       "term": "Amazon Resource Name",
@@ -181,7 +181,7 @@
     "Widget": {
       "term": "Widget",
       "aliases": [],
-      "definition": "Um widget é um painel de dashboard que exibe dados ou texto explicativo."
+      "definition": "Um widget é um elemento de painel que exibe dados ou texto explicativo."
     },
     "Buffering": {
       "term": "Armazenamento em buffer",

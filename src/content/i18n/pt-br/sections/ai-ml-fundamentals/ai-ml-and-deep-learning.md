@@ -6,7 +6,7 @@ facts:
   ml: Machine learning é um ramo da IA que desenvolve algoritmos e modelos estatísticos que aprendem padrões a partir de dados em vez de seguir regras explícitas.
   deep-learning: Deep learning é machine learning com redes neurais de muitas camadas, que aprendem padrões complexos em imagens, texto e som.
   neural-network: Uma rede neural artificial é composta de neurônios artificiais (nós) que processam informações em conjunto, espelhando de forma simplificada o funcionamento do cérebro.
-  genai-subset: IA generativa é o subconjunto da IA que cria novos conteúdos como texto, imagens, vídeo e áudio; o aprendizado generativo profundo é a base da IA generativa moderna e dos modelos de fundação.
+  genai-subset: IA generativa é o subconjunto da IA que cria novos conteúdos como texto, imagens, vídeo e áudio; o aprendizado generativo profundo é a base da IA generativa moderna e dos modelos de base.
   branches: O processamento de linguagem natural interpreta e gera linguagem humana, a visão computacional extrai informações de imagens e vídeos e o reconhecimento de fala converte fala em texto; todos os três dependem de deep learning.
   agentic: IA agêntica é um sistema de IA autônomo que age de forma independente para atingir um objetivo, planejando e executando tarefas complexas sem prompts passo a passo.
   discriminative: Modelos discriminativos tradicionais classificam dados, prevendo um rótulo a partir de atributos; modelos generativos aprendem a distribuição dos dados para criar novas amostras, como imagens de animais que não estavam no conjunto de treinamento.
@@ -59,13 +59,13 @@ Inteligência artificial (IA) é o objetivo amplo de fazer máquinas resolverem 
 ### Dicas para a prova
 
 - Se a questão pedir a hierarquia, pense em IA > ML > deep learning > IA generativa, pois cada um é um subconjunto do anterior.
-- Se a questão disser que o modelo cria novo conteúdo, pense em IA generativa; se atribui rótulos, pense em um modelo discriminativo (tradicional).
+- Se a questão mencionar que o modelo cria novo conteúdo, pense em IA generativa; se atribui rótulos, pense em um modelo discriminativo (tradicional).
 - Se a questão pedir uma pontuação, rótulo, previsão ou ranking, pense em machine learning preditivo, pois o tipo de saída decide, e não o verbo usado no pedido.
-- Se a questão disser que o sistema decide seus próximos passos e usa ferramentas por conta própria, pense em IA agêntica.
+- Se a questão mencionar que o sistema decide seus próximos passos e usa ferramentas por conta própria, pense em IA agêntica.
 
 ### Para lembrar
 
 - Redes neurais são camadas de nós conectados; "deep" (profundo) significa muitas camadas.
-- Modelos de fundação e grandes modelos de linguagem (LLMs) são modelos generativos profundos.
+- Modelos de base e modelos de linguagem grandes (LLMs) são modelos generativos profundos.
 
 > **Pegadinha:** "IA" e "machine learning" não são sinônimos. Um sistema que segue regras fixas é IA, mas não envolve aprendizado.

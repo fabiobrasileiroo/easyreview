@@ -8,7 +8,7 @@ facts:
   eventbridge: Regras do EventBridge podem corresponder a alterações de status de verificações do Trusted Advisor e invocar destinos como Lambda ou SNS.
   event-region: Os eventos do Trusted Advisor são emitidos para o EventBridge em US East (N. Virginia), e a entrega é de melhor esforço.
   event-support: Criar uma regra do EventBridge para verificações do Trusted Advisor requer Business Support+, Enterprise Support ou Unified Operations.
-  basic-security-examples: O Basic Support inclui verificações de permissões de buckets do S3, MFA na conta raiz e security groups com portas irrestritas específicas.
+  basic-security-examples: O Basic Support inclui verificações de permissões de buckets do S3, MFA na conta raiz e grupos de segurança com portas irrestritas específicas.
   cloudtrail-check: A verificação de segurança AWS CloudTrail Management Event Logging verifica se o CloudTrail está registrando eventos de gerenciamento na conta.
   ebs-underutilized: A verificação Underutilized Amazon EBS volumes sinaliza volumes que estão desanexados ou tiveram atividade de gravação muito baixa.
   idle-load-balancers: O Trusted Advisor identifica Classic Load Balancers ociosos como uma potencial oportunidade de otimização de custos.

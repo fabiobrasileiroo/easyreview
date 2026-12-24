@@ -7,7 +7,7 @@ facts:
   usage-budget: Um orçamento de uso com notificações de previsão ajuda a manter o consumo dentro dos limites de um serviço.
   custom-period: Os orçamentos podem usar um período personalizado alinhado a um ano fiscal, duração de projeto ou período de concessão.
   notifications: O AWS Budgets envia seus alertas por e-mail ou para tópicos do Amazon SNS.
-  cad-what: O AWS Cost Anomaly Detection usa aprendizado de máquina para detectar e alertar sobre padrões de gastos incomuns, considerando sazonalidade e crescimento natural para reduzir falsos positivos.
+  cad-what: O AWS Cost Anomaly Detection usa machine learning para detectar e alertar sobre padrões de gastos incomuns, considerando sazonalidade e crescimento natural para reduzir falsos positivos.
   budget-filter-tags: O AWS Budgets pode filtrar um orçamento usando tags de alocação de custos.
   budget-filter-dimensions: O AWS Budgets oferece suporte a filtros como serviço e Região para um orçamento.
   budget-percent: As notificações do AWS Budgets podem usar uma porcentagem do valor orçado como limite de alerta.
@@ -39,10 +39,10 @@ O AWS Budgets acompanha os custos em relação a uma meta de gastos e pode alert
 
 ### Dicas para a prova
 
-- Se a questão falar em alertar sobre custos previstos de um projeto com tag, pense em um orçamento de custos do AWS Budgets filtrado, pois uma tag de alocação de custos pode delimitar o orçamento.
+- Se a questão mencionar alertar sobre custos previstos de um projeto com tag, pense em um orçamento de custos do AWS Budgets filtrado, pois uma tag de alocação de custos pode delimitar o orçamento.
 
-- Se a questão falar em alertar antes que os gastos ultrapassem um limite, pense em AWS Budgets com alerta de previsão, pois ele pode alertar antes de o custo ocorrer.
-- Se a questão falar em alertar sobre gastos já incorridos, pense em alerta de gastos reais, pois ele acompanha os custos depois que ocorrem.
+- Se a questão mencionar alertar antes que os gastos ultrapassem um limite, pense em AWS Budgets com alerta de previsão, pois ele pode alertar antes de o custo ocorrer.
+- Se a questão mencionar alertar sobre gastos já incorridos, pense em alerta de gastos reais, pois ele acompanha os custos depois que ocorrem.
 
 ### Para lembrar
 

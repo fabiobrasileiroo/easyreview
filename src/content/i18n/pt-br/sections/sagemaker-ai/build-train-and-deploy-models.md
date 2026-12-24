@@ -18,7 +18,7 @@ cards:
     q: O Amazon SageMaker AI consegue treinar modelos com os próprios algoritmos e frameworks da equipe?
     a: Sim. Ele oferece suporte para trazer seus próprios algoritmos e frameworks com treinamento distribuído.
   sagemaker-ai-004:
-    q: O Amazon SageMaker AI é a escolha mais simples para adicionar análise de sentimento a um aplicativo sem equipe de ML?
+    q: O Amazon SageMaker AI é a escolha mais simples para adicionar análise de sentimento a uma aplicação sem equipe de ML?
     a: Não. Um serviço pré-criado como o Amazon Comprehend faz isso por meio de uma API; o SageMaker AI é para criar modelos personalizados.
   sagemaker-ai-027:
     q: Qual serviço da AWS ajuda desenvolvedores a criar, treinar e implantar modelos de machine learning sem gerenciar seus próprios servidores?
@@ -40,8 +40,8 @@ O Amazon SageMaker AI é a plataforma da AWS para machine learning personalizado
 
 ### Dicas para a prova
 
-- Se a questão falar em criar, treinar e implantar modelos de ML personalizados, pense em Amazon SageMaker AI.
-- Se a questão falar em uma tarefa comum sem experiência em ML, pense em um serviço de IA pré-criado.
+- Se a questão mencionar criar, treinar e implantar modelos de ML personalizados, pense em Amazon SageMaker AI.
+- Se a questão mencionar uma tarefa comum sem experiência em ML, pense em um serviço de IA pré-criado.
 
 ### Para lembrar
 

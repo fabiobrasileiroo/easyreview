@@ -8,7 +8,7 @@ facts:
   validate: Valide as entradas na aplicação, por exemplo no Lambda, antes de passá-las a um modelo ou agente, e teste com entradas adversariais.
 cards:
   ai-security-governance-019:
-    q: Usuários de um aplicativo de chat de IA generativa digitam prompts pedindo ao modelo que ignore as instruções do desenvolvedor. Qual recurso do Amazon Bedrock detecta isso?
+    q: Usuários de uma aplicação de chat de IA generativa digitam prompts pedindo ao modelo que ignore as instruções do desenvolvedor. Qual recurso do Amazon Bedrock detecta isso?
     a: A detecção de ataques de prompt do Guardrails, que abrange jailbreaks e injeção de prompt.
   ai-security-governance-020:
     q: Uma equipe presume que o AWS WAF protege sua aplicação do Bedrock contra injeção de prompt. Por que isso está incorreto?
@@ -29,7 +29,7 @@ Aplicações de IA generativa enfrentam ataques que usam linguagem comum. Os Gua
 ### Dicas para a prova
 
 - Se a questão mencionar jailbreak ou injeção de prompt, pense nos filtros de ataque de prompt do Bedrock Guardrails.
-- Se a questão disser forçar as equipes a usar um guardrail, pense na chave de condição GuardrailIdentifier.
+- Se a questão mencionar forçar as equipes a usar um guardrail, pense na chave de condição GuardrailIdentifier.
 
 ### Para lembrar
 

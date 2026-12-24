@@ -8,10 +8,10 @@ facts:
   rag: "A geração aumentada por recuperação (RAG) tem três etapas: recuperar informações de uma fonte de dados, aumentar o prompt com elas e obter uma resposta melhor fundamentada do modelo de base."
   kb: O Amazon Bedrock Knowledge Bases traz informações proprietárias para aplicações de IA generativa com RAG, sem retreinar o modelo.
   citations: O Knowledge Bases pode incluir citações na resposta gerada, para que os leitores possam verificar a fonte original e sua precisão.
-  ingestion: Para preparar dados não estruturados para RAG, os documentos são convertidos em texto, divididos em chunks, transformados em embeddings por um modelo de embedding e gravados em um índice vetorial que mantém um vínculo com o documento original.
-  runtime: No momento da consulta, um modelo de embedding transforma a pergunta do usuário em um vetor, o índice vetorial retorna os chunks semanticamente semelhantes e esses chunks são adicionados ao prompt.
+  ingestion: Para preparar dados não estruturados para RAG, os documentos são convertidos em texto, divididos em fragmentos, transformados em embeddings por um modelo de embedding e gravados em um índice vetorial que mantém um vínculo com o documento original.
+  runtime: No momento da consulta, um modelo de embedding transforma a pergunta do usuário em um vetor, o índice vetorial retorna os fragmentos semanticamente semelhantes e esses fragmentos são adicionados ao prompt.
   chunking: A fragmentação (chunking) divide arquivos grandes em partes pequenas para que o modelo de base consiga encaixar os dados em sua janela de contexto.
-  apis: A API Retrieve retorna os chunks de origem mais relevantes, e a RetrieveAndGenerate recupera os chunks e chama o modelo para gerar uma resposta em uma única etapa.
+  apis: A API Retrieve retorna os fragmentos de origem mais relevantes, e a RetrieveAndGenerate recupera os fragmentos e chama o modelo para gerar uma resposta em uma única etapa.
   vector-stores: O Amazon OpenSearch Service é o banco de dados vetorial recomendado para o Amazon Bedrock; o Amazon Aurora PostgreSQL e o Amazon RDS for PostgreSQL armazenam embeddings com a extensão pgvector, e o Amazon DocumentDB e o Amazon MemoryDB também oferecem suporte à busca vetorial.
   s3-vectors: O Amazon S3 Vectors é um armazenamento vetorial otimizado para custos em buckets vetoriais, com a durabilidade e a disponibilidade do S3, sem infraestrutura para provisionar e com latência de consulta abaixo de um segundo (tão baixa quanto 100 ms para consultas frequentes).
   data-sources: As fontes de dados de uma base de conhecimento incluem Amazon S3, Confluence, Microsoft SharePoint, Salesforce, um rastreador da web (web crawler) e fontes personalizadas; imagens, áudio e vídeo são ingeridos apenas a partir do Amazon S3 e de fontes personalizadas.
@@ -19,7 +19,7 @@ facts:
   grounding: As verificações de fundamentação contextual detectam alucinações ao sinalizar respostas que não estão fundamentadas na fonte de referência ou não são relevantes para a consulta do usuário, por exemplo, em aplicações de RAG e sumarização.
   sensitive: Os filtros de informações confidenciais bloqueiam ou mascaram informações de identificação pessoal (PII), como SSNs, datas de nascimento e endereços, e também podem corresponder a expressões regulares personalizadas.
   prompt-attacks: O filtro de ataques de prompt detecta jailbreaks (contornar a segurança do modelo), injeção de prompt (sobrescrever as instruções do desenvolvedor) e vazamento de prompt (extrair o prompt de sistema).
-  hallucination: Uma alucinação — uma resposta confiante, porém incorreta ou inventada — pode levar a decisões ruins, perdas financeiras ou violações de conformidade, tornando-a uma preocupação de confiabilidade e reputação para as empresas.
+  hallucination: Uma alucinação (uma resposta confiante, porém incorreta ou inventada) pode levar a decisões ruins, perdas financeiras ou violações de conformidade, tornando-a uma preocupação de confiabilidade e reputação para as empresas.
   bedrock-shared: No modelo de responsabilidade compartilhada para o Amazon Bedrock, a AWS protege a infraestrutura, e o cliente controla seu conteúdo, permissões de acesso e configurações de segurança.
   provider-access: Os provedores de modelos não podem acessar as contas de implantação de modelos do Bedrock nem seus logs e prompts. Quando o Bedrock Gateway roteia para um endpoint de terceiros, os prompts e as respostas saem da AWS e aplicam-se os termos do provedor.
   bedrock-privatelink: Um endpoint de VPC de interface com o AWS PrivateLink fornece uma conexão privada de uma VPC para o Amazon Bedrock, de modo que o tráfego não atravessa a internet.
@@ -71,7 +71,7 @@ diagrams:
         label: Bucket S3
         sub: documentos da empresa
       kb:
-        info: A ingestão converte documentos em texto, divide-os em chunks, gera embeddings e grava os vetores. RetrieveAndGenerate responde com citações.
+        info: A ingestão converte documentos em texto, divide-os em fragmentos, gera embeddings e grava os vetores. RetrieveAndGenerate responde com citações.
       emb:
         label: Modelo de embedding
         sub: texto para vetores
@@ -92,19 +92,19 @@ diagrams:
       - VPC
     steps:
       - Antes da indexação, o Macie analisa o bucket de documentos em busca de dados confidenciais, como informações pessoais.
-      - "Uma base de conhecimento ingere os documentos: converte-os em texto, divide-os em chunks, transforma cada chunk em um embedding e armazena os vetores."
+      - "Uma base de conhecimento ingere os documentos: converte-os em texto, divide-os em fragmentos, transforma cada fragmento em um embedding e armazena os vetores."
       - Um funcionário faz uma pergunta. A aplicação chama o Amazon Bedrock por meio de um endpoint de VPC de interface, mantendo o tráfego fora da internet.
-      - A base de conhecimento gera o embedding da pergunta e recupera os chunks mais semelhantes do armazenamento vetorial.
-      - Ela adiciona esses chunks ao prompt e chama o modelo de base. Um guardrail verifica a entrada e a resposta; a resposta retorna com citações.
+      - A base de conhecimento gera o embedding da pergunta e recupera os fragmentos mais semelhantes do armazenamento vetorial.
+      - Ela adiciona esses fragmentos ao prompt e chama o modelo de base. Um guardrail verifica a entrada e a resposta; a resposta retorna com citações.
       - Se a resposta não estiver fundamentada nas fontes recuperadas ou contiver conteúdo bloqueado, como PII, o guardrail intervém em vez de retorná-la.
 ---
 As questões da certificação AI Practitioner descrevem um assistente que precisa responder com base nos dados da empresa, manter a precisão e proteger informações confidenciais, e perguntam qual conceito ou recurso da AWS desempenha cada função. Este design mostra a geração aumentada por recuperação de ponta a ponta no Amazon Bedrock.
 
 ### Como funciona
 
-1. Os documentos no S3 são analisados pelo Macie e ingeridos por uma base de conhecimento do Bedrock: texto, chunks, embeddings, vetores.
+1. Os documentos no S3 são analisados pelo Macie e ingeridos por uma base de conhecimento do Bedrock: texto, fragmentos, embeddings, vetores.
 2. A aplicação chama o Bedrock de forma privada por meio de um endpoint de VPC.
-3. A base de conhecimento recupera os chunks semelhantes e os adiciona ao prompt.
+3. A base de conhecimento recupera os fragmentos semelhantes e os adiciona ao prompt.
 4. O modelo de base responde com citações, e um guardrail verifica a fundamentação e o conteúdo confidencial.
 
 | Necessidade | Recurso |
@@ -120,11 +120,11 @@ As questões da certificação AI Practitioner descrevem um assistente que preci
 
 ### Dicas para a prova
 
-- Se a questão disser usar documentos da empresa sem retreinamento, pense em RAG com Knowledge Bases.
-- Se a questão disser armazenar embeddings para busca por similaridade, pense em um armazenamento vetorial como o OpenSearch Service.
-- Se a questão disser reduzir alucinações, pense em RAG e verificações de fundamentação.
-- Se a questão disser bloquear conteúdo nocivo ou PII, pense em Bedrock Guardrails.
-- Se a questão disser nenhum caminho pela internet até o Bedrock, pense em PrivateLink.
+- Se a questão mencionar usar documentos da empresa sem retreinamento, pense em RAG com Knowledge Bases.
+- Se a questão mencionar armazenar embeddings para busca por similaridade, pense em um armazenamento vetorial como o OpenSearch Service.
+- Se a questão mencionar reduzir alucinações, pense em RAG e verificações de fundamentação.
+- Se a questão mencionar bloquear conteúdo nocivo ou PII, pense em Bedrock Guardrails.
+- Se a questão mencionar nenhum caminho pela internet até o Bedrock, pense em PrivateLink.
 
 ### Para lembrar
 
@@ -132,4 +132,4 @@ As questões da certificação AI Practitioner descrevem um assistente que preci
 - Embeddings são vetores; significados semelhantes ficam próximos.
 - Guardrails filtram tanto a entrada quanto a resposta.
 
-> **Pegadinha:** O RAG não altera o modelo. Se a questão disser que o conhecimento do modelo precisa vir de dados da empresa que mudam com frequência, retreinar é a resposta errada.
+> **Pegadinha:** O RAG não altera o modelo. Se a questão mencionar que o conhecimento do modelo precisa vir de dados da empresa que mudam com frequência, retreinar é a resposta errada.

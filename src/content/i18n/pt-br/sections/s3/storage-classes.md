@@ -5,15 +5,15 @@ facts:
   standard: O S3 Standard é o padrão do bucket, salvo configuração em contrário, para dados acessados com frequência (mais de uma vez por mês), com acesso em milissegundos, sem duração mínima de armazenamento e disponibilidade projetada de 99,99%.
   intelligent-tiering: O S3 Intelligent-Tiering é indicado para dados com padrões de acesso desconhecidos, variáveis ou imprevisíveis; cobra taxas de monitoramento e automação por objeto, mas não cobra taxas de recuperação.
   standard-ia: O S3 Standard-IA é para dados de longa duração acessados com pouca frequência (cerca de uma vez por mês), com acesso em milissegundos, duração mínima de armazenamento de 30 dias e taxas de recuperação por GB.
-  one-zone-ia: O S3 One Zone-IA armazena dados em uma única Availability Zone para dados recriáveis acessados com pouca frequência; tem duração mínima de 30 dias e não é resiliente à perda dessa AZ.
-  express: O S3 Express One Zone oferece acesso em milissegundos de um dígito para aplicações sensíveis à latência em uma Availability Zone à sua escolha.
+  one-zone-ia: O S3 One Zone-IA armazena dados em uma única Zona de Disponibilidade para dados recriáveis acessados com pouca frequência; tem duração mínima de 30 dias e não é resiliente à perda dessa AZ.
+  express: O S3 Express One Zone oferece acesso em milissegundos de um dígito para aplicações sensíveis à latência em uma Zona de Disponibilidade à sua escolha.
   glacier-ir: O S3 Glacier Instant Retrieval é para dados de arquivamento acessados cerca de uma vez por trimestre que precisam de acesso em milissegundos, com duração mínima de armazenamento de 90 dias.
   glacier-flexible: O S3 Glacier Flexible Retrieval é para arquivos acessados cerca de uma vez por ano, com recuperação em minutos a horas, duração mínima de 90 dias e objetos restaurados antes do acesso.
   deep-archive: O S3 Glacier Deep Archive é para arquivos acessados menos de uma vez por ano, com recuperação em horas e duração mínima de armazenamento de 180 dias; é a classe de menor custo.
   same-durability: Todas essas classes de armazenamento são projetadas para 99,999999999% de durabilidade.
   lowest-cost: O Amazon S3 arquiva dados com os menores custos no S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval e S3 Glacier Deep Archive.
   availability: "As classes de armazenamento do S3 são projetadas para diferentes níveis de disponibilidade: S3 Standard 99,99%, Standard-IA, Intelligent-Tiering e Glacier Instant Retrieval 99,9%, e One Zone-IA 99,5%."
-  express-directory: O S3 Express One Zone armazena objetos em buckets de diretório em uma Availability Zone à sua escolha, permitindo colocalizar a computação nessa zona com o armazenamento para obter a menor latência.
+  express-directory: O S3 Express One Zone armazena objetos em buckets de diretório em uma Zona de Disponibilidade à sua escolha, permitindo colocalizar a computação nessa zona com o armazenamento para obter a menor latência.
   storage-class-analysis: O S3 Storage Class Analysis observa padrões de acesso para ajudar a decidir quando mover dados para STANDARD_IA; os primeiros dados aparecem no console após 24 a 48 horas, o resultado geralmente requer 30 dias ou mais de observação e a exportação diária para um bucket é opcional.
   upload-class: O upload de um objeto no S3 pode especificar a classe de armazenamento; se omitida, um bucket de uso geral usa sua classe de armazenamento padrão, que é o S3 Standard, salvo configuração em contrário.
   one-zone-retrieval: O S3 One Zone-IA cobra uma taxa por GB pela recuperação de dados.
@@ -47,10 +47,10 @@ cards:
     a: O S3 Standard é para dados acessados com frequência. O S3 Standard-IA é para dados de longa duração acessados com pouca frequência e cobra taxas de recuperação.
   s3-125:
     q: O que uma empresa deve considerar antes de usar o Amazon S3 One Zone-IA para dados acessados com pouca frequência?
-    a: O S3 One Zone-IA armazena dados em uma única Availability Zone e não é resiliente à sua perda. É adequado para dados que podem ser recriados.
+    a: O S3 One Zone-IA armazena dados em uma única Zona de Disponibilidade e não é resiliente à sua perda. É adequado para dados que podem ser recriados.
   s3-161:
     q: Qual classe de armazenamento do Amazon S3 é indicada para uma aplicação sensível à latência que precisa de acesso rápido aos objetos?
-    a: O S3 Express One Zone oferece acesso em milissegundos de um dígito dentro de uma Availability Zone.
+    a: O S3 Express One Zone oferece acesso em milissegundos de um dígito dentro de uma Zona de Disponibilidade.
   s3-162:
     q: Qual classe de armazenamento do Amazon S3 é indicada para dados com padrões de acesso imprevisíveis?
     a: O S3 Intelligent-Tiering foi projetado para padrões de acesso desconhecidos ou variáveis. Cobra taxas de monitoramento e automação, mas não cobra taxas de recuperação.
@@ -83,11 +83,11 @@ As classes de armazenamento do Amazon S3 equilibram velocidade e frequência de 
 | S3 Standard | Frequente | Milissegundos | Nenhuma | 3 ou mais |
 | S3 Intelligent-Tiering | Desconhecido ou variável | Milissegundos; sem taxa de recuperação | Nenhuma | 3 ou mais |
 | S3 Express One Zone | Sensível à latência | Milissegundos de um dígito | Nenhuma | 1 |
-| S3 Standard-IA | Cerca de 1x/mês | Milissegundos | 30 dias | 3 ou mais |
-| S3 One Zone-IA | 1x/mês, recriável | Milissegundos | 30 dias | 1 |
-| S3 Glacier Instant Retrieval | Cerca de 1x/trimestre | Milissegundos | 90 dias | 3 ou mais |
-| S3 Glacier Flexible Retrieval | Cerca de 1x/ano | Minutos a horas | 90 dias | 3 ou mais |
-| S3 Glacier Deep Archive | Menos de 1x/ano | Horas | 180 dias | 3 ou mais |
+| S3 Standard-IA | Cerca de uma vez por mês | Milissegundos | 30 dias | 3 ou mais |
+| S3 One Zone-IA | Uma vez por mês, recriável | Milissegundos | 30 dias | 1 |
+| S3 Glacier Instant Retrieval | Cerca de uma vez por trimestre | Milissegundos | 90 dias | 3 ou mais |
+| S3 Glacier Flexible Retrieval | Cerca de uma vez por ano | Minutos a horas | 90 dias | 3 ou mais |
+| S3 Glacier Deep Archive | Menos de uma vez por ano | Horas | 180 dias | 3 ou mais |
 
 ### Dicas para a prova
 

@@ -15,7 +15,7 @@ cards:
     q: Como o Kiro pode ajudar uma equipe durante o desenvolvimento de software?
     a: O Kiro ajuda desenvolvedores a planejar, criar, testar e entregar software com agentes de IA.
   kiro-003:
-    q: Para oferecer ajuda de codificação com IA aos desenvolvedores, uma empresa deve criar seu próprio aplicativo no Amazon Bedrock?
+    q: Para oferecer ajuda de codificação com IA aos desenvolvedores, uma empresa deve criar sua própria aplicação no Amazon Bedrock?
     a: Geralmente não. Um assistente pronto, como o Kiro, atende à necessidade de auxílio no desenvolvimento de software.
   kiro-023:
     q: Um desenvolvedor quer que o Kiro escreva código seguindo um documento de design. Como o Kiro pode usar esse documento?

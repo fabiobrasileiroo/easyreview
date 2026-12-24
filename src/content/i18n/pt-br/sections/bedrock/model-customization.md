@@ -10,7 +10,7 @@ facts:
   cpt: O pré-treinamento contínuo treina um modelo com seus próprios dados não rotulados para torná-lo mais específico de um domínio.
   import: O Custom Model Import traz modelos treinados ou ajustados em outro lugar, como no Amazon SageMaker AI, para o Amazon Bedrock para inferência sob demanda; suporta apenas arquiteturas de pesos abertos no formato Hugging Face.
   training-cost: O treinamento de modelos é cobrado por tokens processados (tokens nos dados de treinamento multiplicados pelo número de épocas), além do armazenamento mensal por modelo personalizado.
-  customization-role: Um trabalho de personalização de modelo do Bedrock usa uma função de serviço que o Bedrock assume para ler arquivos de treinamento e validação e gravar a saída no Amazon S3; se esses recursos usarem uma chave do KMS, a função também precisará de permissão para descriptografar com essa chave.
+  customization-role: Um trabalho de personalização de modelo do Bedrock usa um perfil de serviço que o Bedrock assume para ler arquivos de treinamento e validação e gravar a saída no Amazon S3; se esses recursos usarem uma chave do KMS, o perfil também precisará de permissão para descriptografar com essa chave.
   tuning-data-handling: O Bedrock usa os dados de ajuste fino apenas para ajustar seu modelo e não os armazena após o trabalho; um modelo ajustado ainda pode reproduzir dados de treinamento, portanto filtre dados confidenciais antes do ajuste.
   custom-inference: Após a personalização, um modelo personalizado do Bedrock é executado em Provisioned Throughput adquirido ou sob demanda após você implantá-lo com uma implantação de modelo personalizado e invocar o ARN da implantação.
   fine-tunable-amazon-models: Os modelos da Amazon que podem passar por ajuste fino no Bedrock incluem Nova Micro, Nova Lite, Nova Pro, Nova 2 Lite, Nova Canvas, Titan Image Generator G1 v2 e Titan Multimodal Embeddings G1.
@@ -45,7 +45,7 @@ cards:
     q: Um modelo personalizado no Amazon Bedrock pode ser chamado com preço sob demanda padrão logo após o treinamento?
     a: Não diretamente. Primeiro crie uma implantação de modelo personalizado e, depois, invoque seu ARN sob demanda pagando por uso, ou adquira Provisioned Throughput para capacidade dedicada.
   bedrock-063:
-    q: Como o pré-treinamento contínuo personaliza um modelo de fundação no Amazon Bedrock?
+    q: Como o pré-treinamento contínuo personaliza um modelo de base no Amazon Bedrock?
     a: Ele treina o modelo com seus próprios dados não rotulados para torná-lo mais específico a um domínio.
   bedrock-064:
     q: O ajuste fino no Amazon Bedrock garante que um modelo personalizado nunca revele seus dados de treinamento?

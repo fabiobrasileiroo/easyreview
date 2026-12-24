@@ -45,10 +45,10 @@ O tipo de dado que você tem define qual modelo é possível construir. O aprend
 
 ### Dicas para a prova
 
-- Se a questão citar linhas e colunas com esquema fixo, pense em dados estruturados (tabulares).
-- Se a questão citar leituras ao longo do tempo ou previsão, pense em dados de série temporal.
-- Se a questão citar tabelas e uma pontuação ou previsão, pense em ML tradicional; se citar documentos ou gravações e um assistente, pense em IA generativa.
-- Se a questão disser que o modelo aprende mal com rótulos inconsistentes, pense em qualidade da rotulagem e ground truth.
+- Se a questão mencionar linhas e colunas com esquema fixo, pense em dados estruturados (tabulares).
+- Se a questão mencionar leituras ao longo do tempo ou previsão, pense em dados de série temporal.
+- Se a questão mencionar tabelas e uma pontuação ou previsão, pense em ML tradicional; se citar documentos ou gravações e um assistente, pense em IA generativa.
+- Se a questão mencionar que o modelo aprende mal com rótulos inconsistentes, pense em qualidade da rotulagem e ground truth.
 
 ### Para lembrar
 

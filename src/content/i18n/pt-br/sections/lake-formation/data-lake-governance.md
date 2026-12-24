@@ -41,7 +41,7 @@ Usuários do Athena que consultam dados registrados também precisam da ação d
 ### Dicas para a prova
 
 - Se a questão mencionar controle de acesso granular e centralizado para um data lake usado em ML, pense em AWS Lake Formation.
-- Se a questão disser que um usuário do Athena tem concessões do Lake Formation, mas não consegue consultar os dados registrados, verifique a permissão do IAM para `lakeformation:GetDataAccess`, pois ambas as permissões são necessárias.
+- Se a questão mencionar que um usuário do Athena tem concessões do Lake Formation, mas não consegue consultar os dados registrados, verifique a permissão do IAM para `lakeformation:GetDataAccess`, pois ambas as permissões são necessárias.
 
 ### Para lembrar
 

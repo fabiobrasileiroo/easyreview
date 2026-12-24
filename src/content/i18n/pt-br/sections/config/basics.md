@@ -13,7 +13,7 @@ cards:
     q: Uma empresa precisa saber se algum bucket do S3 em sua conta permite acesso público e continuar verificando à medida que os buckets mudam. Qual serviço é adequado?
     a: AWS Config, com uma regra que sinaliza continuamente buckets não conformes.
   config-052:
-    q: Qual serviço da AWS mostra como era um security group no mês passado?
+    q: Qual serviço da AWS mostra como era um grupo de segurança no mês passado?
     a: AWS Config, que mantém o histórico de configurações dos recursos.
   config-053:
     q: O AWS Config é o serviço que registra qual usuário chamou uma API?

@@ -274,7 +274,7 @@
       "aliases": [
         "recurso da AWS"
       ],
-      "definition": "Entidade criada e gerenciada na AWS, como uma instância EC2, um volume de armazenamento ou um security group."
+      "definition": "Entidade criada e gerenciada na AWS, como uma instância EC2, um volume de armazenamento ou um grupo de segurança."
     },
     "Retention period": {
       "term": "Período de retenção",

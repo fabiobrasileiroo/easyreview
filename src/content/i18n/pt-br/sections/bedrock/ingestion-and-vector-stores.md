@@ -48,7 +48,7 @@ Uma base de conhecimento prepara os documentos uma vez e os pesquisa a cada perg
 | Amazon OpenSearch Service ou OpenSearch Serverless | Banco de dados vetorial recomendado para o Bedrock |
 | Amazon Aurora PostgreSQL, Amazon RDS for PostgreSQL | Embeddings junto a dados relacionais, com pgvector |
 | Amazon Neptune Analytics | GraphRAG sobre entidades conectadas |
-| Amazon S3 Vectors | Baixo custo, durável e consultas abaixo de 1 s |
+| Amazon S3 Vectors | Armazenamento durável e de baixo custo, com consultas abaixo de um segundo |
 | Amazon DocumentDB, Amazon MemoryDB | Pesquisa vetorial em dados já armazenados lá |
 
 ### Dicas para a prova

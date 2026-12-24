@@ -8,7 +8,7 @@ facts:
   bill-serverless: O OpenSearch Serverless cobra pela computação, medida em OpenSearch Compute Units (OCUs), separadamente do armazenamento.
 cards:
   opensearch-009:
-    q: Um aplicativo precisa de busca de texto completo e análise de logs em um cluster gerenciado. Qual serviço se encaixa?
+    q: Uma aplicação precisa de busca de texto completo e análise de logs em um cluster gerenciado. Qual serviço se encaixa?
     a: Amazon OpenSearch Service.
   opensearch-010:
     q: Qual opção do Amazon OpenSearch Service gerencia a capacidade automaticamente para busca e análise?

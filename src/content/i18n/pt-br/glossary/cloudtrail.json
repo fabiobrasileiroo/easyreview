@@ -136,7 +136,7 @@
       "definition": "Período durante o qual os eventos armazenados são mantidos."
     },
     "Home Region": {
-      "term": "Região inicial",
+      "term": "Região de origem",
       "aliases": [],
       "definition": "Região da AWS onde uma trilha foi criada."
     },

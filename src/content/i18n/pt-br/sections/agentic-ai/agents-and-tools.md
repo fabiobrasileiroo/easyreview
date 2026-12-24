@@ -15,7 +15,7 @@ facts:
   exact-math: Uma ferramenta de código, como o AgentCore Code Interpreter, fornece aos agentes cálculos precisos difíceis de obter apenas com o raciocínio do modelo.
 cards:
   agentic-ai-001:
-    q: O que diferencia um agente de IA de uma única chamada a um foundation model?
+    q: O que diferencia um agente de IA de uma única chamada a um modelo de base?
     a: Um agente planeja ações em várias etapas rumo a um objetivo, chama ferramentas (APIs, bancos de dados, código) e mantém estado, em vez de responder a um único prompt uma só vez.
   agentic-ai-002:
     q: Um assistente de IA precisa pesquisar arquivos, consultar um banco de dados e abrir tickets em outros sistemas. O que fornece uma forma padrão de conectá-lo a todos eles?
@@ -39,7 +39,7 @@ cards:
     q: O prompt de um agente diz "nunca altere registros de clientes", mas sua conta tem permissão para fazer isso. Esse limite é confiável?
     a: Não. Um prompt não é um controle de acesso. Remova a permissão para que o limite seja mantido independentemente do que o modelo decidir.
   agentic-ai-014:
-    q: Um assistente usa um foundation model e responde a perguntas com base em documentos da empresa em linguagem natural. Ele é um agente?
+    q: Um assistente usa um modelo de base e responde a perguntas com base em documentos da empresa em linguagem natural. Ele é um agente?
     a: Não por esses motivos. Um agente escolhe e executa ações rumo a um objetivo. Um assistente que apenas responde não faz isso.
   agentic-ai-015:
     q: Uma empresa precisa de um sistema que leia uma solicitação de devolução, verifique a política, emita o reembolso e informe o cliente. Um modelo preditivo é suficiente?
@@ -50,7 +50,7 @@ cards:
       Uma **ferramenta de código ou calculadora**, como o AgentCore Code Interpreter.
       Um prompt mais longo não torna a aritmética exata.
 ---
-Um agente é um foundation model com um objetivo, ferramentas e memória, executando em loop: pensar, agir, observar, repetir. O Model Context Protocol (MCP) padroniza como os agentes acessam ferramentas e dados.
+Um agente é um modelo de base com um objetivo, ferramentas e memória, executando em loop: pensar, agir, observar, repetir. O Model Context Protocol (MCP) padroniza como os agentes acessam ferramentas e dados.
 
 ### Como funciona
 
@@ -61,7 +61,7 @@ Um agente é um foundation model com um objetivo, ferramentas e memória, execut
 
 | Necessidade | Solução |
 |---|---|
-| Ver números atuais | Dashboard |
+| Ver números atuais | Painel |
 | Pontuação ou previsão para uso humano | Modelo preditivo |
 | Respostas a perguntas | Assistente |
 | Tarefa única (resumir, classificar) | Chamada direta ao modelo |
@@ -71,12 +71,12 @@ Um agente é um foundation model com um objetivo, ferramentas e memória, execut
 
 ### Dicas para a prova
 
-- Se a questão falar em conectar um agente a várias ferramentas e fontes de dados de forma padrão, pense em MCP.
-- Se a questão disser que o sistema decide suas próprias etapas e chama ferramentas, pense em agente de IA.
-- Se a questão falar em contagens ou aritmética exata, pense em uma ferramenta de código, pois o raciocínio sozinho não é confiável para isso.
-- Se a questão falar em limitar o que um agente pode fazer, pense em permissões fora do modelo, pois instruções em um prompt podem ser ignoradas.
-- Se a questão disser que as etapas são fixas e conhecidas, pense em um fluxo de trabalho predefinido.
-- Se a questão disser que uma pessoa deve aprovar ações arriscadas, pense em human-in-the-loop.
+- Se a questão mencionar conectar um agente a várias ferramentas e fontes de dados de forma padrão, pense em MCP.
+- Se a questão mencionar que o sistema decide suas próprias etapas e chama ferramentas, pense em agente de IA.
+- Se a questão mencionar contagens ou aritmética exata, pense em uma ferramenta de código, pois o raciocínio sozinho não é confiável para isso.
+- Se a questão mencionar limitar o que um agente pode fazer, pense em permissões fora do modelo, pois instruções em um prompt podem ser ignoradas.
+- Se a questão mencionar que as etapas são fixas e conhecidas, pense em um fluxo de trabalho predefinido.
+- Se a questão mencionar que uma pessoa deve aprovar ações arriscadas, pense em human-in-the-loop.
 
 ### Para lembrar
 

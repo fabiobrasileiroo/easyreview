@@ -3,7 +3,7 @@ source: d430dcb3da21
 title: Preparação de dados e revisão humana
 facts:
   data-wrangler: O SageMaker Data Wrangler importa, prepara, transforma, gera features e analisa dados para ML; agora está integrado ao SageMaker Canvas, com interface em linguagem natural além da visual.
-  feature-store: O Amazon SageMaker Feature Store cria, armazena e compartilha features — as entradas transformadas para modelos de ML — para treinamento e inferência entre equipes e contas.
+  feature-store: O Amazon SageMaker Feature Store cria, armazena e compartilha features (as entradas transformadas para modelos de ML) para treinamento e inferência entre equipes e contas.
   ground-truth: O Amazon SageMaker Ground Truth cria conjuntos de dados de treinamento rotulados com uma força de trabalho de fornecedores ou privada, e a rotulagem automatizada de dados usa ML para decidir quais dados precisam de rótulos humanos.
   a2i: O Amazon Augmented AI (A2I) adiciona revisão humana a previsões de baixa confiança ou amostradas aleatoriamente do Amazon Rekognition, Amazon Textract ou de modelos de ML personalizados.
   closed: O SageMaker Ground Truth e o Amazon A2I não estão mais abertos para novos clientes; clientes existentes podem continuar usando-os, mas não há novos recursos planejados.
@@ -12,7 +12,7 @@ facts:
   dw-balance: "O Data Wrangler pode balancear um conjunto de dados no qual uma classe é rara: oversampling adiciona amostras da classe rara, undersampling remove amostras da classe comum e SMOTE cria amostras sintéticas."
 cards:
   sagemaker-ai-015:
-    q: Um aplicativo de empréstimos criado com o Amazon Textract precisa enviar extrações de baixa confiança para verificação humana. Qual serviço da AWS foi criado para isso?
+    q: Uma aplicação de empréstimos criada com o Amazon Textract precisa enviar extrações de baixa confiança para verificação humana. Qual serviço da AWS foi criado para isso?
     a: Amazon Augmented AI (A2I), que encaminha previsões de baixa confiança para revisores humanos. Ele não está mais aberto para novos clientes.
   sagemaker-ai-016:
     q: Cientistas de dados de várias equipes continuam recriando as mesmas features de clientes. Qual recurso do SageMaker AI permite armazená-las e compartilhá-las?
@@ -48,10 +48,10 @@ Bons modelos exigem dados preparados e, muitas vezes, pessoas no processo. O Sag
 
 ### Dicas para a prova
 
-- Se a questão falar em revisão humana de previsões de baixa confiança, pense em Amazon A2I (human-in-the-loop).
-- Se a questão falar em rotular dados de treinamento com uma força de trabalho, pense em SageMaker Ground Truth.
-- Se a questão falar em reutilizar features entre equipes, pense em SageMaker Feature Store.
-- Se a questão falar em preparação visual de dados, pense em Data Wrangler no SageMaker Canvas.
+- Se a questão mencionar revisão humana de previsões de baixa confiança, pense em Amazon A2I (human-in-the-loop).
+- Se a questão mencionar rotular dados de treinamento com uma força de trabalho, pense em SageMaker Ground Truth.
+- Se a questão mencionar reutilizar features entre equipes, pense em SageMaker Feature Store.
+- Se a questão mencionar preparação visual de dados, pense em Data Wrangler no SageMaker Canvas.
 - Se a questão falar que uma classe tem poucos exemplos, pense em balanceamento no Data Wrangler, pois ele equilibra as classes antes do treinamento.
 
 ### Para lembrar

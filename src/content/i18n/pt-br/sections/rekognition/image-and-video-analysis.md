@@ -2,7 +2,7 @@
 source: 7234992dc184
 title: Análise de imagens e vídeos
 facts:
-  purpose: O Amazon Rekognition é um serviço de análise de imagens e vídeos baseado em nuvem que adiciona visão computacional a aplicativos e não exige conhecimento em machine learning.
+  purpose: O Amazon Rekognition é um serviço de análise de imagens e vídeos baseado em nuvem que adiciona visão computacional a aplicações e não exige conhecimento em machine learning.
   features: O Amazon Rekognition detecta objetos, texto e conteúdo impróprio, analisa imagens e vídeos e compara rostos.
   faces: As APIs faciais do Rekognition detectam, analisam e comparam rostos para usos como verificação de usuários, catalogação, contagem de pessoas e segurança pública.
   s3: A API do Rekognition pode analisar arquivos de imagem e vídeo armazenados no Amazon S3.
@@ -18,7 +18,7 @@ facts:
   a2i-closed: O Amazon Augmented AI (A2I) não está mais aberto para novos clientes.
 cards:
   rekognition-001:
-    q: Um aplicativo de redes sociais precisa sinalizar imagens impróprias enviadas pelos usuários. Qual serviço da AWS se encaixa?
+    q: Uma aplicação de redes sociais precisa sinalizar imagens impróprias enviadas pelos usuários. Qual serviço da AWS se encaixa?
     a: Amazon Rekognition, que detecta conteúdo impróprio em imagens e vídeos.
   rekognition-002:
     q: Uma empresa quer verificar usuários comparando uma selfie com a foto do documento. Qual serviço da AWS ajuda?
@@ -33,7 +33,7 @@ cards:
     q: Uma marca quer encontrar seu próprio logotipo em imagens de redes sociais com apenas algumas centenas de exemplos rotulados. Qual recurso se encaixa?
     a: Amazon Rekognition Custom Labels, que treina um modelo para objetos e logotipos específicos do negócio a partir de um pequeno conjunto de imagens.
   rekognition-006:
-    q: Qual serviço de IA da AWS pode ajudar um aplicativo a identificar imagens e vídeos impróprios?
+    q: Qual serviço de IA da AWS pode ajudar uma aplicação a identificar imagens e vídeos impróprios?
     a: O Amazon Rekognition pode detectar imagens e vídeos inadequados, indesejados ou ofensivos.
   rekognition-007:
     q: A verificação de identidade de um banco precisa confirmar que uma pessoa real está em frente à câmera, e não uma foto ou vídeo. Qual recurso do Rekognition se encaixa?
@@ -45,7 +45,7 @@ cards:
     q: O reconhecimento de celebridades do Amazon Rekognition pode identificar funcionários de uma empresa privada em imagens sem criar uma coleção de rostos?
     a: Não. O reconhecimento de celebridades identifica pessoas conhecidas; para outros rostos, você pesquisa em uma coleção de rostos.
   rekognition-010:
-    q: Como um aplicativo pode chamar o Amazon Rekognition de forma privada a partir de uma VPC sem um internet gateway?
+    q: Como uma aplicação pode chamar o Amazon Rekognition de forma privada a partir de uma VPC sem um internet gateway?
     a: Use um endpoint da VPC de interface para o Rekognition.
   rekognition-011:
     q: Qual serviço de IA da AWS pode detectar texto dentro de imagens e vídeos sem exigir conhecimento em machine learning?
@@ -57,7 +57,7 @@ O Amazon Rekognition analisa imagens e vídeos: quais objetos e cenas aparecem, 
 
 1. Armazene imagens ou vídeos no Amazon S3 ou envie-os para a API.
 2. Chame o recurso necessário: rótulos, texto, moderação de conteúdo ou detecção e comparação facial.
-3. Use os resultados no seu aplicativo, como marcação (tagging), filtragem ou verificação de usuários.
+3. Use os resultados na sua aplicação, como marcação (tagging), filtragem ou verificação de usuários.
 
 ### Dicas para a prova
 

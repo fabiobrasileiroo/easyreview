@@ -2,10 +2,10 @@
 source: 4497bac8b1ff
 title: O que a IA generativa faz bem e onde ela falha
 facts:
-  adaptability: Foundation models adaptam-se a uma ampla variedade de tarefas a partir de prompts de entrada, como resposta a perguntas, processamento de linguagem e classificação de imagens.
+  adaptability: Modelos de base adaptam-se a uma ampla variedade de tarefas a partir de prompts de entrada, como resposta a perguntas, processamento de linguagem e classificação de imagens.
   uses: Usos comuns de IA generativa incluem atendimento ao cliente, tradução de idiomas, geração de conteúdo e redação publicitária.
   hallucination: Uma alucinação (hallucination) é uma saída de um modelo de IA generativa que é inconsistente, factualmente incorreta ou sem relação com o prompt de entrada.
-  unreliable: Foundation models podem dar respostas não confiáveis que são inadequadas, tóxicas ou incorretas, além de poderem absorver vieses de seus dados de treinamento.
+  unreliable: Modelos de base podem dar respostas não confiáveis que são inadequadas, tóxicas ou incorretas, além de poderem absorver vieses de seus dados de treinamento.
   inaccurate: A IA generativa pode produzir informações imprecisas ou enganosas porque se baseia em padrões dos seus dados de treinamento, podendo refletir vieses ou imprecisões desses dados.
   nondeterministic: Um modelo amostra cada próximo token a partir de uma distribuição de probabilidade, de modo que o mesmo prompt pode gerar respostas diferentes; uma temperature menor torna as respostas mais determinísticas.
   interpretability: Interpretabilidade do modelo é a capacidade de compreender e explicar o raciocínio por trás das saídas de um modelo.
@@ -47,9 +47,9 @@ A IA generativa é flexível: um único modelo escreve, resume, traduz e convers
 
 ### Dicas para a prova
 
-- Se a questão citar fatos inventados, porém plausíveis, pense em alucinação.
-- Se a questão citar mesma entrada, saída diferente, pense em não determinismo.
-- Se a questão citar que as decisões precisam ser explicadas a reguladores, pense em interpretabilidade limitada; prefira um modelo explicável.
+- Se a questão mencionar fatos inventados, porém plausíveis, pense em alucinação.
+- Se a questão mencionar mesma entrada, saída diferente, pense em não determinismo.
+- Se a questão mencionar que as decisões precisam ser explicadas a reguladores, pense em interpretabilidade limitada; prefira um modelo explicável.
 
 ### Para lembrar
 

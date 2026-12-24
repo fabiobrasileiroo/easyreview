@@ -10,9 +10,9 @@ facts:
   signups-closed: Desde 15 de maio de 2026, novas contas do nível gratuito do Amazon Q Developer e novas assinaturas do Q Developer estão bloqueadas; assinaturas Pro existentes ainda podem adicionar usuários.
   paid-end: Os plugins de IDE e as assinaturas pagas do Amazon Q Developer chegam ao fim do suporte em 30 de abril de 2027, e a AWS indica o Kiro.
   business-rag: O Amazon Q Business encontra documentos corporativos relevantes com um recuperador e usa um modelo de linguagem grande para redigir a resposta, o que é Retrieval Augmented Generation (RAG).
-  q-apps: O Amazon Q Apps permite que usuários do Amazon Q Business Pro transformem uma tarefa ou uma conversa em um pequeno aplicativo reutilizável composto por cartões, como cartões de entrada, upload de arquivos e saída de texto.
+  q-apps: O Amazon Q Apps permite que usuários do Amazon Q Business Pro transformem uma tarefa ou uma conversa em uma pequena aplicação reutilizável composta por cartões, como cartões de entrada, upload de arquivos e saída de texto.
   q-apps-source: O prompt de um cartão do Q Apps pode apontar para os dados corporativos no Amazon Q Business ou para uma fonte de dados escolhida.
-  q-apps-library: Os aplicativos publicados do Amazon Q Apps aparecem em uma biblioteca onde outros usuários podem copiá-los e personalizá-los, enquanto apenas o criador pode editar o original.
+  q-apps-library: As aplicações publicadas do Amazon Q Apps aparecem em uma biblioteca onde outros usuários podem copiá-los e personalizá-los, enquanto apenas o criador pode editar o original.
 cards:
   amazon-q-002:
     q: Funcionários querem um assistente de IA generativa que responda a perguntas de RH e TI a partir de documentos da empresa, respeitando suas permissões. Qual serviço da AWS foi criado para isso?
@@ -32,7 +32,7 @@ cards:
   amazon-q-017:
     q: Um usuário do Amazon Q Business repete a mesma solicitação toda semana e quer compartilhá-la com colegas, sem escrever código. Qual recurso atende a essa necessidade?
     a: |-
-      **Amazon Q Apps**. O usuário transforma a tarefa em um pequeno aplicativo e o publica na biblioteca.
+      **Amazon Q Apps**. O usuário transforma a tarefa em uma pequena aplicação e a publica na biblioteca.
       - O Q Business não aceita novos clientes desde 31 de julho de 2026.
 ---
 O Amazon Q Developer ajuda a entender, criar, estender e operar aplicações na AWS. O Amazon Q Business trabalha com dados corporativos para responder a perguntas, resumir, gerar conteúdo e concluir tarefas. Ambos são baseados no Amazon Bedrock.
@@ -54,7 +54,7 @@ O Amazon Q Developer ajuda a entender, criar, estender e operar aplicações na 
 ### Para lembrar
 
 - Amazon Q Developer e Amazon Q Business são baseados no Amazon Bedrock.
-- Amazon Q Apps: pequenos aplicativos compartilháveis criados por usuários do Q Business Pro, listados em uma biblioteca.
+- Amazon Q Apps: pequenas aplicações compartilháveis criadas por usuários do Q Business Pro, listados em uma biblioteca.
 - O Amazon Q Developer tem um nível gratuito e uma assinatura paga Pro; sem novas inscrições desde 15 de maio de 2026, e as assinaturas pagas terminam em 30 de abril de 2027.
 - O Amazon Q Business deixou de aceitar novos clientes em 31 de julho de 2026; a AWS indica o AWS Quick (anteriormente Amazon Quick Suite) para recursos semelhantes.
 - Amazon Q Business: recuperação mais um modelo de linguagem (RAG).

@@ -12,7 +12,7 @@ facts:
   lambda-runtime: Para funções do Lambda em runtimes gerenciados, o Lambda aplica atualizações de segurança do runtime automaticamente por padrão, assumindo a responsabilidade pela aplicação de patches no runtime.
   inherited: Controles herdados são totalmente herdados da AWS, como controles físicos e ambientais.
   shared-controls: "Controles compartilhados se aplicam às camadas da AWS e do cliente em contextos separados: gerenciamento de patches, gerenciamento de configurações e conscientização e treinamento."
-  customer-specific: Controles específicos do cliente são de responsabilidade exclusiva do cliente, com base nos aplicativos que ele implanta nos serviços da AWS.
+  customer-specific: Controles específicos do cliente são de responsabilidade exclusiva do cliente, com base nas aplicações que ele implanta nos serviços da AWS.
   global-infra: "A AWS é responsável pela infraestrutura global que executa os serviços da AWS: as Regiões, Zonas de Disponibilidade e pontos de presença."
   zone-security: "A AWS cita a proteção de serviços e comunicações, ou segurança de zona, como exemplo de controle específico do cliente: o cliente pode precisar rotear ou zonear dados dentro de ambientes de segurança específicos."
   media-destruction: Quando um dispositivo de armazenamento que continha dados de clientes chega ao fim da vida útil, a AWS o descomissiona com um processo documentado de destruição de mídia, como parte da segurança da nuvem.
@@ -24,7 +24,7 @@ cards:
       - Da nuvem: a AWS protege a infraestrutura que executa os serviços da AWS, das instalações ao SO do host e à camada de virtualização
       - Na nuvem: o cliente protege o que coloca e configura nela
   shared-responsibility-002:
-    q: Uma empresa executa um aplicativo no Amazon EC2. Quem aplica patches no sistema operacional convidado da instância?
+    q: Uma empresa executa uma aplicação no Amazon EC2. Quem aplica patches no sistema operacional convidado da instância?
     a: O cliente. O EC2 é IaaS, portanto o cliente gerencia o SO convidado, o software instalado e os grupos de segurança.
   shared-responsibility-003:
     q: Uma empresa armazena arquivos no Amazon S3. O que continua sendo responsabilidade da empresa no modelo de responsabilidade compartilhada da AWS?
@@ -41,8 +41,8 @@ cards:
   shared-responsibility-007:
     q: Cite os três exemplos de controles compartilhados no modelo de responsabilidade compartilhada da AWS.
     a: |-
-      - Gerenciamento de patches: a AWS aplica patches na infraestrutura; o cliente, em seu SO convidado e aplicativos
-      - Gerenciamento de configurações: a AWS configura seus dispositivos; o cliente, seu SO, bancos de dados e aplicativos
+      - Gerenciamento de patches: a AWS aplica patches na infraestrutura; o cliente, em seu SO convidado e aplicações
+      - Gerenciamento de configurações: a AWS configura seus dispositivos; o cliente, seu SO, bancos de dados e aplicações
       - Conscientização e treinamento: cada um treina seus próprios funcionários
   shared-responsibility-008:
     q: Quem é responsável pela segurança física dos data centers da AWS?

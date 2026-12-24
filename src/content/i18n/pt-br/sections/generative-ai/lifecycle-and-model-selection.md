@@ -39,7 +39,7 @@ Um projeto de IA generativa começa com a definição do escopo do problema, dep
 
 1. **Definição de escopo:** a IA generativa é a ferramenta certa? Defina riscos, custos e métricas de sucesso.
 2. **Seleção de modelo:** compare modalidade, tamanho, precisão, preço, janela de contexto e latência.
-3. **Personalização de modelo:** engenharia de prompts, RAG, agentes, ajuste fino (`fine-tuning`) ou destilação, começando pelo mais barato.
+3. **Personalização de modelo:** engenharia de prompts, RAG, agentes, ajuste fino (fine-tuning) ou destilação, começando pelo mais barato.
 4. **Desenvolvimento e integração:** conecte o modelo aos dados, ferramentas, barreiras de proteção (guardrails) e a uma interface de usuário.
 5. **Implantação:** publique com CI/CD e infraestrutura como código.
 6. **Melhoria contínua:** monitore a qualidade, colete feedback e atualize.
@@ -57,7 +57,7 @@ Um projeto de IA generativa começa com a definição do escopo do problema, dep
 
 - Se a questão pedir para escolher entre modelos que atendem ao padrão exigido, pense no menor e mais barato, pois ele economiza custo, latência e energia.
 - Se a questão mencionar uma mistura de solicitações simples e complexas, pense em roteamento por complexidade (roteamento inteligente de prompts).
-- Se a questão falar em sustentabilidade ou impacto ambiental na escolha do modelo, pense em modelos menores e destilação.
+- Se a questão mencionar sustentabilidade ou impacto ambiental na escolha do modelo, pense em modelos menores e destilação.
 
 ### Para lembrar
 

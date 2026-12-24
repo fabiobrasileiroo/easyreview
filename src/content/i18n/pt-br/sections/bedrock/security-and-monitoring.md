@@ -37,10 +37,10 @@ O Bedrock segue o modelo de responsabilidade compartilhada: a AWS opera a infrae
 
 ### Dicas para a prova
 
-- Se a questão falar em registrar prompts e respostas para auditoria, pense em registro de invocação de modelos para chamadas compatíveis de bedrock-runtime.
-- Se a questão falar em quem chamou qual API, pense em AWS CloudTrail.
-- Se a questão falar em nenhum caminho pela internet a partir de uma VPC, pense em endpoint de interface do AWS PrivateLink.
-- Se a questão falar em encontrar PII em dados de treinamento armazenados no S3, pense em Amazon Macie.
+- Se a questão mencionar registrar prompts e respostas para auditoria, pense em registro de invocação de modelos para chamadas compatíveis de bedrock-runtime.
+- Se a questão mencionar quem chamou qual API, pense em AWS CloudTrail.
+- Se a questão mencionar nenhum caminho pela internet a partir de uma VPC, pense em endpoint de interface do AWS PrivateLink.
+- Se a questão mencionar encontrar PII em dados de treinamento armazenados no S3, pense em Amazon Macie.
 
 ### Para lembrar
 

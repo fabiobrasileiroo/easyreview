@@ -18,8 +18,8 @@ cards:
     q: Uma empresa quer testar modelos de vários provedores para um chatbot e alternar entre eles sem gerenciar servidores. Qual serviço da AWS é adequado?
     a: Amazon Bedrock, que oferece modelos de base de vários provedores por meio de uma única API serverless.
   bedrock-002:
-    q: O Amazon Bedrock usa os prompts ou os dados de fine-tuning de um cliente para aprimorar os modelos de base originais?
-    a: Não. Entradas e saídas não são compartilhadas com os provedores de modelos, e o fine-tuning é executado em uma cópia privada do modelo.
+    q: O Amazon Bedrock usa os prompts ou os dados de ajuste fino de um cliente para aprimorar os modelos de base originais?
+    a: Não. Entradas e saídas não são compartilhadas com os provedores de modelos, e o ajuste fino é executado em uma cópia privada do modelo.
   bedrock-003:
     q: Qual API do Amazon Bedrock oferece um formato de requisição consistente para chat entre diferentes modelos?
     a: A Converse API.
@@ -61,4 +61,4 @@ O Amazon Bedrock é a forma gerenciada de usar modelos de base na AWS: uma únic
 - Entradas e saídas não são compartilhadas com os provedores de modelos.
 - Modelos da OpenAI também estão no catálogo do Bedrock.
 
-> **Pegadinha:** O fine-tuning no Bedrock não altera o modelo de base compartilhado; ele cria um modelo personalizado privado na sua conta.
+> **Pegadinha:** O ajuste fino no Bedrock não altera o modelo de base compartilhado; ele cria um modelo personalizado privado na sua conta.

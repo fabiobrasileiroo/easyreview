@@ -6,17 +6,17 @@
       "aliases": [
         "lazy loading"
       ],
-      "definition": "O cache-aside lê o banco de dados em um cache miss e armazena o resultado no cache."
+      "definition": "O cache-aside lê o banco de dados em uma falha de cache e armazena o resultado no cache."
     },
     "Cache hit": {
-      "term": "Cache hit",
+      "term": "Acerto de cache",
       "aliases": [],
-      "definition": "Um cache hit encontra o valor solicitado não expirado no cache."
+      "definition": "Um acerto de cache encontra o valor solicitado não expirado no cache."
     },
     "Cache miss": {
-      "term": "Cache miss",
+      "term": "Falha de cache",
       "aliases": [],
-      "definition": "Um cache miss ocorre quando um valor solicitado está ausente ou expirado."
+      "definition": "Uma falha de cache ocorre quando um valor solicitado está ausente ou expirado."
     },
     "Time to live": {
       "term": "Tempo de vida",

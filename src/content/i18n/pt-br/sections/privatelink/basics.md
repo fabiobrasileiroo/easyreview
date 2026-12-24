@@ -30,4 +30,4 @@ O AWS PrivateLink permite que uma VPC acesse serviços de forma privada, sem a i
 
 - Não precisa de internet gateway, NAT ou IP público.
 
-> **Pegadinha:** O PrivateLink expõe serviços específicos; ele não conecta redes inteiras como o peering.
+> **Pegadinha:** O PrivateLink expõe serviços específicos; ele não conecta redes inteiras como o emparelhamento.

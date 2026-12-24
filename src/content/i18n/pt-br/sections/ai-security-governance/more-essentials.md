@@ -53,10 +53,10 @@ A matriz descreve cinco escopos:
 
 ### Dicas para a prova
 
-- Se a questão disser rastrear a origem e as transformações dos dados de treinamento, pense em linhagem de dados, pois ela rastreia os dados ao longo de um fluxo de trabalho.
-- Se a questão disser estabelecer um sistema de gestão de IA usando uma norma internacional, pense na ISO/IEC 42001, pois ela aborda o estabelecimento e o aprimoramento desse sistema.
-- Se a questão disser que um LLM inventa uma resposta, pense em geração probabilística e falta de dados de embasamento, pois esses fatores podem contribuir para alucinações.
-- Se a questão disser identificar controles de segurança para uma carga de trabalho de IA generativa, pense na matriz de escopo, pois ela agrupa cargas de trabalho por propriedade.
+- Se a questão mencionar rastrear a origem e as transformações dos dados de treinamento, pense em linhagem de dados, pois ela rastreia os dados ao longo de um fluxo de trabalho.
+- Se a questão mencionar estabelecer um sistema de gestão de IA usando uma norma internacional, pense na ISO/IEC 42001, pois ela aborda o estabelecimento e o aprimoramento desse sistema.
+- Se a questão mencionar que um LLM inventa uma resposta, pense em geração probabilística e falta de dados de embasamento, pois esses fatores podem contribuir para alucinações.
+- Se a questão mencionar identificar controles de segurança para uma carga de trabalho de IA generativa, pense na matriz de escopo, pois ela agrupa cargas de trabalho por propriedade.
 
 ### Para lembrar
 

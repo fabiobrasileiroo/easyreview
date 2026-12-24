@@ -43,14 +43,14 @@ Um projeto de ML não é uma única execução de treinamento. É um ciclo: defi
 2. **Formulação do problema:** decida o que prever (o alvo) a partir de quais entradas e qual métrica otimizar.
 3. **Processamento de dados:** colete os dados, limpe-os, explore-os (EDA) e faça a engenharia de atributos.
 4. **Desenvolvimento do modelo:** escolha um algoritmo, treine, ajuste os hiperparâmetros e avalie.
-5. **Implantação:** sirva o modelo para que os aplicativos obtenham previsões (inferência).
-6. **Monitoramento:** acompanhe os dados e a qualidade em produção e retreine quando houver desvio.
+5. **Implantação:** sirva o modelo para que as aplicações obtenham previsões (inferência).
+6. **Monitoramento:** acompanhe os dados e a qualidade em produção e retreine quando houver drift.
 
 ### Dicas para a prova
 
-- Se a questão disser que uma regra fixa fornece a resposta exata, ou que há poucos dados, pense em "ML não é apropriado", pois o lens indica que regras podem superar o ML.
-- Se a questão disser para entender os dados com gráficos e estatísticas resumidas, pense em análise exploratória de dados.
-- Se a questão disser para criar, transformar ou selecionar variáveis de entrada, pense em engenharia de atributos.
+- Se a questão mencionar que uma regra fixa fornece a resposta exata, ou que há poucos dados, pense em "ML não é apropriado", pois o lens indica que regras podem superar o ML.
+- Se a questão mencionar para entender os dados com gráficos e estatísticas resumidas, pense em análise exploratória de dados.
+- Se a questão mencionar para criar, transformar ou selecionar variáveis de entrada, pense em engenharia de atributos.
 
 ### Para lembrar
 

@@ -37,9 +37,9 @@ Um modelo pode ter boas pontuações e ainda falhar para os negócios. A IA gene
 
 ### Dicas para a prova
 
-- Se a questão falar em comprovar valor de negócios ou ROI, pense em KPIs de negócios como crescimento de receita, redução de custos ou taxa de conclusão de tarefas.
+- Se a questão mencionar comprovar valor de negócios ou ROI, pense em KPIs de negócios como crescimento de receita, redução de custos ou taxa de conclusão de tarefas.
 - Se a questão perguntar se o agente é econômico, pense em custo por tarefa e tokens por tarefa.
-- Se a questão falar em percepção do usuário, pense em pontuações de satisfação e feedback.
+- Se a questão mencionar percepção do usuário, pense em pontuações de satisfação e feedback.
 
 ### Para lembrar
 

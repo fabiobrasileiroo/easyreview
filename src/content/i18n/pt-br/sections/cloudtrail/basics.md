@@ -3,7 +3,7 @@ source: e3fd68db9b4f
 title: Fundamentos do CloudTrail
 facts:
   supported-data-events: O CloudTrail registra eventos de dados apenas para os tipos de recursos compatíveis, como objetos do Amazon S3, funções Lambda e tabelas do DynamoDB.
-  records-actions: O AWS CloudTrail registra ações realizadas por usuários, roles e serviços da AWS como eventos, sejam elas provenientes do console, da CLI, de SDKs ou de APIs, para dar suporte a auditoria, governança e conformidade.
+  records-actions: O AWS CloudTrail registra ações realizadas por usuários, perfis e serviços da AWS como eventos, sejam elas provenientes do console, da CLI, de SDKs ou de APIs, para dar suporte a auditoria, governança e conformidade.
   event-history-basic: O Event history exibe os últimos 90 dias de eventos de gerenciamento em uma Região, vem ativado por padrão e não tem custo para visualização.
   trail-basic: Uma trilha entrega eventos para um bucket do Amazon S3 para armazenamento mais prolongado e, opcionalmente, também para o CloudWatch Logs e o EventBridge.
   insights-baseline: O CloudTrail Insights aprende uma linha de base a partir da atividade anterior de API e emite eventos quando as taxas de chamada ou de erro se desviam dela.
@@ -23,14 +23,14 @@ cards:
     q: Um auditor pergunta quem excluiu um bucket do S3 ontem em uma conta da AWS. Qual serviço responde a isso?
     a: AWS CloudTrail, que registra chamadas de API com a identidade, o horário e a origem de cada ação.
   cloudtrail-054:
-    q: Com quanta antecedência o AWS CloudTrail Event history pode exibir eventos de gerenciamento sem nenhuma configuração?
+    q: Até quanto tempo atrás o AWS CloudTrail Event history pode exibir eventos de gerenciamento sem nenhuma configuração?
     a: 90 dias, por Região, sem custo. Manter eventos por mais tempo exige uma trilha para um bucket do S3.
   cloudtrail-055:
     q: É o Amazon CloudWatch ou o AWS CloudTrail que registra qual usuário do IAM chamou uma API da AWS?
     a: AWS CloudTrail. O CloudWatch monitora métricas e logs sobre o desempenho dos recursos.
   cloudtrail-019:
     q: O AWS CloudTrail registra apenas ações realizadas no AWS Management Console?
-    a: Não. O CloudTrail registra ações do console, CLI, SDKs e APIs realizadas por usuários, roles e serviços da AWS.
+    a: Não. O CloudTrail registra ações do console, CLI, SDKs e APIs realizadas por usuários, perfis e serviços da AWS.
   cloudtrail-058:
     q: Uma equipe cria uma trilha do CloudTrail no console e precisa de eventos de dados de objetos do S3. O que ela deve configurar?
     a: O console cria uma trilha multirregião, mas os eventos de dados devem ser selecionados explicitamente.
@@ -42,7 +42,7 @@ O AWS CloudTrail é o log de auditoria de uma conta da AWS: ele registra quem fe
 
 ### Como funciona
 
-1. Um usuário, role ou serviço da AWS chama uma API da AWS.
+1. Um usuário, perfil ou serviço da AWS chama uma API da AWS.
 2. O CloudTrail registra a chamada como um evento com a identidade, o horário e a origem.
 3. O Event history mantém 90 dias de eventos de gerenciamento; uma trilha armazena eventos em um bucket do S3 pelo tempo que você precisar.
 

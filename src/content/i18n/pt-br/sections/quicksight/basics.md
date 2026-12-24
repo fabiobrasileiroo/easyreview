@@ -2,7 +2,7 @@
 source: 62c7dd90330d
 title: Fundamentos do Quick Sight
 facts:
-  bi: O AWS Quick Sight, o recurso de business intelligence do AWS Quick, conecta fontes de dados, cria painéis interativos e incorpora análises em aplicativos.
+  bi: O AWS Quick Sight, o recurso de business intelligence do AWS Quick, conecta fontes de dados, cria painéis interativos e incorpora análises em aplicações.
   timestream-source: O AWS Quick Sight pode se conectar a dados do Amazon Timestream para análises e painéis.
   cloudtrail-audit: O AWS CloudTrail registra operações de API e eventos compatíveis do AWS Quick Sight, como visualizações de painéis e ações de gerenciamento de usuários.
 cards:
@@ -19,7 +19,7 @@ O AWS Quick Sight é o serviço de business intelligence da AWS para painéis e 
 
 1. Conecte uma fonte de dados.
 2. Crie visualizações e painéis.
-3. Compartilhe-os ou incorpore-os em aplicativos.
+3. Compartilhe-os ou incorpore-os em aplicações.
 
 ### Dicas para a prova
 

@@ -53,7 +53,7 @@
       "definition": "Uma gravação que tem êxito somente se o item atual atender a uma condição."
     },
     "shard": {
-      "term": "fragmento",
+      "term": "shard",
       "aliases": [],
       "definition": "Um grupo de registros de stream lidos em sequência por um consumidor."
     },

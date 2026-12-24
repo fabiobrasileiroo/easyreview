@@ -11,7 +11,7 @@ facts:
   global-tables: As DynamoDB global tables replicam uma tabela entre Regiões da AWS com replicação gerenciada, e cada réplica pode atender leituras e gravações.
   document-types: O DynamoDB oferece suporte a tipos de documento, incluindo mapas para armazenar documentos JSON.
   batch-write: O BatchWriteItem grava ou exclui vários itens do DynamoDB em uma ou mais tabelas.
-  storage-growth: O DynamoDB gerencia partições de tabela automaticamente, adicionando partições quando as necessidades de armazenamento ou throughput provisionado aumentam.
+  storage-growth: O DynamoDB gerencia partições de tabela automaticamente, adicionando partições quando as necessidades de armazenamento ou taxa de transferência provisionada aumentam.
   regional-table: Uma tabela do DynamoDB sem global tables é Regional.
   on-demand-capacity: O modo on-demand do DynamoDB ajusta automaticamente a capacidade de leitura e gravação da tabela ao tráfego, sem administração de servidores pelo cliente.
   ssd-storage: O DynamoDB armazena os dados da tabela em partições baseadas em unidades de estado sólido (SSDs).
@@ -47,7 +47,7 @@ O Amazon DynamoDB é um banco de dados NoSQL serverless para acesso rápido de c
 
 1. Crie uma tabela com uma chave.
 2. Leia e grave itens por meio da API.
-3. O DynamoDB armazena dados em partições baseadas em SSD e adiciona partições conforme as necessidades de armazenamento ou throughput provisionado aumentam, sem gerenciamento de partições pela aplicação.
+3. O DynamoDB armazena dados em partições baseadas em SSD e adiciona partições conforme as necessidades de armazenamento ou taxa de transferência provisionada aumentam, sem gerenciamento de partições pela aplicação.
 
 ### Dicas para a prova
 

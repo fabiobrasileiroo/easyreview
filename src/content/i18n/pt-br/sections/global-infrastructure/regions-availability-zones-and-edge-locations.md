@@ -98,7 +98,7 @@ diagrams:
       - Região da AWS
     steps:
       - Os usuários acessam o local da borda mais próximo, que responde a partir do cache quando possível.
-      - Em caso de cache miss, o local da borda busca o conteúdo na origem na Região.
+      - Em caso de falha de cache, o local da borda busca o conteúdo na origem na Região.
 ---
 A infraestrutura global da AWS tem três blocos de construção. Uma Região é uma área geográfica. Dentro dela, as Zonas de Disponibilidade (AZs) são grupos isolados de data centers. Os locais da borda, fora das Regiões, entregam conteúdo perto dos usuários. Regiões · Zonas de Disponibilidade
 
@@ -107,7 +107,7 @@ A infraestrutura global da AWS tem três blocos de construção. Uma Região é 
 1. Você escolhe uma Região para cada recurso. As Regiões são isoladas umas das outras, e os dados permanecem em sua Região, a menos que você os copie.
 2. Dentro da Região, você distribui os recursos por duas ou mais AZs. Cada AZ tem sua própria energia, rede e conectividade, e as AZs não compartilham geradores nem refrigeração.
 3. As AZs são próximas o suficiente para replicação síncrona, portanto um banco de dados ou uma frota com balanceamento de carga pode abranger várias delas.
-4. Os locais da borda armazenam conteúdo em cache para o Amazon CloudFront perto dos usuários; em um cache miss, eles o buscam na origem na Região.
+4. Os locais da borda armazenam conteúdo em cache para o Amazon CloudFront perto dos usuários; em uma falha de cache, eles o buscam na origem na Região.
 
 | Bloco de construção | O que é | Usado para |
 |---|---|---|
@@ -117,12 +117,12 @@ A infraestrutura global da AWS tem três blocos de construção. Uma Região é 
 
 ### Dicas para a prova
 
-- Se a questão disser que uma carga de trabalho deve sobreviver à falha de uma zona sem provisionar capacidade, pense em capacidade reserva entre Zonas de Disponibilidade, pois as zonas restantes devem suportar a carga.
-- Se a questão disser chamar o AWS STS em uma Região específica, pense em seu endpoint Regional, pois o STS fornece endpoints Regionais e globais.
-- Se a questão disser que uma carga de trabalho tem requisitos regulatórios do governo dos EUA, pense no AWS GovCloud (US), pois suas Regiões isoladas são projetadas para essas necessidades.
-- Se a questão disser sobreviver à falha de um data center, pense em várias Zonas de Disponibilidade.
-- Se a questão disser que usuários distantes veem conteúdo estático lento, pense em locais da borda com CloudFront.
-- Se a questão disser que os dados devem permanecer em um país, pense em escolher uma Região lá; os dados permanecem em sua Região, a menos que sejam copiados.
+- Se a questão mencionar que uma carga de trabalho deve sobreviver à falha de uma zona sem provisionar capacidade, pense em capacidade reserva entre Zonas de Disponibilidade, pois as zonas restantes devem suportar a carga.
+- Se a questão mencionar chamar o AWS STS em uma Região específica, pense em seu endpoint Regional, pois o STS fornece endpoints Regionais e globais.
+- Se a questão mencionar que uma carga de trabalho tem requisitos regulatórios do governo dos EUA, pense no AWS GovCloud (US), pois suas Regiões isoladas são projetadas para essas necessidades.
+- Se a questão mencionar sobreviver à falha de um data center, pense em várias Zonas de Disponibilidade.
+- Se a questão mencionar que usuários distantes veem conteúdo estático lento, pense em locais da borda com CloudFront.
+- Se a questão mencionar que os dados devem permanecer em um país, pense em escolher uma Região lá; os dados permanecem em sua Região, a menos que sejam copiados.
 
 ### Para lembrar
 

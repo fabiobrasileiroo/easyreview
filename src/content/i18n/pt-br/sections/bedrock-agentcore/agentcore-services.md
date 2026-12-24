@@ -2,9 +2,9 @@
 source: c177261e3049
 title: Serviços do AgentCore
 facts:
-  what: O Amazon Bedrock AgentCore cria, implanta e opera agentes de IA com segurança e em escala usando qualquer framework e modelo fundacional, incluindo modelos hospedados fora do Amazon Bedrock; entrou em disponibilidade geral em 13 de outubro de 2025.
+  what: O Amazon Bedrock AgentCore cria, implanta e opera agentes de IA com segurança e em escala usando qualquer framework e modelo de base, incluindo modelos hospedados fora do Amazon Bedrock; entrou em disponibilidade geral em 13 de outubro de 2025.
   frameworks: O AgentCore funciona com frameworks de agentes de código aberto, como Strands Agents SDK, LangGraph, CrewAI e LlamaIndex.
-  runtime: O AgentCore Runtime é um runtime serverless seguro para implantar e escalar agentes e ferramentas, com cold starts rápidos, suporte a agentes assíncronos de longa duração e isolamento real de sessão.
+  runtime: O AgentCore Runtime é um runtime serverless seguro para implantar e escalar agentes e ferramentas, com inicializações a frio rápidas, suporte a agentes assíncronos de longa duração e isolamento real de sessão.
   memory: O AgentCore Memory fornece aos agentes memória de curto prazo para conversas de múltiplos turnos e memória de longo prazo que persiste entre sessões, e os armazenamentos de memória podem ser compartilhados entre agentes.
   gateway: O AgentCore Gateway transforma APIs, funções Lambda e serviços existentes em ferramentas compatíveis com MCP e se conecta a servidores MCP existentes.
   identity: O AgentCore Identity gerencia autenticação, autorização e credenciais para que agentes e ferramentas possam acessar recursos da AWS e serviços de terceiros em nome dos usuários, com controles de segurança e trilhas de auditoria.
@@ -19,7 +19,7 @@ facts:
   action-group-definition: Um action group define o que um agente pode fazer, seja com um esquema OpenAPI que mapeia cada ação para uma operação de API ou com detalhes de função que listam os parâmetros a serem solicitados ao usuário.
   action-fulfillment: Um action group é atendido por uma função Lambda que contém a lógica de negócios ou pelo retorno de controle à aplicação na resposta de InvokeAgent; a confirmação do usuário antes de uma ação ajuda a proteger contra injeção de prompt.
   agent-trace: Um rastreamento (trace) do agente mostra cada etapa de orquestração, incluindo as entradas e saídas dos action groups invocados e das bases de conhecimento consultadas, para que você possa acompanhar e depurar o raciocínio do agente.
-  evaluation-types: "O AgentCore Evaluations possui três tipos: avaliação online pontua continuamente uma amostra de sessões reais em produção; avaliação sob demanda pontua spans ou traces selecionados; e avaliação em lote pontua muitas sessões em um único trabalho assíncrono para baselines e testes de regressão."
+  evaluation-types: "O AgentCore Evaluations possui três tipos: avaliação online pontua continuamente uma amostra de sessões reais em produção; avaliação sob demanda pontua spans ou rastreamentos selecionados; e avaliação em lote pontua muitas sessões em um único trabalho assíncrono para linhas de base e testes de regressão."
 cards:
   bedrock-agentcore-001:
     q: Uma equipe criou um agente com um framework de código aberto e precisa de um ambiente serverless seguro para executá-lo em escala com isolamento de sessão. Qual serviço da AWS é adequado?
@@ -31,7 +31,7 @@ cards:
     q: Um agente deve chamar as APIs REST e funções Lambda existentes de uma empresa como ferramentas. Qual serviço do AgentCore as expõe?
     a: AgentCore Gateway, que transforma APIs e funções Lambda em ferramentas compatíveis com MCP.
   bedrock-agentcore-004:
-    q: Um agente deve ler o calendário de um usuário em um aplicativo de terceiros usando as próprias permissões OAuth do usuário. Qual serviço do AgentCore gerencia os tokens?
+    q: Um agente deve ler o calendário de um usuário em uma aplicação de terceiros usando as próprias permissões OAuth do usuário. Qual serviço do AgentCore gerencia os tokens?
     a: AgentCore Identity, que obtém e armazena tokens OAuth em seu token vault e atua em nome do usuário.
   bedrock-agentcore-005:
     q: Um banco precisa garantir que seu agente nunca possa chamar a ferramenta de transferência de dinheiro acima de um valor definido, independentemente do que o modelo decida. Qual recurso do AgentCore é adequado?
@@ -56,7 +56,7 @@ cards:
     a: Ative a confirmação do usuário para a ação, para que o usuário da aplicação precise confirmar antes de o agente invocar a função do action group.
   bedrock-agentcore-012:
     q: Um banco precisa medir continuamente a qualidade das respostas de seu agente AgentCore implantado no tráfego real de clientes. Qual tipo do AgentCore Evaluations é adequado?
-    a: Avaliação online, que amostra sessões reais em produção e as pontua continuamente. A avaliação sob demanda foca em traces escolhidos, e a avaliação em lote executa trabalhos únicos sobre muitas sessões.
+    a: Avaliação online, que amostra sessões reais em produção e as pontua continuamente. A avaliação sob demanda foca em rastreamentos escolhidos, e a avaliação em lote executa trabalhos únicos sobre muitas sessões.
   bedrock-agentcore-111:
     q: Um protótipo de agente executa o código Python gerado pelo modelo diretamente no servidor da aplicação. O que deve substituir isso em produção na AWS?
     a: |-

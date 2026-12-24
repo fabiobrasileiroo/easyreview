@@ -2,7 +2,7 @@
 source: 44f155ff8482
 title: JumpStart, Canvas e Unified Studio
 facts:
-  jumpstart: O Amazon SageMaker JumpStart é um hub de ML com centenas de foundation models proprietários e de pesos abertos que você pode implantar em poucas etapas e personalizar com técnicas como Parameter-Efficient Fine-Tuning (PEFT) e LoRA.
+  jumpstart: O Amazon SageMaker JumpStart é um hub de ML com centenas de modelos de base proprietários e de pesos abertos que você pode implantar em poucas etapas e personalizar com técnicas como Parameter-Efficient Fine-Tuning (PEFT) e LoRA.
   implementations: Modelos pré-treinados do SageMaker JumpStart exigem menos esforço; algoritmos integrados exigem mais; e código personalizado ou uma imagem Docker personalizada exige o máximo de esforço.
   canvas: O Amazon SageMaker Canvas gera previsões com machine learning sem escrever código, para casos de uso como previsão de rotatividade de clientes (churn) ou planejamento de estoque.
   unified-studio: O Amazon SageMaker Unified Studio é uma experiência única de desenvolvimento que reúne serviços de dados, analytics, IA e ML da AWS para criar, implantar e monitorar fluxos de trabalho em uma só interface.
@@ -12,13 +12,13 @@ facts:
   local-ide: O SageMaker Unified Studio se conecta a uma instalação local do Visual Studio Code ou Kiro, permitindo que os desenvolvedores mantenham seu próprio editor enquanto usam a computação e os dados do Unified Studio.
 cards:
   sagemaker-ai-010:
-    q: Uma equipe quer implantar e ajustar (fine-tune) um foundation model de pesos abertos de um catálogo de modelos pré-treinados, usando suas próprias instâncias. Qual recurso do SageMaker AI atende a isso?
+    q: Uma equipe quer implantar e ajustar (fine-tune) um modelo de base de pesos abertos de um catálogo de modelos pré-treinados, usando suas próprias instâncias. Qual recurso do SageMaker AI atende a isso?
     a: Amazon SageMaker JumpStart.
   sagemaker-ai-011:
     q: Um analista de negócios sem conhecimento de programação quer criar um modelo de previsão de churn. Qual ferramenta do SageMaker AI é adequada?
     a: Amazon SageMaker Canvas, que gera previsões de ML sem código.
   sagemaker-ai-012:
-    q: Qual é a diferença entre o Amazon Bedrock e o SageMaker JumpStart para foundation models?
+    q: Qual é a diferença entre o Amazon Bedrock e o SageMaker JumpStart para modelos de base?
     a: |-
       O Bedrock disponibiliza FMs de forma serverless por meio de uma API.
       O JumpStart implanta modelos pré-treinados em endpoints do SageMaker AI que você gerencia e pode ajustar (fine-tune).
@@ -52,7 +52,7 @@ O SageMaker AI abrange desde opções sem código (no-code) até código complet
 
 ### Para lembrar
 
-- O JumpStart oferece suporte a fine-tuning com PEFT e LoRA.
+- O JumpStart oferece suporte a ajuste fino com PEFT e LoRA.
 - O Unified Studio funciona no navegador ou a partir de uma instalação local do Visual Studio Code ou Kiro.
 - Menor esforço: modelo pré-treinado; maior esforço: contêiner personalizado.
 

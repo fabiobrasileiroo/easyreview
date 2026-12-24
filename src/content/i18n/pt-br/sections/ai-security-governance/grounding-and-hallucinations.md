@@ -28,8 +28,8 @@ Uma alucinação é uma resposta inventada que pode surgir quando o modelo não 
 
 ### Dicas para a prova
 
-- Se a questão disser que as respostas devem permanecer fiéis aos documentos da empresa, pense em RAG com verificações de embasamento contextual.
-- Se a questão disser que o modelo deve evitar adivinhar, pense em prompts que permitam reconhecer a incerteza.
+- Se a questão mencionar que as respostas devem permanecer fiéis aos documentos da empresa, pense em RAG com verificações de embasamento contextual.
+- Se a questão mencionar que o modelo deve evitar adivinhar, pense em prompts que permitam reconhecer a incerteza.
 
 ### Para lembrar
 

@@ -28,7 +28,7 @@ O Amazon Personalize cria sistemas de recomendação a partir das interações d
 
 1. Importe os dados de interação (quem fez o quê com qual item) e, opcionalmente, dados de usuários e itens.
 2. Escolha um recomendador ou recurso personalizado para o caso de uso.
-3. Chame-o a partir do aplicativo para obter recomendações ou segmentos de usuários em tempo real ou em lote.
+3. Chame-o a partir da aplicação para obter recomendações ou segmentos de usuários em tempo real ou em lote.
 
 ### Dicas para a prova
 

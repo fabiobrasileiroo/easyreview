@@ -184,7 +184,7 @@
       "definition": "Arquivos temporários pertencentes a um único ambiente de execução."
     },
     "Shard": {
-      "term": "Fragmento",
+      "term": "Shard",
       "aliases": [],
       "definition": "Uma parcela de um stream lida e processada por um consumidor."
     },

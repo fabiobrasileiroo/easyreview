@@ -7,7 +7,7 @@ facts:
   artifacts: Artefatos de modelo são a saída do treinamento, normalmente os parâmetros treinados, uma definição de modelo e metadados.
   holdout: Na avaliação offline, um conjunto de holdout que nunca foi usado para treinamento ou validação mede os erros do modelo final.
   incremental-training: O treinamento incremental do SageMaker AI parte dos artefatos de um modelo existente e treina um novo modelo em um conjunto de dados expandido, por exemplo com um padrão que faltava antes e causou resultados ruins; isso economiza tempo e recursos.
-  historical-patterns: O aprendizado de máquina encontra padrões em dados históricos e os usa para fazer previsões sobre novos dados.
+  historical-patterns: O machine learning encontra padrões em dados históricos e os usa para fazer previsões sobre novos dados.
 cards:
   ml-lifecycle-011:
     q: Qual é a diferença entre os parâmetros de um modelo e seus hiperparâmetros?

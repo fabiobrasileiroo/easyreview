@@ -51,7 +51,7 @@ Escolha um runtime para a linguagem da função. O Lambda executa a função em 
 
 ### Dicas para a prova
 
-- Se a questão disser que uma tarefa agendada dura cinco minutos, pense em Lambda com um tempo limite adequado, pois esse tempo de execução está dentro do limite configurável.
+- Se a questão mencionar que uma tarefa agendada dura cinco minutos, pense em Lambda com um tempo limite adequado, pois esse tempo de execução está dentro do limite configurável.
 - Se a questão mencionar executar código em um evento sem gerenciar servidores, pense em Lambda.
 - Se a questão mencionar executar código perto dos visualizadores do CloudFront, pense em Lambda@Edge, pois suas funções são executadas em locais próximos da AWS.
 

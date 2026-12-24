@@ -6,9 +6,9 @@ facts:
   redshift-ml: O Redshift ML pode treinar modelos de machine learning com SQL e invocá-los em consultas SQL para previsões.
   spectrum: O Redshift Spectrum pode consultar arquivos diretamente no Amazon S3.
   super-json: O Amazon Redshift pode carregar dados JSON em colunas do tipo de dados SUPER.
-  warehouse-purpose: O Amazon Redshift é um data warehouse gerenciado na nuvem que oferece suporte a ferramentas baseadas em SQL e aplicativos de business intelligence.
+  warehouse-purpose: O Amazon Redshift é um data warehouse gerenciado na nuvem que oferece suporte a ferramentas baseadas em SQL e aplicações de business intelligence.
   encryption-default: O Amazon Redshift criptografa bancos de dados em repouso por padrão, incluindo snapshots de cluster.
-  transaction-block: O Amazon Redshift can group multiple commands in a transaction opened with BEGIN and ended with COMMIT or ROLLBACK.
+  transaction-block: O Amazon Redshift pode agrupar vários comandos em uma transação aberta com BEGIN e encerrada com COMMIT ou ROLLBACK.
   stream-ingestion: O Amazon Redshift pode ingerir dados do Kinesis Data Streams em uma exibição materializada para análise.
 cards:
   redshift-018:
@@ -55,4 +55,4 @@ O Redshift ML oferece suporte a treinamento e previsão de modelos com SQL. O Re
 
 - Warehouse em escala de petabytes.
 
-> **Pegadinha:** O Redshift é para analytics; aplicativos transacionais usam RDS ou Aurora.
+> **Pegadinha:** O Redshift é para analytics; aplicações transacionais usam RDS ou Aurora.

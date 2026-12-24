@@ -1,0 +1,36 @@
+{
+  "source": "76d68b90d5e0",
+  "terms": {
+    "Bring Your Own License": {
+      "term": "Bring Your Own License",
+      "aliases": [
+        "BYOL"
+      ],
+      "definition": "Uso de licenças de software existentes para recursos na nuvem."
+    },
+    "Self-managed license": {
+      "term": "Licença autogerenciada",
+      "aliases": [
+        "configuração de licença"
+      ],
+      "definition": "Um conjunto de regras de licenciamento baseado em um contrato corporativo."
+    },
+    "Dedicated Host": {
+      "term": "Dedicated Host",
+      "aliases": [],
+      "definition": "Um servidor físico cuja capacidade de instâncias é dedicada ao seu uso."
+    },
+    "License affinity to host": {
+      "term": "Afinidade de licença com host",
+      "aliases": [
+        "afinidade com host"
+      ],
+      "definition": "Uma regra que restringe o uso da licença a um host por um número especificado de dias."
+    },
+    "License asset group": {
+      "term": "Grupo de ativos de licença",
+      "aliases": [],
+      "definition": "Um grupo de ativos relacionados usado para gerenciar e monitorar o uso de licenças de forma centralizada."
+    }
+  }
+}

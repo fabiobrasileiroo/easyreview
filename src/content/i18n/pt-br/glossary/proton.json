@@ -1,0 +1,22 @@
+{
+  "source": "f2a40516fbd1",
+  "terms": {
+    "infrastructure as code": {
+      "term": "infraestrutura como código",
+      "aliases": [
+        "IaC"
+      ],
+      "definition": "A infraestrutura como código define a infraestrutura em modelos que podem ser usados para provisionar recursos."
+    },
+    "environment template": {
+      "term": "modelo de ambiente",
+      "aliases": [],
+      "definition": "Um modelo de ambiente define recursos compartilhados por várias aplicações."
+    },
+    "service template": {
+      "term": "modelo de serviço",
+      "aliases": [],
+      "definition": "Um modelo de serviço define os recursos específicos de um único aplicação."
+    }
+  }
+}

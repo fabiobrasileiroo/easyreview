@@ -1,0 +1,92 @@
+{
+  "source": "18ccc147433b",
+  "terms": {
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Uma unidade organizacional agrupa contas da AWS com requisitos comuns de governança."
+    },
+    "Service control policy": {
+      "term": "Política de controle de serviço",
+      "aliases": [
+        "SCP"
+      ],
+      "definition": "Uma SCP limita as permissões máximas para identidades em contas-membro da organização sem conceder acesso."
+    },
+    "Resource control policy": {
+      "term": "Política de controle de recursos",
+      "aliases": [
+        "RCP"
+      ],
+      "definition": "Uma RCP limita o acesso a recursos compatíveis em contas-membro da organização sem conceder acesso."
+    },
+    "Trusted access": {
+      "term": "Acesso confiável",
+      "aliases": [],
+      "definition": "O acesso confiável permite que um serviço da AWS compatível execute tarefas em toda a organização."
+    },
+    "Delegated administrator": {
+      "term": "Administrador delegado",
+      "aliases": [],
+      "definition": "Um administrador delegado é uma conta-membro autorizada a administrar um serviço específico para a organização."
+    },
+    "Service-linked role": {
+      "term": "Perfil vinculado ao serviço",
+      "aliases": [],
+      "definition": "Um perfil vinculado ao serviço é um perfil que um serviço integrado da AWS usa para executar suas tarefas necessárias."
+    },
+    "Landing zone": {
+      "term": "Landing zone",
+      "aliases": [],
+      "definition": "Uma landing zone é um ambiente multiconta governado e gerenciado por meio do Control Tower."
+    },
+    "StackSet": {
+      "term": "StackSet",
+      "aliases": [],
+      "definition": "Um StackSet implanta um modelo comum do CloudFormation em contas e Regiões selecionadas."
+    },
+    "Stateful": {
+      "term": "Stateful",
+      "aliases": [],
+      "definition": "Um controle de tráfego stateful lembra as conexões permitidas e autoriza o respectivo tráfego de resposta."
+    },
+    "Stateless": {
+      "term": "Stateless",
+      "aliases": [],
+      "definition": "Um controle de tráfego stateless avalia cada direção do tráfego sem lembrar pacotes anteriores."
+    },
+    "Digest file": {
+      "term": "Arquivo digest",
+      "aliases": [],
+      "definition": "Um arquivo digest contém referências assinadas e hashes usados para validar logs entregues do CloudTrail."
+    },
+    "Finding": {
+      "term": "Descoberta",
+      "aliases": [],
+      "definition": "Uma descoberta é um relatório de um problema de segurança detectado."
+    },
+    "TLS": {
+      "term": "TLS",
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "definition": "TLS é um protocolo que protege conexões de aplicações usando criptografia e certificados."
+    },
+    "DDoS": {
+      "term": "DDoS",
+      "aliases": [
+        "Negação de serviço distribuída"
+      ],
+      "definition": "Um ataque DDoS usa tráfego distribuído para sobrecarregar uma aplicação ou rede."
+    },
+    "Intrusion prevention": {
+      "term": "Prevenção de intrusões",
+      "aliases": [
+        "IPS"
+      ],
+      "definition": "A prevenção de intrusões inspeciona o tráfego de rede em busca de ameaças e pode bloquear o tráfego correspondente."
+    }
+  }
+}

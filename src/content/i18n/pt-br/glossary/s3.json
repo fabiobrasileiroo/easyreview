@@ -189,7 +189,7 @@
     "Compliance mode": {
       "term": "Modo de conformidade",
       "aliases": [],
-      "definition": "O modo de conformidade impede que qualquer usuário da conta, incluindo o usuário raiz, exclua uma versão protegida ou encurte sua retenção."
+      "definition": "O modo de conformidade impede que qualquer usuário da conta, incluindo o usuário-raiz, exclua uma versão protegida ou encurte sua retenção."
     },
     "Legal hold": {
       "term": "Retenção legal",
@@ -361,11 +361,11 @@
       "definition": "MD5 é um algoritmo de resumo criptográfico que produz um valor usado para comparar o conteúdo dos dados."
     },
     "Edge location": {
-      "term": "Local da borda",
+      "term": "Local de borda",
       "aliases": [
         "edge location"
       ],
-      "definition": "Um local da borda é um ponto de entrada de rede próximo aos usuários que pode rotear uploads acelerados em direção ao S3."
+      "definition": "Um local de borda é um ponto de entrada de rede próximo aos usuários que pode rotear uploads acelerados em direção ao S3."
     },
     "CSV": {
       "term": "CSV",

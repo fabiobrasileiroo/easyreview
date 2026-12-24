@@ -1,0 +1,54 @@
+{
+  "source": "978586a1e652",
+  "terms": {
+    "PII": {
+      "term": "PII",
+      "aliases": [
+        "Informações de identificação pessoal"
+      ],
+      "definition": "PII são informações pessoais que podem identificar um indivíduo."
+    },
+    "Managed data identifier": {
+      "term": "Identificador de dados gerenciado",
+      "aliases": [],
+      "definition": "Um identificador de dados gerenciado é uma lógica de detecção integrada para um tipo específico de dado confidencial."
+    },
+    "Custom data identifier": {
+      "term": "Identificador de dados personalizado",
+      "aliases": [],
+      "definition": "Um identificador de dados personalizado é uma lógica de detecção criada a partir de um padrão de texto e critérios de contexto opcionais."
+    },
+    "Regular expression": {
+      "term": "Expressão regular",
+      "aliases": [
+        "regex"
+      ],
+      "definition": "Uma expressão regular define um padrão ao qual o texto deve corresponder."
+    },
+    "Allow list": {
+      "term": "Lista de permissões",
+      "aliases": [],
+      "definition": "Uma lista de permissões define textos ou padrões que a análise de dados confidenciais deve ignorar."
+    },
+    "Sampling depth": {
+      "term": "Profundidade de amostragem",
+      "aliases": [],
+      "definition": "A profundidade de amostragem é a porcentagem de objetos elegíveis selecionados para análise da tarefa."
+    },
+    "Delegated administrator": {
+      "term": "Administrador delegado",
+      "aliases": [],
+      "definition": "Um administrador delegado é a conta escolhida para gerenciar o Macie em uma organização."
+    },
+    "Trusted service access": {
+      "term": "Acesso de serviço confiável",
+      "aliases": [],
+      "definition": "O acesso de serviço confiável permite que um serviço da AWS se integre ao Organizations em nome da organização."
+    },
+    "Discovery result": {
+      "term": "Resultado da descoberta",
+      "aliases": [],
+      "definition": "Um resultado da descoberta registra a análise de um objeto mesmo quando não encontra dados confidenciais ou ocorre um erro."
+    }
+  }
+}

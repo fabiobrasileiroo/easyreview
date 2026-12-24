@@ -1,0 +1,158 @@
+{
+  "source": "0bc0931c2e74",
+  "terms": {
+    "AMI": {
+      "term": "AMI",
+      "aliases": [
+        "Amazon Machine Image",
+        "imagem"
+      ],
+      "definition": "Uma imagem de software usada para configurar e inicializar uma instância EC2."
+    },
+    "AWS Region": {
+      "term": "Região da AWS",
+      "aliases": [
+        "Região"
+      ],
+      "definition": "Uma área geográfica separada que contém infraestrutura da AWS."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ",
+        "zona"
+      ],
+      "definition": "Um local isolado dentro de uma Região da AWS."
+    },
+    "Subnet": {
+      "term": "Sub-rede",
+      "aliases": [],
+      "definition": "Um intervalo de endereços IP em uma VPC que fica dentro de uma Zona de Disponibilidade."
+    },
+    "Instance type": {
+      "term": "Tipo de instância",
+      "aliases": [],
+      "definition": "A escolha que determina os recursos de hardware de computação, memória e armazenamento de uma instância EC2."
+    },
+    "Host": {
+      "term": "Host",
+      "aliases": [
+        "computador host"
+      ],
+      "definition": "O computador físico no qual uma instância EC2 é executada."
+    },
+    "Volume": {
+      "term": "Volume",
+      "aliases": [
+        "volume de disco"
+      ],
+      "definition": "Um dispositivo de armazenamento que uma instância pode usar como um disco."
+    },
+    "EBS snapshot": {
+      "term": "Snapshot do EBS",
+      "aliases": [
+        "snapshot"
+      ],
+      "definition": "Um backup dos dados de um volume EBS em um determinado momento."
+    },
+    "EBS-backed AMI": {
+      "term": "AMI baseada em EBS",
+      "aliases": [],
+      "definition": "Uma imagem de inicialização cujos dados de disco vêm de snapshots do EBS."
+    },
+    "Launch permission": {
+      "term": "Permissão de inicialização",
+      "aliases": [],
+      "definition": "Permissão para iniciar instâncias EC2 a partir de uma AMI sem ser proprietário dessa imagem."
+    },
+    "Customer managed key": {
+      "term": "Chave gerenciada pelo cliente",
+      "aliases": [
+        "chave do KMS gerenciada pelo cliente"
+      ],
+      "definition": "Uma chave de criptografia que você cria e controla no AWS KMS."
+    },
+    "AWS managed key": {
+      "term": "Chave gerenciada pela AWS",
+      "aliases": [
+        "aws/ebs"
+      ],
+      "definition": "Uma chave do KMS cujo ciclo de vida e permissões a AWS controla para uso com o serviço designado em sua conta."
+    },
+    "Instance store": {
+      "term": "Armazenamento de instância",
+      "aliases": [
+        "armazenamento efêmero",
+        "armazenamento local"
+      ],
+      "definition": "Armazenamento temporário de instância fornecido por discos fisicamente conectados ao host."
+    },
+    "Scratch data": {
+      "term": "Dados temporários",
+      "aliases": [
+        "arquivos temporários"
+      ],
+      "definition": "Dados de trabalho temporários que não precisam de armazenamento permanente."
+    },
+    "Hibernation": {
+      "term": "Hibernação",
+      "aliases": [
+        "hibernar",
+        "suspender em disco"
+      ],
+      "definition": "Interromper uma instância após salvar sua memória de trabalho no volume raiz do EBS para que ela possa ser retomada posteriormente."
+    },
+    "RAM": {
+      "term": "RAM",
+      "aliases": [
+        "memória volátil",
+        "memória de trabalho"
+      ],
+      "definition": "A memória de trabalho da instância, cujo conteúdo é perdido durante a recuperação automática."
+    },
+    "System status check": {
+      "term": "Verificação de status do sistema",
+      "aliases": [],
+      "definition": "Uma verificação do EC2 para problemas na infraestrutura da AWS que executa uma instância."
+    },
+    "Instance status check": {
+      "term": "Verificação de status da instância",
+      "aliases": [],
+      "definition": "Uma verificação do EC2 sobre o software e a conectividade de rede de uma instância individual."
+    },
+    "Metric": {
+      "term": "Métrica",
+      "aliases": [],
+      "definition": "Uma série de medições registradas ao longo do tempo."
+    },
+    "Alarm": {
+      "term": "Alarme",
+      "aliases": [
+        "alarme do CloudWatch"
+      ],
+      "definition": "Um monitor que avalia uma métrica em relação a um limite durante um período e pode acionar uma ação."
+    },
+    "Elastic Fabric Adapter": {
+      "term": "Elastic Fabric Adapter",
+      "aliases": [
+        "EFA"
+      ],
+      "definition": "Um dispositivo de rede do EC2 para cargas de trabalho como machine learning e computação de alto desempenho."
+    },
+    "Elastic IP address": {
+      "term": "Endereço IP elástico",
+      "aliases": [
+        "Elastic IP",
+        "EIP"
+      ],
+      "definition": "Um endereço IPv4 público estático alocado à sua conta da AWS."
+    },
+    "Instance metadata": {
+      "term": "Metadados da instância",
+      "aliases": [
+        "metadados"
+      ],
+      "definition": "Informações sobre uma instância usadas para configurá-la ou gerenciá-la."
+    }
+  }
+}

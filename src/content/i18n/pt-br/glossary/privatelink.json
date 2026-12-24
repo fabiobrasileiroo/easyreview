@@ -1,0 +1,48 @@
+{
+  "source": "96d9322c87af",
+  "terms": {
+    "virtual private cloud": {
+      "term": "nuvem privada virtual",
+      "aliases": [
+        "VPC"
+      ],
+      "definition": "Uma VPC é uma rede virtual logicamente isolada."
+    },
+    "interface endpoint": {
+      "term": "endpoint de interface",
+      "aliases": [
+        "endpoint de interface da VPC"
+      ],
+      "definition": "Um endpoint de interface fornece interfaces de rede pelas quais um consumidor acessa um serviço de endpoint."
+    },
+    "endpoint service": {
+      "term": "serviço de endpoint",
+      "aliases": [],
+      "definition": "Um serviço de endpoint é o serviço de um provedor disponibilizado aos consumidores por meio de endpoints da VPC."
+    },
+    "endpoint policy": {
+      "term": "política de endpoint",
+      "aliases": [],
+      "definition": "Uma política de endpoint controla quais entidades principais podem usar um endpoint da VPC para acessar um serviço."
+    },
+    "Domain Name System": {
+      "term": "Sistema de Nomes de Domínio",
+      "aliases": [
+        "DNS"
+      ],
+      "definition": "O DNS traduz nomes de domínio em endereços IP usados para acessar serviços."
+    },
+    "CIDR block": {
+      "term": "bloco CIDR",
+      "aliases": [
+        "CIDR"
+      ],
+      "definition": "Um bloco CIDR representa um intervalo de endereços IP."
+    },
+    "security group": {
+      "term": "grupo de segurança",
+      "aliases": [],
+      "definition": "Um grupo de segurança controla o tráfego permitido de entrada e saída para os recursos associados."
+    }
+  }
+}

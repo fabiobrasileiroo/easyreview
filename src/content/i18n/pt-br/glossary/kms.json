@@ -1,0 +1,173 @@
+{
+  "source": "3f623907a1af",
+  "terms": {
+    "Principal": {
+      "term": "Entidade principal",
+      "aliases": [],
+      "definition": "Uma identidade que faz uma solicitação à AWS, como um usuário, perfil ou serviço."
+    },
+    "Key policy": {
+      "term": "Política de chave",
+      "aliases": [],
+      "definition": "Um documento de permissão de recurso que controla o acesso a uma chave do KMS."
+    },
+    "Grant": {
+      "term": "Concessão",
+      "aliases": [],
+      "definition": "Uma permissão removível que permite a um beneficiário operações selecionadas em uma chave do KMS."
+    },
+    "Grantee": {
+      "term": "Beneficiário",
+      "aliases": [],
+      "definition": "A identidade que recebe as permissões especificadas por uma concessão."
+    },
+    "Grant token": {
+      "term": "Token de concessão",
+      "aliases": [],
+      "definition": "Um valor que permite o uso de uma nova concessão antes que a alteração de permissão tenha sido propagada."
+    },
+    "Eventual consistency": {
+      "term": "Consistência eventual",
+      "aliases": [],
+      "definition": "Um modelo em que uma alteração pode levar tempo para ficar visível em todo o serviço."
+    },
+    "Cryptographic operation": {
+      "term": "Operação criptográfica",
+      "aliases": [],
+      "definition": "Uma operação que usa material de chave para tarefas como criptografia, descriptografia ou autenticação."
+    },
+    "Key material": {
+      "term": "Material de chave",
+      "aliases": [],
+      "definition": "O valor criptográfico secreto usado por uma chave em operações criptográficas."
+    },
+    "Data key": {
+      "term": "Chave de dados",
+      "aliases": [],
+      "definition": "Uma chave simétrica usada fora do KMS para criptografar e descriptografar dados da aplicação."
+    },
+    "Symmetric key": {
+      "term": "Chave simétrica",
+      "aliases": [],
+      "definition": "Uma chave em que o mesmo segredo é usado para criptografia e descriptografia."
+    },
+    "Asymmetric key": {
+      "term": "Chave assimétrica",
+      "aliases": [],
+      "definition": "Um par de chave pública e chave privada matematicamente relacionadas."
+    },
+    "HMAC": {
+      "term": "HMAC",
+      "aliases": [
+        "Código de Autenticação de Mensagem Baseado em Hash"
+      ],
+      "definition": "Um código de autenticação com chave usado para verificar a integridade e a autenticidade dos dados."
+    },
+    "Plaintext": {
+      "term": "Texto simples",
+      "aliases": [],
+      "definition": "Dados em sua forma legível e não criptografada."
+    },
+    "Ciphertext": {
+      "term": "Texto cifrado",
+      "aliases": [],
+      "definition": "Dados transformados por criptografia que precisam ser descriptografados para recuperar o original."
+    },
+    "Envelope encryption": {
+      "term": "Criptografia de envelope",
+      "aliases": [],
+      "definition": "Um método que criptografa dados com uma chave de dados e criptografa essa chave sob outra chave."
+    },
+    "Encrypted data key": {
+      "term": "Chave de dados criptografada",
+      "aliases": [
+        "chave encapsulada"
+      ],
+      "definition": "Uma chave de dados armazenada em forma criptografada para descriptografia posterior pela chave que a protege."
+    },
+    "Encryption context": {
+      "term": "Contexto de criptografia",
+      "aliases": [],
+      "definition": "Informações não secretas de chave-valor autenticadas com o texto cifrado de chave simétrica."
+    },
+    "Alias": {
+      "term": "Alias",
+      "aliases": [],
+      "definition": "Um nome que aponta para uma chave do KMS e pode ser redirecionado para outra chave."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um identificador para um recurso da AWS."
+    },
+    "Key material origin": {
+      "term": "Origem do material de chave",
+      "aliases": [
+        "origem"
+      ],
+      "definition": "Uma propriedade que registra se o KMS gerou o material de chave ou se ele veio de uma fonte externa."
+    },
+    "Replica key": {
+      "term": "Chave de réplica",
+      "aliases": [],
+      "definition": "Uma chave do KMS regional totalmente utilizável relacionada a uma chave primária com o mesmo ID e material."
+    },
+    "AWS partition": {
+      "term": "Partição da AWS",
+      "aliases": [
+        "partição"
+      ],
+      "definition": "Um limite que separa grupos de Regiões da AWS dentro dos quais chaves relacionadas podem ser replicadas."
+    },
+    "Key store": {
+      "term": "Armazenamento de chaves",
+      "aliases": [],
+      "definition": "Um local protegido onde o material de chave criptográfica é armazenado e usado."
+    },
+    "HSM": {
+      "term": "HSM",
+      "aliases": [
+        "módulo de segurança de hardware"
+      ],
+      "definition": "Um dispositivo de hardware especializado para proteger e usar segredos criptográficos."
+    },
+    "Single-tenant": {
+      "term": "Locatário único",
+      "aliases": [],
+      "definition": "Dedicado a um único cliente, em vez de compartilhado entre clientes."
+    },
+    "Cluster": {
+      "term": "Cluster",
+      "aliases": [],
+      "definition": "Um grupo de dispositivos CloudHSM gerenciados juntos como o armazenamento de chaves subjacente."
+    },
+    "Crypto user": {
+      "term": "Usuário de criptografia",
+      "aliases": [
+        "CU"
+      ],
+      "definition": "Uma conta de usuário do CloudHSM que pode executar operações criptográficas nas chaves do cluster."
+    },
+    "XKS proxy": {
+      "term": "Proxy XKS",
+      "aliases": [
+        "proxy do armazenamento de chaves externo"
+      ],
+      "definition": "Software que encaminha e traduz solicitações entre o KMS e um gerenciador de chaves externo."
+    },
+    "SLA": {
+      "term": "SLA",
+      "aliases": [
+        "acordo de nível de serviço"
+      ],
+      "definition": "Um compromisso de serviço que descreve o nível de disponibilidade oferecido por um provedor."
+    },
+    "Cached data key": {
+      "term": "Chave de dados em cache",
+      "aliases": [],
+      "definition": "Uma chave de dados em texto simples retida para reutilização sem outra solicitação ao KMS."
+    }
+  }
+}

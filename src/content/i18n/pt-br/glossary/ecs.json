@@ -1,0 +1,238 @@
+{
+  "source": "a35291aa0c09",
+  "terms": {
+    "Container": {
+      "term": "Contêiner",
+      "aliases": [
+        "aplicação em contêiner"
+      ],
+      "definition": "Um processo isolado que executa uma aplicação empacotada com suas dependências."
+    },
+    "Container image": {
+      "term": "Imagem de contêiner",
+      "aliases": [
+        "imagem"
+      ],
+      "definition": "Um pacote usado para criar contêineres com código da aplicação e suas dependências."
+    },
+    "Dockerfile": {
+      "term": "Dockerfile",
+      "aliases": [],
+      "definition": "Um arquivo de instruções que descreve como criar e iniciar uma imagem."
+    },
+    "Image layer": {
+      "term": "Camada de imagem",
+      "aliases": [
+        "camada"
+      ],
+      "definition": "Uma parte somente leitura de uma imagem criada a partir de uma instrução do Dockerfile."
+    },
+    "Writable layer": {
+      "term": "Camada gravável",
+      "aliases": [],
+      "definition": "O armazenamento privado modificável adicionado a um contêiner e descartado quando ele é substituído."
+    },
+    "Registry": {
+      "term": "Registro",
+      "aliases": [
+        "registro de imagens"
+      ],
+      "definition": "Um repositório do qual imagens de contêiner podem ser enviadas por push ou obtidas por pull."
+    },
+    "Task definition": {
+      "term": "Definição de tarefa",
+      "aliases": [],
+      "definition": "A configuração JSON que descreve os contêineres e recursos de uma aplicação."
+    },
+    "Desired count": {
+      "term": "Contagem desejada",
+      "aliases": [
+        "desiredCount"
+      ],
+      "definition": "O número de tarefas que um serviço está configurado para manter."
+    },
+    "Volume": {
+      "term": "Volume",
+      "aliases": [],
+      "definition": "Armazenamento exposto aos contêineres por meio de um diretório montado."
+    },
+    "Ephemeral storage": {
+      "term": "Armazenamento efêmero",
+      "aliases": [
+        "armazenamento descartável"
+      ],
+      "definition": "Armazenamento cujos dados não são retidos além do tempo de vida da tarefa ou do contêiner associado."
+    },
+    "IAM role": {
+      "term": "Perfil do IAM",
+      "aliases": [
+        "perfil"
+      ],
+      "definition": "Uma identidade assumível que fornece credenciais temporárias para operações permitidas da AWS."
+    },
+    "Trust policy": {
+      "term": "Política de confiança",
+      "aliases": [],
+      "definition": "Uma política de perfil que especifica qual entidade principal pode assumir o perfil."
+    },
+    "Principal": {
+      "term": "Entidade principal",
+      "aliases": [],
+      "definition": "Uma identidade que faz uma solicitação à AWS, como um perfil ou serviço."
+    },
+    "Instance profile": {
+      "term": "Perfil de instância",
+      "aliases": [],
+      "definition": "O contêiner usado para anexar um perfil do IAM a uma instância EC2."
+    },
+    "Image digest": {
+      "term": "Digest da imagem",
+      "aliases": [
+        "digest"
+      ],
+      "definition": "Um identificador de conteúdo usado para selecionar uma imagem de contêiner específica."
+    },
+    "Platform revision": {
+      "term": "Revisão da plataforma",
+      "aliases": [
+        "revisão"
+      ],
+      "definition": "Uma versão de runtime atualizada dentro de uma versão de plataforma do Fargate."
+    },
+    "Service revision": {
+      "term": "Revisão de serviço",
+      "aliases": [],
+      "definition": "Uma versão da configuração do serviço e das tarefas envolvidas em uma implantação."
+    },
+    "Deployment controller": {
+      "term": "Controlador de implantação",
+      "aliases": [],
+      "definition": "O mecanismo que gerencia como um serviço implanta novas versões."
+    },
+    "Target group": {
+      "term": "Grupo de destino",
+      "aliases": [],
+      "definition": "Um conjunto lógico de destinos que recebem tráfego roteado de um balanceador de carga."
+    },
+    "Listener": {
+      "term": "Ouvinte",
+      "aliases": [],
+      "definition": "Um endpoint do balanceador de carga que aceita solicitações em um protocolo e uma porta configurados."
+    },
+    "Bake time": {
+      "term": "Tempo de maturação",
+      "aliases": [],
+      "definition": "Um período de espera usado para observar uma nova revisão antes que a implantação prossiga ou as tarefas antigas sejam encerradas."
+    },
+    "Lifecycle hook": {
+      "term": "Hook de ciclo de vida",
+      "aliases": [],
+      "definition": "Uma ação de implantação que executa validação personalizada ou pausa em um estágio selecionado."
+    },
+    "Rollback": {
+      "term": "Reversão",
+      "aliases": [],
+      "definition": "Retornar a implantação de uma aplicação para uma revisão anterior após um problema."
+    },
+    "Service discovery": {
+      "term": "Descoberta de serviços",
+      "aliases": [],
+      "definition": "Uma forma de uma aplicação localizar os serviços de que precisa."
+    },
+    "Capacity provider strategy": {
+      "term": "Estratégia de provedor de capacidade",
+      "aliases": [],
+      "definition": "Regras que definem como as tarefas são distribuídas entre os provedores de capacidade disponíveis."
+    },
+    "Base": {
+      "term": "Base",
+      "aliases": [],
+      "definition": "Uma contagem mínima de tarefas posicionadas em um provedor antes da distribuição ponderada de tarefas."
+    },
+    "Weight": {
+      "term": "Peso",
+      "aliases": [],
+      "definition": "Uma parcela relativa de tarefas atribuída a um provedor de capacidade após satisfazer sua base."
+    },
+    "Scale out": {
+      "term": "Aumento de escala",
+      "aliases": [
+        "scale-out"
+      ],
+      "definition": "Adicionar tarefas ou instâncias para lidar com mais trabalho."
+    },
+    "Scale in": {
+      "term": "Redução de escala",
+      "aliases": [
+        "scale-in"
+      ],
+      "definition": "Remover tarefas ou instâncias quando menos capacidade for necessária."
+    },
+    "Cooldown": {
+      "term": "Período de espera",
+      "aliases": [],
+      "definition": "Um período de espera que dá tempo para que uma atividade de escalonamento entre em vigor."
+    },
+    "Backlog per task": {
+      "term": "Backlog por tarefa",
+      "aliases": [],
+      "definition": "O trabalho em fila disponível para cada tarefa de trabalho em execução."
+    },
+    "Sidecar": {
+      "term": "Sidecar",
+      "aliases": [],
+      "definition": "Um contêiner auxiliar executado junto com a aplicação, por exemplo, para encaminhar arquivos de log."
+    },
+    "Standard output": {
+      "term": "Saída padrão",
+      "aliases": [
+        "STDOUT"
+      ],
+      "definition": "O fluxo que uma aplicação usa para saída normal de processo."
+    },
+    "Standard error": {
+      "term": "Erro padrão",
+      "aliases": [
+        "STDERR"
+      ],
+      "definition": "O fluxo que uma aplicação usa para saída de erro de processo."
+    },
+    "Log driver": {
+      "term": "Driver de log",
+      "aliases": [
+        "driver de registro"
+      ],
+      "definition": "Um componente de runtime de contêiner que encaminha um fluxo de saída de contêiner para seu destino."
+    },
+    "Network interface": {
+      "term": "Interface de rede",
+      "aliases": [
+        "interface de rede elástica",
+        "ENI"
+      ],
+      "definition": "A conexão de rede associada a uma tarefa que usa a rede awsvpc."
+    },
+    "Log group": {
+      "term": "Grupo de logs",
+      "aliases": [],
+      "definition": "Uma coleção de fluxos de logs que compartilham configurações de acesso, monitoramento e retenção."
+    },
+    "Log stream": {
+      "term": "Stream de logs",
+      "aliases": [],
+      "definition": "Eventos de log de uma origem, organizados em sequência."
+    },
+    "Auto Scaling group": {
+      "term": "Auto Scaling group",
+      "aliases": [
+        "ASG"
+      ],
+      "definition": "Uma coleção de instâncias EC2 cuja contagem pode mudar para fornecer a capacidade necessária."
+    },
+    "Confused deputy": {
+      "term": "Representante confuso",
+      "aliases": [],
+      "definition": "Um problema de segurança no qual um ator não autorizado induz uma entidade mais privilegiada a agir em seu nome."
+    }
+  }
+}

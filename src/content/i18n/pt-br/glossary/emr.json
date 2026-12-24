@@ -1,0 +1,62 @@
+{
+  "source": "05778f823ac3",
+  "terms": {
+    "node": {
+      "term": "nó",
+      "aliases": [],
+      "definition": "Uma instância EC2 em um cluster do EMR no EC2."
+    },
+    "HDFS": {
+      "term": "HDFS",
+      "aliases": [
+        "Hadoop Distributed File System"
+      ],
+      "definition": "O sistema de arquivos distribuído no qual os nós core do EMR armazenam os dados do cluster."
+    },
+    "bootstrap action": {
+      "term": "ação de bootstrap",
+      "aliases": [
+        "ações de bootstrap"
+      ],
+      "definition": "Um script que personaliza os nós do EMR antes da instalação das aplicações do cluster."
+    },
+    "step": {
+      "term": "etapa",
+      "aliases": [
+        "etapa do EMR"
+      ],
+      "definition": "Uma unidade de trabalho enviada a um cluster do EMR para processamento pelo software instalado."
+    },
+    "YARN": {
+      "term": "YARN",
+      "aliases": [],
+      "definition": "Um componente que gerencia recursos para aplicações em um cluster do EMR."
+    },
+    "Spot Instance": {
+      "term": "Spot Instance",
+      "aliases": [
+        "Spot"
+      ],
+      "definition": "Uma instância EC2 que usa capacidade ociosa e que o EC2 pode interromper quando precisar da capacidade de volta."
+    },
+    "instance fleet": {
+      "term": "frota de instâncias",
+      "aliases": [
+        "frotas de instâncias"
+      ],
+      "definition": "Uma configuração de nó que pode combinar tipos de instância EC2 e opções de compra."
+    },
+    "S3A": {
+      "term": "S3A",
+      "aliases": [],
+      "definition": "Um conector Hadoop para leitura e gravação de dados no Amazon S3."
+    },
+    "EMRFS": {
+      "term": "EMRFS",
+      "aliases": [
+        "EMR File System"
+      ],
+      "definition": "Um sistema de arquivos do EMR que permite que aplicações Hadoop leiam e gravem arquivos no Amazon S3."
+    }
+  }
+}

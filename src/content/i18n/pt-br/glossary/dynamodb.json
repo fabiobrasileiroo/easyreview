@@ -1,0 +1,167 @@
+{
+  "source": "3fc4e0bf3b67",
+  "terms": {
+    "item": {
+      "term": "item",
+      "aliases": [
+        "registro"
+      ],
+      "definition": "Uma coleção de atributos nomeados identificados por uma chave primária."
+    },
+    "attribute": {
+      "term": "atributo",
+      "aliases": [
+        "campo"
+      ],
+      "definition": "Um valor nomeado armazenado em um item."
+    },
+    "partition key": {
+      "term": "chave de partição",
+      "aliases": [],
+      "definition": "O atributo da chave primária que agrupa itens e determina sua distribuição de armazenamento."
+    },
+    "sort key": {
+      "term": "chave de classificação",
+      "aliases": [],
+      "definition": "A segunda parte de uma chave primária composta que ordena itens que compartilham uma chave de partição."
+    },
+    "secondary index": {
+      "term": "índice secundário",
+      "aliases": [],
+      "definition": "Atributos de tabela selecionados organizados sob uma chave alternativa para consultas."
+    },
+    "projection": {
+      "term": "projeção",
+      "aliases": [],
+      "definition": "Os atributos copiados de uma tabela para um índice."
+    },
+    "eventual consistency": {
+      "term": "consistência eventual",
+      "aliases": [],
+      "definition": "Um modelo de leitura no qual uma gravação bem-sucedida recente pode ainda não aparecer."
+    },
+    "strongly consistent read": {
+      "term": "leitura altamente consistente",
+      "aliases": [
+        "leitura forte"
+      ],
+      "definition": "Uma leitura que retorna o valor bem-sucedido mais recente dentro do escopo de consistência relevante."
+    },
+    "conditional write": {
+      "term": "gravação condicional",
+      "aliases": [],
+      "definition": "Uma gravação que tem êxito somente se o item atual atender a uma condição."
+    },
+    "shard": {
+      "term": "shard",
+      "aliases": [],
+      "definition": "Um grupo de registros de stream lidos em sequência por um consumidor."
+    },
+    "consumer": {
+      "term": "consumidor",
+      "aliases": [
+        "leitor"
+      ],
+      "definition": "Uma aplicação que lê e processa registros de stream."
+    },
+    "item image": {
+      "term": "imagem do item",
+      "aliases": [
+        "imagem"
+      ],
+      "definition": "Uma cópia de um item antes ou depois de uma alteração registrada."
+    },
+    "idempotent": {
+      "term": "idempotente",
+      "aliases": [],
+      "definition": "Seguro para repetir sem aplicar novamente o mesmo efeito de negócio."
+    },
+    "epoch seconds": {
+      "term": "segundos epoch",
+      "aliases": [
+        "tempo epoch Unix"
+      ],
+      "definition": "Um carimbo de data/hora expresso em segundos desde a origem do tempo Unix."
+    },
+    "point-in-time recovery": {
+      "term": "recuperação pontual",
+      "aliases": [
+        "PITR"
+      ],
+      "definition": "Backups contínuos que permitem restauração para um segundo escolhido dentro de uma janela retida."
+    },
+    "replica": {
+      "term": "réplica",
+      "aliases": [],
+      "definition": "Uma tabela regional que participa da replicação de tabelas globais."
+    },
+    "witness": {
+      "term": "testemunha",
+      "aliases": [],
+      "definition": "Um componente de MRSC em uma terceira Região que dá suporte à disponibilidade sem atender a leituras ou gravações da aplicação."
+    },
+    "target utilization": {
+      "term": "utilização de destino",
+      "aliases": [],
+      "definition": "A porcentagem desejada de capacidade provisionada consumida por uma carga de trabalho."
+    },
+    "throttling": {
+      "term": "limitação de taxa",
+      "aliases": [],
+      "definition": "Rejeição de solicitações quando o trabalho excede um limite de taxa de transferência aplicável."
+    },
+    "back-pressure": {
+      "term": "contrapressão",
+      "aliases": [],
+      "definition": "Limitação de gravações na tabela porque um índice não consegue aceitar suas atualizações rápido o suficiente."
+    },
+    "read capacity unit": {
+      "term": "unidade de capacidade de leitura",
+      "aliases": [
+        "RCU"
+      ],
+      "definition": "Capacidade provisionada para uma leitura altamente consistente ou duas leituras eventualmente consistentes por segundo de itens de até 4 KB."
+    },
+    "write capacity unit": {
+      "term": "unidade de capacidade de gravação",
+      "aliases": [
+        "WCU"
+      ],
+      "definition": "Capacidade provisionada para uma gravação padrão por segundo de um item de até 1 KB."
+    },
+    "cache hit": {
+      "term": "acerto de cache",
+      "aliases": [],
+      "definition": "Uma solicitação atendida a partir de uma cópia válida em cache sem ler a tabela subjacente."
+    },
+    "cache miss": {
+      "term": "falha de cache",
+      "aliases": [],
+      "definition": "Uma solicitação que lê a tabela subjacente porque nenhuma cópia válida em cache está disponível."
+    },
+    "cache TTL": {
+      "term": "TTL de cache",
+      "aliases": [
+        "expiração de cache"
+      ],
+      "definition": "O tempo durante o qual uma entrada em cache permanece válida antes de expirar."
+    },
+    "write-through cache": {
+      "term": "cache write-through",
+      "aliases": [],
+      "definition": "Um cache que grava na tabela subjacente antes de atualizar seu item em cache."
+    },
+    "enhanced fan-out": {
+      "term": "enhanced fan-out",
+      "aliases": [],
+      "definition": "Um recurso do Kinesis que oferece aos consumidores taxa de transferência de leitura dedicada do stream."
+    },
+    "virtual private cloud": {
+      "term": "nuvem privada virtual",
+      "aliases": [
+        "VPC"
+      ],
+      "definition": "Uma rede virtual privada onde grupos de segurança podem controlar o acesso ao cluster DAX."
+    }
+  }
+}

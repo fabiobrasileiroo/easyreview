@@ -1,0 +1,83 @@
+{
+  "source": "86cd0f24e33c",
+  "terms": {
+    "Cache-aside": {
+      "term": "Cache-aside",
+      "aliases": [
+        "lazy loading"
+      ],
+      "definition": "O cache-aside lê o banco de dados em uma falha de cache e armazena o resultado no cache."
+    },
+    "Cache hit": {
+      "term": "Acerto de cache",
+      "aliases": [],
+      "definition": "Um acerto de cache encontra o valor solicitado não expirado no cache."
+    },
+    "Cache miss": {
+      "term": "Falha de cache",
+      "aliases": [],
+      "definition": "Uma falha de cache ocorre quando um valor solicitado está ausente ou expirado."
+    },
+    "Time to live": {
+      "term": "Tempo de vida",
+      "aliases": [
+        "TTL"
+      ],
+      "definition": "Um tempo de vida especifica por quanto tempo um valor em cache permanece válido antes de expirar."
+    },
+    "Write-through": {
+      "term": "Write-through",
+      "aliases": [],
+      "definition": "O write-through atualiza o cache quando a aplicação grava dados no banco de dados."
+    },
+    "Shard": {
+      "term": "Shard",
+      "aliases": [],
+      "definition": "Um shard contém parte de um conjunto de dados do Valkey ou Redis OSS com um nó primário e réplicas opcionais."
+    },
+    "Read replica": {
+      "term": "Réplica de leitura",
+      "aliases": [],
+      "definition": "Uma réplica de leitura mantém uma cópia dos dados primários e atende a solicitações de leitura."
+    },
+    "Replication lag": {
+      "term": "Atraso de replicação",
+      "aliases": [],
+      "definition": "O atraso de replicação é o intervalo entre as alterações no nó primário e a chegada delas a uma réplica."
+    },
+    "Endpoint": {
+      "term": "Endpoint",
+      "aliases": [],
+      "definition": "Um endpoint é o endereço que uma aplicação usa para se conectar a um nó ou cluster de cache."
+    },
+    "Subnet group": {
+      "term": "Grupo de sub-redes",
+      "aliases": [],
+      "definition": "Um grupo de sub-redes identifica as sub-redes da VPC qualificadas para hospedar nós de cache baseados em nós."
+    },
+    "Role-based access control": {
+      "term": "Controle de acesso baseado em função",
+      "aliases": [
+        "RBAC"
+      ],
+      "definition": "O RBAC atribui aos usuários do cache permissões para comandos e chaves específicos."
+    },
+    "Transactional log": {
+      "term": "Log transacional",
+      "aliases": [],
+      "definition": "Um log transacional registra alterações de forma durável entre Zonas de disponibilidade para recuperação."
+    },
+    "Asynchronous replication": {
+      "term": "Replicação assíncrona",
+      "aliases": [],
+      "definition": "A replicação assíncrona copia atualizações do primário para clusters secundários sem aguardar a conclusão dessas cópias antes de continuar."
+    },
+    "Availability Zone": {
+      "term": "Zona de disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Uma Zona de disponibilidade é um local de posicionamento separado dentro de uma Região da AWS usado para isolar falhas."
+    }
+  }
+}

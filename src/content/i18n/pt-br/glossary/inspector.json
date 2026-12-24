@@ -1,0 +1,53 @@
+{
+  "source": "af4787086463",
+  "terms": {
+    "Finding": {
+      "term": "Descoberta",
+      "aliases": [],
+      "definition": "Uma descoberta relata uma vulnerabilidade ou exposição não intencional detectada em um recurso."
+    },
+    "CVE": {
+      "term": "CVE",
+      "aliases": [
+        "Common Vulnerabilities and Exposures"
+      ],
+      "definition": "Uma entrada CVE identifica uma vulnerabilidade de software conhecida publicamente."
+    },
+    "CVSS": {
+      "term": "CVSS",
+      "aliases": [
+        "Common Vulnerability Scoring System"
+      ],
+      "definition": "O CVSS descreve a gravidade de uma vulnerabilidade usando uma pontuação e métricas de segurança."
+    },
+    "AMI": {
+      "term": "AMI",
+      "aliases": [
+        "Amazon Machine Image"
+      ],
+      "definition": "Uma AMI é uma imagem usada para iniciar instâncias do EC2."
+    },
+    "Snapshot": {
+      "term": "Snapshot",
+      "aliases": [],
+      "definition": "Um snapshot do EBS é um backup dos dados em um volume EBS."
+    },
+    "Systems Manager Agent": {
+      "term": "Systems Manager Agent",
+      "aliases": [
+        "SSM Agent"
+      ],
+      "definition": "O SSM Agent é um software em um servidor que permite que o Systems Manager o gerencie."
+    },
+    "Exploitability": {
+      "term": "Explorabilidade",
+      "aliases": [],
+      "definition": "A explorabilidade descreve condições que afetam se uma vulnerabilidade pode ser usada em um ataque."
+    },
+    "Event rule": {
+      "term": "Regra de evento",
+      "aliases": [],
+      "definition": "Uma regra do EventBridge corresponde a eventos e os roteia para destinos configurados."
+    }
+  }
+}

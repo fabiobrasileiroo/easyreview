@@ -1,0 +1,410 @@
+{
+  "source": "0474c8362d56",
+  "terms": {
+    "Metric": {
+      "term": "Métrica",
+      "aliases": [],
+      "definition": "Uma métrica é uma sequência de valores medidos registrados ao longo do tempo."
+    },
+    "Metric namespace": {
+      "term": "Namespace de métricas",
+      "aliases": [
+        "namespace"
+      ],
+      "definition": "Um namespace de métricas mantém métricas relacionadas juntas e as separa de outras coleções de métricas."
+    },
+    "Dimension": {
+      "term": "Dimensão",
+      "aliases": [],
+      "definition": "Uma dimensão é um par de nome e valor que identifica uma variação específica de uma métrica."
+    },
+    "Period": {
+      "term": "Período",
+      "aliases": [],
+      "definition": "Um período é o intervalo de tempo durante o qual os valores das métricas são combinados em uma estatística."
+    },
+    "Statistic": {
+      "term": "Estatística",
+      "aliases": [],
+      "definition": "Uma estatística resume os valores de métrica coletados durante um período."
+    },
+    "Percentile": {
+      "term": "Percentil",
+      "aliases": [],
+      "definition": "Um percentil descreve o valor abaixo do qual uma porcentagem especificada das amostras se encontra."
+    },
+    "Metric resolution": {
+      "term": "Resolução de métricas",
+      "aliases": [
+        "resolução"
+      ],
+      "definition": "A resolução de métricas descreve a granularidade temporal com que os dados de métricas são armazenados."
+    },
+    "Cardinality": {
+      "term": "Cardinalidade",
+      "aliases": [],
+      "definition": "A cardinalidade de métricas é o número de combinações distintas de rótulos ou dimensões de identificação."
+    },
+    "Embedded metric format": {
+      "term": "Formato de métrica incorporada",
+      "aliases": [
+        "EMF"
+      ],
+      "definition": "O formato de métrica incorporada insere definições e valores de métricas personalizadas dentro de eventos de log estruturados."
+    },
+    "OpenTelemetry": {
+      "term": "OpenTelemetry",
+      "aliases": [
+        "OTel"
+      ],
+      "definition": "O OpenTelemetry é uma estrutura aberta para coletar métricas, logs e rastreamentos usando instrumentação."
+    },
+    "PromQL": {
+      "term": "PromQL",
+      "aliases": [],
+      "definition": "PromQL é a linguagem de consulta usada para selecionar e calcular resultados a partir de métricas do Prometheus."
+    },
+    "Trace": {
+      "term": "Rastreamento",
+      "aliases": [],
+      "definition": "Um rastreamento registra o trabalho executado pelos componentes da aplicação para atender a uma solicitação."
+    },
+    "Instrumentation": {
+      "term": "Instrumentação",
+      "aliases": [],
+      "definition": "A instrumentação adiciona código que registra operações da aplicação e envia dados de monitoramento."
+    },
+    "Service dependency": {
+      "term": "Dependência de serviço",
+      "aliases": [
+        "dependência"
+      ],
+      "definition": "Uma dependência de serviço é outro serviço ou recurso que uma aplicação chama para concluir seu trabalho."
+    },
+    "Service level indicator": {
+      "term": "Indicador de nível de serviço",
+      "aliases": [
+        "SLI"
+      ],
+      "definition": "Um indicador de nível de serviço é uma medição de desempenho usada para avaliar se um serviço atinge sua meta."
+    },
+    "Service level objective": {
+      "term": "Objetivo de nível de serviço",
+      "aliases": [
+        "SLO"
+      ],
+      "definition": "Um objetivo de nível de serviço define a porcentagem de tempo ou de solicitações que deve atender a um limite de desempenho durante um intervalo."
+    },
+    "Error budget": {
+      "term": "Orçamento de erros",
+      "aliases": [],
+      "definition": "Um orçamento de erros é o tempo ou a quantidade de solicitações com falha que um serviço pode ter sem deixar de cumprir seu objetivo."
+    },
+    "Burn rate": {
+      "term": "Taxa de consumo",
+      "aliases": [],
+      "definition": "A taxa de consumo mede a rapidez com que um serviço consome seu orçamento de erros em relação ao seu objetivo."
+    },
+    "Calendar interval": {
+      "term": "Intervalo de calendário",
+      "aliases": [],
+      "definition": "Um intervalo de calendário segue limites fixos de calendário quando um objetivo é avaliado."
+    },
+    "Rolling interval": {
+      "term": "Intervalo móvel",
+      "aliases": [],
+      "definition": "Um intervalo móvel avalia a janela de tempo recente à medida que essa janela avança."
+    },
+    "Worker node": {
+      "term": "Nó de trabalho",
+      "aliases": [],
+      "definition": "Um nó de trabalho é uma máquina que executa cargas de trabalho de aplicações Kubernetes."
+    },
+    "Pod": {
+      "term": "Pod",
+      "aliases": [
+        "pod"
+      ],
+      "definition": "Um pod é a menor unidade implantável do Kubernetes e contém um ou mais contêineres."
+    },
+    "DaemonSet": {
+      "term": "DaemonSet",
+      "aliases": [],
+      "definition": "Um DaemonSet mantém uma carga de trabalho Kubernetes selecionada em execução em cada nó elegível."
+    },
+    "Log shipper": {
+      "term": "Encaminhador de logs",
+      "aliases": [],
+      "definition": "Um encaminhador de logs coleta registros de log e os encaminha para um destino."
+    },
+    "IAM role": {
+      "term": "Perfil do IAM",
+      "aliases": [
+        "perfil"
+      ],
+      "definition": "Um perfil do IAM é uma identidade com permissões que um usuário, aplicação ou serviço autorizado pode assumir."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Um Amazon Resource Name identifica exclusivamente um recurso da AWS."
+    },
+    "Observability sink": {
+      "term": "Coletor de observabilidade",
+      "aliases": [
+        "sink"
+      ],
+      "definition": "Um coletor de observabilidade é o ponto de anexação da conta de monitoramento para links provenientes de contas de origem."
+    },
+    "Observability link": {
+      "term": "Link de observabilidade",
+      "aliases": [],
+      "definition": "Um link de observabilidade é um recurso da conta de origem que a conecta a um coletor da conta de monitoramento."
+    },
+    "Telemetry": {
+      "term": "Telemetria",
+      "aliases": [],
+      "definition": "Telemetria refere-se a dados operacionais, como medições, eventos de log e rastreamentos de solicitações."
+    },
+    "Source account": {
+      "term": "Conta de origem",
+      "aliases": [],
+      "definition": "Uma conta de origem gera dados operacionais e compartilha os dados selecionados com uma conta de monitoramento."
+    },
+    "Monitoring account": {
+      "term": "Conta de monitoramento",
+      "aliases": [],
+      "definition": "Uma conta de monitoramento visualiza dados operacionais compartilhados por contas de origem vinculadas."
+    },
+    "Widget": {
+      "term": "Widget",
+      "aliases": [],
+      "definition": "Um widget é um elemento de painel que exibe dados ou texto explicativo."
+    },
+    "Buffering": {
+      "term": "Armazenamento em buffer",
+      "aliases": [],
+      "definition": "O armazenamento em buffer retém registros até que um tamanho ou tempo de espera configurado seja atingido antes da entrega."
+    },
+    "Session sampling": {
+      "term": "Amostragem de sessão",
+      "aliases": [
+        "amostragem"
+      ],
+      "definition": "A amostragem de sessão seleciona uma porcentagem configurada de sessões reais de usuários para coleta de dados."
+    },
+    "App monitor": {
+      "term": "Monitor de aplicações",
+      "aliases": [],
+      "definition": "Um monitor de aplicações mantém a configuração de RUM para coletar dados de uma aplicação."
+    },
+    "Client-side data": {
+      "term": "Dados do lado do cliente",
+      "aliases": [],
+      "definition": "Dados do lado do cliente descrevem o desempenho e os erros observados na aplicação ou no navegador do usuário."
+    },
+    "Canary": {
+      "term": "Canary",
+      "aliases": [],
+      "definition": "Um canary é um script que exercita um endpoint ou fluxo de usuário sem exigir tráfego de clientes."
+    },
+    "Canary blueprint": {
+      "term": "Blueprint de canary",
+      "aliases": [
+        "blueprint"
+      ],
+      "definition": "Um blueprint de canary é um script inicial para uma verificação sintética comum."
+    },
+    "HTTP Archive": {
+      "term": "HTTP Archive",
+      "aliases": [
+        "HAR"
+      ],
+      "definition": "Um arquivo HTTP Archive registra detalhes sobre solicitações web e seu desempenho."
+    },
+    "Visual baseline": {
+      "term": "Linha de base visual",
+      "aliases": [
+        "captura de tela de linha de base"
+      ],
+      "definition": "Uma linha de base visual é a captura de tela de referência usada para comparar execuções posteriores do canary."
+    },
+    "Log event": {
+      "term": "Evento de log",
+      "aliases": [],
+      "definition": "Um evento de log registra uma atividade como um carimbo de data/hora e uma mensagem."
+    },
+    "Log stream": {
+      "term": "Stream de logs",
+      "aliases": [],
+      "definition": "Um stream de logs agrupa uma sequência de eventos que compartilham uma mesma origem."
+    },
+    "Log group": {
+      "term": "Grupo de logs",
+      "aliases": [],
+      "definition": "Um grupo de logs reúne streams que compartilham configurações de retenção, monitoramento e acesso."
+    },
+    "Log retention": {
+      "term": "Retenção de logs",
+      "aliases": [
+        "período de retenção"
+      ],
+      "definition": "A retenção de logs controla por quanto tempo os eventos permanecem elegíveis para armazenamento antes de expirarem."
+    },
+    "Filter pattern": {
+      "term": "Padrão de filtro",
+      "aliases": [],
+      "definition": "Um padrão de filtro é uma expressão que identifica eventos de log correspondentes."
+    },
+    "Metric filter": {
+      "term": "Filtro de métricas",
+      "aliases": [],
+      "definition": "Um filtro de métricas converte eventos de log recebidos correspondentes em valores numéricos de métrica."
+    },
+    "Subscription filter": {
+      "term": "Filtro de assinatura",
+      "aliases": [],
+      "definition": "Um filtro de assinatura seleciona eventos de log recebidos e envia as correspondências para um destino de processamento."
+    },
+    "At-least-once delivery": {
+      "term": "Entrega pelo menos uma vez",
+      "aliases": [],
+      "definition": "A entrega pelo menos uma vez pode entregar o mesmo evento mais de uma vez."
+    },
+    "Logical destination": {
+      "term": "Destino lógico",
+      "aliases": [],
+      "definition": "Um destino lógico é um recurso nomeado na conta receptora que os remetentes referenciam para entrega de logs entre contas."
+    },
+    "Data masking": {
+      "term": "Mascaramento de dados",
+      "aliases": [
+        "mascaramento"
+      ],
+      "definition": "O mascaramento de dados oculta valores sensíveis detectados na saída de log, a menos que o leitor tenha permissão para ver os originais."
+    },
+    "Encryption context": {
+      "term": "Contexto de criptografia",
+      "aliases": [],
+      "definition": "Um contexto de criptografia é um conjunto de pares chave-valor não secretos usados com criptografia e condições de acesso."
+    },
+    "Envelope encryption": {
+      "term": "Criptografia de envelope",
+      "aliases": [],
+      "definition": "A criptografia de envelope criptografa dados com uma chave de dados e criptografa essa chave de dados com outra chave."
+    },
+    "Server-side encryption": {
+      "term": "Criptografia do lado do servidor",
+      "aliases": [],
+      "definition": "A criptografia do lado do servidor criptografa dados no serviço receptor antes de armazená-los."
+    },
+    "Client-side encryption": {
+      "term": "Criptografia do lado do cliente",
+      "aliases": [],
+      "definition": "A criptografia do lado do cliente criptografa dados na aplicação antes de enviá-los a um serviço."
+    },
+    "Transport Layer Security": {
+      "term": "Transport Layer Security",
+      "aliases": [
+        "TLS"
+      ],
+      "definition": "Transport Layer Security criptografa conexões de rede para proteger dados em trânsito."
+    },
+    "Anomaly detection band": {
+      "term": "Faixa de detecção de anomalias",
+      "aliases": [
+        "faixa de anomalia"
+      ],
+      "definition": "Uma faixa de detecção de anomalias é um intervalo modelado de valores esperados para uma métrica."
+    },
+    "Composite alarm": {
+      "term": "Alarme composto",
+      "aliases": [],
+      "definition": "Um alarme composto avalia uma regra lógica sobre os estados de outros alarmes."
+    },
+    "M out of N": {
+      "term": "M de N",
+      "aliases": [
+        "M-de-N"
+      ],
+      "definition": "M de N exige um número selecionado de períodos de métrica com violação dentro do conjunto de períodos avaliados."
+    },
+    "Log export task": {
+      "term": "Tarefa de exportação de logs",
+      "aliases": [
+        "tarefa de exportação"
+      ],
+      "definition": "Uma tarefa de exportação de logs copia um intervalo de tempo selecionado de eventos de log armazenados para um bucket do S3."
+    },
+    "Latency": {
+      "term": "Latência",
+      "aliases": [],
+      "definition": "Latência é o atraso medido para uma operação de aplicação."
+    },
+    "Gzip": {
+      "term": "Gzip",
+      "aliases": [
+        "compactação gzip"
+      ],
+      "definition": "Gzip compacta payloads de assinatura para que ocupem menos espaço durante a entrega."
+    },
+    "Base64": {
+      "term": "Base64",
+      "aliases": [
+        "codificação base64"
+      ],
+      "definition": "Base64 representa dados binários de assinatura como texto em interfaces como Lambda e a AWS CLI."
+    },
+    "Metric alarm": {
+      "term": "Alarme de métrica",
+      "aliases": [],
+      "definition": "Um alarme de métrica avalia uma métrica ao longo do tempo e pode acionar uma ação quando seu estado muda."
+    },
+    "Missing data": {
+      "term": "Dados ausentes",
+      "aliases": [],
+      "definition": "Dados ausentes significam que um ponto de dados de métrica esperado não foi recebido para um período de avaliação."
+    },
+    "Sink policy": {
+      "term": "Política do coletor",
+      "aliases": [],
+      "definition": "Uma política do coletor concede permissão às contas de origem para se vincularem e pode restringir os tipos de dados compartilhados."
+    },
+    "Endpoint": {
+      "term": "Endpoint",
+      "aliases": [],
+      "definition": "Um endpoint é a URL que um canary solicita ao chamar uma API."
+    },
+    "Symmetric encryption key": {
+      "term": "Chave de criptografia simétrica",
+      "aliases": [
+        "chave simétrica"
+      ],
+      "definition": "Uma chave de criptografia simétrica usa a mesma chave secreta para criptografar e descriptografar dados."
+    },
+    "Data at rest": {
+      "term": "Dados em repouso",
+      "aliases": [],
+      "definition": "Dados em repouso são dados armazenados por um serviço, em vez de estarem sendo transferidos por uma rede."
+    },
+    "Data in transit": {
+      "term": "Dados em trânsito",
+      "aliases": [],
+      "definition": "Dados em trânsito são dados que trafegam por uma conexão de rede."
+    },
+    "Object prefix": {
+      "term": "Prefixo de objeto",
+      "aliases": [
+        "prefixo"
+      ],
+      "definition": "Um prefixo de objeto é o início compartilhado dos nomes de objetos do S3 usado para agrupar arquivos exportados."
+    },
+    "SSE-KMS": {
+      "term": "SSE-KMS",
+      "aliases": [],
+      "definition": "SSE-KMS é a criptografia do lado do servidor que usa chaves do AWS KMS para proteger objetos armazenados no S3."
+    }
+  }
+}

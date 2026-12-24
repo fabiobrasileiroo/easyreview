@@ -1,0 +1,36 @@
+{
+  "source": "4b9c77697c0a",
+  "terms": {
+    "Check": {
+      "term": "Verificação",
+      "aliases": [
+        "verificação do Trusted Advisor"
+      ],
+      "definition": "Uma avaliação que identifica condições de recursos e fornece recomendações."
+    },
+    "Refresh": {
+      "term": "Atualização",
+      "aliases": [
+        "atualização de verificação"
+      ],
+      "definition": "Uma solicitação para atualizar os resultados de uma verificação."
+    },
+    "Best effort delivery": {
+      "term": "Entrega de melhor esforço",
+      "aliases": [],
+      "definition": "Entrega que é tentada, mas não garantida."
+    },
+    "Metric": {
+      "term": "Métrica",
+      "aliases": [],
+      "definition": "Uma série de medições registradas ao longo do tempo para monitoramento."
+    },
+    "EventBridge rule": {
+      "term": "Regra do EventBridge",
+      "aliases": [
+        "regra"
+      ],
+      "definition": "Uma configuração que corresponde a eventos e invoca os destinos selecionados."
+    }
+  }
+}

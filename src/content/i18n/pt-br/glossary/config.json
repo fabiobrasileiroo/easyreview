@@ -1,0 +1,361 @@
+{
+  "source": "0b1b481cf6e2",
+  "terms": {
+    "Advanced query": {
+      "term": "Consulta avançada",
+      "aliases": [
+        "consultas avançadas"
+      ],
+      "definition": "Pesquisa baseada em propriedades das configurações de recursos gravadas no momento usando a sintaxe SQL SELECT compatível com o Config."
+    },
+    "Aggregation authorization": {
+      "term": "Autorização de agregação",
+      "aliases": [
+        "autorização de agregador"
+      ],
+      "definition": "Permissão para que uma conta e Região agregadoras coletem dados de configuração e conformidade de uma conta de origem individual."
+    },
+    "Aggregator": {
+      "term": "Agregador",
+      "aliases": [
+        "agregador de configuração"
+      ],
+      "definition": "Recurso do Config que coleta dados de configuração e conformidade de contas e Regiões de origem em uma visualização somente leitura."
+    },
+    "Amazon Machine Image": {
+      "term": "Amazon Machine Image",
+      "aliases": [
+        "AMI",
+        "AMIs"
+      ],
+      "definition": "Imagem que fornece o software necessário para configurar e inicializar uma instância EC2."
+    },
+    "Automation assume role": {
+      "term": "Perfil assumido pelo Automation",
+      "aliases": [
+        "AutomationAssumeRole",
+        "assumir perfil"
+      ],
+      "definition": "Perfil do IAM que o Systems Manager Automation assume para executar as ações de um runbook."
+    },
+    "Automation runbook": {
+      "term": "Runbook de Automation",
+      "aliases": [
+        "runbook",
+        "documento do Automation",
+        "documento do SSM Automation"
+      ],
+      "definition": "Documento que define as ações executadas pelo Systems Manager como uma sequência de etapas."
+    },
+    "Compliance": {
+      "term": "Conformidade",
+      "aliases": [
+        "em conformidade",
+        "fora de conformidade",
+        "não conforme"
+      ],
+      "definition": "Indica se a configuração de um recurso atende às condições de uma regra."
+    },
+    "Compliance snapshot": {
+      "term": "Snapshot de conformidade",
+      "aliases": [
+        "snapshot de dados de conformidade"
+      ],
+      "definition": "Resultados de conformidade capturados periodicamente que o Config usa para selecionar recursos para remediação automática."
+    },
+    "Concurrency": {
+      "term": "Simultaneidade",
+      "aliases": [
+        "execução paralela"
+      ],
+      "definition": "Número de ações de remediação que podem ser executadas ao mesmo tempo."
+    },
+    "Configuration history": {
+      "term": "Histórico de configuração",
+      "aliases": [
+        "linha do tempo do recurso"
+      ],
+      "definition": "Sequência de itens de configuração gravados que mostra como um recurso mudou ao longo do tempo."
+    },
+    "Configuration item": {
+      "term": "Item de configuração",
+      "aliases": [
+        "CI",
+        "CIs"
+      ],
+      "definition": "Registro pontual da configuração, dos atributos e dos relacionamentos de um recurso compatível."
+    },
+    "Configuration recorder": {
+      "term": "Gravador de configuração",
+      "aliases": [
+        "gravador",
+        "gravador gerenciado pelo cliente"
+      ],
+      "definition": "Componente do Config que armazena alterações de configuração para os tipos de recursos selecionados para gravação."
+    },
+    "Configuration snapshot": {
+      "term": "Snapshot de configuração",
+      "aliases": [
+        "snapshot de configuração de recursos"
+      ],
+      "definition": "Coleção de itens de configuração dos recursos que estão sendo gravados em uma conta."
+    },
+    "Conformance pack": {
+      "term": "Pacote de conformidade",
+      "aliases": [
+        "pacote de conformidade da organização"
+      ],
+      "definition": "Conjunto de regras do Config e ações de remediação implantadas juntas, a partir do seu próprio modelo YAML ou como um pacote gerenciado pela AWS."
+    },
+    "Continuous recording": {
+      "term": "Gravação contínua",
+      "aliases": [
+        "Contínua"
+      ],
+      "definition": "Gravação de alterações de configuração sempre que elas ocorrem."
+    },
+    "CSV": {
+      "term": "CSV",
+      "aliases": [
+        "valores separados por vírgula"
+      ],
+      "definition": "Formato de texto que armazena campos como valores separados por vírgula."
+    },
+    "Custom policy rule": {
+      "term": "Regra de política personalizada",
+      "aliases": [
+        "regra do Guard"
+      ],
+      "definition": "Regra do Config cujas verificações de configuração são expressas em Guard em vez de uma função Lambda personalizada."
+    },
+    "Daily recording": {
+      "term": "Gravação diária",
+      "aliases": [
+        "Diária"
+      ],
+      "definition": "Gravação do estado mais recente do recurso ao longo de um período de 24 horas somente quando ele difere do item de configuração gravado anteriormente."
+    },
+    "Dedicated Host": {
+      "term": "Dedicated Host",
+      "aliases": [
+        "Dedicated Hosts"
+      ],
+      "definition": "Servidor físico com capacidade de instâncias EC2 dedicada ao seu uso."
+    },
+    "Delegated administrator": {
+      "term": "Administrador delegado",
+      "aliases": [
+        "admin delegado",
+        "delegado"
+      ],
+      "definition": "Conta-membro autorizada a administrar um serviço integrado específico em toda uma organização."
+    },
+    "Delivery channel": {
+      "term": "Canal de entrega",
+      "aliases": [],
+      "definition": "Configurações de destino do Config que controlam para onde são enviadas as atualizações de configuração e notificações."
+    },
+    "Detective evaluation": {
+      "term": "Avaliação de detecção",
+      "aliases": [
+        "modo de detecção"
+      ],
+      "definition": "Avaliação das configurações de recursos já implantados."
+    },
+    "Dynamic parameter": {
+      "term": "Parâmetro dinâmico",
+      "aliases": [
+        "parâmetro de ID de recurso"
+      ],
+      "definition": "Parâmetro de remediação cujo valor é substituído pelo ID do recurso de destino em tempo de execução."
+    },
+    "Event pattern": {
+      "term": "Padrão de eventos",
+      "aliases": [],
+      "definition": "Condições que o EventBridge compara com um evento para decidir se deve enviá-lo a um destino."
+    },
+    "Finding": {
+      "term": "Descoberta",
+      "aliases": [
+        "descobertas"
+      ],
+      "definition": "Relatório que descreve uma observação de segurança ou conformidade sobre um recurso afetado."
+    },
+    "Guard": {
+      "term": "Guard",
+      "aliases": [
+        "CloudFormation Guard"
+      ],
+      "definition": "Linguagem de política como código para expressar verificações sobre propriedades de configuração de recursos."
+    },
+    "Home Region": {
+      "term": "Região de origem",
+      "aliases": [],
+      "definition": "Região designada na qual o Config grava um determinado tipo de recurso global."
+    },
+    "Hybrid trigger": {
+      "term": "Gatilho híbrido",
+      "aliases": [
+        "híbrido"
+      ],
+      "definition": "Gatilho de regra que combina avaliações de alteração de configuração com avaliações periódicas."
+    },
+    "IAM role": {
+      "term": "Perfil do IAM",
+      "aliases": [
+        "perfil"
+      ],
+      "definition": "Identidade assumível cujas permissões determinam quais ações da AWS ela pode executar."
+    },
+    "JSON": {
+      "term": "JSON",
+      "aliases": [
+        "JavaScript Object Notation"
+      ],
+      "definition": "Formato de dados em texto que representa informações estruturadas com campos nomeados e valores."
+    },
+    "Managed rule": {
+      "term": "Regra gerenciada",
+      "aliases": [
+        "regras gerenciadas"
+      ],
+      "definition": "Verificação de conformidade predefinida do Config criada pela AWS com configurações personalizáveis."
+    },
+    "Organization rule": {
+      "term": "Regra de organização",
+      "aliases": [
+        "regra do Config de organização"
+      ],
+      "definition": "Regra do Config implantada e gerenciada centralmente entre contas em uma organização."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU",
+        "OUs"
+      ],
+      "definition": "Grupo de contas da AWS dentro de uma organização que também pode conter outras unidades organizacionais."
+    },
+    "PassRole": {
+      "term": "PassRole",
+      "aliases": [
+        "iam:PassRole"
+      ],
+      "definition": "Permissão para passar um perfil do IAM a um serviço da AWS para que o serviço possa assumi-lo posteriormente."
+    },
+    "Periodic trigger": {
+      "term": "Gatilho periódico",
+      "aliases": [
+        "periódico"
+      ],
+      "definition": "Gatilho de regra que inicia a avaliação em uma frequência selecionada."
+    },
+    "Proactive evaluation": {
+      "term": "Avaliação proativa",
+      "aliases": [
+        "modo proativo"
+      ],
+      "definition": "Avaliação de propriedades de recursos propostas antes da implantação sem bloquear a implantação nem aplicar remediação."
+    },
+    "Remediation": {
+      "term": "Remediação",
+      "aliases": [
+        "ação de remediação"
+      ],
+      "definition": "Ação corretiva que o Config executa por meio de um documento do Systems Manager Automation para um recurso relatado como fora de conformidade."
+    },
+    "Remediation exception": {
+      "term": "Exceção de remediação",
+      "aliases": [],
+      "definition": "Exclusão que impede a remediação automática de um recurso especificado até que a exceção seja removida."
+    },
+    "Resource": {
+      "term": "Recurso",
+      "aliases": [
+        "recurso da AWS"
+      ],
+      "definition": "Entidade criada e gerenciada na AWS, como uma instância EC2, um volume de armazenamento ou um grupo de segurança."
+    },
+    "Retention period": {
+      "term": "Período de retenção",
+      "aliases": [
+        "RetentionPeriodInDays"
+      ],
+      "definition": "Número de dias que o Config mantém informações históricas de itens de configuração."
+    },
+    "Rule scope": {
+      "term": "Escopo da regra",
+      "aliases": [],
+      "definition": "Tipos de recursos, identificadores ou tags usados para decidir quais alterações de recursos iniciam a avaliação de uma regra."
+    },
+    "Service control policy": {
+      "term": "Política de controle de serviços",
+      "aliases": [
+        "SCP",
+        "SCPs"
+      ],
+      "definition": "Política da organização que limita as permissões máximas disponíveis para usuários e perfis do IAM em contas-membro."
+    },
+    "Service-linked recorder": {
+      "term": "Gravador vinculado ao serviço",
+      "aliases": [
+        "gravador de configuração vinculado ao serviço"
+      ],
+      "definition": "Gravador cujo escopo de recursos é definido pelo serviço da AWS vinculado a ele."
+    },
+    "Service-linked rule": {
+      "term": "Regra vinculada ao serviço",
+      "aliases": [
+        "regra do Config vinculada ao serviço"
+      ],
+      "definition": "Regra do Config pertencente e gerenciada pelo serviço da AWS que a criou."
+    },
+    "SNS topic": {
+      "term": "Tópico do SNS",
+      "aliases": [
+        "tópico"
+      ],
+      "definition": "Canal de comunicação usado para publicar mensagens para endpoints assinantes."
+    },
+    "SQL": {
+      "term": "SQL",
+      "aliases": [
+        "Structured Query Language"
+      ],
+      "definition": "Linguagem para armazenar, processar e recuperar informações em bancos de dados relacionais."
+    },
+    "Static parameter": {
+      "term": "Parâmetro estático",
+      "aliases": [],
+      "definition": "Parâmetro de remediação com valor fixo em vez de um ID de recurso substituído em tempo de execução."
+    },
+    "Tag": {
+      "term": "Tag",
+      "aliases": [
+        "tags"
+      ],
+      "definition": "Rótulo com uma chave e um valor opcional usado para descrever um recurso."
+    },
+    "Tenancy": {
+      "term": "Locação",
+      "aliases": [
+        "locação de posicionamento"
+      ],
+      "definition": "Opção de posicionamento do EC2 que distingue instâncias compartilhadas, Dedicated Instances e Dedicated Hosts."
+    },
+    "Trust relationship": {
+      "term": "Relação de confiança",
+      "aliases": [
+        "política de confiança"
+      ],
+      "definition": "Política do perfil que especifica quais identidades ou serviços podem assumi-lo."
+    },
+    "YAML template": {
+      "term": "Modelo YAML",
+      "aliases": [
+        "YAML"
+      ],
+      "definition": "Documento de texto usado para descrever as regras do Config e ações de remediação em um pacote de conformidade."
+    }
+  }
+}

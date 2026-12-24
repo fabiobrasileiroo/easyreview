@@ -1,0 +1,56 @@
+{
+  "source": "270066a1d8d7",
+  "terms": {
+    "credential provider chain": {
+      "term": "cadeia de provedores de credenciais",
+      "aliases": [
+        "cadeia de provedores"
+      ],
+      "definition": "Uma busca ordenada de fontes de credenciais que para quando credenciais válidas são encontradas."
+    },
+    "pagination": {
+      "term": "paginação",
+      "aliases": [
+        "paginador"
+      ],
+      "definition": "A paginação divide um resultado grande em páginas recuperadas por requisições separadas."
+    },
+    "jitter": {
+      "term": "jitter",
+      "aliases": [],
+      "definition": "O jitter randomiza os atrasos entre novas tentativas para distribuir as requisições de vários clientes."
+    },
+    "instance metadata service": {
+      "term": "serviço de metadados da instância",
+      "aliases": [
+        "IMDS"
+      ],
+      "definition": "Um endpoint de instância do EC2 fornece dados da instância e pode fornecer credenciais para um perfil anexado."
+    },
+    "IAM role": {
+      "term": "perfil do IAM",
+      "aliases": [
+        "perfil"
+      ],
+      "definition": "Um perfil do IAM é uma identidade com permissões que fornece credenciais temporárias quando assumido."
+    },
+    "throttling": {
+      "term": "throttling",
+      "aliases": [
+        "erro de throttling",
+        "limitação de taxa"
+      ],
+      "definition": "O throttling ocorre quando um serviço rejeita uma requisição devido a limites de taxa."
+    },
+    "retry quota": {
+      "term": "cota de novas tentativas",
+      "aliases": [],
+      "definition": "Uma cota de novas tentativas é um orçamento de tokens que pode interromper novas tentativas quando se esgota."
+    },
+    "exponential backoff": {
+      "term": "backoff exponencial",
+      "aliases": [],
+      "definition": "O backoff exponencial aumenta, em média, o atraso entre novas tentativas."
+    }
+  }
+}

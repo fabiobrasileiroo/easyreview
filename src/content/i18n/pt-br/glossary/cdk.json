@@ -1,0 +1,139 @@
+{
+  "source": "1e26c680e9ef",
+  "terms": {
+    "infrastructure as code": {
+      "term": "infraestrutura como código",
+      "aliases": [
+        "IaC"
+      ],
+      "definition": "Definir e gerenciar infraestrutura por meio de código que pode ser armazenado em controle de versão."
+    },
+    "construct": {
+      "term": "construct",
+      "aliases": [],
+      "definition": "Um componente de código reutilizável que descreve um ou mais recursos do CloudFormation e sua configuração."
+    },
+    "stack": {
+      "term": "stack",
+      "aliases": [],
+      "definition": "Um grupo de definições de recursos que o CDK mapeia para uma stack do CloudFormation."
+    },
+    "synthesis": {
+      "term": "síntese",
+      "aliases": [
+        "synth"
+      ],
+      "definition": "Executar uma aplicação CDK para produzir templates do CloudFormation e artefatos de implantação."
+    },
+    "cloud assembly": {
+      "term": "cloud assembly",
+      "aliases": [],
+      "definition": "O conjunto de templates e outros artefatos produzidos pela síntese do CDK para implantação."
+    },
+    "asset": {
+      "term": "ativo",
+      "aliases": [],
+      "definition": "Um arquivo local ou imagem de contêiner empacotado e publicado para uso pela infraestrutura implantada."
+    },
+    "bootstrap": {
+      "term": "bootstrap",
+      "aliases": [
+        "bootstrapping"
+      ],
+      "definition": "Provisionamento de armazenamento e perfis necessários para a implantação do CDK em uma conta e Região da AWS."
+    },
+    "environment": {
+      "term": "ambiente",
+      "aliases": [],
+      "definition": "A conta e a Região da AWS onde os recursos do CDK são implantados."
+    },
+    "service role": {
+      "term": "perfil de serviço",
+      "aliases": [],
+      "definition": "Um perfil do IAM que um serviço da AWS assume para executar ações em seu nome."
+    },
+    "context": {
+      "term": "contexto",
+      "aliases": [],
+      "definition": "Configurações de chave-valor e informações de ambiente em cache associadas a um construct do CDK."
+    },
+    "Aspect": {
+      "term": "Aspect",
+      "aliases": [],
+      "definition": "Uma operação que o CDK aplica aos constructs em um escopo durante a síntese."
+    },
+    "scope": {
+      "term": "escopo",
+      "aliases": [],
+      "definition": "Um construct e seus filhos aos quais uma operação, como um Aspect, se aplica."
+    },
+    "stage": {
+      "term": "estágio",
+      "aliases": [],
+      "definition": "Um grupo de stacks relacionadas implantadas juntas em uma aplicação CDK."
+    },
+    "wave": {
+      "term": "onda",
+      "aliases": [],
+      "definition": "Um grupo de estágios de pipeline do CDK que podem ser implantados em paralelo."
+    },
+    "snapshot test": {
+      "term": "teste de snapshot",
+      "aliases": [],
+      "definition": "Um teste que compara um template sintetizado com uma linha de base armazenada anteriormente."
+    },
+    "fine-grained assertion": {
+      "term": "asserção granular",
+      "aliases": [],
+      "definition": "Um teste de uma propriedade ou requisito específico em um template do CloudFormation gerado."
+    },
+    "drift": {
+      "term": "drift",
+      "aliases": [],
+      "definition": "Uma diferença entre a configuração de um recurso implantado e seu template do CloudFormation."
+    },
+    "removal policy": {
+      "term": "política de remoção",
+      "aliases": [],
+      "definition": "Uma configuração de recurso que determina o que acontece com ele quando sua stack é destruída."
+    },
+    "Amazon Machine Image": {
+      "term": "Amazon Machine Image",
+      "aliases": [
+        "AMI"
+      ],
+      "definition": "Uma imagem usada para iniciar instâncias EC2 que o CDK pode consultar e armazenar em cache durante a síntese."
+    },
+    "change set": {
+      "term": "conjunto de alterações",
+      "aliases": [],
+      "definition": "Uma atualização proposta do CloudFormation que pode ser preparada para revisão antes da execução."
+    },
+    "custom resource": {
+      "term": "recurso personalizado",
+      "aliases": [],
+      "definition": "Uma definição de recurso que permite ao CloudFormation executar lógica personalizada durante a implantação."
+    },
+    "self-updating pipeline": {
+      "term": "pipeline autoatualizável",
+      "aliases": [
+        "pipeline automutável"
+      ],
+      "definition": "Um pipeline que se reconfigura quando sua aplicação CDK adiciona estágios ou stacks."
+    },
+    "IAM role": {
+      "term": "perfil do IAM",
+      "aliases": [
+        "perfil"
+      ],
+      "definition": "Uma identidade que um usuário, uma aplicação ou um serviço assume para obter um conjunto de permissões."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Uma string que identifica exclusivamente um recurso da AWS."
+    }
+  }
+}

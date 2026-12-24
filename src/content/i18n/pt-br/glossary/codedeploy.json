@@ -1,0 +1,298 @@
+{
+  "source": "5afdbdaa3965",
+  "terms": {
+    "application revision": {
+      "term": "revisão de aplicação",
+      "aliases": [
+        "revisão",
+        "pacote de revisão"
+      ],
+      "definition": "Uma versão do conteúdo da aplicação e das instruções de implantação que o CodeDeploy pode liberar."
+    },
+    "deployment group": {
+      "term": "grupo de implantação",
+      "aliases": [],
+      "definition": "Os destinos de implantação e as configurações associadas que o CodeDeploy usa para uma liberação de aplicação."
+    },
+    "deployment configuration": {
+      "term": "configuração de implantação",
+      "aliases": [],
+      "definition": "Regras que controlam o ritmo da implantação e decidem se uma implantação é bem-sucedida."
+    },
+    "compute platform": {
+      "term": "plataforma de computação",
+      "aliases": [],
+      "definition": "O tipo de recurso de computação no qual uma aplicação é implantada."
+    },
+    "in-place deployment": {
+      "term": "implantação in-place",
+      "aliases": [
+        "in-place"
+      ],
+      "definition": "Uma implantação que atualiza a aplicação em suas instâncias existentes."
+    },
+    "blue/green deployment": {
+      "term": "implantação blue/green",
+      "aliases": [
+        "blue/green"
+      ],
+      "definition": "Uma implantação que prepara um ambiente substituto antes de mover o tráfego do ambiente original."
+    },
+    "canary deployment": {
+      "term": "implantação canário",
+      "aliases": [
+        "canário"
+      ],
+      "definition": "Uma mudança de tráfego que envia uma parcela inicial ao ambiente substituto e o restante após um intervalo de espera."
+    },
+    "linear deployment": {
+      "term": "implantação linear",
+      "aliases": [
+        "linear"
+      ],
+      "definition": "Uma mudança de tráfego que transfere parcelas iguais em intervalos de tempo iguais."
+    },
+    "all-at-once deployment": {
+      "term": "implantação tudo de uma vez",
+      "aliases": [
+        "tudo de uma vez"
+      ],
+      "definition": "Uma implantação que move todo o tráfego para o ambiente substituto em uma única etapa."
+    },
+    "AppSpec": {
+      "term": "AppSpec",
+      "aliases": [
+        "arquivo de especificação da aplicação"
+      ],
+      "definition": "Um arquivo de instruções de implantação que descreve recursos ou instalação de arquivos e hooks de ciclo de vida opcionais."
+    },
+    "lifecycle hook": {
+      "term": "hook de ciclo de vida",
+      "aliases": [
+        "hook"
+      ],
+      "definition": "Um ponto nomeado na implantação em que um script especificado ou uma função de validação pode ser executado."
+    },
+    "instance profile": {
+      "term": "perfil de instância",
+      "aliases": [
+        "perfil de instância do IAM"
+      ],
+      "definition": "Um contêiner que fornece um perfil do IAM para aplicações em execução em uma instância do EC2."
+    },
+    "service role": {
+      "term": "perfil de serviço",
+      "aliases": [],
+      "definition": "Um perfil do IAM que permite que um serviço da AWS atue em recursos da AWS."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um identificador que nomeia exclusivamente um recurso da AWS."
+    },
+    "temporary security credentials": {
+      "term": "credenciais de segurança temporárias",
+      "aliases": [
+        "credenciais STS",
+        "credenciais de sessão"
+      ],
+      "definition": "Credenciais com tempo de vida limitado que autorizam solicitações a recursos da AWS."
+    },
+    "interface VPC endpoint": {
+      "term": "endpoint de interface da VPC",
+      "aliases": [
+        "endpoint de interface"
+      ],
+      "definition": "Um ponto de entrada de rede privado usado para alcançar um serviço sem conexão pública com a internet."
+    },
+    "gateway endpoint": {
+      "term": "endpoint de gateway",
+      "aliases": [],
+      "definition": "Um destino de tabela de rotas que fornece acesso a serviços da AWS compatíveis sem um dispositivo NAT ou gateway da internet."
+    },
+    "HTTPS": {
+      "term": "HTTPS",
+      "aliases": [],
+      "definition": "Comunicação HTTP protegida com criptografia TLS."
+    },
+    "association": {
+      "term": "associação",
+      "aliases": [
+        "associação do State Manager"
+      ],
+      "definition": "Uma instrução que especifica uma configuração desejada para instâncias gerenciadas em um agendamento."
+    },
+    "bootstrap": {
+      "term": "bootstrap",
+      "aliases": [
+        "bootstrapping"
+      ],
+      "definition": "O trabalho de configuração inicial executado após a inicialização de uma instância."
+    },
+    "machine image": {
+      "term": "imagem de máquina",
+      "aliases": [
+        "AMI",
+        "Amazon Machine Image"
+      ],
+      "definition": "Um modelo que contém a configuração de software usada para iniciar uma instância do EC2."
+    },
+    "minimum healthy hosts": {
+      "term": "mínimo de hosts íntegros",
+      "aliases": [],
+      "definition": "A contagem ou porcentagem de instâncias que deve permanecer disponível durante uma implantação."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Um local separado dentro de uma Região da AWS."
+    },
+    "alias": {
+      "term": "alias",
+      "aliases": [
+        "alias do Lambda"
+      ],
+      "definition": "Uma referência nomeada para uma versão de função do Lambda que também pode dividir o tráfego entre versões."
+    },
+    "weighted alias": {
+      "term": "alias ponderado",
+      "aliases": [],
+      "definition": "Um alias do Lambda configurado para dividir solicitações entre duas versões da função."
+    },
+    "task definition": {
+      "term": "definição de tarefa",
+      "aliases": [],
+      "definition": "A configuração que descreve como os contêineres devem ser executados em uma aplicação do ECS."
+    },
+    "task set": {
+      "term": "conjunto de tarefas",
+      "aliases": [],
+      "definition": "Um conjunto de tarefas do ECS executando uma versão da aplicação durante a implantação."
+    },
+    "target group": {
+      "term": "grupo de destino",
+      "aliases": [],
+      "definition": "Um conjunto de destinos registrados para os quais um balanceador de carga roteia solicitações."
+    },
+    "listener": {
+      "term": "ouvinte",
+      "aliases": [],
+      "definition": "Um ponto de entrada do balanceador de carga que recebe solicitações e as direciona para grupos de destino."
+    },
+    "deployment controller": {
+      "term": "controlador de implantação",
+      "aliases": [],
+      "definition": "A configuração do serviço que seleciona qual sistema gerencia as implantações do ECS."
+    },
+    "callback": {
+      "term": "callback",
+      "aliases": [],
+      "definition": "Uma chamada de API explícita feita por uma função de validação para informar seu resultado ao CodeDeploy."
+    },
+    "scale-out": {
+      "term": "scale-out",
+      "aliases": [],
+      "definition": "Um aumento na contagem de instâncias de um grupo do Auto Scaling."
+    },
+    "scale-in": {
+      "term": "scale-in",
+      "aliases": [],
+      "definition": "Uma redução na contagem de instâncias de um grupo do Auto Scaling."
+    },
+    "launch deployment": {
+      "term": "implantação de inicialização",
+      "aliases": [],
+      "definition": "Uma implantação que instala o código da aplicação enquanto uma nova instância do Auto Scaling aguarda para entrar em serviço."
+    },
+    "termination deployment": {
+      "term": "implantação de encerramento",
+      "aliases": [],
+      "definition": "Uma implantação que executa eventos de desligamento antes que uma instância do Auto Scaling seja encerrada sem instalar uma revisão."
+    },
+    "rollback": {
+      "term": "reversão",
+      "aliases": [],
+      "definition": "Uma liberação de uma revisão anterior da aplicação como uma nova implantação."
+    },
+    "health check": {
+      "term": "verificação de integridade",
+      "aliases": [],
+      "definition": "Uma solicitação recorrente que um balanceador de carga usa para decidir se um destino pode receber tráfego."
+    },
+    "alarm": {
+      "term": "alarme",
+      "aliases": [
+        "alarme do CloudWatch"
+      ],
+      "definition": "Uma regra que monitora uma métrica e muda de estado quando suas condições de avaliação são atendidas."
+    },
+    "event pattern": {
+      "term": "padrão de evento",
+      "aliases": [],
+      "definition": "Um filtro que identifica quais eventos recebidos devem corresponder a uma regra do EventBridge."
+    },
+    "best effort": {
+      "term": "melhor esforço",
+      "aliases": [
+        "entrega por melhor esforço"
+      ],
+      "definition": "Um modelo de entrega de eventos de serviço no qual alguns eventos podem não chegar ao EventBridge."
+    },
+    "standard streams": {
+      "term": "fluxos padrão",
+      "aliases": [
+        "stdin",
+        "stdout",
+        "stderr"
+      ],
+      "definition": "Os canais de entrada, saída e erro anexados a um processo em execução."
+    },
+    "IAM role": {
+      "term": "perfil do IAM",
+      "aliases": [
+        "perfil"
+      ],
+      "definition": "Uma identidade da AWS com permissões que softwares ou usuários podem assumir."
+    },
+    "Auto Scaling group": {
+      "term": "grupo do Auto Scaling",
+      "aliases": [
+        "ASG"
+      ],
+      "definition": "Uma coleção de instâncias do EC2 gerenciadas em conjunto para escalabilidade e disponibilidade."
+    },
+    "YAML": {
+      "term": "YAML",
+      "aliases": [],
+      "definition": "Um formato de texto usado para expressar configuração estruturada, como um arquivo AppSpec."
+    },
+    "JSON": {
+      "term": "JSON",
+      "aliases": [],
+      "definition": "Um formato de texto para dados estruturados que arquivos AppSpec do Lambda e do ECS podem usar."
+    },
+    "message queue": {
+      "term": "fila de mensagens",
+      "aliases": [
+        "fila"
+      ],
+      "definition": "Um armazenamento que mantém mensagens até que um consumidor as recupere."
+    },
+    "configuration parameter": {
+      "term": "parâmetro de configuração",
+      "aliases": [
+        "parâmetro"
+      ],
+      "definition": "Uma configuração nomeada que um software pode recuperar do Parameter Store."
+    },
+    "cfn-init": {
+      "term": "cfn-init",
+      "aliases": [],
+      "definition": "Um auxiliar do CloudFormation usado para executar scripts de configuração em uma instância recém-provisionada."
+    }
+  }
+}

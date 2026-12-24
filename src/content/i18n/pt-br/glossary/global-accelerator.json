@@ -1,0 +1,50 @@
+{
+  "source": "01159a661d98",
+  "terms": {
+    "endpoint": {
+      "term": "endpoint",
+      "aliases": [
+        "endpoints"
+      ],
+      "definition": "Recurso regional que recebe tráfego de aplicação de um acelerador."
+    },
+    "listener": {
+      "term": "listener",
+      "aliases": [],
+      "definition": "Componente do acelerador que aceita conexões de clientes nos protocolos e portas configurados."
+    },
+    "endpoint group": {
+      "term": "grupo de endpoints",
+      "aliases": [
+        "grupos de endpoints"
+      ],
+      "definition": "Grupo de endpoints do acelerador localizados em uma única Região da AWS."
+    },
+    "traffic dial": {
+      "term": "discador de tráfego",
+      "aliases": [
+        "discadores de tráfego"
+      ],
+      "definition": "Controle que limita o percentual de tráfego já direcionado a um grupo de endpoints."
+    },
+    "endpoint weight": {
+      "term": "peso do endpoint",
+      "aliases": [
+        "pesos de endpoint"
+      ],
+      "definition": "Valor usado para distribuir o tráfego entre os endpoints em um grupo."
+    },
+    "idle timeout": {
+      "term": "tempo limite de inatividade",
+      "aliases": [],
+      "definition": "Período sem envio ou recebimento de dados após o qual o Global Accelerator encerra uma conexão."
+    },
+    "alias record": {
+      "term": "registro de alias",
+      "aliases": [
+        "alias do Route 53"
+      ],
+      "definition": "Registro do Route 53 que pode direcionar um nome de domínio para um acelerador."
+    }
+  }
+}

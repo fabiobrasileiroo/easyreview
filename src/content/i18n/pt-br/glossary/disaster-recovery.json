@@ -1,0 +1,168 @@
+{
+  "source": "58581647423c",
+  "terms": {
+    "Recovery time objective": {
+      "term": "Objetivo de tempo de recuperação",
+      "aliases": [
+        "RTO"
+      ],
+      "definition": "A maior interrupção de serviço que um negócio está disposto a aceitar."
+    },
+    "Recovery point objective": {
+      "term": "Objetivo de ponto de recuperação",
+      "aliases": [
+        "RPO"
+      ],
+      "definition": "Os dados recuperáveis mais antigos que um negócio pode aceitar em uma interrupção, medidos como um intervalo de tempo."
+    },
+    "Disaster recovery": {
+      "term": "Recuperação de desastres",
+      "aliases": [
+        "DR"
+      ],
+      "definition": "A preparação e as ações usadas para restaurar uma carga de trabalho após uma interrupção grave."
+    },
+    "Failover": {
+      "term": "Failover",
+      "aliases": [],
+      "definition": "A transferência do tráfego de produção do ambiente primário para um ambiente de recuperação."
+    },
+    "Failback": {
+      "term": "Failback",
+      "aliases": [],
+      "definition": "O retorno de uma carga de trabalho recuperada para sua infraestrutura de origem original."
+    },
+    "Recovery drill": {
+      "term": "Simulação de recuperação",
+      "aliases": [],
+      "definition": "Um ensaio que inicia recursos de recuperação para testar o procedimento de recuperação."
+    },
+    "Game day": {
+      "term": "Game day",
+      "aliases": [],
+      "definition": "Um exercício de falha planejado que envolve as equipes e os procedimentos usados em incidentes reais."
+    },
+    "Pilot light": {
+      "term": "Pilot light",
+      "aliases": [],
+      "definition": "Um design de recuperação com dados e infraestrutura principal prontos, mas que precisa de mais recursos para processar solicitações."
+    },
+    "Warm standby": {
+      "term": "Warm standby",
+      "aliases": [],
+      "definition": "Uma implantação de recuperação funcional mantida em capacidade reduzida até precisar assumir a operação."
+    },
+    "Hot standby": {
+      "term": "Hot standby",
+      "aliases": [],
+      "definition": "Um warm standby dimensionado para atender a toda a carga de produção."
+    },
+    "Active-active": {
+      "term": "Ativo-ativo",
+      "aliases": [
+        "ativo-ativo multissite"
+      ],
+      "definition": "Um design em que cargas de trabalho em várias Regiões atendem ao tráfego durante a operação normal."
+    },
+    "Infrastructure as code": {
+      "term": "Infraestrutura como código",
+      "aliases": [
+        "IaC"
+      ],
+      "definition": "Definições de infraestrutura armazenadas como modelos que podem implantar os recursos necessários."
+    },
+    "Asynchronous replication": {
+      "term": "Replicação assíncrona",
+      "aliases": [],
+      "definition": "Cópia de alterações para outro armazenamento de dados depois que a origem as aceita."
+    },
+    "Replication lag": {
+      "term": "Atraso de replicação",
+      "aliases": [],
+      "definition": "O atraso entre uma alteração na origem e sua chegada a uma réplica."
+    },
+    "Point-in-time recovery": {
+      "term": "Recuperação para um ponto no tempo",
+      "aliases": [
+        "PITR"
+      ],
+      "definition": "Restauração de dados para um estado recuperável anterior."
+    },
+    "Data plane": {
+      "term": "Plano de dados",
+      "aliases": [],
+      "definition": "A parte de um serviço que executa seu trabalho operacional contínuo."
+    },
+    "Control plane": {
+      "term": "Plano de controle",
+      "aliases": [],
+      "definition": "A parte de um serviço usada para criar ou alterar sua configuração."
+    },
+    "DNS time to live": {
+      "term": "Tempo de vida de DNS",
+      "aliases": [
+        "TTL"
+      ],
+      "definition": "O intervalo durante o qual um resolvedor DNS pode armazenar uma resposta em cache antes de consultar novamente."
+    },
+    "Hard dependency": {
+      "term": "Dependência rígida",
+      "aliases": [],
+      "definition": "Um componente sem o qual uma carga de trabalho não pode operar e para o qual não há substituto disponível."
+    },
+    "Soft dependency": {
+      "term": "Dependência flexível",
+      "aliases": [],
+      "definition": "Um componente que uma carga de trabalho pode substituir temporariamente ou operar sem ele com funcionalidade reduzida."
+    },
+    "Stop condition": {
+      "term": "Condição de parada",
+      "aliases": [],
+      "definition": "Um limite configurado que interrompe um experimento do FIS por meio de um alarme do CloudWatch."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Um local isolado dentro de uma Região da AWS."
+    },
+    "AWS Region": {
+      "term": "Região da AWS",
+      "aliases": [
+        "Região"
+      ],
+      "definition": "Uma área geográfica separada que contém várias Zonas de Disponibilidade isoladas."
+    },
+    "Read replica": {
+      "term": "Réplica de leitura",
+      "aliases": [],
+      "definition": "Uma cópia de banco de dados somente leitura que recebe alterações de um banco de dados de origem."
+    },
+    "Synchronous replication": {
+      "term": "Replicação síncrona",
+      "aliases": [],
+      "definition": "Replicação que mantém um banco de dados em espera sincronizado com seu primário."
+    },
+    "Origin": {
+      "term": "Origem",
+      "aliases": [],
+      "definition": "O servidor ou local de armazenamento que o CloudFront contata para obter conteúdo não armazenado em cache."
+    },
+    "Last writer wins": {
+      "term": "Último gravador vence",
+      "aliases": [],
+      "definition": "Tratamento de conflitos que mantém a atualização de item com o timestamp interno mais recente."
+    },
+    "Delete marker": {
+      "term": "Marcador de exclusão",
+      "aliases": [],
+      "definition": "Um marcador em um bucket S3 com versionamento que faz o objeto parecer excluído sem remover suas versões anteriores."
+    },
+    "Logically air-gapped vault": {
+      "term": "Cofre isolado logicamente",
+      "aliases": [],
+      "definition": "Um cofre do AWS Backup com bloqueio de cofre em modo de conformidade que pode ser compartilhado com outras contas para recuperação."
+    }
+  }
+}

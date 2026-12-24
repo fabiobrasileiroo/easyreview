@@ -1,0 +1,24 @@
+{
+  "source": "461c1b6375c7",
+  "terms": {
+    "Kubernetes control plane": {
+      "term": "Plano de controle do Kubernetes",
+      "aliases": [
+        "plano de controle"
+      ],
+      "definition": "Os componentes do Kubernetes que gerenciam o cluster e agendam contêineres."
+    },
+    "etcd": {
+      "term": "etcd",
+      "aliases": [],
+      "definition": "O banco de dados de configuração usado por clusters do Kubernetes."
+    },
+    "reproducible build": {
+      "term": "build reproduzível",
+      "aliases": [
+        "builds reproduzíveis"
+      ],
+      "definition": "Um build que pode ser recriado a partir do código-fonte e das ferramentas de build fornecidos."
+    }
+  }
+}

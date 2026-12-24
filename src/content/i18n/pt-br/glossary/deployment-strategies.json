@@ -1,0 +1,149 @@
+{
+  "source": "0e055428c1cd",
+  "terms": {
+    "Mutable deployment": {
+      "term": "Implantação mutável",
+      "aliases": [
+        "Implantação in-place"
+      ],
+      "definition": "Uma implantação altera o software da aplicação nos servidores existentes."
+    },
+    "Immutable deployment": {
+      "term": "Implantação imutável",
+      "aliases": [],
+      "definition": "Uma implantação inicia um novo conjunto de servidores a partir da configuração ou versão da aplicação desejada."
+    },
+    "Blue/green deployment": {
+      "term": "Implantação azul/verde",
+      "aliases": [],
+      "definition": "Um novo ambiente é testado ao lado do ambiente antigo antes que o tráfego de produção seja transferido para ele."
+    },
+    "Rolling deployment": {
+      "term": "Implantação rotativa",
+      "aliases": [],
+      "definition": "Uma implantação atualiza ou substitui uma parte da capacidade da aplicação por vez."
+    },
+    "Batch": {
+      "term": "Lote",
+      "aliases": [],
+      "definition": "Um subconjunto de instâncias processado em conjunto durante uma implantação rotativa."
+    },
+    "Canary deployment": {
+      "term": "Implantação canário",
+      "aliases": [],
+      "definition": "Uma nova versão recebe primeiro uma parcela selecionada do tráfego antes que o tráfego restante seja direcionado após avaliação."
+    },
+    "Linear deployment": {
+      "term": "Implantação linear",
+      "aliases": [],
+      "definition": "O tráfego é transferido para uma nova versão em incrementos percentuais iguais com intervalos de espera entre eles."
+    },
+    "Bake time": {
+      "term": "Tempo de estabilização",
+      "aliases": [],
+      "definition": "Um período de observação que mantém ambas as revisões do ECS em execução após a transferência do tráfego de produção."
+    },
+    "Lifecycle hook": {
+      "term": "Hook de ciclo de vida",
+      "aliases": [],
+      "definition": "Um script ou função de validação executado em um ponto nomeado do processo de implantação."
+    },
+    "Health gate": {
+      "term": "Gate de integridade",
+      "aliases": [],
+      "definition": "Uma verificação de integridade ou condição de alarme que pode impedir o prosseguimento de uma implantação."
+    },
+    "Circuit breaker": {
+      "term": "Circuit breaker",
+      "aliases": [],
+      "definition": "Um controle de implantação que detecta falhas de inicialização ou integridade e pode iniciar uma reversão configurada."
+    },
+    "Readiness probe": {
+      "term": "Sonda de prontidão",
+      "aliases": [],
+      "definition": "Uma verificação que decide se um pod do Kubernetes pode receber tráfego de um Service."
+    },
+    "Liveness probe": {
+      "term": "Sonda de atividade",
+      "aliases": [],
+      "definition": "Uma verificação que detecta falhas na carga de trabalho que exigem a reinicialização do contêiner."
+    },
+    "Pod": {
+      "term": "Pod",
+      "aliases": [],
+      "definition": "Uma unidade de carga de trabalho do Kubernetes que executa um ou mais contêineres."
+    },
+    "Checkpoint": {
+      "term": "Ponto de verificação",
+      "aliases": [],
+      "definition": "Uma pausa após a substituição parcial de instâncias que permite avaliar o progresso."
+    },
+    "Instance refresh": {
+      "term": "Atualização de instâncias",
+      "aliases": [],
+      "definition": "Uma operação do Auto Scaling que aplica uma configuração desejada por meio da substituição de instâncias ou volumes raiz."
+    },
+    "Application revision": {
+      "term": "Revisão da aplicação",
+      "aliases": [],
+      "definition": "Uma versão empacotada dos arquivos da aplicação selecionada para implantação."
+    },
+    "Database schema": {
+      "term": "Esquema de banco de dados",
+      "aliases": [],
+      "definition": "A estrutura de um banco de dados que define suas tabelas, campos e relacionamentos."
+    },
+    "Backward compatibility": {
+      "term": "Compatibilidade com versões anteriores",
+      "aliases": [],
+      "definition": "Um esquema alterado permanece utilizável por código antigo da aplicação, ou código novo funciona com um esquema mais antigo."
+    },
+    "CNAME": {
+      "term": "CNAME",
+      "aliases": [],
+      "definition": "Um registro de alias de DNS que redireciona o nome de um ambiente para seu destino."
+    },
+    "Golden AMI": {
+      "term": "Golden AMI",
+      "aliases": [],
+      "definition": "Uma imagem de máquina reutilizável que contém software e configurações pré-instalados para instâncias da aplicação."
+    },
+    "Prebaking": {
+      "term": "Prebaking",
+      "aliases": [],
+      "definition": "Componentes da aplicação são instalados em uma imagem de máquina antes da execução das instâncias."
+    },
+    "Bootstrapping": {
+      "term": "Bootstrapping",
+      "aliases": [],
+      "definition": "A instalação e a configuração são executadas quando uma nova instância é iniciada."
+    },
+    "User data": {
+      "term": "Dados do usuário",
+      "aliases": [],
+      "definition": "Configurações de inicialização ou scripts fornecidos a uma instância EC2 na inicialização."
+    },
+    "Launch template": {
+      "term": "Modelo de execução",
+      "aliases": [],
+      "definition": "Configurações de execução do EC2 armazenadas que identificam a imagem e a configuração para novas instâncias."
+    },
+    "Image recipe": {
+      "term": "Receita de imagem",
+      "aliases": [],
+      "definition": "Uma imagem base e componentes de compilação e teste selecionados que definem a imagem a ser criada."
+    },
+    "Component": {
+      "term": "Componente",
+      "aliases": [],
+      "definition": "Instruções de instalação, configuração ou teste que formam uma parte reutilizável de uma receita de imagem."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um grupo dentro do AWS Organizations que pode receber permissão de execução para uma AMI distribuída."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source": "6d2f98dbed3b",
+  "terms": {
+    "data stream": {
+      "term": "fluxo de dados",
+      "aliases": [
+        "stream"
+      ],
+      "definition": "Um fluxo de dados é um fluxo contínuo de registros de dados."
+    },
+    "checkpoint": {
+      "term": "checkpoint",
+      "aliases": [],
+      "definition": "Um checkpoint é um backup de uma aplicação em execução usado para recuperação após uma interrupção inesperada."
+    },
+    "Kinesis Processing Unit": {
+      "term": "Kinesis Processing Unit",
+      "aliases": [
+        "KPU"
+      ],
+      "definition": "Uma Kinesis Processing Unit é uma unidade de capacidade de computação para uma aplicação Flink gerenciada."
+    },
+    "snapshot": {
+      "term": "snapshot",
+      "aliases": [],
+      "definition": "Um snapshot é um backup do estado da aplicação."
+    },
+    "connector": {
+      "term": "conector",
+      "aliases": [
+        "conector de origem",
+        "conector de destino"
+      ],
+      "definition": "Um conector permite que uma aplicação Flink leia dados externos ou grave em um local externo."
+    }
+  }
+}

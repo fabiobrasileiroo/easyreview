@@ -1,0 +1,58 @@
+{
+  "source": "a27e10613ddc",
+  "terms": {
+    "Storage virtual machine": {
+      "term": "Máquina virtual de armazenamento",
+      "aliases": [
+        "SVM"
+      ],
+      "definition": "Um servidor de armazenamento virtual com endpoints usados para acessar e gerenciar seus dados."
+    },
+    "Multipathing": {
+      "term": "Múltiplos caminhos",
+      "aliases": [],
+      "definition": "Uso de múltiplos caminhos do cliente para servidores de armazenamento, permitindo alternar caminhos em caso de falha."
+    },
+    "Capacity pool": {
+      "term": "Pool de capacidade",
+      "aliases": [],
+      "definition": "Uma camada de armazenamento elástica para dados que toleram latência maior que a do armazenamento SSD."
+    },
+    "Snapshot": {
+      "term": "Snapshot",
+      "aliases": [],
+      "definition": "Uma cópia dos dados em um ponto específico no tempo."
+    },
+    "Volume": {
+      "term": "Volume",
+      "aliases": [],
+      "definition": "Um contêiner isolado para arquivos, diretórios ou unidades de armazenamento iSCSI."
+    },
+    "Junction path": {
+      "term": "Caminho de junção",
+      "aliases": [],
+      "definition": "O local onde um volume é montado na árvore de arquivos de uma máquina virtual de armazenamento."
+    },
+    "NFS": {
+      "term": "NFS",
+      "aliases": [
+        "Network File System"
+      ],
+      "definition": "Um protocolo para acessar arquivos compartilhados em uma rede."
+    },
+    "SMB": {
+      "term": "SMB",
+      "aliases": [
+        "Server Message Block"
+      ],
+      "definition": "Um protocolo para acessar arquivos compartilhados em uma rede."
+    },
+    "iSCSI": {
+      "term": "iSCSI",
+      "aliases": [
+        "Internet Small Computer Systems Interface"
+      ],
+      "definition": "Um protocolo para acessar armazenamento em blocos compartilhado em uma rede."
+    }
+  }
+}

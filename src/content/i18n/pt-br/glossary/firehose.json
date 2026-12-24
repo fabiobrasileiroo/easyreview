@@ -1,0 +1,103 @@
+{
+  "source": "213d3e63ec73",
+  "terms": {
+    "Buffering hint": {
+      "term": "Dica de buffer",
+      "aliases": [
+        "tamanho do buffer",
+        "intervalo de buffer"
+      ],
+      "definition": "Uma dica de buffer informa ao Firehose quantos dados ou quanto tempo acumular antes da entrega ao destino."
+    },
+    "Delivery role": {
+      "term": "Perfil de entrega",
+      "aliases": [
+        "perfil de entrega do IAM"
+      ],
+      "definition": "Um perfil de entrega concede ao Firehose as permissões necessárias para ler origens, processar registros e gravar em destinos."
+    },
+    "Trust policy": {
+      "term": "Política de confiança",
+      "aliases": [],
+      "definition": "Uma política de confiança especifica quem pode assumir um perfil do IAM."
+    },
+    "COPY": {
+      "term": "COPY",
+      "aliases": [],
+      "definition": "COPY é o comando do Redshift que o Firehose usa para carregar objetos preparados no S3 em uma tabela."
+    },
+    "Schema": {
+      "term": "Esquema",
+      "aliases": [],
+      "definition": "Um esquema descreve os nomes e tipos de campos usados para interpretar registros de entrada."
+    },
+    "Deserializer": {
+      "term": "Desserializador",
+      "aliases": [],
+      "definition": "Um desserializador lê dados de entrada codificados nos campos usados pela conversão de formato."
+    },
+    "Serializer": {
+      "term": "Serializador",
+      "aliases": [],
+      "definition": "Um serializador grava dados interpretados no formato de saída escolhido."
+    },
+    "Columnar format": {
+      "term": "Formato colunar",
+      "aliases": [],
+      "definition": "Um formato colunar armazena dados por coluna para reduzir o armazenamento e o trabalho de consulta."
+    },
+    "Deaggregation": {
+      "term": "Desagregação",
+      "aliases": [],
+      "definition": "A desagregação separa vários registros de entrada combinados antes do processamento posterior."
+    },
+    "Dynamic partitioning": {
+      "term": "Particionamento dinâmico",
+      "aliases": [],
+      "definition": "O particionamento dinâmico usa valores de registro para enviar dados a prefixos selecionados do S3."
+    },
+    "Base64": {
+      "term": "Base64",
+      "aliases": [
+        "codificação base64"
+      ],
+      "definition": "Base64 é a codificação de texto exigida para dados de registro retornados por uma transformação do Lambda no Firehose."
+    },
+    "Backfill": {
+      "term": "Preenchimento retroativo",
+      "aliases": [
+        "preenchimento retroativo manual"
+      ],
+      "definition": "O preenchimento retroativo carrega dados que uma tentativa de entrega anterior ignorou."
+    },
+    "Manifest": {
+      "term": "Manifesto",
+      "aliases": [
+        "arquivo de manifesto"
+      ],
+      "definition": "Um manifesto identifica os objetos do S3 ignorados durante um carregamento no Redshift para que possam ser carregados manualmente."
+    },
+    "At-least-once delivery": {
+      "term": "Entrega pelo menos uma vez",
+      "aliases": [],
+      "definition": "A entrega pelo menos uma vez permite que um registro seja entregue novamente quando uma tentativa é repetida."
+    },
+    "Direct PUT": {
+      "term": "Direct PUT",
+      "aliases": [
+        "DirectPut"
+      ],
+      "definition": "O Direct PUT envia registros de aplicação ao Firehose por meio de suas APIs PutRecord ou PutRecordBatch."
+    },
+    "Parquet": {
+      "term": "Parquet",
+      "aliases": [],
+      "definition": "Parquet é um formato de arquivo colunar que o Firehose pode produzir a partir de JSON antes da entrega ao S3."
+    },
+    "ORC": {
+      "term": "ORC",
+      "aliases": [],
+      "definition": "ORC é um formato de arquivo colunar que o Firehose pode produzir a partir de JSON antes da entrega ao S3."
+    }
+  }
+}

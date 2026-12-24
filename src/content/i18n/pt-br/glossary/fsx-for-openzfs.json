@@ -1,0 +1,52 @@
+{
+  "source": "ed2800e4e764",
+  "terms": {
+    "Network File System": {
+      "term": "Network File System",
+      "aliases": [
+        "NFS"
+      ],
+      "definition": "Protocolo que permite que clientes acessem arquivos pela rede."
+    },
+    "snapshot": {
+      "term": "snapshot",
+      "aliases": [],
+      "definition": "Imagem somente leitura de um volume em um ponto no tempo."
+    },
+    "clone volume": {
+      "term": "volume clone",
+      "aliases": [
+        "clone"
+      ],
+      "definition": "Volume gravável inicializado a partir de um snapshot e dependente dele."
+    },
+    "NFS export": {
+      "term": "exportação NFS",
+      "aliases": [
+        "exportações NFS"
+      ],
+      "definition": "Configuração de volume que determina quais clientes podem acessá-lo e suas opções de NFS."
+    },
+    "volume quota": {
+      "term": "cota de volume",
+      "aliases": [
+        "cota"
+      ],
+      "definition": "Limite na quantidade de armazenamento que um volume pode usar."
+    },
+    "volume reservation": {
+      "term": "reserva de volume",
+      "aliases": [
+        "reserva"
+      ],
+      "definition": "Quantidade especificada de armazenamento garantida para um volume."
+    },
+    "full-copy volume": {
+      "term": "volume de cópia completa",
+      "aliases": [
+        "cópia completa"
+      ],
+      "definition": "Volume copiado de um snapshot sem dependência contínua desse snapshot."
+    }
+  }
+}

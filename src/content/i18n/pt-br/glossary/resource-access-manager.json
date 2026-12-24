@@ -1,0 +1,51 @@
+{
+  "source": "1e1d17eb2e7f",
+  "terms": {
+    "Resource share": {
+      "term": "Compartilhamento de recursos",
+      "aliases": [],
+      "definition": "Uma configuração que identifica recursos próprios, seus destinatários e suas permissões gerenciadas."
+    },
+    "Managed permission": {
+      "term": "Permissão gerenciada",
+      "aliases": [],
+      "definition": "Uma permissão que define quais ações um destinatário pode executar em um recurso compartilhado."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um grupo de contas dentro de uma organização na AWS."
+    },
+    "Virtual private cloud": {
+      "term": "Nuvem privada virtual",
+      "aliases": [
+        "VPC"
+      ],
+      "definition": "Uma rede virtual isolada logicamente para recursos da AWS."
+    },
+    "Subnet": {
+      "term": "Sub-rede",
+      "aliases": [],
+      "definition": "Um intervalo de endereços IP dentro de uma VPC."
+    },
+    "Transit gateway": {
+      "term": "Transit gateway",
+      "aliases": [],
+      "definition": "Um hub central que roteia tráfego entre VPCs e outras conexões de rede."
+    },
+    "Forwarding rule": {
+      "term": "Regra de encaminhamento",
+      "aliases": [
+        "Regra de resolvedor"
+      ],
+      "definition": "Uma regra que direciona consultas DNS de um domínio para resolvedores configurados."
+    },
+    "Principal": {
+      "term": "Entidade principal",
+      "aliases": [],
+      "definition": "Uma identidade ou conta especificada como destinatária de um compartilhamento de recursos."
+    }
+  }
+}

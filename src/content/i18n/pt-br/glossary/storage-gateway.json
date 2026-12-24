@@ -1,0 +1,63 @@
+{
+  "source": "99cbe6252ec0",
+  "terms": {
+    "Network File System": {
+      "term": "Network File System",
+      "aliases": [
+        "NFS"
+      ],
+      "definition": "O NFS é um protocolo de rede que permite aos clientes acessar arquivos compartilhados."
+    },
+    "Server Message Block": {
+      "term": "Server Message Block",
+      "aliases": [
+        "SMB"
+      ],
+      "definition": "O SMB é um protocolo de rede que permite aos clientes acessar arquivos compartilhados."
+    },
+    "Object key": {
+      "term": "Chave de objeto",
+      "aliases": [],
+      "definition": "Uma chave de objeto identifica um objeto do S3 e corresponde ao seu caminho de arquivo por meio do S3 File Gateway."
+    },
+    "Cache": {
+      "term": "Cache",
+      "aliases": [],
+      "definition": "Um cache mantém dados acessados recentemente localmente para reduzir a latência de recuperação."
+    },
+    "Time to live": {
+      "term": "Tempo de vida",
+      "aliases": [
+        "TTL"
+      ],
+      "definition": "Para atualização de cache, o TTL é o tempo desde uma atualização de diretório após o qual o acesso aciona outra atualização."
+    },
+    "iSCSI": {
+      "term": "iSCSI",
+      "aliases": [],
+      "definition": "O iSCSI transporta comandos de armazenamento sobre uma rede IP para que um servidor possa acessar dispositivos de gateway."
+    },
+    "Snapshot": {
+      "term": "Snapshot",
+      "aliases": [],
+      "definition": "Um snapshot é um backup pontual que pode ser usado para recuperar um volume."
+    },
+    "Upload buffer": {
+      "term": "Buffer de upload",
+      "aliases": [],
+      "definition": "Um buffer de upload é um armazenamento temporário local para dados aguardando transferência para a AWS."
+    },
+    "Virtual tape library": {
+      "term": "Biblioteca de fitas virtual",
+      "aliases": [
+        "VTL"
+      ],
+      "definition": "Uma biblioteca de fitas virtual apresenta unidades de fita por software e um trocador de mídia para aplicações de backup."
+    },
+    "Asynchronous upload": {
+      "term": "Upload assíncrono",
+      "aliases": [],
+      "definition": "Um upload assíncrono transfere dados após a gravação local, em vez de exigir que ambos terminem juntos."
+    }
+  }
+}

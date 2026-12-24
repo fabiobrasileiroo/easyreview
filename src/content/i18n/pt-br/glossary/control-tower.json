@@ -1,0 +1,128 @@
+{
+  "source": "75b4ed603426",
+  "terms": {
+    "Landing zone": {
+      "term": "Landing zone",
+      "aliases": [],
+      "definition": "Um ambiente de várias contas que contém as contas, identidades e recursos sujeitos à governança."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um agrupamento de contas dentro da hierarquia de uma organização da AWS."
+    },
+    "Baseline": {
+      "term": "Linha de base",
+      "aliases": [],
+      "definition": "Um conjunto de recursos e configurações aplicado a um destino de governança."
+    },
+    "Control": {
+      "term": "Controle",
+      "aliases": [
+        "Guardrail"
+      ],
+      "definition": "Uma regra contínua de governança aplicada a um ambiente da AWS."
+    },
+    "Service control policy": {
+      "term": "Política de controle de serviços",
+      "aliases": [
+        "SCP"
+      ],
+      "definition": "Uma política da organização que limita as permissões disponíveis para identidades em contas-membro sem conceder permissões."
+    },
+    "Resource control policy": {
+      "term": "Política de controle de recurso",
+      "aliases": [
+        "RCP"
+      ],
+      "definition": "Uma política da organização que limita as permissões disponíveis em recursos de contas-membro sem conceder permissões."
+    },
+    "Declarative policy": {
+      "term": "Política declarativa",
+      "aliases": [],
+      "definition": "Uma política da organização que impõe a configuração desejada de um serviço da AWS compatível."
+    },
+    "CloudFormation hook": {
+      "term": "Hook do CloudFormation",
+      "aliases": [
+        "Hook"
+      ],
+      "definition": "Uma verificação que avalia um recurso do CloudFormation antes do provisionamento e pode bloquear um recurso não conforme."
+    },
+    "Blueprint": {
+      "term": "Blueprint",
+      "aliases": [],
+      "definition": "Um produto do Service Catalog que define os recursos e a configuração aplicados a uma conta pelo AFC."
+    },
+    "Hub account": {
+      "term": "Conta hub",
+      "aliases": [],
+      "definition": "A conta que armazena os produtos de blueprint do Service Catalog para o AFC."
+    },
+    "Lifecycle event": {
+      "term": "Evento de ciclo de vida",
+      "aliases": [],
+      "definition": "Um evento que registra o resultado concluído de uma operação do Control Tower."
+    },
+    "Manifest": {
+      "term": "Manifesto",
+      "aliases": [],
+      "definition": "Um arquivo que descreve os recursos e os destinos em um pacote de configuração do CfCT."
+    },
+    "GitOps": {
+      "term": "GitOps",
+      "aliases": [],
+      "definition": "Um modelo em que solicitações de conta e configurações armazenadas no Git acionam fluxos de trabalho automatizados."
+    },
+    "Feature flag": {
+      "term": "Feature flag",
+      "aliases": [],
+      "definition": "Uma opção de configuração que habilita explicitamente um comportamento opcional do AFT."
+    },
+    "Drift": {
+      "term": "Drift",
+      "aliases": [
+        "Drift de governança"
+      ],
+      "definition": "Uma divergência entre uma configuração de governança esperada e o ambiente gerenciado atual."
+    },
+    "Inheritance drift": {
+      "term": "Drift de herança",
+      "aliases": [],
+      "definition": "Uma divergência entre a configuração de uma conta e a linha de base ou os controles associados à sua OU pai."
+    },
+    "Config aggregator": {
+      "term": "Agregador do Config",
+      "aliases": [
+        "Agregador"
+      ],
+      "definition": "Um recurso que coleta dados de configuração entre contas."
+    },
+    "Default VPC": {
+      "term": "VPC padrão",
+      "aliases": [],
+      "definition": "A rede virtual fornecida inicialmente pela AWS em uma Região para uma nova conta."
+    },
+    "Trust policy": {
+      "term": "Política de confiança",
+      "aliases": [],
+      "definition": "Uma política anexada a um perfil que identifica quem pode assumi-lo."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Um identificador para um recurso específico da AWS."
+    },
+    "SNS topic": {
+      "term": "Tópico do SNS",
+      "aliases": [
+        "Tópico"
+      ],
+      "definition": "Um canal de comunicação nomeado que entrega mensagens publicadas aos assinantes."
+    }
+  }
+}

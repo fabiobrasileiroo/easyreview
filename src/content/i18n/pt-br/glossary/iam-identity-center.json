@@ -1,0 +1,56 @@
+{
+  "source": "d3b1aac6ef89",
+  "terms": {
+    "Identity source": {
+      "term": "Origem de identidade",
+      "aliases": [],
+      "definition": "O local onde usuários e grupos são gerenciados."
+    },
+    "Permission set": {
+      "term": "Conjunto de permissões",
+      "aliases": [],
+      "definition": "Um modelo de políticas do IAM usado para atribuir acesso a contas da AWS."
+    },
+    "SCIM": {
+      "term": "SCIM",
+      "aliases": [
+        "System for Cross-domain Identity Management"
+      ],
+      "definition": "Um protocolo para sincronizar informações de usuários e grupos entre sistemas de identidade."
+    },
+    "SAML": {
+      "term": "SAML",
+      "aliases": [
+        "Security Assertion Markup Language"
+      ],
+      "definition": "Um padrão para trocar informações de usuário entre um provedor de identidade e um provedor de serviços."
+    },
+    "Permissions boundary": {
+      "term": "Limite de permissões",
+      "aliases": [],
+      "definition": "Uma política gerenciada que define as permissões máximas que uma política baseada em identidade pode conceder a um usuário ou perfil do IAM."
+    },
+    "Attribute-based access control": {
+      "term": "Controle de acesso baseado em atributos",
+      "aliases": [
+        "ABAC"
+      ],
+      "definition": "Controle de acesso que usa atributos, como departamento, para determinar o acesso a recursos."
+    },
+    "Session tag": {
+      "term": "Tag de sessão",
+      "aliases": [],
+      "definition": "Um atributo passado para uma sessão da AWS para uso em políticas de acesso."
+    },
+    "Identity context": {
+      "term": "Contexto de identidade",
+      "aliases": [],
+      "definition": "Informações sobre o usuário conectado que os serviços da AWS usam para autorizar e registrar uma solicitação."
+    },
+    "Trusted token issuer": {
+      "term": "Emissor de token confiável",
+      "aliases": [],
+      "definition": "Um servidor de autorização OAuth 2.0 cujos tokens o IAM Identity Center aceita em troca dos seus próprios."
+    }
+  }
+}

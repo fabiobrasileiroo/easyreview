@@ -1,0 +1,64 @@
+{
+  "source": "6df518ba56ea",
+  "terms": {
+    "Stateless inspection": {
+      "term": "Inspeção stateless",
+      "aliases": [],
+      "definition": "A inspeção stateless avalia cada pacote sem contexto de conexão."
+    },
+    "Stateful inspection": {
+      "term": "Inspeção stateful",
+      "aliases": [],
+      "definition": "A inspeção stateful avalia pacotes no contexto do respectivo fluxo de tráfego."
+    },
+    "Firewall endpoint": {
+      "term": "Endpoint de firewall",
+      "aliases": [],
+      "definition": "Um endpoint de firewall é o ponto de inserção de tráfego na VPC para uma política de firewall."
+    },
+    "Route table": {
+      "term": "Tabela de rotas",
+      "aliases": [],
+      "definition": "Uma tabela de rotas contém regras que definem para onde o tráfego de rede é direcionado."
+    },
+    "Symmetric routing": {
+      "term": "Roteamento simétrico",
+      "aliases": [],
+      "definition": "O roteamento simétrico envia ambas as direções de um fluxo pelo mesmo endpoint de firewall."
+    },
+    "Suricata": {
+      "term": "Suricata",
+      "aliases": [],
+      "definition": "Suricata é um mecanismo de prevenção de intrusões com uma linguagem de regras compatível com o Network Firewall."
+    },
+    "SNI": {
+      "term": "SNI",
+      "aliases": [
+        "Server Name Indication"
+      ],
+      "definition": "SNI é um campo do handshake TLS que identifica o nome de host solicitado por um cliente."
+    },
+    "HOME_NET": {
+      "term": "HOME_NET",
+      "aliases": [],
+      "definition": "HOME_NET define os intervalos de endereços de rede de origem incluídos na inspeção por lista de domínios."
+    },
+    "Rule-group capacity": {
+      "term": "Capacidade do grupo de regras",
+      "aliases": [],
+      "definition": "A capacidade do grupo de regras é a cota de processamento reservada para regras e definida na criação do grupo."
+    },
+    "TLS": {
+      "term": "TLS",
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "definition": "TLS é um protocolo para criptografar conexões de rede."
+    },
+    "HTTP Host header": {
+      "term": "Cabeçalho Host HTTP",
+      "aliases": [],
+      "definition": "O cabeçalho Host HTTP identifica o nome de host solicitado por um cliente HTTP."
+    }
+  }
+}

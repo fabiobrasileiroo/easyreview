@@ -1,0 +1,31 @@
+{
+  "source": "a3cba3dd2c89",
+  "terms": {
+    "rightsizing": {
+      "term": "dimensionamento correto",
+      "aliases": [
+        "right-sizing"
+      ],
+      "definition": "Escolher uma configuração de recurso adequada às necessidades de capacidade e desempenho da carga de trabalho."
+    },
+    "lookback period": {
+      "term": "período de retrospectiva",
+      "aliases": [
+        "lookback"
+      ],
+      "definition": "O período histórico de métricas de recursos usado para análise."
+    },
+    "utilization metric": {
+      "term": "métrica de utilização",
+      "aliases": [
+        "métricas de utilização"
+      ],
+      "definition": "Uma medição de quanto de um recurso está sendo usado."
+    },
+    "headroom": {
+      "term": "margem de capacidade",
+      "aliases": [],
+      "definition": "Capacidade reservada acima da utilização observada."
+    }
+  }
+}

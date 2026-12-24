@@ -1,0 +1,168 @@
+{
+  "source": "fda4555bfb77",
+  "terms": {
+    "Organization root": {
+      "term": "Raiz da organização",
+      "aliases": [
+        "raiz"
+      ],
+      "definition": "O contêiner de nível superior para a hierarquia de contas e OUs de uma organização."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um contêiner que agrupa contas da AWS ou outras OUs para gerenciamento e políticas em comum."
+    },
+    "Management account": {
+      "term": "Conta de gerenciamento",
+      "aliases": [
+        "conta pagadora"
+      ],
+      "definition": "A conta que gerencia a organização e paga as cobranças de suas contas-membro."
+    },
+    "Member account": {
+      "term": "Conta-membro",
+      "aliases": [],
+      "definition": "Uma conta pertencente a uma organização que não é a sua conta de gerenciamento."
+    },
+    "Root user": {
+      "term": "Usuário-raiz",
+      "aliases": [],
+      "definition": "A identidade do proprietário da conta com acesso regido pelos controles da conta da AWS e da organização."
+    },
+    "Principal": {
+      "term": "Entidade principal",
+      "aliases": [
+        "identidade"
+      ],
+      "definition": "O usuário, perfil ou serviço que faz uma solicitação à AWS."
+    },
+    "Permission ceiling": {
+      "term": "Teto de permissões",
+      "aliases": [
+        "guardrail"
+      ],
+      "definition": "As ações máximas que as políticas de autorização da organização permitem sem conceder acesso por si só."
+    },
+    "Explicit deny": {
+      "term": "Negação explícita",
+      "aliases": [
+        "Deny"
+      ],
+      "definition": "Uma instrução de política que bloqueia solicitações correspondentes mesmo quando outra política aplicável as permite."
+    },
+    "Implicit deny": {
+      "term": "Negação implícita",
+      "aliases": [],
+      "definition": "Uma recusa causada pela ausência de um Allow obrigatório na avaliação da política."
+    },
+    "Allow list": {
+      "term": "Lista de permissões",
+      "aliases": [
+        "allowlist"
+      ],
+      "definition": "Uma estratégia de política que permite explicitamente ações selecionadas e exclui ações não listadas."
+    },
+    "Deny list": {
+      "term": "Lista de negações",
+      "aliases": [
+        "denylist"
+      ],
+      "definition": "Uma estratégia de política que mantém ampla elegibilidade enquanto proíbe explicitamente ações selecionadas."
+    },
+    "Identity policy": {
+      "term": "Política de identidade",
+      "aliases": [
+        "política baseada em identidade"
+      ],
+      "definition": "Uma política de permissões anexada a um usuário ou perfil do IAM."
+    },
+    "Resource policy": {
+      "term": "Política de recursos",
+      "aliases": [
+        "política baseada em recursos",
+        "política de bucket"
+      ],
+      "definition": "Uma política de permissões anexada a um recurso que controla quem pode acessá-lo."
+    },
+    "Trust policy": {
+      "term": "Política de confiança",
+      "aliases": [
+        "confiança do perfil"
+      ],
+      "definition": "A política que identifica quem pode assumir um perfil do IAM."
+    },
+    "Service-linked role": {
+      "term": "Perfil vinculado ao serviço",
+      "aliases": [],
+      "definition": "Um perfil do IAM vinculado a um serviço da AWS para que o serviço possa agir em seu nome."
+    },
+    "Trusted access": {
+      "term": "Acesso confiável",
+      "aliases": [],
+      "definition": "Permissão para que um serviço da AWS compatível execute trabalhos nas contas da organização."
+    },
+    "Delegated administrator": {
+      "term": "Administrador delegado",
+      "aliases": [
+        "admin delegado"
+      ],
+      "definition": "Uma conta-membro registrada para administrar um serviço integrado específico para a organização."
+    },
+    "Seller of Record": {
+      "term": "Seller of Record",
+      "aliases": [
+        "SOR"
+      ],
+      "definition": "A entidade da AWS responsável por emitir a fatura aplicável ao cliente."
+    },
+    "Reserved Instance": {
+      "term": "Reserved Instance",
+      "aliases": [
+        "RI"
+      ],
+      "definition": "Uma compra da AWS cujo desconto de uso qualificado pode ser compartilhado dentro de uma organização."
+    },
+    "Endpoint": {
+      "term": "Endpoint",
+      "aliases": [],
+      "definition": "O endereço do serviço e a Região que uma solicitação de API chama."
+    },
+    "Configuration recorder": {
+      "term": "Gravador de configurações",
+      "aliases": [
+        "gravador"
+      ],
+      "definition": "O componente do Config que captura informações de configuração de recursos."
+    },
+    "Delivery channel": {
+      "term": "Canal de entrega",
+      "aliases": [],
+      "definition": "As configurações do Config que direcionam os dados de configuração gravados para seus destinos."
+    },
+    "Identity perimeter": {
+      "term": "Perímetro de identidade",
+      "aliases": [],
+      "definition": "Restrições que definem quais identidades podem acessar os recursos de uma organização."
+    },
+    "Service principal": {
+      "term": "Entidade principal de serviço",
+      "aliases": [],
+      "definition": "A identidade que um serviço da AWS usa ao fazer uma solicitação diretamente."
+    },
+    "Trail": {
+      "term": "Trilha",
+      "aliases": [
+        "trilha da organização"
+      ],
+      "definition": "Uma configuração do CloudTrail que registra atividades selecionadas de uma conta ou organização."
+    },
+    "Stack": {
+      "term": "Pilha",
+      "aliases": [],
+      "definition": "Uma coleção de recursos da AWS implantados e gerenciados juntos pelo CloudFormation."
+    }
+  }
+}

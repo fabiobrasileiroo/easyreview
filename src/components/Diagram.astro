@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatRich, withBase } from '../lib/format';
-import { layoutEdges, edgeLabelY, nodeText, ICON } from '../lib/diagram';
+import { layoutEdges, layoutNode, edgeLabelY, ICON, MIN_SCALE, TEXT } from '../lib/diagram';
+import { isWhiteIcon } from '../lib/aws-icons';
 import Icon from './Icon.astro';
 import { localeOf, useTranslations } from '../i18n';
 
@@ -26,47 +27,67 @@ const tones: Record<string, string> = {
 };
 
 const edges = layoutEdges(d);
+const nodes = d.nodes.map((n) => ({ n, ...layoutNode(n) }));
 const markerId = `arrow-${d.id}`;
+const tipId = `tip-${d.id}`;
+const vars = {
+  '--natural': `${d.width}px`,
+  '--least': `${d.width * MIN_SCALE}px`,
+  '--least-h': `${d.height * MIN_SCALE}px`,
+  ...Object.fromEntries(Object.entries(TEXT).map(([kind, size]) => [`--text-${kind}`, `${size}px`])),
+};
+// Boxes with a note and step numbers are buttons; screen readers get the rest from the steps under the drawing.
+const interactive = d.nodes.some((n) => n.info) || edges.some((e) => e.step);
 ---
-<figure class="diagram" data-diagram>
-  <figcaption>{d.title}<span class="swipe" aria-hidden="true">{t('diagram.swipe')} <Icon name="arrow-right" size={12} /></span></figcaption>
+<figure class="diagram" data-diagram style={vars}>
+  <figcaption>
+    <span class="title">{d.title}</span>
+    <span class="swipe" aria-hidden="true">{t('diagram.swipe')} <Icon name="arrow-right" size={12} /></span>
+    <button class="icon-btn expand" type="button" title={t('diagram.expand')} hidden data-expand><Icon name="expand" size={16} label={t('diagram.expand')} /></button>
+  </figcaption>
   <div class="viewport">
   <div class="canvas">
-    <svg viewBox={`0 0 ${d.width} ${d.height}`} role="img" aria-label={d.title} style={`--vbw: ${d.width}`}>
+    <svg viewBox={`0 0 ${d.width} ${d.height}`} role={interactive ? 'group' : 'img'} aria-label={d.title}>
       <defs>
         <marker id={markerId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="var(--diag-line)" />
         </marker>
       </defs>
       {d.groups.map((g) => (
-        <g class="group">
-          <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="4" fill={tones[g.tone]} fill-opacity="0.05" stroke={tones[g.tone]} stroke-opacity="0.55" stroke-dasharray="6 5" />
+        <g class="group" aria-hidden="true" style={`--tone: ${tones[g.tone]}`}>
+          <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="4" fill={tones[g.tone]} fill-opacity="0.05" stroke={tones[g.tone]} stroke-opacity="0.8" stroke-dasharray="6 5" />
           {g.icon && <image href={withBase(`/aws-icons/${g.icon}.svg`)} x={g.x} y={g.y} width={ICON.group} height={ICON.group} />}
-          <text x={g.x + (g.icon ? ICON.group + 6 : 10)} y={g.y + 17} class="group-label" fill={tones[g.tone]}>{g.label}</text>
+          <text x={g.x + (g.icon ? ICON.group + 6 : 10)} y={g.y + 17} class="group-label">{g.label}</text>
         </g>
       ))}
       {edges.map((e) => (
         <g class="edge" data-step={e.step}>
           <line x1={e.p1.x} y1={e.p1.y} x2={e.end.x} y2={e.end.y} stroke="var(--diag-line)" stroke-width="1.6" stroke-dasharray={e.dashed ? '5 4' : undefined} marker-end={`url(#${markerId})`} />
-          {e.label && <text x={e.mid.x} y={edgeLabelY(e.mid, !!e.step)} class="edge-label" text-anchor="middle">{e.label}</text>}
+          {e.label && <text x={e.mid.x} y={edgeLabelY(e.mid, !!e.step)} class="edge-label" text-anchor="middle" aria-hidden="true">{e.label}</text>}
           {e.step && (
-            <g class="step-badge" tabindex="0" data-step={e.step}>
+            <g class="step-badge" role="button" tabindex="0" aria-pressed="false" aria-label={t('diagram.step', { n: e.step })} data-step={e.step}>
+              <circle class="hit" cx={e.mid.x} cy={e.mid.y} r="14" />
               <circle cx={e.mid.x} cy={e.mid.y} r="11" />
               <text x={e.mid.x} y={e.mid.y + 4} text-anchor="middle">{e.step}</text>
             </g>
           )}
         </g>
       ))}
-      {d.nodes.map((n) => (
-        <g class:list={['node', { 'has-info': !!n.info }]} tabindex={n.info ? 0 : undefined} data-info={n.info ? formatRich(n.info) : undefined} data-label={n.label}>
+      {nodes.map(({ n, icon, rows }) => (
+        <g
+          class:list={['node', { 'has-info': !!n.info }]}
+          {...(n.info
+            ? { role: 'button', tabindex: 0, 'aria-label': n.sub ? `${n.label}, ${n.sub}` : n.label, 'aria-expanded': 'false', 'aria-describedby': tipId, 'data-info': formatRich(n.info), 'data-label': n.label }
+            : { 'aria-hidden': 'true' })}
+        >
           <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="3" fill={tones[n.tone]} fill-opacity="0.14" stroke={tones[n.tone]} stroke-width="1.5" />
-          {n.icon && <image href={withBase(`/aws-icons/${n.icon}.svg`)} x={n.x + (n.w - ICON.node) / 2} y={n.y + ICON.pad} width={ICON.node} height={ICON.node} />}
-          <text x={n.x + n.w / 2} y={nodeText(n).label} text-anchor="middle" class="node-label">{n.label}</text>
-          {n.sub && <text x={n.x + n.w / 2} y={nodeText(n).sub} text-anchor="middle" class="node-sub">{n.sub}</text>}
+          {icon && isWhiteIcon(n.icon!) && <rect class="chip" {...icon} rx="3" />}
+          {icon && <image href={withBase(`/aws-icons/${n.icon}.svg`)} {...icon} />}
+          {rows.map((r) => <><text x={n.x + n.w / 2} y={r.y} text-anchor="middle" class={`node-${r.kind}`}>{r.text}</text>{' '}</>)}
           {n.info && (
             <g class="info-dot">
               <circle cx={n.x + n.w - 2} cy={n.y + 2} r="9" fill="var(--ink-900)" stroke={tones[n.tone]} />
-              <text x={n.x + n.w - 2} y={n.y + 6} text-anchor="middle" fill={tones[n.tone]}>i</text>
+              <path d={`M${n.x + n.w - 2} ${n.y - 2}v0M${n.x + n.w - 2} ${n.y + 2}v4`} />
             </g>
           )}
         </g>
@@ -74,7 +95,7 @@ const markerId = `arrow-${d.id}`;
     </svg>
   </div>
   </div>
-  <div class="tip" role="tooltip" hidden></div>
+  <div class="tip" role="tooltip" id={tipId} hidden></div>
   {d.steps.length > 0 && (
     <ol class="steps">
       {d.steps.map((s, i) => <li data-step={i + 1} set:html={formatRich(s)} />)}
@@ -91,10 +112,17 @@ const markerId = `arrow-${d.id}`;
 </figure>
 
 <style>
-  .diagram { margin: 1.4rem 0; padding: 0.9rem; background: var(--ink-850); border: 1px solid var(--ink-700); }
-  .diagram { position: relative; }
-  figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; font-weight: 700; color: var(--ink-100); margin-bottom: 0.5rem; }
-  .swipe { display: none; flex: none; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 400; color: var(--ink-400); }
+  /* A drawing wider than the text column takes the room beside it, so its text is not scaled down; what still
+     doesn't fit scrolls sideways. */
+  .diagram {
+    --room: calc(100vw - var(--sidebar) - 3rem);
+    --fit: max(100%, min(var(--natural) + 1.8rem + 2px, var(--room)));
+    position: relative; width: var(--fit); margin: 1.4rem calc((100% - var(--fit)) / 2);
+    padding: 0.9rem; background: var(--ink-850); border: 1px solid var(--ink-700);
+  }
+  figcaption { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--ink-100); margin-bottom: 0.5rem; }
+  .title { flex: 1; }
+  .swipe { display: none; flex: none; align-items: center; gap: 0.2rem; font-size: 0.75rem; font-weight: 400; color: var(--ink-400); }
   .viewport { position: relative; }
   .canvas { overflow-x: auto; }
   /* Edge fades show there is more drawing to scroll to. */
@@ -103,25 +131,34 @@ const markerId = `arrow-${d.id}`;
   .viewport::after { right: 0; background: linear-gradient(to left, var(--ink-850), transparent); }
   .diagram:global(.more-left) .viewport::before, .diagram:global(.more-right) .viewport::after { opacity: 1; }
   .diagram:global(.more-right) .swipe { display: inline-flex; }
-  svg { display: block; width: 100%; min-width: 560px; height: auto; font-family: var(--mono); }
-  .node-label { fill: var(--ink-100); font-size: 12.5px; font-weight: 700; }
-  .node-sub { fill: var(--ink-300); font-size: 10.5px; }
-  .group-label { font-size: 12px; font-weight: 600; }
-  .edge-label { fill: var(--diag-line); font-size: 11px; paint-order: stroke; stroke: var(--ink-850); stroke-width: 4px; }
+  svg { display: block; width: 100%; min-width: var(--least); height: auto; font-family: var(--mono); }
+  /* Exact letter widths: rounded to whole pixels, as Linux does for small text, a line can outgrow its box. */
+  svg text { text-rendering: geometricPrecision; }
+  .node-label { fill: var(--ink-100); font-size: var(--text-label); font-weight: 700; }
+  .node-sub { fill: color-mix(in srgb, var(--ink-300) 70%, var(--ink-100)); font-size: var(--text-sub); }
+  /* Nested groups stack their tints, so a label leans towards the text color to stay readable on all of them. */
+  .group-label { fill: color-mix(in srgb, var(--tone) 60%, var(--ink-100)); font-size: var(--text-group); font-weight: 600; }
+  .edge-label { fill: var(--diag-line); font-size: var(--text-edge); paint-order: stroke; stroke: var(--ink-850); stroke-width: 4px; }
+  /* The general AWS icons are plain white, so the light theme sets them on a dark square like the service icons. */
+  .chip { fill: light-dark(#232f3e, transparent); }
   .step-badge circle { fill: var(--amber); }
+  .step-badge .hit { fill: transparent; }
   .step-badge text { fill: var(--ink-900); font-size: 12px; font-weight: 700; }
-  .step-badge { cursor: pointer; }
-  .info-dot text { font-size: 12px; font-weight: 700; }
+  .step-badge { cursor: pointer; outline: none; }
+  .step-badge:focus-visible circle:not(.hit) { stroke: var(--mint); stroke-width: 3; }
+  .info-dot path { stroke: var(--ink-100); stroke-width: 2.2; stroke-linecap: round; }
   .node.has-info { cursor: help; outline: none; }
-  .node.has-info:focus rect, .node.has-info:hover rect { stroke-width: 2.5; fill-opacity: 0.24; }
+  .node.has-info:focus > rect:first-child, .node.has-info:hover > rect:first-child { stroke-width: 2.5; fill-opacity: 0.24; }
+  .node.has-info:focus-visible > rect:first-child { stroke: var(--mint); stroke-width: 3; }
   .edge.hot line { stroke: var(--amber); stroke-width: 2.6; }
   .edge.dim { opacity: 0.25; }
   .tip {
     position: absolute; z-index: 5; max-width: min(340px, 90%); padding: 0.55rem 0.7rem; font-size: 0.86rem; line-height: 1.45;
-    background: var(--ink-900); border: 1px solid var(--purple); box-shadow: 0 8px 24px var(--shadow); pointer-events: none;
+    background: var(--ink-900); border: 1px solid var(--purple); box-shadow: 0 8px 24px var(--shadow);
   }
   .tip :global(p) { margin: 0.15rem 0; }
   .tip :global(ul) { margin: 0.2rem 0; padding-left: 1.1rem; }
+  .steps, .box-notes { max-width: 52rem; }
   .steps { margin: 0.8rem 0 0; padding-left: 1.6rem; }
   .steps li { padding: 0.2rem 0.3rem; cursor: default; }
   .steps li::marker { color: var(--amber); font-weight: 700; }
@@ -133,14 +170,19 @@ const markerId = `arrow-${d.id}`;
   .box-notes dt { font-weight: 700; margin-top: 0.5rem; }
   .box-notes dd { margin: 0.1rem 0 0; color: var(--ink-300); }
   .box-notes :global(p) { margin: 0.1rem 0; }
-  /* Phones: keep the drawing legible by scrolling sideways, and show box details as a panel under it. */
+  /* The sidebar folds away here (layouts/Base.astro), so the text column already spans the page. */
+  @media (max-width: 900px) { .diagram { --fit: auto; margin-inline: 0; } }
+  /* Phones: show box details as a panel under the drawing. */
   @media (max-width: 700px) {
     .diagram { padding: 0.7rem 0.5rem; margin-inline: -0.5rem; }
-    /* 0.8 px per viewBox unit keeps node labels near 10 px whatever the diagram width. */
-    svg { min-width: calc(var(--vbw) * 0.8px); }
     .canvas { scrollbar-width: thin; }
-    .tip { position: static; max-width: none; margin-top: 0.5rem; box-shadow: none; pointer-events: auto; }
+    .tip { position: static; max-width: none; margin-top: 0.5rem; box-shadow: none; }
   }
+  /* Full screen fits the whole drawing, again only down to its smallest scale. */
+  .diagram:fullscreen { width: auto; margin: 0; padding: 1rem 1.5rem 2rem; overflow: auto; }
+  .diagram:fullscreen svg { max-height: max(100dvh - 6rem, var(--least-h)); }
+  /* High contrast modes repaint the page but not SVG colors, so the drawing keeps its own background. */
+  @media (forced-colors: active) { .canvas { forced-color-adjust: none; background: var(--ink-850); } }
 </style>
 
 <script>
@@ -155,14 +197,37 @@ const markerId = `arrow-${d.id}`;
       const max = canvas.scrollWidth - canvas.clientWidth;
       fig.classList.toggle('more-left', max > 2 && canvas.scrollLeft > 2);
       fig.classList.toggle('more-right', max > 2 && canvas.scrollLeft < max - 2);
+      // Its buttons bring the keyboard into a drawing that scrolls; one without buttons takes the focus itself.
+      if (max > 2 && !canvas.querySelector('[role="button"]')) canvas.tabIndex = 0;
+      else canvas.removeAttribute('tabindex');
     };
     canvas.addEventListener('scroll', updateScrollHints, { passive: true });
     new ResizeObserver(updateScrollHints).observe(canvas);
 
+    // iPhones have no full screen for page elements, so the button only shows where it works.
+    const expand = fig.querySelector<HTMLButtonElement>('[data-expand]')!;
+    expand.hidden = !document.fullscreenEnabled;
+    expand.addEventListener('click', () => void (document.fullscreenElement ? document.exitFullscreen() : fig.requestFullscreen()));
+
+    // Enter and Space work these SVG buttons as they do a real one.
+    const onPress = (el: SVGGElement, press: () => void) => {
+      el.addEventListener('click', (ev) => { ev.stopPropagation(); press(); });
+      el.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        press();
+      });
+    };
+
     const narrow = window.matchMedia('(max-width: 700px)');
+    const boxes = [...fig.querySelectorAll<SVGGElement>('.node.has-info')];
+    let closing = 0;
     const show = (node: SVGGElement) => {
+      clearTimeout(closing);
       tip.innerHTML = `<strong>${node.dataset.label ?? ''}</strong>${node.dataset.info ?? ''}`;
       tip.hidden = false;
+      boxes.forEach((b) => b.setAttribute('aria-expanded', String(b === node)));
       if (narrow.matches) {
         tip.style.left = tip.style.top = '';
         tip.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -176,35 +241,59 @@ const markerId = `arrow-${d.id}`;
       const canvasBottom = canvas.getBoundingClientRect().bottom - host.top;
       tip.style.top = below + tip.offsetHeight > canvasBottom + 40 ? `${Math.max(4, box.top - host.top - tip.offsetHeight - 8)}px` : `${below}px`;
     };
-    const hide = () => { if (!pinned && !narrow.matches) tip.hidden = true; };
+    const close = () => {
+      clearTimeout(closing);
+      pinned = null;
+      tip.hidden = true;
+      boxes.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    };
+    // The short delay lets the pointer travel from the box into the note, to read or select it.
+    const leave = () => { if (!pinned && !narrow.matches) closing = window.setTimeout(close, 200); };
 
-    fig.querySelectorAll<SVGGElement>('.node.has-info').forEach((node) => {
+    boxes.forEach((node) => {
       node.addEventListener('pointerenter', () => show(node));
-      node.addEventListener('pointerleave', hide);
+      node.addEventListener('pointerleave', leave);
       node.addEventListener('focus', () => show(node));
-      node.addEventListener('blur', hide);
-      node.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        pinned = pinned === node ? null : node;
-        if (pinned) show(node); else tip.hidden = true;
+      node.addEventListener('blur', leave);
+      onPress(node, () => {
+        if (pinned === node) return close();
+        pinned = node;
+        show(node);
       });
     });
-    document.addEventListener('click', () => { pinned = null; tip.hidden = true; });
+    tip.addEventListener('pointerenter', () => clearTimeout(closing));
+    tip.addEventListener('pointerleave', leave);
+    tip.addEventListener('click', (ev) => ev.stopPropagation());
 
-    const highlight = (step: string | undefined) => {
+    const badges = [...fig.querySelectorAll<SVGGElement>('.step-badge')];
+    let held: string | undefined;
+    const highlight = (step = held) => {
       fig.querySelectorAll<SVGGElement>('.edge').forEach((e) => {
         e.classList.toggle('hot', !!step && e.dataset.step === step);
         e.classList.toggle('dim', !!step && e.dataset.step !== step);
       });
       fig.querySelectorAll<HTMLElement>('.steps li').forEach((li) => li.classList.toggle('hot', !!step && li.dataset.step === step));
     };
+    const hold = (step: string | undefined) => {
+      held = step;
+      badges.forEach((b) => b.setAttribute('aria-pressed', String(!!step && b.dataset.step === step)));
+      highlight();
+    };
     fig.querySelectorAll<HTMLElement | SVGElement>('[data-step]').forEach((el) => {
       if (el.classList.contains('edge')) return;
       el.addEventListener('pointerenter', () => highlight(el.dataset.step));
-      el.addEventListener('pointerleave', () => highlight(undefined));
+      el.addEventListener('pointerleave', () => highlight());
       el.addEventListener('focus', () => highlight(el.dataset.step));
-      el.addEventListener('blur', () => highlight(undefined));
+      el.addEventListener('blur', () => highlight());
     });
+    // A tap or a key press keeps a step highlighted while the reader looks at the drawing.
+    badges.forEach((b) => onPress(b, () => hold(held === b.dataset.step ? undefined : b.dataset.step)));
+
+    fig.addEventListener('diagram:reset', () => { close(); hold(undefined); });
   }
+  // A click elsewhere or Escape clears every open note and held step.
+  const reset = () => document.querySelectorAll('[data-diagram]').forEach((fig) => fig.dispatchEvent(new Event('diagram:reset')));
+  document.addEventListener('click', reset);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') reset(); });
   document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-diagram]').forEach(setup));
 </script>

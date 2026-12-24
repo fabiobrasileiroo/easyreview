@@ -58,12 +58,44 @@ export const CHAR_WIDTH = { label: 7.7, sub: 6.4, group: 7.4, edge: 6.7 };
 
 // Icon nodes stack an official AWS icon, the name and the subtitle (draw.io AWS style).
 export const ICON = { node: 40, group: 24, pad: 8 };
-export function nodeText(n: DNode) {
-  if (!n.icon) return { label: n.y + n.h / 2 + (n.sub ? -3 : 5), sub: n.y + n.h / 2 + 13 };
-  const label = n.y + ICON.pad + ICON.node + 16;
-  return { label, sub: label + 14 };
-}
 const minHeight = (n: DNode) => (n.icon ? ICON.pad + ICON.node + 16 + (n.sub ? 14 : 0) + 8 : 0);
+
+// Text sizes in viewBox units (Diagram.astro), the same in every drawing.
+export const TEXT = { label: 13.5, sub: 12, group: 12, edge: 11 };
+// A drawing scrolls sideways before it shrinks below this scale, which keeps names near 12 px and subtitles at 10.5 px.
+export const MIN_SCALE = 0.875;
+const ADVANCE = 0.6; // width of an IBM Plex Mono character, in ems
+
+// One line when it fits, else two, cut at the space that leaves the shortest longest line.
+export function wrapText(text: string, maxChars: number): string[] {
+  if (text.length <= maxChars) return [text];
+  const longest = (lines: string[]) => Math.max(...lines.map((l) => l.length));
+  const cuts = [...text.matchAll(/ /g)].map((m) => [text.slice(0, m.index), text.slice(m.index + 1)]);
+  return cuts.length ? cuts.reduce((best, cut) => (longest(cut) < longest(best) ? cut : best)) : [text];
+}
+
+// Where a box's icon, name and subtitle go. Text longer than the box, as translations often are, takes a second
+// line, and the icon shrinks to make room for it.
+export function layoutNode(n: DNode) {
+  const lines = (kind: 'label' | 'sub', text = '') =>
+    (text ? wrapText(text, Math.floor((n.w - 8) / (TEXT[kind] * ADVANCE))) : []).map((line) => ({ kind, text: line }));
+  const rows = [...lines('label', n.label), ...lines('sub', n.sub)];
+  if (!n.icon) return { rows: rows.map((r, i) => ({ ...r, y: n.y + n.h / 2 + 5 + (i - (rows.length - 1) / 2) * 16 })) };
+  const below = (rows.length - 1) * 14;
+  const fits = ICON.pad + ICON.node + 16 + below + 8 <= n.h;
+  const side = fits ? ICON.node : n.h - 26 - below;
+  const top = n.y + (fits ? ICON.pad : 5);
+  return { icon: { x: n.x + (n.w - side) / 2, y: top, width: side, height: side }, rows: rows.map((r, i) => ({ ...r, y: top + side + (fits ? 16 : 15) + i * 14 })) };
+}
+
+// Text that doesn't fit its box even on two lines. lintDiagram checks the English text; this one is for translations.
+export function textProblems(d: DiagramInput): string[] {
+  return d.nodes.flatMap((n) => {
+    const { rows } = layoutNode(n);
+    const wide = rows.filter((r) => r.text.length * TEXT[r.kind] * ADVANCE > n.w - 4).map((r) => `"${r.text}" is wider than box "${n.id}"`);
+    return rows.some((r) => r.y + 4 > n.y + n.h) ? [...wide, `box "${n.id}" is too short for its text`] : wide;
+  });
+}
 
 // Where an edge label is drawn (above its step badge when there is one).
 export const edgeLabelY = (mid: { y: number }, hasStep: boolean) => mid.y - (hasStep ? 16 : 6);

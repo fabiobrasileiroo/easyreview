@@ -5,7 +5,7 @@ const en = {
 
   'nav.toggle': 'Toggle navigation',
   'nav.allCerts': 'All certifications',
-  'nav.brand': 'Easy Review, all certifications',
+  'nav.skip': 'Skip to content',
   'nav.recent': 'Back to the last certification you studied',
   'nav.tools': 'Tools',
   'nav.flashcards': 'Flashcards',
@@ -269,6 +269,8 @@ const en = {
 
   'diagram.swipe': 'swipe',
   'diagram.details': 'Box details ({n})',
+  'diagram.step': 'Highlight step {n}',
+  'diagram.expand': 'Full screen',
 
   'exam.label': 'Exam facts',
   'exam.duration': 'Duration',

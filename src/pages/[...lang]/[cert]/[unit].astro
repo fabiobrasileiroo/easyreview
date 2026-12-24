@@ -83,8 +83,8 @@ if (cards.length) {
 >
   <header class="unit-head">
     <div class="chips">
-      <span title={t('unit.domain')}><Icon name="layers" size={14} />{domainName(view.cert, domain)}</span>
-      {cards.length > 0 && <a href="#cards" title={t('nav.flashcards')}><Icon name="cards" size={14} />{cards.length}</a>}
+      <span title={t('unit.domain')}><Icon name="layers" size={14} label={t('unit.domain')} />{domainName(view.cert, domain)}</span>
+      {cards.length > 0 && <a href="#cards" title={t('nav.flashcards')}><Icon name="cards" size={14} label={t('nav.flashcards')} />{cards.length}</a>}
     </div>
     <h1>{unit.data.icon && <img src={withBase(`/aws-icons/${unit.data.icon}.svg`)} alt="" width="36" height="36" />}{unit.data.title}</h1>
     <p class="muted summary">{unit.data.summary}</p>
@@ -184,7 +184,7 @@ if (cards.length) {
   .toc { display: grid; gap: 0.15rem; margin-top: 1rem; padding: 0.6rem 0.8rem; border: 1px solid var(--ink-700); background: var(--ink-850); font-size: 0.84rem; }
   .toc a { display: flex; align-items: center; gap: 0.45rem; text-decoration: none; color: var(--ink-300); }
   .toc a:hover { color: var(--ink-100); }
-  .toc :global(.st-open) { color: var(--ink-500); }
+  .toc :global(.st-open) { color: var(--outline); }
   .toc :global(.st-done) { color: var(--mint); display: none; }
   .toc a:global(.is-known) :global(.st-open) { display: none; }
   .toc a:global(.is-known) :global(.st-done) { display: inline; }

@@ -27,10 +27,10 @@ const stages = roadmap.stages.map((s) => ({ ...s, units: s.units.map((id) => byI
       <li class="stage" data-stage data-known-set={s.units.map((u) => sectionIds(u.sections)).join('|')}>
         <span class="num" aria-hidden="true"><span class="n">{i + 1}</span><Icon name="check" size={16} class="done-mark" /></span>
         <div class="body">
-          <h3>
+          <h2>
             <span class="sr-only">{t('roadmap.stage', { n: i + 1 })}: </span>{localized(s.title, locale)}
             <span class="count muted" data-known-count></span>
-          </h3>
+          </h2>
           <p class="goal muted">{localized(s.goal, locale)}</p>
           <ul class="units">
             {s.units.map(({ unit, sections }) => (
@@ -64,7 +64,7 @@ const stages = roadmap.stages.map((s) => ({ ...s, units: s.units.map((id) => byI
   .stage:global(.is-done) .n { display: none; }
   .stage:global(.is-done) .num :global(.done-mark) { display: block; }
   .stage:global(.is-done):not(:last-child)::before { background: var(--mint); }
-  h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin: 0.35rem 0 0.15rem; font-size: 1rem; }
+  h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin: 0.35rem 0 0.15rem; font-size: 1rem; }
   .count { font-size: 0.78rem; font-weight: 400; }
   .goal { margin: 0 0 0.6rem; font-size: 0.84rem; }
   /* Topics branch off a short line from the stage. */

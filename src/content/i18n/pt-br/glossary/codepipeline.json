@@ -59,7 +59,7 @@
     "stack": {
       "term": "pilha",
       "aliases": [],
-      "definition": "Uma coleção de recursos gerenciados em conjunto a partir de um modelo do CloudFormation."
+      "definition": "Uma coleção de recursos gerenciados em conjunto a partir de um template do CloudFormation."
     },
     "stack policy": {
       "term": "política de pilha",
@@ -127,7 +127,7 @@
     "macro": {
       "term": "macro",
       "aliases": [],
-      "definition": "Uma transformação de modelo que expande ou altera o conteúdo de um modelo do CloudFormation."
+      "definition": "Uma transformação de template que expande ou altera o conteúdo de um template do CloudFormation."
     }
   }
 }

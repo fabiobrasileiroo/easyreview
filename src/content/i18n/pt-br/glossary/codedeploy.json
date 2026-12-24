@@ -179,7 +179,7 @@
       "definition": "Um conjunto de destinos registrados para os quais um balanceador de carga roteia solicitações."
     },
     "listener": {
-      "term": "ouvinte",
+      "term": "listener",
       "aliases": [],
       "definition": "Um ponto de entrada do balanceador de carga que recebe solicitações e as direciona para grupos de destino."
     },

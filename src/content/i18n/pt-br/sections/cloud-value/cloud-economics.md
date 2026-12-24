@@ -16,7 +16,7 @@ facts:
   byol-li: O Amazon RDS for Oracle oferece License Included, no qual a AWS detém a licença da Oracle, e Bring Your Own License (BYOL), no qual você usa licenças existentes do Oracle Database.
   li-no-purchase: No modelo License Included você não compra licenças de banco de dados separadamente; o RDS for Oracle oferece suporte a ele apenas para o Standard Edition 2.
   dedicated-host-byol: Os EC2 Dedicated Hosts oferecem suporte a BYOL para licenças vinculadas a VMs, sockets ou núcleos físicos, como Windows Server e SQL Server, sujeitas aos termos da licença.
-  migration-evaluator: O Migration Evaluator cria um caso de negócio orientado por dados para a migração para a AWS, identifica instâncias on-premises superprovisionadas e compara as opções BYOL com License Included.
+  migration-evaluator: O Migration Evaluator cria um caso de negócios orientado por dados para a migração para a AWS, identifica instâncias on-premises superprovisionadas e compara as opções BYOL com License Included.
   cost-drivers: Os três direcionadores fundamentais de custo da AWS são computação, armazenamento e transferência de dados de saída.
   free-iam: O AWS Identity and Access Management (IAM), o IAM Identity Center e o AWS STS são oferecidos sem custo adicional.
   free-auto-scaling: O Amazon EC2 Auto Scaling não tem taxa adicional; você paga pelas instâncias EC2, pelo CloudWatch e por outros recursos que ele utiliza.
@@ -43,7 +43,7 @@ cards:
     q: Uma empresa tem licenças do Windows Server vinculadas a núcleos físicos e quer usá-las no Amazon EC2. Qual opção do EC2 oferece suporte a isso?
     a: EC2 Dedicated Hosts. Eles oferecem suporte a BYOL para licenças por socket, por núcleo e por VM.
   cloud-value-020:
-    q: Uma empresa quer um caso de negócio orientado por dados comparando seus custos on-premises com a AWS, incluindo opções de licenciamento. Qual oferta da AWS ajuda?
+    q: Uma empresa quer um caso de negócios orientado por dados comparando seus custos on-premises com a AWS, incluindo opções de licenciamento. Qual oferta da AWS ajuda?
     a: Migration Evaluator. Ele identifica instâncias on-premises superprovisionadas e compara os custos de BYOL com License Included.
   cloud-value-021:
     q: Como a automação reduz custos e riscos na Nuvem AWS?
@@ -66,7 +66,7 @@ cards:
     q: O que uma comparação de custo total de propriedade (TCO) mostra antes de uma migração para a AWS?
     a: O custo de executar a infraestrutura atual ao lado do custo de executar as mesmas cargas de trabalho na AWS.
   cloud-value-031:
-    q: Economizar dinheiro é o único benefício que um caso de negócio para a AWS deve considerar?
+    q: Economizar dinheiro é o único benefício que um caso de negócios para a AWS deve considerar?
     a: |-
       Não. O AWS Cloud Value Framework também considera produtividade da equipe, resiliência operacional, agilidade de negócios e sustentabilidade.
       Resiliência significa maior disponibilidade e menos tempo de inatividade não planejado.
@@ -87,7 +87,7 @@ A economia na nuvem compara quanto uma carga de trabalho custa em um data center
 | License Included | A AWS, incluída no preço | RDS for Oracle Standard Edition 2 |
 | Bring Your Own License (BYOL) | Você, a partir de licenças que já possui | RDS for Oracle Enterprise Edition; Windows Server em EC2 Dedicated Hosts |
 
-O Migration Evaluator cria um caso de negócio para uma migração, identifica servidores on-premises superprovisionados e compara BYOL com License Included.
+O Migration Evaluator cria um caso de negócios para uma migração, identifica servidores on-premises superprovisionados e compara BYOL com License Included.
 
 ### Dicas para a prova
 
@@ -95,11 +95,11 @@ O Migration Evaluator cria um caso de negócio para uma migração, identifica s
 - Se a questão mencionar ausência de grande investimento inicial, pense em despesa variável.
 - Se a questão mencionar que os servidores são maiores do que a carga de trabalho precisa, pense em dimensionamento correto (right-sizing).
 - Se a questão mencionar reutilizar licenças existentes, pense em BYOL; no EC2 para licenças por núcleo ou por socket, pense em Dedicated Hosts.
-- Se a questão mencionar criar um caso de negócio para migração a partir de dados on-premises, pense em Migration Evaluator.
+- Se a questão mencionar criar um caso de negócios para migração a partir de dados on-premises, pense em Migration Evaluator.
 
 ### Para lembrar
 
-- Interromper dev e test fora de uma jornada de trabalho de 8 horas economiza cerca de 75% (40 de 168 horas).
+- Interromper dev e teste fora de uma jornada de trabalho de 8 horas economiza cerca de 75% (40 de 168 horas).
 - O dimensionamento correto (right-sizing) se repete conforme o uso, os preços e os tipos de recursos mudam.
 - RDS for Oracle License Included: apenas Standard Edition 2. BYOL: Enterprise Edition e Standard Edition 2.
 - Direcionadores de custo: computação, armazenamento, transferência de dados de saída.

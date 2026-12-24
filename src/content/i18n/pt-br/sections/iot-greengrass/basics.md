@@ -11,7 +11,7 @@ facts:
   core: Dispositivos Greengrass se comunicam com o AWS IoT Core e podem enviar seus dados de IoT para a Nuvem AWS.
   core-role: O AWS IoT Core conecta dispositivos à nuvem e processa mensagens entre eles.
   component-types: Componentes do Greengrass podem ser criados a partir de funções Lambda, contêineres Docker, processos nativos do sistema operacional ou runtimes personalizados, e são executados em um dispositivo principal do Greengrass.
-  client-devices: Dispositivos clientes próximos se conectam a um dispositivo principal do Greengrass via MQTT, e o dispositivo principal pode retransmitir suas mensagens entre si, para componentes locais e para o AWS IoT Core.
+  client-devices: Dispositivos clientes próximos se conectam a um dispositivo principal do Greengrass via MQTT, e o dispositivo principal pode retransmitir as mensagens entre eles, para componentes locais e para o AWS IoT Core.
   local-shadows: O gerenciador de shadows do Greengrass mantém device shadows localmente no dispositivo principal e os sincroniza com os shadows na nuvem.
 cards:
   iot-greengrass-001:

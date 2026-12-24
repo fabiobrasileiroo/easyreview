@@ -122,7 +122,7 @@ Questões de migração descrevem uma empresa deixando seu data center e pergunt
 | Rehost | Nada | Servidores para o EC2 com Transform MGN |
 | Replatform | Alguma otimização | Oracle para o Aurora com DMS |
 | Refactor | A aplicação é rearquitetada | Mais complexa e custosa |
-| Retire, retain, relocate, repurchase | As outras quatro dos 7 Rs | Escolhida por aplicação |
+| Retire, retain, relocate, repurchase | As outras quatro dos 7 Rs | Escolhidas por aplicação |
 
 | Necessidade | Serviço |
 |---|---|

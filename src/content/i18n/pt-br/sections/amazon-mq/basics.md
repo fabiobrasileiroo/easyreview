@@ -4,7 +4,7 @@ title: Conceitos básicos do Amazon MQ
 facts:
   standard-protocols: Os brokers do Amazon MQ oferecem suporte a protocolos de mensagens padrão do setor.
   managed-brokers: O Amazon MQ gerencia brokers de mensagens para Apache ActiveMQ Classic e RabbitMQ.
-  cdk-broker: O AWS CDK fornece a construção CfnBroker para criar um broker do Amazon MQ.
+  cdk-broker: O AWS CDK fornece o construct CfnBroker para criar um broker do Amazon MQ.
 cards:
   amazon-mq-007:
     q: Qual serviço gerenciado de broker da AWS oferece suporte a protocolos de mensagens padrão do setor?
@@ -18,7 +18,7 @@ O Amazon MQ gerencia brokers de mensagens, que trocam mensagens entre aplicaçõ
 ### Como funciona
 
 1. Escolha um broker Apache ActiveMQ Classic ou RabbitMQ.
-2. Crie o broker, inclusive com a construção CfnBroker do AWS CDK.
+2. Crie o broker, inclusive com o construct CfnBroker do AWS CDK.
 3. As aplicações se conectam ao broker para trocar mensagens.
 
 ### Dicas para a prova

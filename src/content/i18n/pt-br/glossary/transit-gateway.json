@@ -1,0 +1,58 @@
+{
+  "source": "a1036b5aad9a",
+  "terms": {
+    "Virtual private cloud": {
+      "term": "Nuvem privada virtual",
+      "aliases": [
+        "VPC"
+      ],
+      "definition": "Uma rede virtual logicamente isolada na AWS."
+    },
+    "Subnet": {
+      "term": "Sub-rede",
+      "aliases": [],
+      "definition": "Um intervalo de endereços IP em uma VPC que pertence a uma Zona de Disponibilidade."
+    },
+    "CIDR block": {
+      "term": "Bloco CIDR",
+      "aliases": [
+        "CIDR"
+      ],
+      "definition": "Um intervalo de endereços IP representado usando a notação Classless Inter-Domain Routing."
+    },
+    "Attachment": {
+      "term": "Anexo",
+      "aliases": [],
+      "definition": "Uma conexão entre um transit gateway e um recurso de rede que pode enviar ou receber pacotes."
+    },
+    "Route propagation": {
+      "term": "Propagação de rotas",
+      "aliases": [
+        "propagação"
+      ],
+      "definition": "A instalação das rotas de um anexo em uma tabela de rotas do transit gateway."
+    },
+    "Blackhole route": {
+      "term": "Rota blackhole",
+      "aliases": [],
+      "definition": "Uma rota que descarta o tráfego correspondente ao seu destino."
+    },
+    "Static route": {
+      "term": "Rota estática",
+      "aliases": [],
+      "definition": "Uma rota que você cria em uma tabela de rotas do transit gateway."
+    },
+    "MTU": {
+      "term": "MTU",
+      "aliases": [
+        "unidade máxima de transmissão"
+      ],
+      "definition": "O tamanho em bytes do maior pacote que uma conexão pode transmitir."
+    },
+    "SD-WAN": {
+      "term": "SD-WAN",
+      "aliases": [],
+      "definition": "Uma rede de longa distância definida por software, executada por dispositivos de terceiros que conectam sites."
+    }
+  }
+}

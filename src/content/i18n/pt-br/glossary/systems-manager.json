@@ -1,0 +1,341 @@
+{
+  "source": "bfce236d4f55",
+  "terms": {
+    "Managed node": {
+      "term": "Nó gerenciado",
+      "aliases": [],
+      "definition": "Uma máquina configurada para receber ações de gerenciamento do Systems Manager por meio do SSM Agent."
+    },
+    "Instance profile": {
+      "term": "Perfil de instância",
+      "aliases": [],
+      "definition": "Um contêiner que passa um perfil do IAM para uma instância EC2."
+    },
+    "Service role": {
+      "term": "Função de serviço",
+      "aliases": [],
+      "definition": "Um perfil do IAM que um serviço da AWS assume para executar ações autorizadas."
+    },
+    "IMDSv2": {
+      "term": "IMDSv2",
+      "aliases": [
+        "Instance Metadata Service Version 2"
+      ],
+      "definition": "A interface baseada em token por meio da qual o software em uma instância EC2 recupera metadados da instância."
+    },
+    "Interface VPC endpoint": {
+      "term": "Endpoint da VPC de interface",
+      "aliases": [
+        "Endpoint de interface"
+      ],
+      "definition": "Um ponto de entrada de rede privado para se conectar a um serviço compatível por meio do AWS PrivateLink."
+    },
+    "Security group": {
+      "term": "Grupo de segurança",
+      "aliases": [],
+      "definition": "Um conjunto de regras que controla o tráfego de rede permitido para recursos associados."
+    },
+    "Hybrid activation": {
+      "term": "Ativação híbrida",
+      "aliases": [],
+      "definition": "Um ID e um código de ativação usados para registrar máquinas que não são EC2 no Systems Manager."
+    },
+    "Token exchange role": {
+      "term": "Função de troca de tokens",
+      "aliases": [],
+      "definition": "Um perfil do IAM que fornece permissões temporárias da AWS para componentes de dispositivos do Greengrass."
+    },
+    "SSM document": {
+      "term": "Documento SSM",
+      "aliases": [
+        "Documento do Systems Manager"
+      ],
+      "definition": "Uma definição reutilizável em JSON ou YAML de ações, etapas e parâmetros de entrada para o Systems Manager."
+    },
+    "Document version": {
+      "term": "Versão do documento",
+      "aliases": [],
+      "definition": "Uma revisão salva de um documento SSM que pode ser selecionada explicitamente para execução."
+    },
+    "Resource group": {
+      "term": "Grupo de recursos",
+      "aliases": [],
+      "definition": "Uma coleção salva de recursos selecionados por uma consulta, como tipos de recursos e tags."
+    },
+    "Tag": {
+      "term": "Tag",
+      "aliases": [],
+      "definition": "Uma chave e um valor opcional anexados a um recurso para identificá-lo ou categorizá-lo."
+    },
+    "Invocation": {
+      "term": "Invocação",
+      "aliases": [],
+      "definition": "Uma cópia de um comando do Run Command enviada para um nó gerenciado específico."
+    },
+    "Concurrency": {
+      "term": "Simultaneidade",
+      "aliases": [],
+      "definition": "O número de invocações de destino autorizadas a serem executadas ao mesmo tempo."
+    },
+    "Error threshold": {
+      "term": "Limite de erros",
+      "aliases": [
+        "max-errors"
+      ],
+      "definition": "A contagem ou porcentagem de erros permitida antes que o Run Command pare de enviar novas invocações."
+    },
+    "Runbook": {
+      "term": "Runbook",
+      "aliases": [
+        "Runbook de automação"
+      ],
+      "definition": "Um conjunto ordenado de ações de manutenção ou implantação executado pelo Systems Manager Automation."
+    },
+    "AMI": {
+      "term": "AMI",
+      "aliases": [
+        "Amazon Machine Image"
+      ],
+      "definition": "Um modelo usado para iniciar uma instância EC2 com seu sistema operacional e software."
+    },
+    "Root volume": {
+      "term": "Volume raiz",
+      "aliases": [],
+      "definition": "O volume de armazenamento que contém o sistema operacional usado para inicializar uma instância."
+    },
+    "Account-Region pair": {
+      "term": "Par conta-Região",
+      "aliases": [],
+      "definition": "Uma conta da AWS em uma Região da AWS usada como local de execução do Automation."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um grupo de contas da AWS dentro de uma hierarquia do AWS Organizations."
+    },
+    "iam:PassRole": {
+      "term": "iam:PassRole",
+      "aliases": [
+        "PassRole"
+      ],
+      "definition": "Permissão para um chamador passar um perfil do IAM para um serviço da AWS."
+    },
+    "Association": {
+      "term": "Associação",
+      "aliases": [
+        "Associação do State Manager"
+      ],
+      "definition": "Uma configuração salva que vincula um documento e suas entradas a destinos e a um cronograma de execução."
+    },
+    "Cron expression": {
+      "term": "Expressão cron",
+      "aliases": [
+        "cron"
+      ],
+      "definition": "Uma expressão de agendamento que especifica horários de calendário para uma ação."
+    },
+    "Rate expression": {
+      "term": "Expressão rate",
+      "aliases": [],
+      "definition": "Uma expressão de agendamento que especifica um intervalo de tempo repetido."
+    },
+    "Compliance": {
+      "term": "Conformidade",
+      "aliases": [],
+      "definition": "O estado relatado de um nó em comparação com os critérios exigidos de aplicação de patches ou configuração."
+    },
+    "Patch baseline": {
+      "term": "Linha de base de patches",
+      "aliases": [
+        "Linha de base"
+      ],
+      "definition": "Regras e listas explícitas que determinam os patches aprovados e rejeitados."
+    },
+    "Patch group": {
+      "term": "Grupo de patches",
+      "aliases": [],
+      "definition": "Nós cujo valor da tag patch-group está registrado com uma linha de base de patches específica do sistema operacional."
+    },
+    "Patch repository": {
+      "term": "Repositório de patches",
+      "aliases": [
+        "Repositório"
+      ],
+      "definition": "Um local de origem do qual um gerenciador de pacotes do sistema operacional obtém atualizações."
+    },
+    "Baseline snapshot": {
+      "term": "Snapshot da linha de base",
+      "aliases": [
+        "Snapshot de patches"
+      ],
+      "definition": "O conjunto de patches aprovados capturado para uma operação de aplicação de patches."
+    },
+    "Cutoff": {
+      "term": "Horário de corte",
+      "aliases": [],
+      "definition": "O tempo antes do término de uma janela de manutenção em que o agendamento de novas tarefas é interrompido."
+    },
+    "Metadata": {
+      "term": "Metadados",
+      "aliases": [],
+      "definition": "Informações descritivas, como versões de software instaladas ou atributos de arquivo, em vez do conteúdo dos arquivos."
+    },
+    "Resource data sync": {
+      "term": "Sincronização de dados de recursos",
+      "aliases": [],
+      "definition": "Uma configuração que copia dados de inventário coletados para um bucket central do S3."
+    },
+    "Finding": {
+      "term": "Descoberta",
+      "aliases": [],
+      "definition": "Um resultado de verificação de segurança registrado ou uma detecção relacionada à segurança."
+    },
+    "Bastion": {
+      "term": "Bastion",
+      "aliases": [
+        "Jump host"
+      ],
+      "definition": "Um host separado usado para alcançar máquinas em uma rede privada."
+    },
+    "TLS": {
+      "term": "TLS",
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "definition": "Um protocolo que criptografa os dados trocados em uma conexão de rede."
+    },
+    "Run As": {
+      "term": "Run As",
+      "aliases": [],
+      "definition": "Uma configuração de sessão que seleciona um usuário existente do sistema operacional Linux ou macOS."
+    },
+    "sudoers": {
+      "term": "sudoers",
+      "aliases": [],
+      "definition": "A configuração do sistema operacional que concede aos usuários permissão para executar comandos privilegiados."
+    },
+    "Parameter hierarchy": {
+      "term": "Hierarquia de parâmetros",
+      "aliases": [
+        "Hierarquia"
+      ],
+      "definition": "Uma estrutura de nomes de parâmetros separados por barra que organiza valores de configuração relacionados."
+    },
+    "Recursive retrieval": {
+      "term": "Recuperação recursiva",
+      "aliases": [],
+      "definition": "Leitura de valores de parâmetros a partir do caminho solicitado e de seus caminhos aninhados."
+    },
+    "Parameter label": {
+      "term": "Rótulo de parâmetro",
+      "aliases": [],
+      "definition": "Um nome definido pelo usuário anexado a uma versão específica de parâmetro."
+    },
+    "Symmetric key": {
+      "term": "Chave simétrica",
+      "aliases": [],
+      "definition": "Uma chave criptográfica que usa o mesmo material secreto para criptografar e descriptografar."
+    },
+    "Envelope encryption": {
+      "term": "Criptografia de envelope",
+      "aliases": [],
+      "definition": "Criptografia na qual uma chave de dados protege o valor e uma chave do KMS protege essa chave de dados."
+    },
+    "Customer managed key": {
+      "term": "Chave gerenciada pelo cliente",
+      "aliases": [],
+      "definition": "Uma chave do KMS cujas permissões e ciclo de vida são controlados pelo cliente."
+    },
+    "Deduplication string": {
+      "term": "String de desduplicação",
+      "aliases": [],
+      "definition": "Um identificador combinado com o recurso iniciador para suprimir problemas operacionais duplicados em aberto."
+    },
+    "OpsItem": {
+      "term": "OpsItem",
+      "aliases": [],
+      "definition": "Um registro de trabalho operacional que vincula um problema aos recursos afetados e ao contexto de investigação."
+    },
+    "Response plan": {
+      "term": "Plano de resposta",
+      "aliases": [],
+      "definition": "Um modelo de incidente que especifica responsáveis, ações automatizadas e ferramentas de colaboração."
+    },
+    "On-call schedule": {
+      "term": "Escala de plantão",
+      "aliases": [],
+      "definition": "Um conjunto de rotações que identifica qual responsável deve ser notificado em um determinado momento."
+    },
+    "Escalation path": {
+      "term": "Caminho de escalonamento",
+      "aliases": [],
+      "definition": "Uma sequência de notificação que aciona responsáveis adicionais durante um incidente."
+    },
+    "Golden AMI": {
+      "term": "Golden AMI",
+      "aliases": [
+        "Imagem dourada"
+      ],
+      "definition": "Uma imagem de máquina base mantida pela organização e usada para inicializações consistentes de instâncias."
+    },
+    "Maintenance mode": {
+      "term": "Modo de manutenção",
+      "aliases": [],
+      "definition": "Um estado de serviço que preserva o acesso e o suporte existentes sem novos recursos ou expansão de Região."
+    },
+    "Tag filter": {
+      "term": "Filtro de tags",
+      "aliases": [],
+      "definition": "Uma condição de seleção de recursos que corresponde a uma chave de tag e, opcionalmente, aos seus valores."
+    },
+    "Resource share": {
+      "term": "Compartilhamento de recursos",
+      "aliases": [],
+      "definition": "Uma configuração do AWS RAM que lista os recursos compartilhados, os consumidores permitidos e suas permissões."
+    },
+    "Consumer account": {
+      "term": "Conta consumidora",
+      "aliases": [],
+      "definition": "Uma conta da AWS com permissão para ler um parâmetro pertencente a outra conta."
+    },
+    "Read-only access": {
+      "term": "Acesso somente leitura",
+      "aliases": [],
+      "definition": "Permissão para recuperar um parâmetro compartilhado sem atualizá-lo, excluí-lo ou recompartilhá-lo."
+    },
+    "Key policy": {
+      "term": "Política de chave",
+      "aliases": [],
+      "definition": "A política anexada a uma chave do KMS que define quem pode usá-la."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um identificador de recurso da AWS que inclui a conta proprietária, a Região quando aplicável e o caminho do recurso."
+    },
+    "SecureString": {
+      "term": "SecureString",
+      "aliases": [],
+      "definition": "Um valor do Parameter Store criptografado com uma chave do AWS KMS."
+    },
+    "Dynamic reference": {
+      "term": "Referência dinâmica",
+      "aliases": [],
+      "definition": "Uma referência de valor do CloudFormation resolvida a partir de um repositório externo durante uma operação de pilha."
+    },
+    "Stack": {
+      "term": "Pilha",
+      "aliases": [],
+      "definition": "Um grupo de recursos da AWS criados e gerenciados em conjunto por meio do CloudFormation."
+    },
+    "Permission set": {
+      "term": "Conjunto de permissões",
+      "aliases": [],
+      "definition": "Uma coleção do AWS RAM de ações permitidas concedidas a um consumidor de compartilhamento de recursos."
+    }
+  }
+}

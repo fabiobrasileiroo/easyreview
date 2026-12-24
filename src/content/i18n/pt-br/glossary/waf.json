@@ -1,0 +1,64 @@
+{
+  "source": "66b4941b3e4c",
+  "terms": {
+    "Web access control list": {
+      "term": "Lista de controle de acesso da web",
+      "aliases": [
+        "web ACL",
+        "pacote de proteção"
+      ],
+      "definition": "Uma web ACL agrupa regras de inspeção de solicitações associadas a recursos de aplicação protegidos."
+    },
+    "Terminating action": {
+      "term": "Ação de encerramento",
+      "aliases": [],
+      "definition": "Uma ação de encerramento finaliza a avaliação da web ACL e determina o resultado da solicitação."
+    },
+    "Verification token": {
+      "term": "Token de verificação",
+      "aliases": [
+        "token"
+      ],
+      "definition": "Um token de verificação permite que o WAF determine se um cliente passou por um desafio CAPTCHA ou em segundo plano."
+    },
+    "Aggregation key": {
+      "term": "Chave de agregação",
+      "aliases": [],
+      "definition": "Uma chave de agregação é um valor de solicitação usado para agrupar solicitações em contadores de taxa separados."
+    },
+    "Scope-down statement": {
+      "term": "Instrução de redução de escopo",
+      "aliases": [],
+      "definition": "Uma instrução de redução de escopo filtra quais solicitações uma regra baseada em taxa contabiliza e limita."
+    },
+    "SQL injection": {
+      "term": "Injeção de SQL",
+      "aliases": [
+        "SQLi"
+      ],
+      "definition": "A injeção de SQL tenta adicionar consultas de banco de dados não autorizadas por meio de solicitações de aplicação."
+    },
+    "Cross-site scripting": {
+      "term": "Cross-site scripting",
+      "aliases": [
+        "XSS"
+      ],
+      "definition": "O cross-site scripting usa conteúdo de script malicioso em um ataque a uma aplicação web."
+    },
+    "Bot": {
+      "term": "Bot",
+      "aliases": [],
+      "definition": "Um bot é um software automatizado que envia solicitações a uma aplicação web."
+    },
+    "Origin": {
+      "term": "Origem",
+      "aliases": [],
+      "definition": "Uma origem é o backend do qual o CloudFront recupera conteúdo."
+    },
+    "Request sampling": {
+      "term": "Amostragem de solicitações",
+      "aliases": [],
+      "definition": "A amostragem de solicitações coleta um subconjunto das solicitações web avaliadas para inspeção."
+    }
+  }
+}

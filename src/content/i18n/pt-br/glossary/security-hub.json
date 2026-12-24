@@ -1,0 +1,135 @@
+{
+  "source": "c40803b3d4a0",
+  "terms": {
+    "Security posture": {
+      "term": "Postura de segurança",
+      "aliases": [
+        "postura"
+      ],
+      "definition": "O estado de segurança dos recursos avaliados em relação aos requisitos de segurança."
+    },
+    "Finding": {
+      "term": "Descoberta",
+      "aliases": [],
+      "definition": "Um registro de uma verificação de segurança ou de uma detecção relacionada à segurança."
+    },
+    "Control": {
+      "term": "Controle",
+      "aliases": [],
+      "definition": "Um requisito de segurança avaliado por uma ou mais verificações."
+    },
+    "Security standard": {
+      "term": "Padrão de segurança",
+      "aliases": [],
+      "definition": "Um grupo de controles de segurança relacionados baseados em uma estrutura de segurança."
+    },
+    "AWS Security Finding Format": {
+      "term": "AWS Security Finding Format",
+      "aliases": [
+        "ASFF"
+      ],
+      "definition": "A estrutura comum que o CSPM usa para representar descobertas de diferentes provedores."
+    },
+    "Configuration recorder": {
+      "term": "Gravador de configuração",
+      "aliases": [],
+      "definition": "Um componente do AWS Config que captura dados de configuração de recursos."
+    },
+    "Service-linked rule": {
+      "term": "Regra vinculada ao serviço",
+      "aliases": [],
+      "definition": "Uma regra do AWS Config criada e gerenciada por um serviço da AWS para suas verificações."
+    },
+    "Service-linked configuration recorder": {
+      "term": "Gravador de configuração vinculado ao serviço",
+      "aliases": [],
+      "definition": "Um gravador criado e gerenciado por um serviço da AWS para capturar as configurações de recursos de que esse serviço precisa."
+    },
+    "Delegated administrator": {
+      "term": "Administrador delegado",
+      "aliases": [],
+      "definition": "Uma conta designada para gerenciar o CSPM em nome de uma organização."
+    },
+    "Member account": {
+      "term": "Conta membro",
+      "aliases": [],
+      "definition": "Uma conta que concede acesso a um administrador para visualizar e agir sobre suas descobertas."
+    },
+    "Home Region": {
+      "term": "Região inicial",
+      "aliases": [
+        "Região de agregação"
+      ],
+      "definition": "A Região onde o CSPM coleta dados de Regiões vinculadas e gerencia a configuração central."
+    },
+    "Linked Region": {
+      "term": "Região vinculada",
+      "aliases": [],
+      "definition": "Uma Região conectada a uma Região inicial para agregação e configuração central opcional."
+    },
+    "Insight": {
+      "term": "Insight",
+      "aliases": [],
+      "definition": "Uma coleção agrupada de descobertas relacionadas usada para identificar uma área que precisa de atenção."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um contêiner para contas em uma hierarquia organizacional."
+    },
+    "Configuration policy": {
+      "term": "Política de configuração",
+      "aliases": [],
+      "definition": "Um conjunto completo de configurações de serviço, padrão e controle do CSPM associado a destinos da organização."
+    },
+    "Policy inheritance": {
+      "term": "Herança de políticas",
+      "aliases": [],
+      "definition": "Receber uma configuração do pai associado mais próximo quando nenhuma associação direta a substitui."
+    },
+    "Self-managed account": {
+      "term": "Conta autogerenciada",
+      "aliases": [],
+      "definition": "Uma conta autorizada a definir suas próprias configurações do CSPM separadamente em cada Região."
+    },
+    "Opt-in Region": {
+      "term": "Região opt-in",
+      "aliases": [],
+      "definition": "Uma Região desabilitada para uma conta até que seja explicitamente habilitada."
+    },
+    "Workflow status": {
+      "term": "Status do fluxo de trabalho",
+      "aliases": [],
+      "definition": "O estado de investigação de uma descoberta rastreado em Workflow.Status."
+    },
+    "Suppression": {
+      "term": "Supressão",
+      "aliases": [],
+      "definition": "Marcar uma descoberta como não exigindo ação enquanto mantém habilitadas as verificações de controle subjacentes."
+    },
+    "Custom action": {
+      "term": "Ação personalizada",
+      "aliases": [],
+      "definition": "Uma ação do CSPM que envia descobertas ou resultados de insights selecionados para o EventBridge."
+    },
+    "Event pattern": {
+      "term": "Padrão de evento",
+      "aliases": [],
+      "definition": "As condições que uma regra do EventBridge usa para escolher os eventos que invocam um destino."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Um identificador de um recurso da AWS, como uma ação personalizada."
+    },
+    "Assume a role": {
+      "term": "Assumir uma função",
+      "aliases": [],
+      "definition": "Usar temporariamente as permissões de um perfil do IAM para agir em uma conta."
+    }
+  }
+}

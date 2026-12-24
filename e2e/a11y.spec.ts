@@ -185,6 +185,15 @@ test('after a click on Answer the number keys grade the card', async ({ page }) 
   await expect(page.locator('[data-flash]')).toBeFocused();
 });
 
+test('the deck keys work after the skip link', async ({ page }) => {
+  await page.goto('dop-c02/flashcards/');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(page.locator('[data-back]')).not.toHaveAttribute('inert');
+});
+
 test('Space scrolls the notes instead of flipping a card further down the page', async ({ page }) => {
   await page.goto('dop-c02/codedeploy/');
   await page.keyboard.press('Space');

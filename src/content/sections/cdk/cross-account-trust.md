@@ -158,9 +158,9 @@ diagrams:
         sub: DeploymentActionRole
         icon: res-identity-access-management-role
         h: 86
-        x: 672
+        x: 665
         y: 94
-        w: 140
+        w: 154
         tone: security
         info: DeploymentActionRole permits deployment into the target. File and image assets use separate
           publishing roles.
@@ -169,9 +169,9 @@ diagrams:
         sub: CloudFormationExecutionRole
         icon: res-identity-access-management-role
         h: 86
-        x: 952
+        x: 945
         y: 94
-        w: 190
+        w: 204
         tone: security
         info: CloudFormation provisions resources with this service role. Its execution policies default to
           AdministratorAccess.

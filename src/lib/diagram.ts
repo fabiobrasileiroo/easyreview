@@ -88,7 +88,7 @@ export function layoutNode(n: DNode) {
   return { icon: { x: n.x + (n.w - side) / 2, y: top, width: side, height: side }, rows: rows.map((r, i) => ({ ...r, y: top + side + (fits ? 16 : 15) + i * 14 })) };
 }
 
-// Text that doesn't fit its box even on two lines. lintDiagram checks the English text; this one is for translations.
+// Text that doesn't fit its box even on two lines, in English (lintDiagram) or in a translation (scripts/translations.mjs).
 export function textProblems(d: DiagramInput): string[] {
   return d.nodes.flatMap((n) => {
     const { rows } = layoutNode(n);
@@ -107,6 +107,7 @@ export function lintDiagram(d: DiagramInput): string[] {
   const problems: string[] = [];
   const ids = new Set(d.nodes.map((n) => n.id));
   const edges = layoutEdges(d);
+  problems.push(...textProblems(d));
 
   for (const n of d.nodes) {
     // In YAML flow style, `sub: Wait, then poll again` ends the value at the comma and adds a key with no value.

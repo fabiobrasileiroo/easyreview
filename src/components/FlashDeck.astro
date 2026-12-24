@@ -303,15 +303,16 @@ const grades = [
       if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
       const target = ev.target as HTMLElement;
       if (target.closest('input, select, textarea, summary')) return;
-      // Keys belong to whatever has focus. With nothing focused, they work the deck while it is on screen.
+      // Keys belong to whatever has focus. With nothing focused, or <main> after the skip link or a click on its
+      // text, they work the deck while it is on screen.
       const { top, bottom } = stage.getBoundingClientRect();
       const inView = top < window.innerHeight && bottom > 0;
-      if (!root.contains(target) && !(target === document.body && inView)) return;
+      if (!root.contains(target) && !(target.matches('body, main') && inView)) return;
       if (ev.key === ' ' && target.closest('button, a')) return;
       if (ev.key === ' ') { ev.preventDefault(); flip(); }
       else if (ev.key === 'ArrowLeft') move(-1);
       else if (ev.key === 'ArrowRight') move(1);
-      else if (flipped && root.contains(target) && ['1', '2', '3', '4'].includes(ev.key)) grade(GRADES[Number(ev.key) - 1]);
+      else if (flipped && ['1', '2', '3', '4'].includes(ev.key)) grade(GRADES[Number(ev.key) - 1]);
     };
     document.addEventListener('keydown', onKey);
     build();

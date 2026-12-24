@@ -1,0 +1,32 @@
+{
+  "source": "4c17772cce63",
+  "terms": {
+    "Shell": {
+      "term": "Shell",
+      "aliases": [],
+      "definition": "Um ambiente de linha de comando no qual um usuário executa comandos."
+    },
+    "Persistent storage": {
+      "term": "Armazenamento persistente",
+      "aliases": [],
+      "definition": "Armazenamento cujos dados permanecem disponíveis entre sessões do shell."
+    },
+    "CloudShell VPC environment": {
+      "term": "Ambiente VPC do CloudShell",
+      "aliases": [
+        "Ambiente VPC"
+      ],
+      "definition": "Um ambiente do CloudShell que usa uma VPC, sub-rede e grupos de segurança selecionados."
+    },
+    "Subnet": {
+      "term": "Sub-rede",
+      "aliases": [],
+      "definition": "Um intervalo de endereços IP dentro de uma VPC."
+    },
+    "Security group": {
+      "term": "Grupo de segurança",
+      "aliases": [],
+      "definition": "Um conjunto de regras que controla o tráfego de entrada e saída para recursos associados."
+    }
+  }
+}

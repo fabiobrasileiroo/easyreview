@@ -1,0 +1,133 @@
+{
+  "source": "1b79788c4635",
+  "terms": {
+    "pipeline": {
+      "term": "pipeline",
+      "aliases": [
+        "pipeline de liberação"
+      ],
+      "definition": "Um fluxo de trabalho que descreve como alterações de software avançam por um processo de liberação."
+    },
+    "stage": {
+      "term": "estágio",
+      "aliases": [],
+      "definition": "Um grupo de ações de liberação relacionadas que pode isolar um ambiente."
+    },
+    "action": {
+      "term": "ação",
+      "aliases": [],
+      "definition": "Uma operação configurada executada em um ponto específico de um pipeline."
+    },
+    "execution": {
+      "term": "execução",
+      "aliases": [
+        "execução de pipeline"
+      ],
+      "definition": "Uma execução identificada de um conjunto de alterações por meio de um pipeline."
+    },
+    "artifact": {
+      "term": "artefato",
+      "aliases": [
+        "artefato de entrada",
+        "artefato de saída"
+      ],
+      "definition": "Um arquivo ou conjunto de arquivos que uma ação produz ou consome."
+    },
+    "revision": {
+      "term": "revisão",
+      "aliases": [
+        "revisão de origem",
+        "commit"
+      ],
+      "definition": "Uma versão específica do conteúdo de origem processada por um pipeline."
+    },
+    "namespace": {
+      "term": "namespace",
+      "aliases": [],
+      "definition": "Um nome usado para identificar um conjunto de variáveis quando outra ação faz referência a elas."
+    },
+    "webhook": {
+      "term": "webhook",
+      "aliases": [],
+      "definition": "Uma notificação de evento enviada por um provedor de repositório para acionar o processamento de liberação conectado."
+    },
+    "change set": {
+      "term": "conjunto de alterações",
+      "aliases": [],
+      "definition": "Uma visualização prévia das alterações propostas na pilha que pode ser inspecionada antes que os recursos sejam alterados."
+    },
+    "stack": {
+      "term": "pilha",
+      "aliases": [],
+      "definition": "Uma coleção de recursos gerenciados em conjunto a partir de um template do CloudFormation."
+    },
+    "stack policy": {
+      "term": "política de pilha",
+      "aliases": [],
+      "definition": "Um documento que restringe quais recursos da pilha podem ser atualizados."
+    },
+    "task definition": {
+      "term": "definição de tarefa",
+      "aliases": [],
+      "definition": "Uma configuração que descreve os contêineres que uma aplicação do ECS executa."
+    },
+    "AppSpec": {
+      "term": "AppSpec",
+      "aliases": [
+        "arquivo de especificação da aplicação"
+      ],
+      "definition": "Um arquivo que fornece instruções ao CodeDeploy para uma implantação de aplicação."
+    },
+    "blue/green deployment": {
+      "term": "implantação blue/green",
+      "aliases": [],
+      "definition": "Uma implantação que executa uma nova versão da aplicação ao lado da versão antiga antes da mudança de tráfego."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um identificador que nomeia um recurso da AWS."
+    },
+    "trust policy": {
+      "term": "política de confiança",
+      "aliases": [],
+      "definition": "Uma política de perfil que identifica quais entidades principais podem assumir o perfil."
+    },
+    "customer managed key": {
+      "term": "chave gerenciada pelo cliente",
+      "aliases": [],
+      "definition": "Uma chave de criptografia cuja configuração e acesso você controla."
+    },
+    "job worker": {
+      "term": "job worker",
+      "aliases": [
+        "worker"
+      ],
+      "definition": "Um processo que consulta trabalhos de ação personalizada, os executa e retorna resultados."
+    },
+    "buildspec": {
+      "term": "buildspec",
+      "aliases": [],
+      "definition": "Um arquivo que contém os comandos e as configurações usados por uma compilação do CodeBuild."
+    },
+    "software bill of materials": {
+      "term": "lista de materiais de software",
+      "aliases": [
+        "SBOM"
+      ],
+      "definition": "Um inventário estruturado de componentes, bibliotecas e módulos de software."
+    },
+    "state machine": {
+      "term": "máquina de estados",
+      "aliases": [],
+      "definition": "Um fluxo de trabalho representado como estados e transições."
+    },
+    "macro": {
+      "term": "macro",
+      "aliases": [],
+      "definition": "Uma transformação de template que expande ou altera o conteúdo de um template do CloudFormation."
+    }
+  }
+}

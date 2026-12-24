@@ -1,0 +1,120 @@
+{
+  "source": "09644fdfebc3",
+  "terms": {
+    "Publish/subscribe": {
+      "term": "Publicação/assinatura",
+      "aliases": [
+        "pub/sub"
+      ],
+      "definition": "Publicação/assinatura envia mensagens por meio de um tópico para destinatários conectados por assinaturas."
+    },
+    "Topic": {
+      "term": "Tópico",
+      "aliases": [],
+      "definition": "Um tópico é um canal de comunicação nomeado para o qual os publicadores enviam mensagens."
+    },
+    "Subscription": {
+      "term": "Assinatura",
+      "aliases": [],
+      "definition": "Uma assinatura conecta um tópico a um endpoint que recebe suas mensagens."
+    },
+    "Endpoint": {
+      "term": "Endpoint",
+      "aliases": [],
+      "definition": "Um endpoint é o destino que recebe uma notificação do SNS."
+    },
+    "Fan-out": {
+      "term": "Fan-out",
+      "aliases": [
+        "fanout"
+      ],
+      "definition": "Fan-out entrega uma publicação para múltiplos assinantes."
+    },
+    "Polling": {
+      "term": "Polling",
+      "aliases": [
+        "poll"
+      ],
+      "definition": "Polling consulta uma fila em busca de mensagens aguardando processamento."
+    },
+    "FIFO": {
+      "term": "FIFO",
+      "aliases": [
+        "First in, first out"
+      ],
+      "definition": "FIFO preserva a ordem das mensagens dentro de cada grupo de mensagens quando usado com destinos de entrega FIFO."
+    },
+    "Message group": {
+      "term": "Grupo de mensagens",
+      "aliases": [
+        "MessageGroupId"
+      ],
+      "definition": "Um grupo de mensagens identifica mensagens que devem permanecer ordenadas umas em relação às outras."
+    },
+    "Message attribute": {
+      "term": "Atributo de mensagem",
+      "aliases": [],
+      "definition": "Um atributo de mensagem é um valor de metadados nomeado publicado junto com o corpo da mensagem."
+    },
+    "Payload": {
+      "term": "Payload",
+      "aliases": [
+        "corpo da mensagem"
+      ],
+      "definition": "Um payload representa os dados da aplicação transportados dentro de uma mensagem."
+    },
+    "Filter policy": {
+      "term": "Política de filtro",
+      "aliases": [],
+      "definition": "Uma política de filtro seleciona quais mensagens o SNS entrega para uma assinatura específica."
+    },
+    "Eventual consistency": {
+      "term": "Consistência eventual",
+      "aliases": [],
+      "definition": "Consistência eventual significa que a atualização de uma política leva tempo para entrar em vigor em todo o serviço."
+    },
+    "Dead-letter queue": {
+      "term": "Fila de mensagens mortas",
+      "aliases": [
+        "DLQ"
+      ],
+      "definition": "Uma fila de mensagens mortas armazena mensagens que o SNS não conseguiu entregar a um endpoint de assinatura."
+    },
+    "Redrive policy": {
+      "term": "Política de redirecionamento",
+      "aliases": [
+        "RedrivePolicy"
+      ],
+      "definition": "Uma política de redirecionamento do SNS identifica a fila do SQS que recebe as mensagens não entregáveis de uma assinatura."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um ARN identifica um recurso da AWS, como um tópico ou uma fila."
+    },
+    "Service principal": {
+      "term": "Entidade principal de serviço",
+      "aliases": [],
+      "definition": "Uma entidade principal de serviço identifica um serviço da AWS em uma política de acesso."
+    },
+    "Server-side encryption": {
+      "term": "Criptografia do lado do servidor",
+      "aliases": [
+        "SSE"
+      ],
+      "definition": "A criptografia do lado do servidor protege o conteúdo armazenado das mensagens usando uma chave de criptografia."
+    },
+    "Envelope": {
+      "term": "Envelope",
+      "aliases": [],
+      "definition": "Um envelope do SNS encapsula uma mensagem publicada com metadados de notificação do SNS."
+    },
+    "Symmetric key": {
+      "term": "Chave simétrica",
+      "aliases": [],
+      "definition": "Uma chave de criptografia simétrica usa o mesmo material de chave para criptografia e descriptografia."
+    }
+  }
+}

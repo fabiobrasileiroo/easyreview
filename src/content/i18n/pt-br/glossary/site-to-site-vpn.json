@@ -1,0 +1,55 @@
+{
+  "source": "7d02db408ccd",
+  "terms": {
+    "Virtual private cloud": {
+      "term": "Nuvem privada virtual",
+      "aliases": [
+        "VPC"
+      ],
+      "definition": "Uma rede virtual logicamente isolada na AWS."
+    },
+    "IPsec": {
+      "term": "IPsec",
+      "aliases": [
+        "Internet Protocol security"
+      ],
+      "definition": "Um conjunto de protocolos usado pelo Site-to-Site VPN para proteger o tráfego de rede."
+    },
+    "VPN tunnel": {
+      "term": "Túnel VPN",
+      "aliases": [
+        "túnel"
+      ],
+      "definition": "Um link criptografado que transporta tráfego entre a rede de um cliente e a AWS."
+    },
+    "Customer gateway": {
+      "term": "Gateway do cliente",
+      "aliases": [],
+      "definition": "Um recurso da AWS que contém informações sobre o dispositivo do seu lado de uma conexão VPN."
+    },
+    "Customer gateway device": {
+      "term": "Dispositivo de gateway do cliente",
+      "aliases": [],
+      "definition": "Equipamento físico ou software do lado do cliente em uma conexão VPN."
+    },
+    "Virtual private gateway": {
+      "term": "Gateway privado virtual",
+      "aliases": [],
+      "definition": "O endpoint de VPN do lado da AWS que pode ser anexado a uma VPC."
+    },
+    "Border Gateway Protocol": {
+      "term": "Border Gateway Protocol",
+      "aliases": [
+        "BGP"
+      ],
+      "definition": "Um protocolo que troca informações de roteamento entre redes."
+    },
+    "Equal Cost Multi Path": {
+      "term": "Equal Cost Multi Path",
+      "aliases": [
+        "ECMP"
+      ],
+      "definition": "Roteamento que pode usar múltiplos caminhos para aumentar a largura de banda de VPN disponível."
+    }
+  }
+}

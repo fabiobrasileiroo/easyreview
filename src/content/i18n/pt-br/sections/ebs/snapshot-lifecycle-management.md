@@ -74,7 +74,7 @@ O Data Lifecycle Manager (DLM) automatiza o gerenciamento de snapshots do EBS e 
 | Necessidade | Mecanismo | Escopo |
 |---|---|---|
 | Snapshots do EBS agendados e limpeza | Política DLM | Recursos criados pelo DLM |
-| Um plano de backup entre serviços | AWS Backup | EBS e serviços compatíveis |
+| Um plano de backup entre serviços compatíveis | AWS Backup | EBS e outros serviços compatíveis |
 
 ### Dicas para a prova
 

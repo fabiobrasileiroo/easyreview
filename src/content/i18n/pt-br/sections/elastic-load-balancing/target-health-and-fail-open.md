@@ -9,10 +9,10 @@ facts:
   nlb-udp-check: As verificações de integridade ativas do NLB para destinos de instância e IP oferecem suporte a TCP, HTTP e HTTPS, com TCP como padrão; para serviços UDP e QUIC, o endpoint verificado deve refletir a disponibilidade da aplicação.
   success-codes: Um destino do ALB só passa na verificação de integridade se o código de resposta estiver nos códigos de sucesso do grupo de destino, sendo 200 por padrão.
   alb-check-protocols: As verificações de integridade de destino do Application Load Balancer oferecem suporte a HTTP e HTTPS.
-  target-health-counts: As métricas HealthyHostCount e UnHealthyHostCount do ALB contabilizam destinos íntegros e não íntegros de um load balancer e grupo de destino.
+  target-health-counts: As métricas HealthyHostCount e UnHealthyHostCount do ALB contabilizam destinos íntegros e não íntegros de um balanceador de carga e grupo de destino.
   instance-status-checks: As verificações de status do EC2 relatam problemas que afetam instâncias individuais e seus sistemas subjacentes.
   shared-dependency: Uma verificação de integridade que também testa uma dependência compartilhada, como um banco de dados, pode fazer vários servidores falharem juntos quando essa dependência sofre uma falha breve, embora os servidores estejam saudáveis.
-  local-checks: Verificações de integridade rasas do load balancer que testam apenas a própria instância, e não suas dependências, evitam a substituição de instâncias durante um erro transitório de dependência.
+  local-checks: Verificações de integridade rasas do balanceador de carga que testam apenas a própria instância, e não suas dependências, evitam a substituição de instâncias durante um erro transitório de dependência.
 cards:
   elastic-load-balancing-111:
     q: Quais métricas uma equipe deve usar para verificar a integridade de um grupo de destino do ALB em vez do status de uma instância EC2 individual?

@@ -63,7 +63,7 @@ O estado de sessão são os dados da aplicação mantidos entre as solicitaçõe
 - Se a questão mencionar que um novo destino precisa de aquecimento, pense em início lento com um algoritmo compatível, porque ele aumenta a parcela do destino gradualmente.
 - Se a questão mencionar que cada solicitação em uma sessão deve usar um único destino, pense em aderência, porque os cookies identificam o destino selecionado.
 - Se a questão mencionar que as sessões devem sobreviver a um destino com falha, pense em um armazenamento de sessão compartilhado, porque a afinidade de roteamento não preserva dados locais da instância.
-- Se a questão mencionar para manter pequeno um teste ponderado do ALB, pense em deixar a aderência de grupo de destino desativada, porque o cookie AWSALBTG mantém os clientes no grupo alcançado primeiro.
+- Se a questão mencionar manter pequeno um teste ponderado do ALB, pense em deixar a aderência de grupo de destino desativada, porque o cookie AWSALBTG mantém os clientes no grupo alcançado primeiro.
 
 ### Para lembrar
 

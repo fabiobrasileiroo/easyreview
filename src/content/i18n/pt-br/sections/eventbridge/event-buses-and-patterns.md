@@ -38,7 +38,7 @@ facts:
   ta-low-use: O Trusted Advisor possui uma verificação de instâncias EC2 de baixa utilização para identificar possíveis economias de custos.
   org-events: A atividade do Organizations pode acionar regras de notificação do EventBridge em US East (N. Virginia).
   s3-to-eventbridge: Quando as notificações do EventBridge estão ativadas para um bucket, o S3 envia eventos como Object Created para o EventBridge, onde uma regra pode iniciar um fluxo de trabalho do Step Functions.
-  target-permission-types: O EventBridge acessa destinos do CloudWatch Logs por meio de políticas baseadas em recursos, destinos do Lambda, SNS e SQS por meio de uma política baseada em recursos ou de uma função de execução do IAM, e fluxos do Kinesis por meio de um perfil do IAM.
+  target-permission-types: O EventBridge acessa destinos do CloudWatch Logs por meio de políticas baseadas em recursos, destinos do Lambda, SNS e SQS por meio de uma política baseada em recursos ou de um perfil de execução do IAM, e fluxos do Kinesis por meio de um perfil do IAM.
   event-envelope: Os eventos do Amazon EventBridge usam JSON com metadados comuns de nível superior, incluindo source, detail-type, account, Region e time; detail contém campos específicos do serviço de origem e do evento.
   default-bus-provided: O Amazon EventBridge fornece um barramento de eventos padrão em cada conta da AWS; as aplicações podem criar barramentos Custom Event Bus - Classic adicionais para seus eventos.
   firehose-target: Uma regra pode enviar eventos correspondentes para um fluxo do Firehose adicionando o fluxo como destino.
@@ -83,7 +83,7 @@ cards:
     a: Ativar as notificações do EventBridge para o bucket e adicionar uma regra do EventBridge em Object Created que tenha a máquina de estado como destino.
   eventbridge-051:
     q: Uma regra do EventBridge tem como destino um fluxo de dados do Kinesis. Você concede acesso com uma política baseada em recursos no fluxo?
-    a: Não. Destinos do Kinesis usam um perfil do IAM assumida pelo EventBridge; políticas baseadas em recursos são o caminho para destinos como Lambda, SNS, SQS e CloudWatch Logs.
+    a: Não. Destinos do Kinesis usam um perfil do IAM assumido pelo EventBridge; políticas baseadas em recursos são o caminho para destinos como Lambda, SNS, SQS e CloudWatch Logs.
   eventbridge-055:
     q: Uma regra do Amazon EventBridge precisa selecionar um evento de serviço e inspecionar seu status específico do recurso. Onde o padrão de evento deve procurar?
     a: Usar metadados de nível superior como `source` e `detail-type` para identificar o evento e, em seguida, corresponder seus campos específicos do serviço dentro de `detail`.
@@ -115,7 +115,7 @@ diagrams:
       - A regra avalia seu padrão de evento.
       - O EventBridge invoca o destino autorizado quando o evento corresponde.
 ---
-Um barramento de eventos do EventBridge roteia eventos JSON — mensagens que descrevem algo que aconteceu — para destinos correspondentes. Um destino é o recurso ou endpoint que recebe o evento. Pense em um barramento Classic como uma mesa de triagem: as regras selecionam os eventos e os enviam aos destinos configurados.
+Um barramento de eventos do EventBridge roteia eventos JSON (mensagens que descrevem algo que aconteceu) para destinos correspondentes. Um destino é o recurso ou endpoint que recebe o evento. Pense em um barramento Classic como uma mesa de triagem: as regras selecionam os eventos e os enviam aos destinos configurados.
 
 ### Como funciona
 

@@ -83,12 +83,12 @@ Um gancho de ciclo de vida pausa uma instância do EC2 Auto Scaling enquanto um 
 ### Dicas para a prova
 
 - Se a questão mencionar que um worker precisa concluir um job antes do scale-in, pense em proteção contra scale-in de instância, porque o worker pode habilitá-la durante o processamento.
-- Se a questão mencionar para coletar logs antes de uma instância do Auto Scaling ser encerrada, pense em um evento de ação de ciclo de vida de encerramento, porque o evento de encerramento bem-sucedido chega após o encerramento.
-- Se a questão mencionar para invocar o Lambda para um gancho de ciclo de vida do EC2 Auto Scaling, pense em um destino direto de notificação ou uma regra do EventBridge, porque ambos podem invocar a função.
+- Se a questão mencionar coletar logs antes de uma instância do Auto Scaling ser encerrada, pense em um evento de ação de ciclo de vida de encerramento, porque o evento de encerramento bem-sucedido chega após o encerramento.
+- Se a questão mencionar invocar o Lambda para um gancho de ciclo de vida do EC2 Auto Scaling, pense em um destino direto de notificação ou uma regra do EventBridge, porque ambos podem invocar a função.
 - Se a questão mencionar que a coleta de logs excede o tempo limite de um gancho de encerramento, pense que o encerramento prossegue, porque a espera expirou.
-- Se a questão mencionar para concluir a configuração antes de receber tráfego, pense em gancho de inicialização, porque o registro aguarda a conclusão da ação.
-- Se a questão mencionar para coletar logs antes da remoção, pense em gancho de encerramento com automação do EventBridge, porque a instância pausa em Terminating:Wait.
-- Se a questão mencionar para inicializar primeiro e aumentar o tráfego gradualmente depois, pense em gancho de inicialização mais ALB slow start, porque eles controlam partes diferentes da inicialização.
+- Se a questão mencionar concluir a configuração antes de receber tráfego, pense em gancho de inicialização, porque o registro aguarda a conclusão da ação.
+- Se a questão mencionar coletar logs antes da remoção, pense em gancho de encerramento com automação do EventBridge, porque a instância pausa em Terminating:Wait.
+- Se a questão mencionar inicializar primeiro e aumentar o tráfego gradualmente depois, pense em gancho de inicialização mais ALB slow start, porque eles controlam partes diferentes da inicialização.
 
 ### Para lembrar
 

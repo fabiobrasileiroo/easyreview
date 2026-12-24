@@ -62,7 +62,7 @@ O EC2 Auto Scaling combina seleção de sinais de integridade, estratégias de d
 |---|---|
 | OldestInstance | Instância elegível mais antiga |
 | NewestInstance | Instância elegível mais nova |
-| AllocationStrategy | Alinha a capacidade restante à estratégia configurada |
+| AllocationStrategy | Alinha a capacidade restante à estratégia de alocação configurada |
 
 ### Dicas para a prova
 

@@ -83,7 +83,7 @@ As políticas de escalonamento alteram a capacidade desejada de um grupo do EC2 
 |---|---|
 | Target tracking | Ajusta capacidade até alvo de métrica |
 | Step scaling | Ajusta conforme tamanho da violação |
-| Simple scaling | Faz um ajuste e aguarda cooldown |
+| Simple scaling | Faz um ajuste e depois aguarda o cooldown |
 | Scheduled scaling | Altera capacidade em horários fixos |
 | Predictive scaling | Adiciona capacidade antes da demanda prevista |
 

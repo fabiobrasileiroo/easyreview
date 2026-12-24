@@ -88,9 +88,9 @@ O Amazon Data Firehose entrega registros de streaming para destinos de armazenam
 
 3. Forneça ao Firehose uma função de entrega do IAM, um conjunto de permissões que ele pode assumir. Sua política de confiança permite `firehose.amazonaws.com`; suas permissões cobrem leituras na origem e gravações no destino.
 4. Se a origem for o Kinesis Data Streams, grave nesse fluxo de origem. O Firehose começa a ler em `LATEST`, a posição mais recente, e desabilita suas próprias chamadas de ingestão `PutRecord` e `PutRecordBatch`.
-5. O Firehose realiza a entrega quando a condição de tamanho ou intervalo do buffer é atingida. Um intervalo de zero segundo remove a espera de buffering, levando a entrega apenas alguns segundos. O S3 recebe objetos; o OpenSearch recebe solicitações de indexação em massa. O Redshift recebe dados por meio de um bucket S3 intermediário seguido por `COPY`, o comando de banco de dados que carrega esses objetos.
+5. O Firehose realiza a entrega quando a condição de tamanho ou intervalo do buffer é atingida. Um intervalo de zero segundo remove a espera de buffering, com a entrega levando alguns segundos. O S3 recebe objetos; o OpenSearch recebe solicitações de indexação em massa. O Redshift recebe dados por meio de um bucket S3 intermediário seguido por `COPY`, o comando de banco de dados que carrega esses objetos.
 
-| Destino | Tamanho do buffer, padrão | Intervalo, padrão |
+| Destino | Sugestão de tamanho do buffer, padrão | Sugestão de intervalo, padrão |
 |---|---|---|
 | S3 | 1 a 128 MB, 5 MB | 0 a 900 segundos, 300 segundos |
 | OpenSearch | 1 a 100 MB, 5 MB | 0 a 900 segundos, 300 segundos |

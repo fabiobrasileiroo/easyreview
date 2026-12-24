@@ -4,7 +4,7 @@ title: Recuperação e criptografia de snapshots
 facts:
   regional: Snapshots são regionais; copie um snapshot para a Região de destino antes de compartilhá-lo ou restaurá-lo lá.
   completed: Copie um snapshot do EBS somente depois que ele atingir o estado completed; a cópia tem seu próprio ID de recurso.
-  destination-key: Cópias de snapshots entre Regiões do DLM usam uma chave do KMS na Região de destino; a chave selecionada deve estar acessível à role da política.
+  destination-key: Cópias de snapshots entre Regiões do DLM usam uma chave do KMS na Região de destino; a chave selecionada deve estar acessível ao perfil da política.
   replace: Após criar um volume EBS substituto, desmonte e desanexe o volume antigo, anexe o substituto na mesma AZ e monte-o.
   encrypt-existing: Crie um snapshot de um volume não criptografado, copie o snapshot com criptografia e depois crie um volume substituto criptografado a partir da cópia.
   direct-encrypt: Um volume substituto criptografado também pode ser criado diretamente a partir de um snapshot não criptografado, habilitando a criptografia durante a criação do volume.
@@ -46,7 +46,7 @@ Snapshots do EBS podem criar volumes substitutos para recuperação ou alteraç�
 ### Como funciona
 
 1. Copie um snapshot somente após ele atingir o estado `completed`. Snapshots são regionais; portanto, copie o snapshot para a Região de destino antes de compartilhá-lo ou restaurá-lo lá. A cópia tem seu próprio ID de recurso.
-2. Para cópias de snapshots entre Regiões do DLM, use uma chave do KMS na Região de destino que a role da política possa acessar. Crie o volume substituto na Zona de Disponibilidade (AZ) da instância de destino. Para substituir um volume, desmonte e desanexe o antigo e, em seguida, anexe o substituto na mesma AZ e monte-o.
+2. Para cópias de snapshots entre Regiões do DLM, use uma chave do KMS na Região de destino que o perfil da política possa acessar. Crie o volume substituto na Zona de Disponibilidade (AZ) da instância de destino. Para substituir um volume, desmonte e desanexe o antigo e, em seguida, anexe o substituto na mesma AZ e monte-o.
 3. Para criptografar um volume não criptografado existente, crie seu snapshot, copie-o com criptografia e então crie um volume substituto criptografado. Você também pode habilitar a criptografia ao criar um volume diretamente a partir do snapshot não criptografado. O status de criptografia de um volume existente não pode ser alterado.
 4. Para compartilhar um snapshot criptografado, use uma chave do KMS gerenciada pelo cliente e conceda acesso tanto ao snapshot quanto à chave. Um snapshot que usa a chave gerenciada pela AWS padrão não pode ser compartilhado apenas por permissão; associe uma chave gerenciada pelo cliente a ele ou copie-o usando uma, e então compartilhe-o.
 5. O EBS criptografa os dados do volume e a E/S de disco no host do EC2 com uma chave de dados AES-256 gerada pelo AWS KMS. A chave do KMS criptografa a cópia armazenada dessa chave de dados.
@@ -55,12 +55,12 @@ Snapshots do EBS podem criar volumes substitutos para recuperação ou alteraç�
 
 ### Dicas para a prova
 
-- Se a questão mencionar em recuperar um snapshot do EBS em outra Região, pense em copiá-lo após ser concluído e usar uma chave da Região de destino, porque snapshots são regionais.
-- Se a questão mencionar em criptografar um volume EBS não criptografado existente, pense em criar um substituto criptografado a partir de um snapshot, porque o status de criptografia de um volume existente não pode mudar.
-- Se a questão mencionar em compartilhar um snapshot EBS criptografado que usa a chave gerenciada pela AWS padrão, pense em acesso a uma chave gerenciada pelo cliente, porque apenas a permissão no snapshot não é suficiente.
-- Se a questão mencionar em identificar volumes EBS anexados sem criptografia ou usando uma chave inesperada, pense na regra `encrypted-volumes` do AWS Config, porque seu parâmetro opcional `kmsId` verifica a chave.
-- Se a questão mencionar em onde a criptografia do EBS é executada, pense no host do EC2 com uma chave de dados AES-256, porque a chave do KMS protege a cópia armazenada dessa chave.
-- Se a questão mencionar em usar dados de um EBS criptografado em um volume não criptografado, pense em migrar os dados para um volume separado, porque snapshots criptografados e os volumes restaurados a partir deles não podem ser descriptografados.
+- Se a questão mencionar recuperar um snapshot do EBS em outra Região, pense em copiá-lo após ser concluído e usar uma chave da Região de destino, porque snapshots são regionais.
+- Se a questão mencionar criptografar um volume EBS não criptografado existente, pense em criar um substituto criptografado a partir de um snapshot, porque o status de criptografia de um volume existente não pode mudar.
+- Se a questão mencionar compartilhar um snapshot EBS criptografado que usa a chave gerenciada pela AWS padrão, pense em acesso a uma chave gerenciada pelo cliente, porque apenas a permissão no snapshot não é suficiente.
+- Se a questão mencionar identificar volumes EBS anexados sem criptografia ou usando uma chave inesperada, pense na regra `encrypted-volumes` do AWS Config, porque seu parâmetro opcional `kmsId` verifica a chave.
+- Se a questão mencionar onde a criptografia do EBS é executada, pense no host do EC2 com uma chave de dados AES-256, porque a chave do KMS protege a cópia armazenada dessa chave.
+- Se a questão mencionar usar dados de um EBS criptografado em um volume não criptografado, pense em migrar os dados para um volume separado, porque snapshots criptografados e os volumes restaurados a partir deles não podem ser descriptografados.
 
 ### Para lembrar
 

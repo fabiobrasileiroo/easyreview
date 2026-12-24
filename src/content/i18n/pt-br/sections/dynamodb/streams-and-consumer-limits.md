@@ -64,7 +64,7 @@ O DynamoDB Streams é um log de alterações de itens para reagir a inserções,
 1. Habilite o stream e selecione os valores de item a capturar. Uma imagem é uma cópia de um item antes ou depois de uma alteração.
 2. O DynamoDB registra cada alteração uma única vez e preserva a ordem para o mesmo item. Os leitores processam shards pai antes dos shards filho após uma divisão.
 3. Um event source mapping do Lambda, a conexão que consulta o stream e invoca uma função, entrega os registros. Torne o handler idempotente, ou seja, o processamento repetido não produz efeito adicional de negócio.
-4. Para replay mais longo ou leitores independentes, considere o Kinesis Data Streams for DynamoDB. O enhanced fan-out fornece taxa de transferência de leitura dedicado por consumidor.
+4. Para replay mais longo ou leitores independentes, considere o Kinesis Data Streams for DynamoDB. O enhanced fan-out fornece taxa de transferência de leitura dedicada por consumidor.
 5. Para alimentar o Data Firehose, o Managed Service for Apache Flink ou streaming do AWS Glue, habilite o Kinesis Data Streams for DynamoDB na tabela. É um caminho de captura próprio, não um leitor do DynamoDB Streams.
 
 | StreamViewType | Valores registrados |

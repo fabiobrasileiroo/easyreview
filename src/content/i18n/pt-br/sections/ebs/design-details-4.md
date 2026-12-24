@@ -5,7 +5,7 @@ facts:
   gp3-independent: O gp3 permite provisionar desempenho de forma independente do tamanho do volume e não usa desempenho em burst.
   io2: O io2 Block Express atende a cargas de trabalho exigentes que precisam de maior durabilidade do que General Purpose SSD e, em instâncias baseadas em Nitro, busca latência média abaixo de 500 microssegundos para I/O de 16 KiB.
   gp3-baseline: O armazenamento gp3 inclui 3000 IOPS e 125 MiB/s de taxa de transferência; provisionar qualquer uma dessas dimensões de desempenho acima dessa linha de base gera uma cobrança separada.
-  iops: IOPS conta operações de entrada/saída por segundo. Taxa de transferência é a taxa de I/O multiplicada pelo tamanho da I/O, limitado pelo limite de taxa de transferência do volume e pela largura de banda do EBS disponível na instância EC2.
+  iops: IOPS conta operações de entrada/saída por segundo. Taxa de transferência é a taxa de I/O multiplicada pelo tamanho da I/O, limitada pelo limite de taxa de transferência do volume e pela largura de banda do EBS disponível na instância EC2.
   instance-limit: O desempenho real do EBS depende da configuração da instância e da demanda de I/O, não apenas do desempenho selecionado para o volume.
 cards:
   ebs-010:
@@ -24,7 +24,7 @@ Escolher um tipo de volume EBS significa alinhar desempenho, durabilidade e cust
 
 1. O gp3 define IOPS e taxa de transferência de forma independente do tamanho e não usa créditos de burst. Todo volume gp3 inclui 3.000 IOPS e 125 MiB/s; ultrapassar qualquer uma dessas linhas de base gera uma cobrança separada.
 2. O io2 Block Express é voltado para cargas de trabalho exigentes que precisam de mais durabilidade do que General Purpose SSD. Em instâncias baseadas em Nitro, ele busca latência média abaixo de 500 microssegundos para I/O de 16 KiB.
-3. IOPS conta operações por segundo. A taxa de transferência equivale à taxa de I/O multiplicada pelo tamanho da I/O, sendo limitado pelo limite de taxa de transferência do volume e pela largura de banda do EBS da instância.
+3. IOPS conta operações por segundo. A taxa de transferência equivale à taxa de I/O multiplicada pelo tamanho da I/O, sendo limitada pelo limite de taxa de transferência do volume e pela largura de banda do EBS da instância.
 4. O desempenho entregue depende da configuração da instância e do padrão de I/O, não apenas do que o volume provisiona.
 
 ### Dicas para a prova

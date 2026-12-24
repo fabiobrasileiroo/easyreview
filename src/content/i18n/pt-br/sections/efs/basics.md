@@ -3,7 +3,7 @@ source: 480a926e43ba
 title: Conceitos básicos do EFS
 facts:
   efs-encryption-all: Todo sistema de arquivos do Amazon EFS criado a partir de dezembro de 2026 é criptografado em repouso.
-  shared-files: O Amazon EFS fornece armazenamento de arquivos sem servidor e totalmente elástico que muitos clientes podem compartilhar, crescendo até petabytes sem provisionamento de capacidade.
+  shared-files: O Amazon EFS fornece armazenamento de arquivos serverless e totalmente elástico que muitos clientes podem compartilhar, crescendo até petabytes sem provisionamento de capacidade.
   lifecycle-ia: A transição padrão documentada para IA move arquivos após 30 dias sem acesso na classe Standard.
   lifecycle-archive: A transição padrão documentada para Archive move arquivos após 90 dias sem acesso na classe Standard.
   archive-requires-elastic: A classe Archive requer taxa de transferência Elastic; uma política de transição para Archive impede a mudança para Bursting ou Provisioned.
@@ -32,7 +32,7 @@ cards:
     a: Amazon EFS, um sistema de arquivos compartilhado e elástico.
   efs-012:
     q: Uma equipe precisa pré-provisionar capacidade de armazenamento antes de armazenar arquivos no Amazon EFS?
-    a: Não. O Amazon EFS é sem servidor e totalmente elástico, crescendo automaticamente até petabytes à medida que arquivos são adicionados.
+    a: Não. O Amazon EFS é serverless e totalmente elástico, crescendo automaticamente até petabytes à medida que arquivos são adicionados.
   efs-001:
     q: Qual serviço da AWS oferece aos clientes Linux armazenamento de arquivos POSIX compartilhado entre AZs e qual acesso de rede ele requer?
     a: Regional EFS via NFS. Use um destino de montagem em cada AZ dos clientes, saída TCP 2049 nos clientes e entrada TCP 2049 no destino de montagem.

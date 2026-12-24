@@ -2,7 +2,7 @@
 source: 3efb736a720a
 title: Grupos de posicionamento e EFA
 facts:
-  cluster: Um grupo de posicionamento de cluster coloca as instâncias próximas umas das outras em uma única Zona de Disponibilidade para obter baixa latência e alto taxa de transferência; ele pode incluir instâncias em VPCs com peering na mesma Região.
+  cluster: Um grupo de posicionamento de cluster coloca as instâncias próximas umas das outras em uma única Zona de Disponibilidade para obter baixa latência e alta taxa de transferência; ele pode incluir instâncias em VPCs com peering na mesma Região.
   cluster-one-az: Um grupo de posicionamento de cluster não pode abranger múltiplas Zonas de Disponibilidade; a AWS recomenda iniciar todas as suas instâncias em uma única solicitação com um único tipo de instância para evitar erros de capacidade insuficiente.
   cluster-flow: Com rede aprimorada (enhanced networking), as instâncias em um grupo de posicionamento de cluster podem usar até 10 Gbps para um único fluxo, contra 5 Gbps fora de um.
   partition: Um grupo de posicionamento de partição atribui às partições racks, rede e energia separados para cargas de trabalho distribuídas como HDFS, HBase e Cassandra; o EC2 tenta fazer uma distribuição uniforme, a menos que uma inicialização selecione uma partição específica.
@@ -19,7 +19,7 @@ facts:
   efa-libfabric: Para usar o bypass de SO do EFA, uma aplicação passa pela API Libfabric, geralmente por meio de MPI ou NCCL. O tráfego pela pilha TCP/IP normal e pelo dispositivo ENA passa pelo sistema operacional.
 cards:
   ec2-061:
-    q: Uma tarefa de HPC fortemente acoplada precisa da menor latência de rede e do maior taxa de transferência entre 16 instâncias EC2. Qual estratégia de posicionamento se aplica?
+    q: Uma tarefa de HPC fortemente acoplada precisa da menor latência de rede e da maior taxa de transferência entre 16 instâncias EC2. Qual estratégia de posicionamento se aplica?
     a: Um **grupo de posicionamento de cluster** em uma Zona de Disponibilidade (adicione EFA para tráfego MPI).
   ec2-062:
     q: Um cluster HDFS de 90 instâncias EC2 precisa limitar o impacto da falha de um rack e informar à aplicação quais instâncias compartilham hardware. Qual estratégia de posicionamento se aplica?
@@ -72,9 +72,9 @@ Grupos de posicionamento informam ao EC2 como posicionar as instâncias no hardw
 
 | Estratégia | Posicionamento | Ideal para |
 |---|---|---|
-| Cluster | Próximas em uma AZ | HPC, baixa latência nó a nó |
-| Partição | Grupos de racks, até 7 partições/AZ | HDFS, HBase, Cassandra, Kafka |
-| Distribuído (Spread) | Hardware distinto, máx. 7/AZ por grupo | Poucas instâncias críticas |
+| Cluster | Próximas entre si em uma AZ | HPC, tráfego de baixa latência entre nós |
+| Partição | Grupos de racks, até 7 partições por AZ | HDFS, HBase, Cassandra, Kafka |
+| Distribuído (Spread) | Cada instância em hardware distinto, máximo de 7 por AZ por grupo | Poucas instâncias críticas |
 
 Grupos distribuídos (spread) em nível de rack fornecem às instâncias racks separados com fontes de rede e energia independentes. Um grupo pode se estender por Zonas de Disponibilidade dentro da mesma Região.
 
@@ -82,7 +82,7 @@ Grupos distribuídos (spread) em nível de rack fornecem às instâncias racks s
 
 - Se a questão mencionar gerenciar um cluster de HPC, pense em AWS ParallelCluster, pois ele implanta e gerencia o cluster.
 - Se a questão mencionar que uma aplicação HPC precisa de acesso direto ao dispositivo de rede, pense em bypass de SO do EFA, pois aplicações compatíveis podem ignorar o kernel.
-- Se a questão mencionar a menor latência ou o maior taxa de transferência entre instâncias, pense em um grupo de posicionamento de cluster (e EFA).
+- Se a questão mencionar a menor latência ou a maior taxa de transferência entre instâncias, pense em um grupo de posicionamento de cluster (e EFA).
 - Se a questão mencionar um grande armazenamento de dados distribuído ou replicado com reconhecimento de rack, pense em grupo de posicionamento de partição.
 - Se a questão mencionar algumas instâncias críticas que não devem falhar juntas, pense em grupo de posicionamento distribuído (spread).
 

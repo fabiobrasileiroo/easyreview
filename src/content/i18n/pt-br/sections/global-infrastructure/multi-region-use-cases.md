@@ -45,19 +45,19 @@ Uma única Região já abrange várias Zonas de Disponibilidade, o que lida com 
 3. Prepare a infraestrutura lá também, de preferência com infraestrutura como código, para que possa ser implantada rapidamente.
 4. Para usuários em outras partes do mundo, atenda-os a partir de uma Região próxima a eles.
 
-| Motivo | Por que a 2ª Região ajuda |
+| Motivo | Por que uma segunda Região ajuda |
 |---|---|
-| Recuperação de desastres | Falha em uma Região não afeta outras |
-| Continuidade de negócios | Negócio segue ativo se Região cair |
-| Baixa latência | Região próxima encurta rotas de rede |
-| Soberania de dados | Dados ficam na Região se não copiados |
+| Recuperação de desastres | Uma falha em uma Região não afeta as outras |
+| Continuidade de negócios | O negócio continua funcionando enquanto uma Região sofre uma interrupção |
+| Baixa latência para usuários finais | Uma Região perto de usuários distantes encurta os caminhos de rede |
+| Soberania de dados | Os dados criados em uma Região permanecem nela, a menos que sejam copiados |
 
 ### Dicas para a prova
 
-- Se a questão mencionar em recuperar uma carga de trabalho em outra Região, pense em replicação, roteamento de failover e testes regulares de recuperação, pois os dados e o tráfego precisam alcançar um ambiente de recuperação utilizável.
-- Se a questão mencionar em sobreviver à perda de uma Região inteira, pense em várias Regiões, não em mais AZs.
+- Se a questão mencionar recuperar uma carga de trabalho em outra Região, pense em replicação, roteamento de failover e testes regulares de recuperação, pois os dados e o tráfego precisam alcançar um ambiente de recuperação utilizável.
+- Se a questão mencionar sobreviver à perda de uma Região inteira, pense em várias Regiões, não em mais AZs.
 - Se a questão mencionar que os dados devem permanecer em um país ou área, pense em escolher a Região localizada lá.
-- Se a questão mencionar que usuários em outro continente enfrentam alta latência, pense em uma Região próxima a eles, ou edge locations para conteúdo em cache.
+- Se a questão mencionar que usuários em outro continente enfrentam alta latência, pense em uma Região próxima a eles, ou locais de borda para conteúdo em cache.
 
 ### Para lembrar
 

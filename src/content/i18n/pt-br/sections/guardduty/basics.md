@@ -17,7 +17,7 @@ cards:
     q: Qual serviço da AWS detecta credenciais potencialmente comprometidas e mineração de criptomoedas não autorizada analisando atividades na AWS?
     a: GuardDuty. Ele analisa as fontes fundamentais de eventos de gerenciamento do CloudTrail, VPC flow logs do EC2 e logs de DNS.
 ---
-O Amazon GuardDuty monitora a atividade e os logs da conta em busca de sinais de ataque e relata descobertas (findings).
+O Amazon GuardDuty monitora a atividade e os logs da conta em busca de sinais de ataque e relata descobertas.
 
 ### Como funciona
 

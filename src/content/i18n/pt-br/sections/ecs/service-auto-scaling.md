@@ -15,8 +15,8 @@ facts:
   ecs-scale-missing: O rastreamento de destino não executa nenhuma ação de escalonamento quando a métrica tem dados insuficientes.
   ecs-scale-multiple: Com múltiplas políticas de rastreamento de destino, qualquer política pode solicitar scale-out; o scale-in exige que todas as políticas com scale-in habilitado concordem.
   ecs-scale-alb: O rastreamento de destino com ALBRequestCountPerTarget não tem suporte para o tipo de implantação blue/green.
-  ecs-scale-instances: O auto scaling de cluster EC2 usa um provedor de capacidade gerenciado de Auto Scaling group para alterar a capacidade de instâncias.
-  alb-requests-metric: ALBRequestCountPerTarget é uma métrica predefinida de rastreamento de destino para serviços ECS atrás de um Application Load Balancer. Ela exige um rótulo de recurso (resource label) que identifique o target group do balanceador de carga.
+  ecs-scale-instances: O auto scaling de cluster EC2 usa um provedor de capacidade gerenciado de Grupo do Auto Scaling para alterar a capacidade de instâncias.
+  alb-requests-metric: ALBRequestCountPerTarget é uma métrica predefinida de rastreamento de destino para serviços ECS atrás de um Application Load Balancer. Ela exige um rótulo de recurso (resource label) que identifique o grupo de destino do balanceador de carga.
   backlog-target: O valor-alvo de backlog por tarefa é o atraso aceitável pela aplicação dividido pelo tempo médio que uma tarefa leva para processar uma mensagem. Com 10 segundos e 0,1 segundo, o alvo é de 100 mensagens.
   backlog-metric-math: Uma política de rastreamento de destino pode calcular o backlog por tarefa com matemática de métricas (metric math), dividindo ApproximateNumberOfMessagesVisible por RunningTaskCount. A métrica de contagem de tarefas exige o Container Insights.
   metric-inverse: "Uma métrica de rastreamento de destino deve cair quando a capacidade aumenta: o dobro de tarefas deve reduzir o valor pela metade."
@@ -55,7 +55,7 @@ O ECS Service Auto Scaling ajusta quantas tarefas um serviço deve executar conf
 
 ### Como funciona
 
-1. Defina a capacidade mínima e máxima do serviço — os limites permitidos para a contagem de tarefas — e escolha uma política de escalonamento.
+1. Defina a capacidade mínima e máxima do serviço (os limites permitidos para a contagem de tarefas) e escolha uma política de escalonamento.
 2. No rastreamento de destino (target tracking), selecione uma métrica e um valor-alvo. O Application Auto Scaling gerencia os alarmes e altera a capacidade para se aproximar desse alvo. O ECS publica métricas de CPU e memória a cada minuto.
 3. Para workers de fila, meça o backlog por tarefa, o trabalho em fila dividido entre os workers. Use uma métrica personalizada do SQS para escalar conforme esse trabalho.
 4. Permita um cooldown, uma espera para que uma alteração anterior faça efeito. Um scale-out pode interromper o cooldown de um scale-in quando a demanda sobe.
@@ -63,8 +63,8 @@ O ECS Service Auto Scaling ajusta quantas tarefas um serviço deve executar conf
 | Política | Gatilho |
 | --- | --- |
 | Rastreamento de destino | Manter métrica perto do alvo |
-| Escalonamento por etapas | Ajustar conforme violação de alarme |
-| Programado | Alterar capacidade em data e hora |
+| Escalonamento por etapas | Aplicar um ajuste com base na violação de um alarme |
+| Programado | Alterar a capacidade em uma data e hora especificadas |
 | Preditivo | Antecipar padrões do histórico de carga |
 5. Para requisições de um Application Load Balancer, monitore `ALBRequestCountPerTarget`.
 
@@ -73,7 +73,7 @@ O ECS Service Auto Scaling ajusta quantas tarefas um serviço deve executar conf
 - Se a questão mencionar que um serviço ECS deve manter a CPU média próxima a um alvo, pense em rastreamento de destino, pois ele gerencia os alarmes e ajustes.
 - Se a questão mencionar que a demanda de workers SQS depende do trabalho em fila, pense em backlog por tarefa, pois relaciona o trabalho pendente aos workers.
 - Se a questão mencionar que uma entre várias políticas de rastreamento de destino solicita scale-out, pense que o scale-out pode prosseguir, pois qualquer política pode solicitá-lo.
-- Se a questão mencionar para manter um número de requisições por tarefa, pense em `ALBRequestCountPerTarget`, pois mede requisições e não uso de recursos.
+- Se a questão mencionar manter um número de requisições por tarefa, pense em `ALBRequestCountPerTarget`, pois mede requisições e não uso de recursos.
 - Se a questão mencionar que os workers mostram CPU baixa enquanto a fila cresce, pense em backlog por tarefa, pois tarefas que aguardam outro sistema não consomem muita CPU.
 
 ### Para lembrar

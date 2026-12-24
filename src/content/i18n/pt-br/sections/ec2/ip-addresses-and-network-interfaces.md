@@ -42,7 +42,7 @@ cards:
     q: A conexão SSH para uma nova instância falha com Connection timed out. Onde verificar primeiro?
     a: "No caminho de rede: as regras de grupo de segurança e network ACL para a porta 22 (e portas de retorno da NACL) e a rota da sub-rede para o internet gateway."
   ec2-097:
-    q: Uma interface de rede que mantém a identidade de rede de uma instância EC2 precisa ser movida para uma instância substituta. Qual restrição de Zona de Disponibilidade (Zona de Disponibilidade) se aplica?
+    q: Uma interface de rede que mantém a identidade de rede de uma instância EC2 precisa ser movida para uma instância substituta. Qual restrição de Zona de Disponibilidade se aplica?
     a: A instância substituta deve estar na mesma Zona de Disponibilidade que a interface de rede.
   ec2-098:
     q: Uma carga de trabalho no EC2 precisa minimizar a contenção entre E/S do EBS e outro tráfego de rede da instância. Qual recurso de computação se encaixa?
@@ -63,7 +63,7 @@ cards:
     q: Um operador associa um Elastic IP a uma instância Amazon EC2 que já possui um endereço IPv4 público automático. O que acontece com o endereço antigo?
     a: Ele é liberado para o pool de endereços da Amazon e não pode ser reutilizado por essa instância.
 ---
-Interfaces de rede e endereços Elastic IP preservam a identidade de rede de uma carga de trabalho no EC2 quando as instâncias mudam. Uma interface de rede só pode ser movida dentro da mesma Zona de Disponibilidade (Zona de Disponibilidade), enquanto um endereço Elastic IP pode ser remapeado para outra instância.
+Interfaces de rede e endereços Elastic IP preservam a identidade de rede de uma carga de trabalho no EC2 quando as instâncias mudam. Uma interface de rede só pode ser movida dentro da mesma Zona de Disponibilidade, enquanto um endereço Elastic IP pode ser remapeado para outra instância.
 
 ### Como funciona
 
@@ -76,11 +76,11 @@ Interfaces de rede e endereços Elastic IP preservam a identidade de rede de uma
 
 | Necessidade | Recurso |
 |---|---|
-| IPv4 público fixo móvel entre instâncias | Endereço Elastic IP |
-| Identidade de rede (IP, MAC) entre trocas | Interface de rede secundária |
-| Evitar encerramento pelo console ou API | Proteção contra encerramento |
-| Muitos pacotes/s e baixa latência | Enhanced networking |
-| Reduzir contenção entre EBS e rede | Instância EBS-optimized |
+| IPv4 público fixo que pode ser movido para outra instância | Endereço Elastic IP |
+| Identidade de rede (IP, MAC) que sobrevive à troca de instância | Interface de rede secundária |
+| Evitar encerramento acidental pelo console ou pela API | Proteção contra encerramento |
+| Muitos pacotes por segundo, baixa latência | Enhanced networking |
+| Minimizar a contenção entre a E/S do EBS e outros tráfegos | Instância EBS-optimized |
 
 Verifique o limite de interfaces de rede do tipo de instância antes de adicionar interfaces secundárias.
 

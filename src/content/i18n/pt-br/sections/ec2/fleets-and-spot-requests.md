@@ -19,7 +19,7 @@ facts:
   spot-default-action: O comportamento padrão de interrupção do EC2 Spot é o encerramento.
   spot-max-price: O EC2 interrompe uma Spot Instance se o preço Spot exceder o máximo configurado; sem um máximo personalizado, o preço é limitado ao preço On-Demand.
   spot-auto-scaling: Políticas do Application Auto Scaling podem aumentar ou reduzir a capacidade de destino de um Spot Fleet.
-  spot-fleet-legacy: A API do Spot Fleet é legada e a AWS não planeja novos investimentos nela. A AWS recomenda usar EC2 Fleet ou um Auto Scaling group em seu lugar.
+  spot-fleet-legacy: A API do Spot Fleet é legada e a AWS não planeja novos investimentos nela. A AWS recomenda usar EC2 Fleet ou um Grupo do Auto Scaling em seu lugar.
   on-demand-share: Uma frota pode definir uma capacidade On-Demand ao lado da sua capacidade Spot na mesma solicitação, e descontos de Reserved Instance e Savings Plans podem se aplicar à parte On-Demand.
   spot-no-termination-protection: Não é possível ativar a proteção contra encerramento (termination protection) para uma Spot Instance.
 cards:
@@ -72,7 +72,7 @@ cards:
     q: Um novo projeto precisa de uma única solicitação que inicie EC2 On-Demand e Spot Instances de vários tipos. Ele deve usar Spot Fleet?
     a: |-
       Não. Spot Fleet é uma API legada sem novos investimentos planejados.
-      Use um Auto Scaling group quando o grupo precisar ser escalado e gerenciado para você, ou EC2 Fleet quando você mesmo gerenciar as instâncias.
+      Use um Grupo do Auto Scaling quando o grupo precisar ser escalado e gerenciado para você, ou EC2 Fleet quando você mesmo gerenciar as instâncias.
   ec2-263:
     q: Parte de uma frota EC2 deve continuar em execução quando a capacidade Spot for recuperada. Como a solicitação da frota pode fornecer isso?
     a: |-
@@ -109,8 +109,8 @@ Um preço máximo personalizado introduz outra condição de interrupção: o EC
 ### Dicas para a prova
 
 - Se a questão mencionar ajustar a capacidade do Spot Fleet conforme a demanda muda, pense em políticas do Application Auto Scaling, pois elas alteram sua capacidade de destino.
-- Se a questão mencionar manter uma capacidade de destino com Spot em vários tipos de instância, pense em EC2 Fleet ou Spot Fleet (ou em um Auto Scaling group com instâncias mistas).
-- Se a questão oferecer Spot Fleet para um novo projeto, prefira EC2 Fleet ou um Auto Scaling group, pois Spot Fleet é uma API legada.
+- Se a questão mencionar manter uma capacidade de destino com Spot em vários tipos de instância, pense em EC2 Fleet ou Spot Fleet (ou em um Grupo do Auto Scaling com instâncias mistas).
+- Se a questão oferecer Spot Fleet para um novo projeto, prefira EC2 Fleet ou um Grupo do Auto Scaling, pois Spot Fleet é uma API legada.
 - Se a questão mencionar que uma linha de base deve sobreviver a interrupções Spot, pense em uma capacidade On-Demand na frota, pois o EC2 recupera apenas a parte Spot.
 - Se a questão mencionar reiniciar após cada interrupção Spot para uma única solicitação, pense em uma solicitação Spot persistent.
 - Se a questão mencionar que instâncias continuam em execução após cancelar uma solicitação, lembre-se de que cancelar não encerra.
@@ -120,7 +120,7 @@ Um preço máximo personalizado introduz outra condição de interrupção: o EC
 - Avisos de interrupção são em regime de melhor esforço; um aviso de hibernação não tem antecedência de dois minutos.
 - Diversifique tipos de instância e AZs para reduzir o impacto das interrupções.
 - One-time é a solicitação Spot padrão; solicitações persistent são reenviadas.
-- Spot Fleet é uma API legada; EC2 Fleet e Auto Scaling groups são os substitutos recomendados.
+- Spot Fleet é uma API legada; EC2 Fleet e Grupos do Auto Scaling são os substitutos recomendados.
 - Cancelar a solicitação e encerrar a instância são duas etapas separadas.
 - Não há proteção contra encerramento (termination protection) em Spot Instances.
 

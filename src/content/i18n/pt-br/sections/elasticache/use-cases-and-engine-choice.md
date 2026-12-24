@@ -104,11 +104,11 @@ O ElastiCache é mais do que um cache de banco de dados. O Valkey e o Redis OSS 
 
 | Necessidade | Mecanismo |
 |---|---|
-| Rankings, contadores, tipos ricos | Valkey ou Redis OSS |
+| Rankings, contadores, tipos de dados ricos | Valkey ou Redis OSS |
 | Réplicas, failover Multi-AZ, backups | Valkey ou Redis OSS |
 | Mensagens pub/sub | Valkey ou Redis OSS |
 | Transações em várias chaves | Valkey ou Redis OSS |
-| Cache de objetos multithread simples | Memcached |
+| Cache de objetos multithread mais simples | Memcached |
 
 ### Dicas para a prova
 

@@ -59,7 +59,7 @@ Um warm pool mantém instâncias EC2 já inicializadas e prontas ao lado de um g
 3. No scale-out, retire uma instância do pool. Um hook de inicialização pode pausá-la novamente antes da entrada em serviço; ela conta para a capacidade desejada ao sair do pool.
 4. No scale-in, as instâncias são encerradas por padrão. Habilite uma política de reutilização de instâncias para devolvê-las ao pool. Uma atualização de instâncias substitui primeiro as instâncias em serviço e depois as do pool.
 
-| Estado do pool | Custo ou requisito |
+| Estado do pool | Custo ou requisito de recursos |
 |---|---|
 | Stopped | Volume raiz EBS; cobranças de volume e Elastic IP associado permanecem |
 | Hibernated | Configuração compatível com hibernação; volume raiz também armazena a memória |

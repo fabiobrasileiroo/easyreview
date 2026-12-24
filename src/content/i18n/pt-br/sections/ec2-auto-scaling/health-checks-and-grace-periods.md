@@ -2,11 +2,11 @@
 source: 064549c8e555
 title: Verificações de integridade e períodos de carência
 facts:
-  elb: O Auto Scaling ignora os resultados de integridade do load balancer por padrão; habilitar as verificações de integridade do Elastic Load Balancing faz com que ele substitua instâncias reportadas como não íntegras pelo load balancer.
+  elb: O Auto Scaling ignora os resultados de integridade do balanceador de carga por padrão; habilitar as verificações de integridade do Elastic Load Balancing faz com que ele substitua instâncias reportadas como não íntegras pelo balanceador de carga.
   impaired: O Auto Scaling aguarda alguns minutos antes de marcar uma instância como não íntegra após uma verificação de status do EC2 indicar impaired.
   insufficient-data: Um resultado insufficient-data na verificação de status do EC2, por si só, não marca uma instância como não íntegra.
   nonrunning: Uma instância que sai do estado running do EC2 é marcada como não íntegra e substituída imediatamente, mesmo durante o período de carência.
-  grace: O período de carência da verificação de integridade atrasa a substituição por falta de integridade de uma instância recém-chegada ao estado InService, enquanto as verificações do load balancer continuam de forma independente.
+  grace: O período de carência da verificação de integridade atrasa a substituição por falta de integridade de uma instância recém-chegada ao estado InService, enquanto as verificações do balanceador de carga continuam de forma independente.
   grace-default: Um novo grupo do Auto Scaling criado no console tem por padrão um período de carência da verificação de integridade de 300 segundos.
   grace-api-default: Um novo grupo do Auto Scaling criado pela CLI ou SDK tem por padrão um período de carência da verificação de integridade de 0 segundo.
   hook-grace: Com um lifecycle hook de inicialização, o período de carência começa após a instância atingir o estado InService.
@@ -15,16 +15,16 @@ facts:
   impaired-wait: Quando uma verificação de status do EC2 passa a impaired, o Auto Scaling aguarda alguns minutos para que a AWS corrija o problema antes de marcar a instância como não íntegra, e nunca marca uma instância como não íntegra por insufficient-data.
   replace-order: Por padrão, o Auto Scaling inicia o encerramento de uma instância não íntegra e inicia a substituta em outra atividade enquanto a primeira é encerrada; uma instance maintenance policy pode fazê-lo iniciar a substituta primeiro.
   health-check-types: O EC2 Auto Scaling oferece suporte a verificações de status e eventos agendados do EC2, verificações do Elastic Load Balancing, verificações do VPC Lattice, verificações do EBS e verificações de integridade personalizadas.
-  alb-health-response: Um target group do Application Load Balancer configura o caminho HTTP da verificação de integridade e os códigos de resposta considerados sucesso.
+  alb-health-response: Um grupo de destino do Application Load Balancer configura o caminho HTTP da verificação de integridade e os códigos de resposta considerados sucesso.
   custom-health-report: O código de monitoramento da aplicação pode chamar SetInstanceHealth do EC2 Auto Scaling para marcar uma instância como Unhealthy, fazendo com que o Auto Scaling a encerre e substitua.
   replacement-rate: Para instâncias consideradas não íntegras pelas verificações, o EC2 Auto Scaling substitui até 10% da capacidade desejada por vez por padrão, ou uma por vez em um grupo pequeno; uma instance maintenance policy altera essa taxa.
 cards:
   ec2-auto-scaling-010:
     q: Um ALB marca uma instância do EC2 Auto Scaling como não íntegra, mas o grupo a mantém. O que deve ser habilitado?
-    a: As verificações de integridade do Elastic Load Balancing no grupo do Auto Scaling. Por padrão, o grupo ignora o resultado de integridade do load balancer.
+    a: As verificações de integridade do Elastic Load Balancing no grupo do Auto Scaling. Por padrão, o grupo ignora o resultado de integridade do balanceador de carga.
   ec2-auto-scaling-012:
     q: O que o período de carência da verificação de integridade do EC2 Auto Scaling atrasa após um lifecycle hook de inicialização?
-    a: A substituição por falta de integridade após a instância atingir o estado InService. Ele não pausa as verificações do load balancer, e sair do estado running ainda causa substituição imediata.
+    a: A substituição por falta de integridade após a instância atingir o estado InService. Ele não pausa as verificações do balanceador de carga, e sair do estado running ainda causa substituição imediata.
   ec2-auto-scaling-013:
     q: Um engenheiro precisa depurar uma instância do EC2 Auto Scaling sem que as verificações de integridade a substituam. Quais opções se aplicam?
     a: Colocar a instância em Standby ou suspender os processos HealthCheck e ReplaceUnhealthy do grupo. Instâncias em Standby não recebem verificações de integridade do Auto Scaling até retornarem ao serviço.
@@ -42,24 +42,24 @@ cards:
     a: "Ele começa a encerrar a instância não íntegra e inicia a substituta enquanto isso acontece, então a capacidade pode cair temporariamente. O rebalanceamento de AZ faz o oposto: inicia novas instâncias antes de encerrar as antigas."
   ec2-auto-scaling-113:
     q: Um endpoint da aplicação retorna uma resposta HTTP íntegra, mas seu destino no Application Load Balancer aparece como não íntegro. O que deve ser verificado antes que o EC2 Auto Scaling o substitua?
-    a: Verifique o caminho da verificação de integridade do target group e o filtro de códigos de sucesso. O EC2 Auto Scaling só usa o resultado do load balancer quando as verificações de integridade do ELB estão habilitadas.
+    a: Verifique o caminho da verificação de integridade do grupo de destino e o filtro de códigos de sucesso. O EC2 Auto Scaling só usa o resultado do balanceador de carga quando as verificações de integridade do ELB estão habilitadas.
 ---
 As verificações de integridade permitem que o EC2 Auto Scaling identifique instâncias que precisam ser substituídas. As verificações do EC2 cobrem problemas de instância e host; verificações opcionais de serviços de tráfego permitem que o grupo também reaja quando uma aplicação não consegue atender requisições.
 
 ### Como funciona
 
 1. O Auto Scaling avalia as verificações de status e os eventos agendados do EC2. Essas verificações estão sempre incluídas.
-2. Habilite verificações adicionais compatíveis com a aplicação. Para um Application Load Balancer, configure o caminho da verificação de integridade e os códigos de sucesso no target group para testar a resposta da aplicação. Por padrão, o grupo ignora os resultados de integridade do load balancer, mesmo quando ele reporta um destino não íntegro.
-3. Após uma nova instância atingir o estado InService — ou seja, entrar em serviço —, o período de carência atrasa a substituição por falhas de integridade enquanto a inicialização termina. Um lifecycle hook de inicialização é concluído antes do início desse período.
-4. As verificações do load balancer continuam de forma independente. Se uma instância sair do estado running do EC2, o Auto Scaling a substitui imediatamente, inclusive durante o período de carência.
+2. Habilite verificações adicionais compatíveis com a aplicação. Para um Application Load Balancer, configure o caminho da verificação de integridade e os códigos de sucesso no grupo de destino para testar a resposta da aplicação. Por padrão, o grupo ignora os resultados de integridade do balanceador de carga, mesmo quando ele reporta um destino não íntegro.
+3. Após uma nova instância atingir o estado InService, ou seja, entrar em serviço, o período de carência atrasa a substituição por falhas de integridade enquanto a inicialização termina. Um lifecycle hook de inicialização é concluído antes do início desse período.
+4. As verificações do balanceador de carga continuam de forma independente. Se uma instância sair do estado running do EC2, o Auto Scaling a substitui imediatamente, inclusive durante o período de carência.
 5. Para diagnóstico, use Standby para suspender as verificações de integridade do Auto Scaling nessa instância ou suspenda os processos HealthCheck e ReplaceUnhealthy do grupo. O estado Standby preserva o status de integridade anterior até que a instância retorne ao serviço.
 6. O código de monitoramento da aplicação pode reportar uma falha em verificação personalizada com `SetInstanceHealth` e `Unhealthy`, permitindo que o Auto Scaling substitua a instância.
 
 | Sinal | Configuração |
 |---|---|
-| Status e eventos do EC2 | Sempre incluído |
+| Status do EC2 e eventos programados | Sempre incluídos |
 | Elastic Load Balancing | Opcional para integridade do alvo |
-| VPC Lattice | Opcional para integridade do target group |
+| VPC Lattice | Opcional para integridade do grupo de destino |
 | EBS | Opcional para acesso e I/O do volume |
 | Personalizado | Reporta falhas da aplicação |
 
@@ -77,4 +77,4 @@ As verificações de integridade permitem que o EC2 Auto Scaling identifique ins
 - Sair do estado running causa substituição imediata.
 - Substituição por falta de integridade: até 10% da capacidade desejada por vez por padrão.
 
-> **Pegadinha:** O período de carência não pausa as verificações do load balancer nem protege uma instância interrompida.
+> **Pegadinha:** O período de carência não pausa as verificações do balanceador de carga nem protege uma instância interrompida.

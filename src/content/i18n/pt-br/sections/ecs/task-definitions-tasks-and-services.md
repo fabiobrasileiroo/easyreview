@@ -232,22 +232,22 @@ As definições de contêiner podem referenciar o ECR, o Docker Hub ou outros re
 
 Toda tarefa precisa de um contêiner essencial. Se um contêiner essencial parar, o ECS interrompe os demais contêineres da tarefa. Durante implantações contínuas, as verificações de integridade configuradas do contêiner essencial e do balanceador de carga devem ser aprovadas antes que uma tarefa seja considerada íntegra.
 
-Serviços `REPLICA` distribuem tarefas entre Zonas de Disponibilidade por padrão. O rebalanceamento de Zona de Disponibilidade inicia tarefas em zonas sub-representadas, aguarda substituições íntegras em execução e depois interrompe tarefas excedentes em outros locais. Ele não exige estratégia de posicionamento ou distribuição prévia por Zona de Disponibilidade e não oferece suporte a `maximumPercent` de 100. A descoberta de serviço usa o AWS Cloud Map para que o código da aplicação localize endpoints de serviço por DNS ou chamadas de API.
+Serviços REPLICA distribuem tarefas entre Zonas de Disponibilidade por padrão. O rebalanceamento de Zona de Disponibilidade inicia tarefas em zonas sub-representadas, aguarda substituições íntegras em execução e depois interrompe tarefas excedentes em outros locais. Ele não exige estratégia de posicionamento ou distribuição prévia por Zona de Disponibilidade e não oferece suporte a `maximumPercent` de 100. A descoberta de serviço usa o AWS Cloud Map para que o código da aplicação localize endpoints de serviço por DNS ou chamadas de API.
 
 ### Dicas para a prova
 
 - Se a questão mencionar usar um volume gerenciado pelo Docker no ECS, pense em capacidade EC2, pois o Fargate não oferece suporte a volumes Docker.
 - Se a questão mencionar posicionar várias cópias balanceadas de uma tarefa de serviço do ECS em uma única instância EC2, pense em um Application Load Balancer com portas dinâmicas de host, pois um Classic Load Balancer não pode usar mapeamento dinâmico de portas.
-- Se a questão mencionar escolher uma definição de tarefa e uma contagem desejada com a CLI do ECS, pense em `create-service`, pois ele cria um serviço e usa o cluster padrão quando nenhum cluster é especificado.
+- Se a questão mencionar escolher uma definição de tarefa e uma contagem desejada com a CLI do ECS, pense em create-service, pois ele cria um serviço e usa o cluster padrão quando nenhum cluster é especificado.
 - Se a questão mencionar que contêineres em uma mesma tarefa Fargate precisam de recursos temporários compartilhados, pense nos recursos de computação e no armazenamento efêmero da tarefa, pois esses recursos são compartilhados dentro da tarefa.
-- Se a questão mencionar configurar o posicionamento do ECS no EC2, pense em `run-task` ou `create-service` e `update-service`, pois essas operações aceitam estratégias de posicionamento.
+- Se a questão mencionar configurar o posicionamento do ECS no EC2, pense em run-task ou create-service e update-service, pois essas operações aceitam estratégias de posicionamento.
 - Se a questão mencionar que o ECS precisa gerenciar recursos da AWS para um serviço, pense no perfil vinculado ao serviço, pois o ECS o utiliza para operações de serviço.
-- Se a questão mencionar iniciar trabalho finito no ECS sem manter uma contagem, pense em `run-task`, pois um serviço do ECS mantém a contagem desejada.
+- Se a questão mencionar iniciar trabalho finito no ECS sem manter uma contagem, pense em run-task, pois um serviço do ECS mantém a contagem desejada.
 - Se a questão mencionar que o posicionamento no ECS deve obedecer a uma regra de instância, pense em uma restrição, pois as estratégias atuam por melhor esforço após a verificação das restrições.
 - Se a questão mencionar que um trabalho noturno no ECS deve encerrar ao concluir, pense em tarefa autônoma agendada, pois um serviço mantém disponibilidade contínua de tarefas.
 - Se a questão mencionar que interromper uma tarefa de serviço do ECS cria outra, pense em contagem desejada, pois o serviço substitui tarefas interrompidas.
 - Se a questão mencionar que tarefas Linux substitutas precisam dos mesmos arquivos compartilhados, pense em EFS, pois camadas graváveis de contêiner não persistem.
-- Se a questão mencionar conceder permissões de API da AWS aos contêineres da aplicação no ECS, pense em `taskRoleArn`, pois ele atribui o perfil do IAM da tarefa.
+- Se a questão mencionar conceder permissões de API da AWS aos contêineres da aplicação no ECS, pense em taskRoleArn, pois ele atribui o perfil do IAM da tarefa.
 
 ### Para lembrar
 

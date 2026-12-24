@@ -32,7 +32,7 @@ O EC2 oferece opções para uso de CPU burstable, reservas de capacidade e Spot 
 ### Dicas para a prova
 
 - Se a questão mencionar que uma instância no modo Unlimited esgotou seus créditos de CPU acumulados, pense em créditos excedentes, porque ela pode continuar operando acima da linha de base e pode gerar cobranças extras.
-- Se a questão mencionar em cancelar uma Capacity Reservation imediata, pense em qualquer momento, porque ela não possui compromisso de prazo.
+- Se a questão mencionar cancelar uma Capacity Reservation imediata, pense em qualquer momento, porque ela não possui compromisso de prazo.
 - Se a questão mencionar que uma Spot Instance foi interrompida, pense em interromper, hibernar ou encerrar, porque o comportamento configurado determina a ação.
 - Se a questão mencionar `lowestPrice` do Spot Fleet, pense em alto risco de interrupção, porque ela escolhe pelo preço em vez da disponibilidade de capacidade.
 

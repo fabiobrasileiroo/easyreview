@@ -6,7 +6,7 @@ facts:
   staging: A sub-rede da área de staging fica em uma conta e Região da AWS selecionadas e usa armazenamento e computação mínima para replicação contínua.
   volumes: Os servidores de replicação gravam os blocos recebidos nos volumes EBS anexados.
   conversion: A orquestração de recuperação cria volumes a partir dos dados replicados e converte servidores fora da AWS para inicializar nativamente no EC2.
-  rpo: O RPO mede quão recentes são os últimos dados replicados consistentes com falhas; um RPO em nível de segundos depende de largura de banda de rede e vazão de staging suficientes.
+  rpo: O RPO mede quão recentes são os últimos dados replicados consistentes com falhas; um RPO em nível de segundos depende de largura de banda de rede e taxa de transferência de staging suficientes.
   memory: Dados de aplicações mantidos apenas na memória não são replicados até serem gravados nos volumes de origem.
   rto: O RTO é o tempo para recuperar o serviço; o tempo de recuperação do DRS depende da inicialização do SO, das aplicações, do desempenho da instância e do desempenho do volume.
   minutes: O DRS pode iniciar instâncias de recuperação em minutos usando o estado recente do servidor ou um ponto no tempo anterior.
@@ -20,13 +20,13 @@ facts:
 cards:
   elastic-disaster-recovery-002:
     q: Servidores locais precisam de pontos de recuperação de dados em nível de segundos com computação limitada em execução no site de recuperação. Qual serviço da AWS se encaixa?
-    a: Elastic Disaster Recovery. Ele replica continuamente blocos de disco para uma área de staging e pode iniciar instâncias de recuperação em minutos. A vazão da rede e da área de staging precisa acompanhar as gravações.
+    a: Elastic Disaster Recovery. Ele replica continuamente blocos de disco para uma área de staging e pode iniciar instâncias de recuperação em minutos. A taxa de transferência da rede e da área de staging precisa acompanhar as gravações.
   elastic-disaster-recovery-003:
     q: Como o AWS Elastic Disaster Recovery transforma discos de servidores replicados em instâncias de recuperação em execução?
     a: O agente copia as alterações de disco para volumes EBS de staging. A orquestração de recuperação cria volumes de recuperação, converte servidores fora da AWS e inicializa instâncias EC2.
   elastic-disaster-recovery-006:
     q: Um servidor de origem protegido pelo AWS DRS grava mais rápido do que a largura de banda de replicação disponível. O que acontece com seu ponto de recuperação?
-    a: Ele fica mais antigo conforme a replicação atrasa. Um RPO em nível de segundos exige largura de banda de rede e vazão de staging suficientes para acompanhar as gravações na origem.
+    a: Ele fica mais antigo conforme a replicação atrasa. Um RPO em nível de segundos exige largura de banda de rede e taxa de transferência de staging suficientes para acompanhar as gravações na origem.
   elastic-disaster-recovery-007:
     q: O AWS Elastic Disaster Recovery preserva atualizações de banco de dados que existem apenas na RAM quando um servidor falha?
     a: Não. O DRS replica blocos de disco. Os dados precisam chegar aos volumes de origem antes de poderem ser replicados.
@@ -59,7 +59,7 @@ O AWS Elastic Disaster Recovery (DRS) mantém cópias dos dados em disco de serv
 ### Dicas para a prova
 
 - Se a questão mencionar replicar servidores locais compatíveis para a AWS com computação permanente mínima, pense na área de staging do DRS, pois ela mantém o armazenamento replicado antes de iniciar as instâncias de recuperação.
-- Se a questão mencionar que a replicação fica para trás após o aumento no tráfego de gravação, pense em largura de banda e vazão de staging, pois a replicação precisa acompanhar as gravações em disco na origem.
+- Se a questão mencionar que a replicação fica para trás após o aumento no tráfego de gravação, pense em largura de banda e taxa de transferência de staging, pois a replicação precisa acompanhar as gravações em disco na origem.
 - Se a questão mencionar recuperar um estado anterior do servidor, pense em snapshots pontuais (point-in-time), pois a recuperação pode usar um ponto de recuperação em disco anterior.
 
 ### Para lembrar

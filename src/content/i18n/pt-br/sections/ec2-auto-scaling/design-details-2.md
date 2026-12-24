@@ -43,13 +43,13 @@ As políticas de encerramento do EC2 Auto Scaling ajudam a escolher quais instâ
 | Política | Regra de seleção |
 |---|---|
 | OldestLaunchConfiguration | Primeiro instâncias em configuração de execução não atual |
-| OldestLaunchTemplate | Primeiro modelo de execução não atual; depois versão mais antiga do atual |
+| OldestLaunchTemplate | Primeiro as instâncias que usam um modelo de execução não atual; depois a versão mais antiga do modelo atual |
 | Política personalizada do Lambda | Retorna IDs de instâncias prontas para encerramento |
 
 ### Dicas para a prova
 
 - Se a questão mencionar que workers ociosos devem ser selecionados usando o estado da aplicação, pense em uma política de encerramento personalizada do Lambda, pois a função pode retornar os IDs prontos para encerramento.
-- Se a questão mencionar para desativar gradualmente um modelo de execução ou uma configuração de execução antiga, pense em `OldestLaunchTemplate` ou `OldestLaunchConfiguration`, pois cada uma prioriza sua respectiva configuração não atual.
+- Se a questão mencionar desativar gradualmente um modelo de execução ou uma configuração de execução antiga, pense em `OldestLaunchTemplate` ou `OldestLaunchConfiguration`, pois cada uma prioriza sua respectiva configuração não atual.
 - Se a questão mencionar que um grupo misto de Spot e On-Demand fica desigual entre zonas após o scale-in, pense primeiro na alocação por opção de compra, pois o grupo seleciona o tipo de capacidade antes de considerar o equilíbrio entre zonas.
 
 ### Para lembrar

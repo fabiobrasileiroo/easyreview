@@ -2,7 +2,7 @@
 source: b6c38bfd8bc9
 title: Padrões de integração de Load Balancer
 facts:
-  nlb-alb-target: Um NLB pode encaminhar para um ALB por grupo de destino para IP estático ou PrivateLink com roteamento HTTP; ambos os load balancers devem compartilhar a mesma conta e VPC, e a porta TCP do grupo de destino deve corresponder a um listener do ALB.
+  nlb-alb-target: Um NLB pode encaminhar para um ALB por grupo de destino para IP estático ou PrivateLink com roteamento HTTP; ambos os balanceadores de carga devem compartilhar a mesma conta e VPC, e a porta TCP do grupo de destino deve corresponder a um listener do ALB.
   gwlb-endpoint: Um endpoint do Gateway Load Balancer conecta VPCs consumidoras e de appliances; as tabelas de rotas consumidoras direcionam o tráfego para o endpoint, que deve estar em uma sub-rede diferente dos servidores de aplicação.
   nlb-primary-ip: Quando destinos de um NLB são registrados por ID da instância, o tráfego vai para o endereço IP privado primário da interface de rede primária da instância.
   ip-targets-onprem: Um grupo de destino do tipo ip pode registrar servidores on-premises alcançados via Direct Connect ou Site-to-Site VPN, permitindo que um único ALB fique à frente de destinos AWS e on-premises.
@@ -24,11 +24,11 @@ cards:
     q: Um Classic Load Balancer deve atender HTTPS para app.example.com e shop.example.org. Ele pode escolher um certificado por hostname com SNI?
     a: Não. **Classic Load Balancers não oferecem suporte a SNI.** Use um certificado com um Subject Alternative Name por site ou migre para um ALB ou NLB, que oferecem suporte a SNI.
 ---
-Arquiteturas de load balancer podem combinar load balancers, métodos de registro de destinos e caminhos de rede para atender a diferentes necessidades de roteamento e conectividade.
+Arquiteturas de balanceador de carga podem combinar balanceadores de carga, métodos de registro de destinos e caminhos de rede para atender a diferentes necessidades de roteamento e conectividade.
 
 ### Como funciona
 
-1. Para combinar endereços IP estáticos ou AWS PrivateLink com roteamento HTTP, coloque um Application Load Balancer (ALB) em um grupo de destino de um Network Load Balancer (NLB) do tipo `alb`. Os load balancers devem compartilhar a mesma conta e VPC, e a porta TCP do grupo de destino deve corresponder a um listener do ALB.
+1. Para combinar endereços IP estáticos ou AWS PrivateLink com roteamento HTTP, coloque um Application Load Balancer (ALB) em um grupo de destino de um Network Load Balancer (NLB) do tipo `alb`. Os balanceadores de carga devem compartilhar a mesma conta e VPC, e a porta TCP do grupo de destino deve corresponder a um listener do ALB.
 2. Para conectar VPCs consumidoras e de appliances para inspeção de tráfego, use um endpoint do Gateway Load Balancer. As tabelas de rotas na VPC consumidora direcionam o tráfego para o endpoint, que deve estar em uma sub-rede diferente dos servidores de aplicação.
 3. Quando um destino de NLB é registrado por ID da instância, o NLB envia o tráfego para o endereço IP privado primário da instância em sua interface de rede primária.
 4. Um grupo de destino do ALB do tipo `ip` pode incluir servidores on-premises alcançáveis via Direct Connect ou Site-to-Site VPN, junto com destinos da AWS.
@@ -40,7 +40,7 @@ Arquiteturas de load balancer podem combinar load balancers, métodos de registr
 - Se o tráfego de uma VPC consumidora precisar alcançar appliances em outra VPC, pense em endpoint do Gateway Load Balancer e tabelas de rotas consumidoras, pois as rotas direcionam o tráfego para esse endpoint.
 - Se um destino de NLB for registrado por ID da instância, pense no IP privado primário da interface de rede primária, pois é para lá que o NLB envia o tráfego.
 - Se um ALB precisar alcançar servidores on-premises via Direct Connect ou Site-to-Site VPN, pense no tipo de destino `ip`, pois ele pode registrar esses servidores.
-- Se um Classic Load Balancer precisar atender múltiplos sites HTTPS, pense em um certificado com um SAN para cada site, pois o SNI não está disponível nesse tipo de load balancer.
+- Se um Classic Load Balancer precisar atender múltiplos sites HTTPS, pense em um certificado com um SAN para cada site, pois o SNI não está disponível nesse tipo de balanceador de carga.
 
 ### Para lembrar
 

@@ -52,6 +52,7 @@ diagrams:
     nodes:
       producers:
         label: Produtores
+        sub: aplicações, CloudWatch Logs
         info: Um produtor grava registros com chaves de partição no Kinesis Data Streams.
       stream:
         sub: reter + repetir
@@ -86,11 +87,11 @@ O processamento de eventos separa o componente que informa uma alteração do co
 | Necessidade | Serviço ou recurso | Mecanismo |
 |---|---|---|
 | Rotear por conteúdo | Barramento padrão ou Classic do EventBridge | Regras avaliam padrões e definem destinos |
-| Conectar 1 origem a 1 destino | EventBridge Pipes | Filtrar, enriquecer (opcional) e entregar |
+| Conectar uma origem a um destino | EventBridge Pipes | Filtrar, enriquecer opcionalmente e então entregar |
 | Distribuir cópias | SNS | Enviar mensagem por push às assinaturas |
 | Armazenar trabalho em buffer | SQS | Consumidores fazem polling e excluem após concluir |
-| Ler e repetir registros | Kinesis Data Streams | Consumidores leem registros retidos em shards |
-| Entregar a armazenamento ou analytics | Firehose | Armazenar em buffer e entregar ao destino |
+| Ler e reproduzir uma sequência de registros | Kinesis Data Streams | Consumidores leem registros retidos em shards |
+| Entregar registros a armazenamento ou analytics | Firehose | Armazenar registros em buffer e entregá-los a um destino configurado |
 
 Um shard é uma sequência ordenada dentro de um stream do Kinesis. Um consumidor é uma aplicação que lê ou processa mensagens ou registros.
 
@@ -104,9 +105,9 @@ Um shard é uma sequência ordenada dentro de um stream do Kinesis. Um consumido
 ### Dicas para a prova
 
 - Se a questão mencionar que várias aplicações precisam reler os eventos originais de forma independente, pense no Kinesis Data Streams, porque cada aplicação pode ler os registros retidos.
-- Se a questão mencionar para filtrar e enriquecer uma origem antes de enviar a um destino, pense no EventBridge Pipes, porque esse é o seu modelo de integração.
-- Se a questão mencionar para distribuir uma notificação, mas deixar cada aplicação trabalhar depois, pense no SNS com assinaturas do SQS, porque o SNS envia cópias e o SQS as armazena.
-- Se a questão mencionar para processar registros passados novamente após a correção de um bug, pense no Kinesis Data Streams dentro de seu período de retenção, porque as mensagens do SQS são excluídas após o processamento e o Firehose apenas entrega registros.
+- Se a questão mencionar filtrar e enriquecer uma origem antes de enviar a um destino, pense no EventBridge Pipes, porque esse é o seu modelo de integração.
+- Se a questão mencionar distribuir uma notificação, mas deixar cada aplicação trabalhar depois, pense no SNS com assinaturas do SQS, porque o SNS envia cópias e o SQS as armazena.
+- Se a questão mencionar processar registros passados novamente após a correção de um bug, pense no Kinesis Data Streams dentro de seu período de retenção, porque as mensagens do SQS são excluídas após o processamento e o Firehose apenas entrega registros.
 
 ### Para lembrar
 

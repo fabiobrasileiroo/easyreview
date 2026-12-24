@@ -109,9 +109,9 @@ A recuperação automática de instâncias do EC2 tenta restaurar uma instância
 | Situação | Mecanismo | Limitação decisiva |
 |---|---|---|
 | Instância autônoma compatível, recuperação padrão | Recuperação automática simplificada | Sem volumes instance store |
-| Instância autônoma compatível, por alarme | Ação recover do CloudWatch | Alguns instance stores compatíveis, com perda de dados |
+| Instância autônoma compatível, recuperação controlada por alarme | Ação recover do CloudWatch | Algumas configurações de armazenamento de instância são compatíveis, com perda de dados |
 | Falha de software da instância, sistema OK | Ação reboot do CloudWatch | Recover não usa StatusCheckFailed_Instance |
-| Membro não íntegro de grupo do Auto Scaling | Substituição do Auto Scaling | Nenhuma recuperação individual suporta membros de grupo |
+| Membro não íntegro de um grupo do Auto Scaling | Substituição pelo Auto Scaling | Nenhum dos mecanismos de recuperação de instância individual oferece suporte a membros de grupo |
 
 Para uma abordagem de failover separada, uma interface de rede é uma placa de rede virtual. Uma interface primária não pode ser desanexada, mas uma interface secundária e seus endereços IP privados podem ser movidos entre instâncias EC2 dentro da mesma Zona de Disponibilidade.
 
@@ -128,8 +128,8 @@ Um alarme com ação recover avalia `StatusCheckFailed_System`. Uma falha isolad
 - Se a questão mencionar falha de host mantendo o ID e os endereços da instância, pense em recover, pois ele tenta restaurar a mesma instância em outro hardware.
 - Se a questão mencionar que apenas a verificação de status da instância falha, pense em reboot ou reparo da instância, pois a ação recover não pode usar `StatusCheckFailed_Instance`.
 - Se a questão mencionar que uma instância pertence a um grupo do Auto Scaling, pense em substituição baseada na integridade do grupo, pois a recuperação individual exclui membros de grupo.
-- Se a questão mencionar em failover para outra Zona de Disponibilidade, pense em uma estratégia separada de substituição, pois a recuperação automática mantém a zona.
-- Se a questão mencionar em transferir endereços privados para outra instância na mesma zona, pense em uma interface de rede secundária, pois seus atributos se movem com ela.
+- Se a questão mencionar failover para outra Zona de Disponibilidade, pense em uma estratégia separada de substituição, pois a recuperação automática mantém a zona.
+- Se a questão mencionar transferir endereços privados para outra instância na mesma zona, pense em uma interface de rede secundária, pois seus atributos se movem com ela.
 
 ### Para lembrar
 

@@ -17,7 +17,7 @@
       "definition": "Um invólucro que passa um perfil do IAM para uma instância do EC2."
     },
     "Service role": {
-      "term": "Função de serviço",
+      "term": "Perfil de serviço",
       "aliases": [],
       "definition": "Um perfil do IAM que um serviço da AWS assume para executar ações permitidas em seu nome."
     },
@@ -27,7 +27,7 @@
       "definition": "Um arquivo compactado que contém os arquivos da aplicação a serem implantados."
     },
     "Auto Scaling group": {
-      "term": "Auto Scaling group",
+      "term": "Grupo do Auto Scaling",
       "aliases": [
         "ASG"
       ],

@@ -48,7 +48,7 @@ O EBS Multi-Attach conecta um volume io1, io2 ou io2a a várias instâncias EC2 
 
 ### Como funciona
 
-1. Habilite o Multi-Attach em um volume elegível io1, io2 ou io2a e anexe-o a instâncias compatíveis baseadas em Nitro — instâncias EC2 criadas na plataforma Nitro da AWS — na mesma AZ.
+1. Habilite o Multi-Attach em um volume elegível io1, io2 ou io2a e anexe-o a instâncias compatíveis baseadas em Nitro (instâncias EC2 criadas na plataforma Nitro da AWS) na mesma AZ.
 2. Cada instância anexada pode ler e gravar no volume. Todos os anexos compartilham o desempenho provisionado.
 3. Use um sistema de arquivos em cluster, software projetado para coordenar o acesso compartilhado ao disco, e ordenação de gravações na aplicação. O I/O fencing controla quais instâncias podem gravar para que um gravador conflitante não corrompa os dados compartilhados.
 4. Defina um comportamento consistente de delete-on-termination. A configuração da última instância anexada determina a exclusão quando essa instância é encerrada.

@@ -21,7 +21,7 @@ cards:
     q: Um Network Load Balancer tem um listener UDP e as instâncias ficam em uma VPC com peering. Você pode registrá-las por endereço IP como no TCP?
     a: |-
       Não. A AWS recomenda não fazer isso para UDP, pois as instâncias podem receber tráfego e não conseguir responder.
-      Coloque o load balancer na mesma VPC que as instâncias.
+      Coloque o balanceador de carga na mesma VPC que as instâncias.
 ---
 Os limites de failover do ALB controlam como o DNS e o roteamento respondem quando a capacidade de destinos íntegros cai abaixo de um nível configurado. Para destinos de NLB em uma VPC com peering, as regras de registro e de rede determinam se o tráfego e as verificações de integridade conseguem alcançá-los.
 
@@ -37,7 +37,7 @@ Os limites de failover do ALB controlam como o DNS e o roteamento respondem quan
 - Se a questão mencionar parar de anunciar uma zona do ALB quando houver poucos destinos íntegros, pense em failover de DNS, pois ele marca o nó da zona como não íntegro no DNS.
 - Se a questão mencionar tentar destinos não íntegros quando a capacidade íntegra estiver baixa, pense em failover de roteamento, pois o nó pode enviar tráfego para todos os destinos disponíveis.
 - Se a questão mencionar que um NLB não consegue rotear para destinos em uma VPC com peering, pense em registro por endereço IP e regras de rede, pois grupos de segurança e ACLs de rede devem permitir o tráfego e as verificações de integridade.
-- Se a questão mencionar que destinos UDP fora da VPC do load balancer recebem tráfego e nunca respondem, pense em registro de destino por IP, pois as respostas podem falhar em UDP.
+- Se a questão mencionar que destinos UDP fora da VPC do balanceador de carga recebem tráfego e nunca respondem, pense em registro de destino por IP, pois as respostas podem falhar em UDP.
 
 ### Para lembrar
 

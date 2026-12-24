@@ -66,7 +66,7 @@ cards:
     q: Como uma regra de listener padrão do Application Load Balancer lida com condições?
     a: A regra padrão tem uma ação, mas não pode ter condições. Ela é executada quando outras regras não correspondem.
   elastic-load-balancing-106:
-    q: Um Application Load Balancer recebe requisições HTTPS, mas as conexões do load balancer para seus destinos não são criptografadas. Qual configuração o operador deve alterar?
+    q: Um Application Load Balancer recebe requisições HTTPS, mas as conexões do balanceador de carga para seus destinos não são criptografadas. Qual configuração o operador deve alterar?
     a: Defina o protocolo do grupo de destino como HTTPS. O ALB então abre uma conexão TLS separada para cada destino; grupos de destino HTTP deixam essa conexão sem criptografia.
   elastic-load-balancing-009:
     q: Um ALB deve rotear requisições por método HTTP e query string. Qual recurso lida com isso?
@@ -91,18 +91,18 @@ cards:
     a: Um bloco de endereços /27 ou maior e pelo menos oito endereços IP livres por sub-rede do ALB, em pelo menos duas Zonas de Disponibilidade diferentes.
   elastic-load-balancing-016:
     q: Destinos EC2 atrás de um Application Load Balancer voltado para a internet precisam ter endereços IP públicos?
-    a: Não. Tanto load balancers voltados para a internet quanto internos alcançam os destinos por meio de endereços privados.
+    a: Não. Tanto balanceadores de carga voltados para a internet quanto internos alcançam os destinos por meio de endereços privados.
   elastic-load-balancing-017:
     q: Um ALB deve aceitar clientes IPv6 enquanto mantém destinos IPv4. Quais configurações de endereço são adequadas?
     a: Use um ALB dualstack com um grupo de destino IPv4. Os tipos de endereço de cliente e de destino são configurados de forma independente.
   elastic-load-balancing-018:
-    q: Uma camada de aplicação atrás de um ALB deve aceitar tráfego apenas de clientes com acesso à VPC. Qual esquema de load balancer é adequado?
-    a: Internal (interno). Seu nome DNS resolve para endereços privados do load balancer.
+    q: Uma camada de aplicação atrás de um ALB deve aceitar tráfego apenas de clientes com acesso à VPC. Qual esquema de balanceador de carga é adequado?
+    a: Internal (interno). Seu nome DNS resolve para endereços privados do balanceador de carga.
   elastic-load-balancing-033:
-    q: Um listener do ALB funciona, mas os health checks falham após uma alteração de porta. Quais regras de rede a equipe deve inspecionar?
-    a: As regras do grupo de segurança para as portas do listener e de health check. O ALB exige que o tráfego seja permitido em ambas as direções.
+    q: Um listener do ALB funciona, mas as verificações de integridade falham após uma alteração de porta. Quais regras de rede a equipe deve inspecionar?
+    a: As regras do grupo de segurança para as portas do listener e de verificação de integridade. O ALB exige que o tráfego seja permitido em ambas as direções.
   elastic-load-balancing-034:
-    q: Quais tipos de load balancer o guia de serviço do ECS lista para serviços no Fargate?
+    q: Quais tipos de balanceador de carga o guia de serviço do ECS lista para serviços no Fargate?
     a: Application, Network e Gateway Load Balancers. Escolha de acordo com o protocolo da aplicação ou o requisito de inspeção de appliance.
   elastic-load-balancing-042:
     q: Um Application Load Balancer pode encaminhar um corpo de requisição de 2 MB para um destino Lambda em outra conta?
@@ -123,11 +123,11 @@ cards:
     q: Todos os destinos registrados em um grupo de destino do ALB estão não íntegros. O ALB para de enviar requisições para eles?
     a: Não. Ele opera em fail open e roteia para os destinos registrados não íntegros.
   elastic-load-balancing-051:
-    q: Todos os destinos do NLB falham nos health checks nas zonas habilitadas. O que o NLB faz?
+    q: Todos os destinos do NLB falham nas verificações de integridade nas zonas habilitadas. O que o NLB faz?
     a: Ele opera em fail open e roteia para os destinos independentemente da integridade.
   elastic-load-balancing-054:
     q: Um destino do NLB torna-se não íntegro após a alteração das regras de saída do grupo de segurança do NLB. O que a equipe deve verificar?
-    a: Permita o tráfego de health check nas regras de saída do grupo de segurança do NLB.
+    a: Permita o tráfego de verificação de integridade nas regras de saída do grupo de segurança do NLB.
   elastic-load-balancing-056:
     q: Um ALB atende cinco caminhos de API a partir de instâncias EC2 e deve enviar uma pequena parcela de cada caminho para sua própria função Lambda. Quantos grupos de destino Lambda são necessários e onde os pesos são definidos?
     a: Cinco grupos de destino Lambda, um por função. Cada caminho recebe sua própria regra de listener cuja ação forward pondera esse grupo Lambda em relação ao grupo de destino de instâncias.
@@ -135,17 +135,17 @@ cards:
     q: "Quais nomes de host a condição de host do ALB *.example.com corresponde: example.com, test.example.com ou example.test.com?"
     a: Apenas test.example.com. O curinga precisa de um rótulo antes de example.com, portanto o domínio raiz não corresponde. A correspondência de host ignora maiúsculas e minúsculas.
   elastic-load-balancing-067:
-    q: Microsserviços se comunicam entre si usando gRPC atrás de um load balancer. Qual load balancer e qual configuração são adequados?
+    q: Microsserviços se comunicam entre si usando gRPC atrás de um balanceador de carga. Qual balanceador de carga e qual configuração são adequados?
     a: Um Application Load Balancer com um grupo de destino cuja versão de protocolo seja gRPC.
   elastic-load-balancing-072:
     q: Quais requisitos de sub-rede um Application Load Balancer possui?
     a: Sub-redes em **pelo menos duas Zonas de Disponibilidade**, cada uma com um CIDR de pelo menos **/27** e **oito endereços IP livres** para escalabilidade. Um NLB pode usar uma única Zona de Disponibilidade.
   elastic-load-balancing-074:
     q: Como o Elastic Load Balancing fornece um ponto de entrada em cada Zona de Disponibilidade habilitada?
-    a: Cada Zona de Disponibilidade habilitada recebe um nó do load balancer.
+    a: Cada Zona de Disponibilidade habilitada recebe um nó do balanceador de carga.
   elastic-load-balancing-076:
-    q: Um design com Elastic Load Balancing tem servidores web públicos e servidores de aplicação que devem aceitar apenas tráfego privado da camada web. Quais esquemas de load balancer são adequados?
-    a: Use um load balancer voltado para a internet para a camada web e um load balancer interno para a camada de aplicação.
+    q: Um design com Elastic Load Balancing tem servidores web públicos e servidores de aplicação que devem aceitar apenas tráfego privado da camada web. Quais esquemas de balanceador de carga são adequados?
+    a: Use um balanceador de carga voltado para a internet para a camada web e um balanceador de carga interno para a camada de aplicação.
   elastic-load-balancing-079:
     q: Requisitos de conformidade exigem criptografia entre um Application Load Balancer e seus destinos EC2, não apenas a partir dos clientes. Como fazer?
     a: Use um grupo de destino HTTPS, para que o ALB abra conexões TLS com os destinos.
@@ -154,12 +154,12 @@ cards:
     a: Um Network Load Balancer, que lida com altos volumes de requisições com baixa latência.
   elastic-load-balancing-094:
     q: Um Application Load Balancer encerra o HTTPS do cliente, mas encaminha para um grupo de destino HTTP. A conexão com os destinos é criptografada?
-    a: Não. Com um grupo de destino HTTP, a conexão do load balancer para os destinos não é criptografada. Use um grupo de destino HTTPS quando o tráfego para os destinos precisar ser criptografado.
+    a: Não. Com um grupo de destino HTTP, a conexão do balanceador de carga para os destinos não é criptografada. Use um grupo de destino HTTPS quando o tráfego para os destinos precisar ser criptografado.
   elastic-load-balancing-095:
     q: Um Network Load Balancer deve encerrar o TLS do cliente e criptografar o tráfego até seus destinos. Quais protocolos de listener e grupo de destino devem ser configurados?
     a: Use um listener TLS e um grupo de destino TLS. Instale certificados nos destinos para a conexão TLS separada de backend.
   elastic-load-balancing-097:
-    q: Um Network Load Balancer encaminha tráfego TCP para destinos registrados por endereço IP. Por que esses destinos veem o endereço do load balancer em vez do endereço do cliente por padrão?
+    q: Um Network Load Balancer encaminha tráfego TCP para destinos registrados por endereço IP. Por que esses destinos veem o endereço do balanceador de carga em vez do endereço do cliente por padrão?
     a: A preservação do IP do cliente vem desabilitada por padrão para destinos IP TCP e TLS. Habilite a preservação quando suportada e necessária; grupos de destino de instâncias vêm habilitados por padrão.
   elastic-load-balancing-114:
     q: Um grupo de destino IP do Application Load Balancer pode registrar um endereço roteável publicamente?
@@ -172,18 +172,18 @@ cards:
     a: Use QueryStringConfig para uma condição de query-string. RedirectConfig configura uma ação de redirecionamento.
   elastic-load-balancing-122:
     q: Por que os clientes de um Classic Load Balancer devem atualizar sua resolução de DNS?
-    a: Os endereços dos nós do load balancer podem mudar conforme o Elastic Load Balancing escala e atualiza o DNS.
+    a: Os endereços dos nós do balanceador de carga podem mudar conforme o Elastic Load Balancing escala e atualiza o DNS.
   elastic-load-balancing-124:
-    q: Uma aplicação deve aceitar clientes IPv6 por meio do Elastic Load Balancing. Quais famílias de load balancer oferecem endereçamento dualstack para clientes?
+    q: Uma aplicação deve aceitar clientes IPv6 por meio do Elastic Load Balancing. Quais famílias de balanceador de carga oferecem endereçamento dualstack para clientes?
     a: Application, Network e Gateway Load Balancers. Classic Load Balancers oferecem apenas IPv4.
   elastic-load-balancing-126:
-    q: Uma aplicação precisa de roteamento baseado em nome de host por meio do Elastic Load Balancing. Qual load balancer suporta regras de listener para diferentes subdomínios?
+    q: Uma aplicação precisa de roteamento baseado em nome de host por meio do Elastic Load Balancing. Qual balanceador de carga suporta regras de listener para diferentes subdomínios?
     a: Um Application Load Balancer. Configure condições host-header que encaminhem para os grupos de destino apropriados.
   elastic-load-balancing-127:
     q: Como uma aplicação deve escolher entre um Application Load Balancer para roteamento HTTP e um Network Load Balancer para conexões de transporte de alto volume?
     a: Escolha o ALB para roteamento por conteúdo da requisição e o NLB para conexões na Camada 4 em altos volumes de requisições. Essas capacidades não estabelecem uma classificação universal de velocidade.
   elastic-load-balancing-129:
-    q: Uma aplicação atrás de um Classic Load Balancer precisa que um cabeçalho HTTP seja analisado pelo load balancer. Qual família de protocolos de listener suporta isso?
+    q: Uma aplicação atrás de um Classic Load Balancer precisa que um cabeçalho HTTP seja analisado pelo balanceador de carga. Qual família de protocolos de listener suporta isso?
     a: HTTP ou HTTPS. Listeners TCP encaminham o tráfego sem modificar seus cabeçalhos; use um ALB quando o conteúdo HTTP precisar selecionar um grupo de destino.
 diagrams:
   alb-weighted-request-flow:
@@ -240,7 +240,7 @@ Um balanceador de carga voltado para a internet pode ficar à frente da camada w
 
 O suporte a IP voltado para o cliente é independente das Zonas de Disponibilidade habilitadas e do endereçamento de backend.
 
-| Família | Endereços do cliente |
+| Família de balanceador de carga | Tipos de endereço do cliente |
 |---|---|
 | Application | IPv4, dualstack ou dualstack sem IPv4 público voltado para a internet |
 | Network | IPv4 ou dualstack |

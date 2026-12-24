@@ -61,13 +61,13 @@ A replicação do EFS mantém um sistema de arquivos de recuperação copiando a
 |---|---|---|
 | Failover | Excluir configuração de replicação | Réplica fica gravável |
 | Preservar alterações do site de recuperação | Replicar antiga réplica para o primário | Primário recebe alterações |
-| Descartar alterações do site de recuperação | Recriar configuração primário-réplica | Réplica iguala o primário |
+| Descartar alterações do site de recuperação | Recriar a configuração do primário para a réplica | A réplica é atualizada para corresponder ao primário |
 
 ### Dicas para a prova
 
 - Se a questão mencionar que um sistema de arquivos compartilhado precisa de uma cópia de recuperação em outra Região, pense em replicação do EFS, pois ela copia dados de arquivos e metadados para o destino selecionado.
 - Se a questão mencionar que a cópia de recuperação rejeita gravações, pense em excluir a configuração de replicação para failover, pois um destino de replicação ativo é somente leitura.
-- Se a questão mencionar para preservar gravações feitas durante o failover, pense em replicação reversa antes de restaurar a direção original, pois a sincronização de primário para réplica descarta alterações divergentes na réplica.
+- Se a questão mencionar preservar gravações feitas durante o failover, pense em replicação reversa antes de restaurar a direção original, pois a sincronização de primário para réplica descarta alterações divergentes na réplica.
 
 ### Para lembrar
 

@@ -29,8 +29,8 @@ As EC2 Reserved Instances têm opções de pagamento e podem compartilhar descon
 ### Dicas para a prova
 
 - Se a questão mencionar que outra conta precisa de um desconto de Reserved Instance, pense em compartilhamento de descontos, pois a conta de gerenciamento controla o compartilhamento em toda a organização.
-- Se a questão mencionar para pagar uma Reserved Instance ao longo do prazo, pense em Partial Upfront ou No Upfront, pois o saldo restante é faturado mensalmente.
-- Se a questão mencionar para alterar a família de instâncias, o sistema operacional ou a locação de uma Convertible Reserved Instance, pense em troca, pois esses atributos podem mudar quando a nova reserva tem valor igual ou superior.
+- Se a questão mencionar pagar uma Reserved Instance ao longo do prazo, pense em Partial Upfront ou No Upfront, pois o saldo restante é faturado mensalmente.
+- Se a questão mencionar alterar a família de instâncias, o sistema operacional ou a locação de uma Convertible Reserved Instance, pense em troca, pois esses atributos podem mudar quando a nova reserva tem valor igual ou superior.
 
 ### Para lembrar
 

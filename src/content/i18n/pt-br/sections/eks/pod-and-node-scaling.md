@@ -4,7 +4,7 @@ title: Escalonamento de Pods e nós
 facts:
   hpa: O Horizontal Pod Autoscaler altera a contagem de réplicas de Pod para atingir uma meta de métrica configurada; ele não provisiona nós.
   requests: Solicitações de recursos são as reservas de CPU e memória usadas ao agendar Pods; os grupos de nós devem ter capacidade e propriedades de agendamento compatíveis com Pods não agendados.
-  ca: O Cluster Autoscaler monitora Pods não agendáveis e nós subutilizados, simula alterações de posicionamento e altera a capacidade desejada do EC2 Auto Scaling group.
+  ca: O Cluster Autoscaler monitora Pods não agendáveis e nós subutilizados, simula alterações de posicionamento e altera a capacidade desejada do Grupo do EC2 Auto Scaling.
   node-shape: O Cluster Autoscaler espera que os nós dentro de um grupo de nós tenham propriedades de agendamento idênticas, incluindo labels, taints e recursos.
   karpenter: O Karpenter provisiona computação de acordo com os requisitos de computação, armazenamento, aceleração e agendamento da carga de trabalho.
   auto-mode: O Auto Mode baseia-se no Karpenter, cria nós quando os Pods não cabem nos nós existentes, consolida cargas de trabalho e remove nós.
@@ -22,7 +22,7 @@ facts:
 cards:
   eks-002:
     q: Quais componentes de escalonamento automático alteram a contagem de Pods e a capacidade de nós no EKS?
-    a: O HPA altera as réplicas de Pod. O Cluster Autoscaler altera a capacidade desejada do Auto Scaling group. O Karpenter provisiona computação para os requisitos da carga de trabalho. O Auto Mode baseia-se no Karpenter e gerencia o escalonamento e a consolidação de nós.
+    a: O HPA altera as réplicas de Pod. O Cluster Autoscaler altera a capacidade desejada do Grupo do Auto Scaling. O Karpenter provisiona computação para os requisitos da carga de trabalho. O Auto Mode baseia-se no Karpenter e gerencia o escalonamento e a consolidação de nós.
   eks-003:
     q: Um HPA do EKS adiciona réplicas, mas os Pods permanecem não agendáveis. O que a equipe deve verificar?
     a: Verificar as solicitações de recursos e os requisitos de agendamento de nós em relação à capacidade disponível do grupo de nós. O HPA não adiciona nós; um autoscaler de nós precisa conseguir criar capacidade compatível com esses Pods.
@@ -79,9 +79,9 @@ O escalonamento no EKS envolve decisões separadas de carga de trabalho e comput
 | Mecanismo | Ação de escalonamento | Escopo |
 |---|---|---|
 | KEDA | Altera réplicas de Pod por eventos aguardando, como mensagens em fila | Apenas Pods; combine com um scaler de nós |
-| Cluster Autoscaler | Simula posicionamento e ajusta capacidade desejada | EC2 Auto Scaling groups existentes |
+| Cluster Autoscaler | Simula posicionamento e ajusta capacidade desejada | Grupos do EC2 Auto Scaling existentes |
 | Karpenter | Provisiona computação para requisitos da carga de trabalho | Seleção de instâncias por restrições da carga |
-| EKS Auto Mode | Provisiona, consolida e remove nós | Escalonamento gerenciado baseado no Karpenter |
+| EKS Auto Mode | Provisiona, consolida e remove nós | Escalonamento de computação gerenciado, baseado no Karpenter |
 
 4. Verifique se as solicitações de recursos cabem nos nós possíveis. Um grupo de nós deve ter labels compatíveis, atributos chave-valor, e taints, restrições sobre quais Pods ele aceita. Mais nós com propriedades de agendamento incompatíveis não resolverão o posicionamento.
 

@@ -153,8 +153,8 @@ O ElastiCache mantém dados em memória para atender às leituras da aplicação
 | Necessidade de escala | Mecanismo |
 |---|---|
 | Mais capacidade por nó | Mudar para um tipo de nó Valkey ou Redis OSS maior |
-| Mais partições e gravação | Adicionar shards com modo de cluster habilitado |
-| Mais leitura em réplicas | Adicionar réplicas de leitura |
+| Mais partições e capacidade de gravação | Adicionar shards com o modo de cluster habilitado |
+| Mais capacidade de leitura em réplicas | Adicionar réplicas de leitura |
 | Ajuste automático de shard ou réplica | ElastiCache Auto Scaling em configurações compatíveis com modo de cluster habilitado |
 | Capacidade sem gerenciar nós | Serverless |
 | Crescimento do Memcached em nós | Particionar dados entre mais nós; esses nós não replicam entre si |

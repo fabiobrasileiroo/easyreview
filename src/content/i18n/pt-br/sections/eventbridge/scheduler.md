@@ -11,13 +11,13 @@ facts:
   cron-fields: "Expressões cron do Scheduler têm seis campos: minutos, horas, dia do mês, mês, dia da semana e ano."
   rate-day: Um dia em um agendamento rate tem duração de 24 horas mesmo durante mudanças de horário de verão.
   window: Uma janela de tempo flexível distribui a invocação do destino dentro da janela configurada; escolha OFF para desativá-la.
-  execution-role: O Scheduler assume uma execution role que confia em scheduler.amazonaws.com para chamar o destino.
+  execution-role: O Scheduler assume um perfil de execução que confia em scheduler.amazonaws.com para chamar o destino.
   schedule-retries: A política de novas tentativas do Scheduler aceita idade do evento de 60 a 86400 segundos e de 0 a 185 novas tentativas; as tentativas param quando qualquer um dos limites é atingido.
-  schedule-dlq: O Scheduler oferece suporte a uma SQS DLQ padrão, e sua execution role precisa da permissão sqs:SendMessage para entregar invocações com falha nela.
+  schedule-dlq: O Scheduler oferece suporte a uma SQS DLQ padrão, e seu perfil de execução precisa da permissão sqs:SendMessage para entregar invocações com falha nela.
   scheduled-lambda: Um evento agendado do EventBridge pode invocar uma função Lambda em um agendamento cron.
   legacy-rules: Regras agendadas são um recurso legado limitado ao barramento padrão, usam UTC e têm precisão mínima de um minuto; a AWS recomenda o Scheduler para invocações agendadas de destinos.
   snapshot-target: Uma regra do EventBridge pode ter a API EBS CreateSnapshot como destino direto.
-  scheduler-input: Um agendamento do EventBridge Scheduler define seu destino, uma execution role e uma entrada opcional entregue ao destino, como um payload JSON para uma função Lambda.
+  scheduler-input: Um agendamento do EventBridge Scheduler define seu destino, um perfil de execução e uma entrada opcional entregue ao destino, como um payload JSON para uma função Lambda.
   metric-alarm-threshold: Um alarme de métrica do CloudWatch avalia dados de métricas em relação a um limite configurado.
   metric-query: A API GetMetricData do CloudWatch recupera dados de métricas programaticamente.
   legacy-rate: Regras agendadas do EventBridge oferecem suporte a expressões rate para invocações recorrentes com intervalo mínimo de um minuto.
@@ -26,7 +26,7 @@ facts:
   rds-snapshot-api: A API CreateDBSnapshot do RDS cria um snapshot de instância de banco de dados.
   schedule-groups: Um schedule group organiza agendamentos do EventBridge Scheduler, armazena as tags para eles e exclui todos os seus agendamentos quando é excluído.
   group-fixed: Um agendamento entra em um grupo apenas quando é criado; ele não pode ser movido para outro grupo depois.
-  universal-target: Um universal target permite que um agendamento chame diretamente uma operação de API de vários serviços da AWS. O ARN do destino indica o serviço e a operação, Input contém os parâmetros da solicitação e a execution role deve permitir a chamada.
+  universal-target: Um universal target permite que um agendamento chame diretamente uma operação de API de vários serviços da AWS. O ARN do destino indica o serviço e a operação, Input contém os parâmetros da solicitação e o perfil de execução deve permitir a chamada.
 cards:
   eventbridge-058:
     q: Qual é a menor taxa recorrente suportada por uma regra agendada do Amazon EventBridge?
@@ -45,7 +45,7 @@ cards:
     a: Use o Scheduler com uma expressão cron e o fuso horário IANA necessário. Um dia rate tem sempre 24 horas e pode se deslocar em relação ao horário local.
   eventbridge-035:
     q: Uma equipe precisa reter falhas do EventBridge Scheduler após novas tentativas. Quais configurações e permissões são necessárias?
-    a: Configure uma SQS DLQ padrão e conceda à execution role do Scheduler a permissão `sqs:SendMessage`. A role também deve autorizar a invocação do destino.
+    a: Configure uma SQS DLQ padrão e conceda ao perfil de execução do Scheduler a permissão `sqs:SendMessage`. O perfil também deve autorizar a invocação do destino.
   eventbridge-036:
     q: Uma regra agendada existente do EventBridge precisa criar snapshots EBS sem uma função Lambda. Qual destino está disponível?
     a: Use o destino integrado `CreateSnapshot` do EBS. Regras agendadas usam o barramento padrão e UTC; a AWS recomenda o Scheduler para novas invocações agendadas.
@@ -72,7 +72,7 @@ cards:
     q: O EventBridge Scheduler precisa chamar uma operação de API da AWS todas as noites. É necessária uma função Lambda para fazer a chamada?
     a: |-
       Não, quando um universal target oferece suporte à operação.
-      Informe o ARN do destino com o serviço e a operação, os parâmetros da solicitação em `Input` e uma execution role que permita a chamada.
+      Informe o ARN do destino com o serviço e a operação, os parâmetros da solicitação em `Input` e um perfil de execução que permita a chamada.
 ---
 O EventBridge Scheduler invoca um destino em um horário escolhido ou em um agendamento recorrente. Ele oferece suporte a fusos horários locais e janelas de entrega flexíveis, permitindo que uma tarefa siga um calendário ou seja executada dentro de um intervalo aceitável.
 
@@ -88,8 +88,8 @@ O EventBridge Scheduler invoca um destino em um horário escolhido ou em um agen
 
 2. Para cron ou execução única, escolha um fuso horário IANA, um conjunto nomeado de regras de horário local.
 3. Defina a janela de tempo flexível como `OFF` ou escolha uma janela dentro da qual a invocação pode ocorrer.
-4. Forneça uma execution role, uma perfil do IAM assumida por `scheduler.amazonaws.com`, com permissão para chamar o destino.
-5. Configure idade de novas tentativas, contagem de novas tentativas e uma SQS DLQ padrão para invocações com falha. Conceda à execution role permissão para enviar mensagens à DLQ.
+4. Forneça um perfil de execução, um perfil do IAM assumido por `scheduler.amazonaws.com`, com permissão para chamar o destino.
+5. Configure idade de novas tentativas, contagem de novas tentativas e uma SQS DLQ padrão para invocações com falha. Conceda ao perfil de execução permissão para enviar mensagens à DLQ.
 6. Escolha o schedule group ao criar o agendamento. Grupos organizam, aplicam tags e excluem agendamentos em conjunto.
 
 Regras agendadas legadas usam o barramento de eventos padrão, UTC e precisão mínima de um minuto. A AWS recomenda o Scheduler para invocações agendadas. Uma regra existente pode ter como destino direto a API `CreateSnapshot` do EBS sem uma função Lambda intermediária.
@@ -104,7 +104,7 @@ Regras agendadas legadas usam o barramento de eventos padrão, UTC e precisão m
 - Se a questão mencionar executar uma vez em um fuso horário nomeado, pense em Scheduler com `at`, pois há suporte para agendamento único e fusos horários.
 - Se a questão mencionar manter o mesmo horário diário local, pense em cron com o fuso horário local, pois um dia rate tem sempre 24 horas.
 - Se a questão mencionar distribuir tarefas dentro de um intervalo aceitável, pense em uma janela de tempo flexível, pois o Scheduler pode distribuir as invocações dentro dela.
-- Se a questão mencionar reter invocações agendadas com falha, pense em uma SQS DLQ padrão mais permissões na execution role, pois o Scheduler precisa entregar a falha lá.
+- Se a questão mencionar reter invocações agendadas com falha, pense em uma SQS DLQ padrão mais permissões no perfil de execução, pois o Scheduler precisa entregar a falha lá.
 - Se a questão mencionar chamar uma API da AWS em um agendamento com o mínimo de código, pense em um universal target, pois o próprio Scheduler faz a chamada.
 
 ### Para lembrar

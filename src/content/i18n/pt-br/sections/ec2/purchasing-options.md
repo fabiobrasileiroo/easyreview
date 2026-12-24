@@ -101,12 +101,12 @@ On-Demand dá ao cliente o controle do momento da interrupção. Spot também pe
 
 - Se a questão pedir para escolher uma instância EC2 para uso do Free Tier, pense em tipos de instância elegíveis e créditos disponíveis, pois ambos afetam o benefício.
 - Se a questão comparar custos de Dedicated Host On-Demand e Dedicated Instance, pense em por host versus por instância, pois o host alocado é cobrado independentemente da quantidade de instâncias.
-- Se a questão mencionar em comprar uma nova Scheduled Instance, pense em indisponível, pois o EC2 não vende mais Scheduled Instances.
-- Se a questão mencionar em compromisso com uma quantia fixa de uso de computação por hora durante um ou três anos, pense em Savings Plans.
+- Se a questão mencionar comprar uma nova Scheduled Instance, pense em indisponível, pois o EC2 não vende mais Scheduled Instances.
+- Se a questão mencionar compromisso com uma quantia fixa de uso de computação por hora durante um ou três anos, pense em Savings Plans.
 - Se a questão mencionar que pode ser interrompida ou horários de início flexíveis, pense em Spot.
 - Se a questão mencionar curto prazo, imprevisível e sem compromisso, pense em On-Demand.
-- Se a questão mencionar em reservar capacidade do EC2 em uma Zona de Disponibilidade, pense em Capacity Reservations.
-- Se a questão mencionar em reservar capacidade do EC2 em uma Zona de Disponibilidade, pense em uma Reserved Instance zonal ou em uma Capacity Reservation, pois uma Reserved Instance regional oferece desconto sem reservar capacidade.
+- Se a questão mencionar reservar capacidade do EC2 em uma Zona de Disponibilidade, pense em Capacity Reservations.
+- Se a questão mencionar reservar capacidade do EC2 em uma Zona de Disponibilidade, pense em uma Reserved Instance zonal ou em uma Capacity Reservation, pois uma Reserved Instance regional oferece desconto sem reservar capacidade.
 
 ### Para lembrar
 

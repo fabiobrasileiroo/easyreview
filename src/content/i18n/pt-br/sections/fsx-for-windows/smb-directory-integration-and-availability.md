@@ -63,8 +63,10 @@ diagrams:
         label: Cliente Windows
       primary:
         label: Servidor preferencial
+        sub: Zona de Disponibilidade A
       standby:
         label: Servidor standby
+        sub: Zona de Disponibilidade B
     steps:
       - Clientes Windows acessam o compartilhamento de arquivos.
       - Os dados são replicados de forma síncrona; o FSx realiza failover para o standby quando necessário.

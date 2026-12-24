@@ -22,7 +22,7 @@ facts:
   efs-default-backups: Sistemas de arquivos criados no console do EFS recebem backups automáticos do AWS Backup por padrão; pela CLI ou API, os backups automáticos vêm ativados por padrão apenas para sistemas de arquivos One Zone.
   on-premises: Servidores on-premises podem montar um sistema de arquivos do Amazon EFS quando conectados à VPC por meio do AWS Direct Connect ou Site-to-Site VPN.
   efs-encryption-policy: Uma política de identidade do IAM pode exigir a condição elasticfilesystem:Encrypted na criação do EFS; todos os novos sistemas de arquivos atendem a essa condição automaticamente a partir de dezembro de 2026.
-  efs-encryption-scp: As políticas de controle de serviço (SCPs) do AWS Organizations podem impor a criptografia do EFS em todas as contas da organização.
+  efs-encryption-scp: As políticas de controle de serviços (SCPs) do AWS Organizations podem impor a criptografia do EFS em todas as contas da organização.
   efs-encryption-migrate: Um sistema de arquivos EFS existente não criptografado não pode ser convertido no local; replique seus dados para um novo sistema de arquivos criptografado.
   efs-windows-unsupported: O Amazon EFS não oferece suporte a instâncias EC2 baseadas em Microsoft Windows.
   efs-high-throughput: Para cargas de trabalho com alta taxa de transferência e IOPS, a AWS recomenda o EFS Regional com o modo de desempenho General Purpose e taxa de transferência Elastic.
@@ -111,8 +111,8 @@ O EFS Regional e o One Zone são baseados em armazenamento de arquivos compartil
 | Desempenho General Purpose | Padrão; menor latência por operação | Recomendação da AWS para todos os sistemas |
 | Desempenho Max I/O | Geração anterior; maior latência | Sem suporte no One Zone e com Elastic |
 | Taxa de transferência Elastic | Padrão; segue a demanda sem créditos | Atividade imprevisível |
-| Taxa de transferência Provisioned | Capacidade definida independente do tamanho | Requisito conhecido |
-| Taxa de transferência Bursting | Base segue tamanho no Standard; créditos permitem picos | Desempenho que escala com dados |
+| Taxa de transferência Provisioned | Capacidade especificada independentemente do tamanho | Requisito conhecido de taxa de transferência |
+| Taxa de transferência Bursting | A linha de base acompanha o tamanho dos dados em Standard; créditos permitem picos | Desempenho que escala com os dados armazenados |
 
 | Cliente de computação | Comportamento do armazenamento |
 |---|---|
@@ -126,7 +126,7 @@ O EFS Regional e o One Zone são baseados em armazenamento de arquivos compartil
 - Se a questão mencionar usar o EFS a partir de EC2 Windows, pense em outra opção de armazenamento, pois o EFS não oferece suporte a instâncias EC2 baseadas em Windows.
 - Se a questão mencionar alterar o modo de desempenho de um sistema de arquivos disponível, pense em um novo sistema de arquivos e migração de dados, pois o modo existente não pode mudar.
 - Se a questão mencionar alta taxa de transferência e IOPS no EFS, pense em armazenamento Regional com General Purpose e taxa de transferência Elastic, pois a AWS recomenda essa combinação.
-- Se a questão mencionar impor um requisito de criptografia do EFS em uma política de identidade, pense em `elasticfilesystem:Encrypted`, pois novos sistemas de arquivos atendem automaticamente a essa condição. Uma política de controle de serviço do Organizations pode impor o requisito entre contas.
+- Se a questão mencionar impor um requisito de criptografia do EFS em uma política de identidade, pense em `elasticfilesystem:Encrypted`, pois novos sistemas de arquivos atendem automaticamente a essa condição. Uma política de controle de serviços do Organizations pode impor o requisito entre contas.
 - Se a questão mencionar um diretório Linux compartilhado gravável que precisa sobreviver a uma interrupção de AZ, pense em EFS Regional com destinos de montagem locais, pois os dados abrangem várias AZs.
 - Se a questão mencionar taxa de transferência imprevisível sem gerenciamento de créditos, pense em Elastic, pois a capacidade acompanha a demanda da carga de trabalho.
 - Se a questão mencionar que o EKS Fargate precisa de arquivos persistentes compartilhados, pense em EFS provisionado estaticamente, pois esses pods não podem montar volumes EBS.

@@ -75,7 +75,7 @@ As decisões de design do EC2 incluem o tipo de instância, a locação e a form
 
 1. Leia o nome de um tipo de instância como família e tamanho. Em `c7gn.4xlarge`, `c` é a série, `7` a geração, `gn` as opções e `4xlarge` o tamanho.
 2. Escolha a locação para a VPC e a instância. Uma VPC com locação dedicada executa todas as instâncias como Dedicated Instances. Em uma VPC com locação padrão, uma instância ou modelo de execução ainda pode solicitar locação dedicada.
-3. Considere o estado da instância e a capacidade reservada. O uso da instância é cobrado enquanto está em `running` e em `stopping` durante a hibernação. Uma Capacity Reservation é cobrada na tarifa On-Demand mesmo quando não utilizada, com descontos aplicáveis de Savings Plans ou Regional Reserved Instance.
+3. Considere o estado da instância e a capacidade reservada. O uso da instância é cobrado enquanto está em running e em stopping durante a hibernação. Uma Capacity Reservation é cobrada na tarifa On-Demand mesmo quando não utilizada, com descontos aplicáveis de Savings Plans ou Regional Reserved Instance.
 4. Use o Instance Scheduler on AWS para iniciar e parar instâncias EC2 e RDS com tags em programações personalizadas entre contas e Regiões.
 5. Considere o Reserved Instance Marketplace quando uma Standard Reserved Instance não for mais necessária, como após uma mudança para outra Região.
 6. Planeje a capacidade separadamente do preço: inicializações e reinicializações On-Demand podem falhar por capacidade insuficiente. Uma Capacity Reservation define a zona, o tipo de instância, a plataforma e a locação.

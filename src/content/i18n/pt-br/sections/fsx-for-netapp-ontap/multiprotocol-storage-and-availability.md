@@ -99,7 +99,7 @@ O Amazon FSx for NetApp ONTAP fornece armazenamento compartilhado gerenciado par
 
 - Se a questão mencionar que uma aplicação lê dados criptografados do FSx for ONTAP, pense em descriptografia transparente, pois o FSx descriptografa os dados durante a leitura.
 - Se a questão mencionar que clientes Windows e Linux precisam de acesso compartilhado via SMB e NFS entre zonas, pense em FSx for ONTAP Multi-AZ, pois ele oferece suporte a ambos os protocolos e replica gravações entre zonas.
-- Se a questão mencionar para recuperar um volume em outra Região, pense em SnapMirror, pois ele agenda a replicação de volumes entre Regiões.
+- Se a questão mencionar recuperar um volume em outra Região, pense em SnapMirror, pois ele agenda a replicação de volumes entre Regiões.
 - Se a questão mencionar replicar volumes ONTAP para recuperação, pense em SnapMirror; se disser acelerar leituras remotas, pense em FlexCache, pois um cache não armazena todos os dados.
 
 ### Para lembrar

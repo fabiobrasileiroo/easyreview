@@ -70,17 +70,17 @@ O Amazon EBS oferece suporte a chaves simétricas do AWS KMS para criptografia. 
 | Criptografar novos volumes e cópias de snapshot | Criptografia do EBS por padrão | Por conta e Região; recursos existentes não mudam |
 | Restaurar de snapshot criptografado | Snapshot mantém criptografia e chave KMS | EBS não remove criptografia na cópia ou restauração |
 | Usar chave KMS com volume criptografado | Chave simétrica com IAM e política de chave | Chaves KMS assimétricas não têm suporte |
-| Definir chave padrão da Região | Selecionar chave gerenciada pelo cliente | Padrão inicial é `aws/ebs` |
+| Definir a chave padrão da Região | Selecionar uma chave gerenciada pelo cliente | O padrão inicial é `aws/ebs` |
 
 ### Dicas para a prova
 
-- Se a questão mencionar para criptografar o disco de inicialização do EC2, pense em um volume raiz do EBS criptografado, pois volumes raiz podem ser criptografados.
-- Se a questão mencionar para escolher uma chave do KMS para criptografia do EBS, pense em chave simétrica, pois o EBS não oferece suporte a chaves assimétricas para criptografia de volumes.
+- Se a questão mencionar criptografar o disco de inicialização do EC2, pense em um volume raiz do EBS criptografado, pois volumes raiz podem ser criptografados.
+- Se a questão mencionar escolher uma chave do KMS para criptografia do EBS, pense em chave simétrica, pois o EBS não oferece suporte a chaves assimétricas para criptografia de volumes.
 - Se a questão mencionar que criar ou anexar um volume EBS criptografado falha apesar das permissões do EC2, pense em permissões aplicáveis do KMS e uma política de chave compatível, pois ambos são necessários para usar a chave.
 - Se a questão mencionar que habilitar a criptografia por padrão deve criptografar volumes EBS existentes, pense em nenhuma alteração nos recursos existentes, pois a configuração se aplica a novos volumes e cópias de snapshot nessa Região.
 - Se a questão mencionar que um snapshot EBS criptografado deve ser restaurado sem criptografia, pense que a criptografia permanece, pois snapshots de volumes criptografados e seus volumes restaurados permanecem criptografados.
 - Se a questão mencionar que uma aplicação deve implementar a criptografia do EBS, pense em criptografia e descriptografia transparentes, pois o EBS cuida disso sem alterações no sistema operacional ou na aplicação.
-- Se a questão mencionar para escolher a chave do KMS padrão do EBS da Região, pense em uma chave gerenciada pelo cliente, pois `aws/ebs` é o padrão inicial e pode ser alterado.
+- Se a questão mencionar escolher a chave do KMS padrão do EBS da Região, pense em uma chave gerenciada pelo cliente, pois `aws/ebs` é o padrão inicial e pode ser alterado.
 - Se a questão mencionar que uma carga de trabalho sensível a IOPS usa EBS criptografado, pense nos mesmos IOPS esperados com um pequeno impacto na latência, pois a criptografia tem esse perfil de desempenho.
 
 ### Para lembrar

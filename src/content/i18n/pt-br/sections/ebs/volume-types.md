@@ -118,14 +118,14 @@ O EKS Auto Mode gerencia o armazenamento em blocos sem instalar o controlador EB
 
 ### Dicas para a prova
 
-- Se a questão mencionar reter o volume raiz de uma instância em execução após o encerramento, pense em `modify-instance-attribute` com `DeleteOnTermination` como `false`, pois o mapeamento de dispositivos de bloco pode ser alterado com a instância em execução.
+- Se a questão mencionar reter o volume raiz de uma instância em execução após o encerramento, pense em modify-instance-attribute com DeleteOnTermination como false, pois o mapeamento de dispositivos de bloco pode ser alterado com a instância em execução.
 - Se a questão mencionar desanexar o volume raiz de uma instância EC2, pense em parar a instância primeiro, pois uma instância em execução não pode desanexar seu volume raiz.
 - Se a questão mencionar que um volume travado precisa de desanexação forçada, pense em último recurso e reparo do sistema de arquivos, pois a desanexação forçada pode danificar os dados.
 - Se a questão mencionar separar o sistema operacional e os dados duráveis, pense em volumes EBS separados, pois o volume de dados pode persistir após o encerramento.
 - Se a questão mencionar que um volume desanexado ainda gera custos, pense em cobranças de armazenamento retido, pois desanexar não exclui o volume.
-- Se a questão mencionar que um disco gp2 pequeno fica lento após E/S sustentada, pense em `BurstBalance`, pois o desempenho acima da linha de base consome créditos.
+- Se a questão mencionar que um disco gp2 pequeno fica lento após E/S sustentada, pense em BurstBalance, pois o desempenho acima da linha de base consome créditos.
 - Se a questão mencionar que o tamanho do armazenamento é suficiente, mas o desempenho precisa aumentar, pense em gp3, pois IOPS e taxa de transferência podem ser provisionados independentemente do tamanho.
-- Se a questão mencionar que o provisionamento de EBS no EKS falha com `UnauthorizedOperation`, pense nas permissões do controlador CSI, pois o driver chama APIs da AWS.
+- Se a questão mencionar que o provisionamento de EBS no EKS falha com UnauthorizedOperation, pense nas permissões do controlador CSI, pois o driver chama APIs da AWS.
 - Se a questão mencionar reduzir o tamanho de um volume EBS, pense em um novo volume e cópia de dados, pois a modificação apenas aumenta o tamanho.
 
 ### Para lembrar

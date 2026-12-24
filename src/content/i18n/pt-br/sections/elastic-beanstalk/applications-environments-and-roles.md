@@ -8,7 +8,7 @@ facts:
   source-bundle: Um pacote de origem consiste em um único arquivo ZIP ou WAR.
   bundle-size: Um pacote de origem não pode exceder 500 MB.
   bundle-root: Um pacote de origem não deve incluir um diretório pai.
-  service-role: A função de serviço permite que o Beanstalk gerencie e monitore os recursos do ambiente.
+  service-role: O perfil de serviço permite que o Beanstalk gerencie e monitore os recursos do ambiente.
   instance-profile: Um perfil de instância passa um perfil do IAM às instâncias EC2 para que suas aplicações acessem os recursos permitidos da AWS.
   tier-policies: AWSElasticBeanstalkWebTier e AWSElasticBeanstalkWorkerTier fornecem permissões para instâncias web e worker, respectivamente.
   custom-health: Um perfil de instância personalizado precisa de elasticbeanstalk:PutInstanceStatistics quando a autorização de integridade aprimorada está habilitada; a falta da permissão pode gerar No Data.
@@ -60,7 +60,7 @@ cards:
     a: Os pacotes permanecem no S3 por padrão. A política pode ser configurada para excluí-los.
   elastic-beanstalk-031:
     q: Quais funções distinguem as permissões do serviço Elastic Beanstalk das permissões das instâncias da aplicação?
-    a: A função de serviço permite que o Beanstalk gerencie e monitore recursos. O perfil de instância do EC2 fornece a função usada pelas instâncias da aplicação.
+    a: O perfil de serviço permite que o Beanstalk gerencie e monitore recursos. O perfil de instância do EC2 fornece o perfil usado pelas instâncias da aplicação.
   elastic-beanstalk-035:
     q: O que uma versão de aplicação do Elastic Beanstalk identifica?
     a: Um rótulo para código implantável armazenado como um objeto do S3.
@@ -112,13 +112,13 @@ O Elastic Beanstalk Standard implanta código de aplicação em ambientes EC2 ge
 
 1. Crie uma aplicação e faça upload de uma versão. Uma versão é um rótulo que aponta para o código no S3. Empacote um único ZIP ou WAR de no máximo 500 MB com os arquivos da aplicação na raiz, sem um diretório pai.
 2. Crie um ambiente para essa versão e plataforma.
-3. Forneça a função de serviço para as ações de gerenciamento do Beanstalk e um perfil de instância do EC2, o wrapper que entrega um perfil do IAM às instâncias da aplicação. As perfis do IAM concedem permissão para chamar APIs da AWS. As políticas web e worker são `AWSElasticBeanstalkWebTier` e `AWSElasticBeanstalkWorkerTier`.
+3. Forneça o perfil de serviço para as ações de gerenciamento do Beanstalk e um perfil de instância do EC2, o wrapper que entrega um perfil do IAM às instâncias da aplicação. Os perfis do IAM concedem permissão para chamar APIs da AWS. As políticas web e worker são `AWSElasticBeanstalkWebTier` e `AWSElasticBeanstalkWorkerTier`.
 4. Escolha a capacidade e o ponto de entrada das requisições. Enquanto o ambiente estiver em execução, o Auto Scaling mantém a contagem de instâncias e substitui instâncias encerradas. Um balanceador de carga distribui as requisições recebidas entre as instâncias.
 5. Para terminação HTTPS, em que o balanceador de carga descriptografa requisições de clientes, anexe um certificado a um listener HTTPS do ALB, normalmente na porta 443. O ACM fornece certificados. Libere a porta da aplicação de backend a partir do balanceador de carga no grupo de segurança da instância, onde ficam as regras que controlam o tráfego permitido.
 
 | Opção de ambiente | Caminho da requisição | Comportamento da capacidade |
 |---|---|---|
-| Instância única | Elastic IP (IP público fixo) direto ao EC2 | Auto Scaling com mín., máx. e desejada em 1 ativo; mín. e máx. em 0 para pausar; sem balanceador |
+| Instância única | Elastic IP, um endereço IP público fixo, direto para o EC2 | Capacidades mínima, máxima e desejada do Auto Scaling iguais a 1 durante a execução; defina mínima e máxima como 0 para pausar; sem balanceador de carga |
 | Com balanceamento | Balanceador de carga ao EC2 | Auto Scaling ajusta capacidade; pode abranger Zonas de Disponibilidade |
 | ALB compartilhado | Application Load Balancer existente para os ambientes | Escolha compartilhado na criação; não pode mudar para dedicado ou vice-versa depois |
 
@@ -148,7 +148,7 @@ Para vários contêineres, use Docker Compose ou a plataforma Docker baseada em 
 - O Elastic Beanstalk usa o CloudFormation para recursos do ambiente e o CloudWatch para monitoramento e alarmes.
 - Pacote de origem: ZIP ou WAR, no máximo 500 MB, sem diretório pai.
 - Instância única: Elastic IP, sem balanceador de carga, capacidade 1 enquanto ativo; mínimo e máximo 0 para pausar.
-- Função de serviço: ações do Beanstalk. Perfil de instância: ações das instâncias da aplicação.
+- Perfil de serviço: ações do Beanstalk. Perfil de instância: ações das instâncias da aplicação.
 - Com a autorização de integridade aprimorada habilitada, perfis personalizados precisam de `elasticbeanstalk:PutInstanceStatistics` para enviar dados de integridade.
 
 > **Pegadinha:** Um ambiente de instância única ainda usa o Auto Scaling. Enquanto está em execução, mantém uma instância sem adicionar outras para aumentos de tráfego; pausá-lo permite zero instâncias.

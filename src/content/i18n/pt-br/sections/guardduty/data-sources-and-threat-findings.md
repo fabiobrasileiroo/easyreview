@@ -16,17 +16,17 @@ facts:
   finding-export-permissions: A exportação de descobertas para o S3 exige uma política de bucket que permita ao GuardDuty fazer upload e uma política de chave do KMS que permita ao GuardDuty gerar uma chave de dados; a conta de origem e o ARN do detector podem restringir o acesso.
   global-events: O GuardDuty replica eventos de serviços globais relevantes do CloudTrail para processamento em cada Região onde o GuardDuty estiver habilitado.
   org-regional: O administrador delegado e os membros do GuardDuty devem ser configurados em cada Região desejada, usando a mesma conta de administrador delegado em todas as Regiões.
-  s3-malware-role: O Malware Protection for S3 exige uma função de serviço com permissões para a regra gerenciada do EventBridge e para objetos do S3; o acesso ao KMS é necessário para objetos compatíveis criptografados com KMS.
+  s3-malware-role: O Malware Protection for S3 exige um perfil de serviço com permissões para a regra gerenciada do EventBridge e para objetos do S3; o acesso ao KMS é necessário para objetos compatíveis criptografados com KMS.
   invited-members: As contas de administrador do Amazon GuardDuty podem gerenciar membros adicionados pelo AWS Organizations ou membros que aceitam um convite do administrador.
   extended-threat-detection: O GuardDuty Extended Threat Detection vem habilitado por padrão e correlaciona sinais entre fontes de dados, recursos e tempo em descobertas que descrevem sequências de ataque em vários estágios.
-  root-credential-usage: O GuardDuty pode gerar a descoberta `Policy:IAMUser/RootCredentialUsage` quando uma solicitação de API usa uma credencial de login do usuário raiz da conta da AWS.
+  root-credential-usage: O GuardDuty pode gerar a descoberta `Policy:IAMUser/RootCredentialUsage` quando uma solicitação de API usa uma credencial de login do usuário-raiz da conta da AWS.
   remediate-ec2-isolate: Para conter uma instância EC2 possivelmente comprometida, a AWS recomenda movê-la para um grupo de segurança de isolamento dedicado, remover os demais grupos de segurança e, em seguida, investigá-la.
   remediate-credentials: Uma descoberta de credenciais do GuardDuty identifica o usuário ou perfil do IAM afetado nos detalhes do recurso.
   replace-compromised-keys: A AWS recomenda substituir uma chave de acesso do IAM possivelmente comprometida e excluir a chave antiga.
 cards:
   guardduty-044:
-    q: Uma equipe de segurança quer detectar solicitações de API feitas com credenciais de usuário raiz da conta da AWS. Qual serviço pode gerar uma descoberta para essa atividade?
-    a: O Amazon GuardDuty pode gerar uma descoberta quando uma solicitação de API usa credenciais de login do usuário raiz.
+    q: Uma equipe de segurança quer detectar solicitações de API feitas com credenciais de usuário-raiz da conta da AWS. Qual serviço pode gerar uma descoberta para essa atividade?
+    a: O Amazon GuardDuty pode gerar uma descoberta quando uma solicitação de API usa credenciais de login do usuário-raiz.
   guardduty-007:
     q: Uma equipe não configurou uma trilha do CloudTrail nem a entrega de VPC Flow Logs. O GuardDuty consegue analisar eventos básicos?
     a: Sim. O GuardDuty consome fluxos independentes sem alterar a configuração do CloudTrail ou dos logs de fluxo do cliente.
@@ -79,9 +79,9 @@ As descobertas do GuardDuty relatam possíveis problemas de segurança em contas
 
 ### Dicas para a prova
 
-- Se a questão mencionar que uma solicitação de API usou credenciais de login do usuário raiz, pense em `Policy:IAMUser/RootCredentialUsage`, pois o GuardDuty pode relatar essa atividade.
+- Se a questão mencionar que uma solicitação de API usou credenciais de login do usuário-raiz, pense em `Policy:IAMUser/RootCredentialUsage`, pois o GuardDuty pode relatar essa atividade.
 - Se a questão mencionar que não existe trilha nem entrega de logs de fluxo da VPC, pense que a detecção básica ainda funciona, pois o GuardDuty recebe fluxos independentes.
-- Se a questão mencionar para verificar novos objetos do S3 em busca de malware, pense em Malware Protection for S3, pois o S3 Protection foca em atividade de dados, não na verificação de objetos.
+- Se a questão mencionar verificar novos objetos do S3 em busca de malware, pense em Malware Protection for S3, pois o S3 Protection foca em atividade de dados, não na verificação de objetos.
 - Se a verificação de malware no S3 não conseguir acessar uploads criptografados, verifique as permissões do perfil de serviço no EventBridge, no S3 e no KMS.
 - Se a questão mencionar que uma descoberta do GuardDuty mostra uma instância EC2 comprometida, pense em um grupo de segurança de isolamento dedicado, pois ele contém a instância enquanto você investiga.
 

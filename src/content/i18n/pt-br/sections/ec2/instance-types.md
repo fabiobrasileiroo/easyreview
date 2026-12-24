@@ -20,7 +20,7 @@ facts:
   compatible-type: Uma AMI deve ser compatível com o tipo de instância selecionado para a inicialização.
   launch-user-data: Os dados do usuário (user data) do EC2 podem fornecer scripts para configuração automatizada na inicialização da instância.
   instance-metadata: Os metadados da instância descrevem uma instância EC2 em execução e podem ser usados para configurá-la ou gerenciá-la.
-  metadata-examples: Os metadados da instância EC2 incluem o ID da instância e, quando disponíveis, o ID do kernel e as credenciais da role da instância.
+  metadata-examples: Os metadados da instância EC2 incluem o ID da instância e, quando disponíveis, o ID do kernel e as credenciais do perfil da instância.
   optional-elastic-ip: Um endereço Elastic IP é opcional para uma instância EC2 e fornece um endereço IPv4 público persistente.
   windows-rdp: A Área de Trabalho Remota (Remote Desktop) pode se conectar a uma instância EC2 Windows.
   environment-tags: As tags de recursos do EC2 podem categorizar instâncias por ambiente.
@@ -119,15 +119,15 @@ Um tipo de instância EC2 define a CPU, a memória, o armazenamento e a rede de 
 | Categoria | Ponto forte | Exemplos de uso |
 |---|---|---|
 | Uso geral | CPU, memória e rede equilibrados | Servidores web, repositórios de código |
-| Otimizada para computação | Processadores de alto desempenho | Lote, transcodificação, jogos, inferência ML |
+| Otimizada para computação | Processadores de alto desempenho | Processamento em lote, transcodificação de mídia, servidores de jogos, inferência de ML |
 | Otimizada para memória | Grandes dados na memória | Bancos em memória, analytics em tempo real |
-| Otimizada para armazenamento | Alta E/S sequencial local | Data warehousing, grandes dados em disco local |
-| Computação acelerada | Aceleradores como GPUs | Gráficos, treinamento ML, padrões |
-| Computação de alto desempenho | Custo-desempenho para HPC | Simulações grandes, deep learning |
+| Otimizada para armazenamento | Alta E/S sequencial no armazenamento local | Data warehousing, grandes conjuntos de dados em discos locais |
+| Computação acelerada | Aceleradores de hardware, como GPUs | Gráficos, treinamento de ML, correspondência de padrões |
+| Computação de alto desempenho | Custo-benefício para HPC em escala | Grandes simulações, deep learning |
 
 ### Dicas para a prova
 
-- Se a questão mencionar listar instâncias EC2 sem IDs conhecidos, pense em `DescribeInstances`, pois os IDs de instância são opcionais.
+- Se a questão mencionar listar instâncias EC2 sem IDs conhecidos, pense em DescribeInstances, pois os IDs de instância são opcionais.
 - Se a questão mencionar hospedar uma aplicação Apache e PHP com banco compatível com MySQL, pense em EC2 com Aurora MySQL, pois a aplicação pode se conectar a esse banco.
 - Se a questão mencionar uma AMI do EC2 apoiada pelo S3, pense em volume raiz de instance store em tipos de instância Linux compatíveis, pois essa imagem usa um volume raiz local.
 - Se a questão mencionar selecionar uma instância EC2 para taxa de transferência de rede, pense em tipo e tamanho da instância, pois a largura de banda varia entre eles.

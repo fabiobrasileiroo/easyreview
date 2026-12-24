@@ -4,7 +4,7 @@
     "Listener": {
       "term": "Ouvinte",
       "aliases": [],
-      "definition": "Um ouvinte aceita solicitações de conexão usando um protocolo e uma porta configurados."
+      "definition": "Um listener aceita solicitações de conexão usando um protocolo e uma porta configurados."
     },
     "Target group": {
       "term": "Grupo de destino",
@@ -145,7 +145,7 @@
     "Rule transform": {
       "term": "Transformação de regra",
       "aliases": [],
-      "definition": "Uma operação de regra de ouvinte que reescreve o cabeçalho de host ou a URL antes do encaminhamento sem alterar a decisão de roteamento."
+      "definition": "Uma operação de regra de listener que reescreve o cabeçalho de host ou a URL antes do encaminhamento sem alterar a decisão de roteamento."
     }
   }
 }

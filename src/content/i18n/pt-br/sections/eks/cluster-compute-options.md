@@ -42,7 +42,7 @@ cards:
     a: Use um volume persistente EFS provisionado estaticamente. O Fargate não pode montar volumes EBS e não oferece suporte ao provisionamento dinâmico do EFS.
   eks-011:
     q: Uma reivindicação de volume persistente EBS no EKS falha com UnauthorizedOperation. O que a equipe deve configurar?
-    a: Conceda ao driver EBS CSI um perfil do IAM com permissões de API do EBS, associada por meio do Pod Identity ou de IAM roles for service accounts. Apenas uma solicitação de armazenamento não concede permissões da AWS.
+    a: Conceda ao driver EBS CSI um perfil do IAM com permissões de API do EBS, associado por meio do Pod Identity ou de IAM roles for service accounts. Apenas uma solicitação de armazenamento não concede permissões da AWS.
   eks-060:
     q: Secrets do Kubernetes em um cluster EKS devem ser criptografados com uma chave que a empresa controla e audita no CloudTrail. O que ela deve configurar?
     a: Criptografia de envelope do EKS com sua própria chave do KMS gerenciada pelo cliente. O EKS já realiza criptografia de envelope dos dados da API com uma chave de propriedade da AWS por padrão.

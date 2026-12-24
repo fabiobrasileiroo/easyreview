@@ -1,0 +1,51 @@
+{
+  "source": "e6c36f549a77",
+  "terms": {
+    "Server Message Block": {
+      "term": "Server Message Block",
+      "aliases": [
+        "SMB"
+      ],
+      "definition": "Protocolo para acessar arquivos compartilhados pela rede."
+    },
+    "Active Directory": {
+      "term": "Active Directory",
+      "aliases": [],
+      "definition": "Serviço de diretório da Microsoft que armazena recursos de rede e contas de usuário."
+    },
+    "shadow copy": {
+      "term": "cópia de sombra",
+      "aliases": [
+        "cópias de sombra"
+      ],
+      "definition": "Snapshot em um ponto no tempo de um sistema de arquivos Windows."
+    },
+    "DFS Namespaces": {
+      "term": "DFS Namespaces",
+      "aliases": [
+        "Distributed File System Namespaces"
+      ],
+      "definition": "Serviço de função do Windows Server que agrupa pastas compartilhadas em uma estrutura de pastas comum."
+    },
+    "file share": {
+      "term": "compartilhamento de arquivos",
+      "aliases": [
+        "compartilhamentos de arquivos"
+      ],
+      "definition": "Pasta e suas subpastas disponibilizadas aos clientes via SMB."
+    },
+    "access control list": {
+      "term": "lista de controle de acesso",
+      "aliases": [
+        "ACL",
+        "listas de controle de acesso"
+      ],
+      "definition": "Lista de permissões que controla o acesso a arquivos e pastas."
+    },
+    "failback": {
+      "term": "failback",
+      "aliases": [],
+      "definition": "Retorno do serviço para o servidor de arquivos preferencial após sua recuperação."
+    }
+  }
+}

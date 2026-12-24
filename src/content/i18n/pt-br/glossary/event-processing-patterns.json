@@ -1,0 +1,86 @@
+{
+  "source": "84e0dad29fd2",
+  "terms": {
+    "Fan-out": {
+      "term": "Fan-out",
+      "aliases": [
+        "fanout"
+      ],
+      "definition": "O fan-out distribui cópias de uma mensagem publicada para vários assinantes."
+    },
+    "Backlog": {
+      "term": "Backlog",
+      "aliases": [],
+      "definition": "Um backlog é o trabalho enfileirado que os consumidores ainda não terminaram de processar."
+    },
+    "Backpressure": {
+      "term": "Contrapressão",
+      "aliases": [
+        "backpressure"
+      ],
+      "definition": "A contrapressão ocorre quando produtores enviam mensagens de forma consistente mais rápido do que os consumidores conseguem processá-las."
+    },
+    "Idempotency": {
+      "term": "Idempotência",
+      "aliases": [
+        "processamento idempotente"
+      ],
+      "definition": "A idempotência permite que um consumidor processe a mesma mensagem repetidamente sem efeitos extras indesejados."
+    },
+    "Visibility timeout": {
+      "term": "Tempo limite de visibilidade",
+      "aliases": [],
+      "definition": "O tempo limite de visibilidade oculta temporariamente uma mensagem SQS recebida enquanto um consumidor a processa."
+    },
+    "Dead-letter queue": {
+      "term": "Fila de mensagens mortas",
+      "aliases": [
+        "DLQ"
+      ],
+      "definition": "Uma fila de mensagens mortas armazena mensagens que não puderam ser processadas com sucesso para investigação."
+    },
+    "Message group": {
+      "term": "Grupo de mensagens",
+      "aliases": [
+        "messageGroupId"
+      ],
+      "definition": "Um grupo de mensagens identifica as mensagens que uma fila SQS FIFO processa em ordem."
+    },
+    "Shard": {
+      "term": "Shard",
+      "aliases": [],
+      "definition": "Um shard é uma sequência ordenada de registros dentro de um fluxo de dados do Kinesis."
+    },
+    "Consumer": {
+      "term": "Consumidor",
+      "aliases": [],
+      "definition": "Um consumidor é uma aplicação que lê e processa registros de um stream."
+    },
+    "Resource policy": {
+      "term": "Política de recurso",
+      "aliases": [
+        "política baseada em recurso"
+      ],
+      "definition": "Uma política de recurso é um documento de permissões anexado a um recurso para controlar quem pode acessá-lo."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Um Amazon Resource Name identifica um recurso específico da AWS."
+    },
+    "Reserved concurrency": {
+      "term": "Simultaneidade reservada",
+      "aliases": [],
+      "definition": "A simultaneidade reservada define as execuções simultâneas reservadas e permitidas para uma função AWS Lambda."
+    },
+    "Deduplication": {
+      "term": "Desduplicação",
+      "aliases": [
+        "desduplicação de mensagens"
+      ],
+      "definition": "A desduplicação impede que envios repetidos do produtor adicionem mensagens duplicadas a uma fila FIFO dentro do intervalo de desduplicação."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source": "06f2dd104070",
+  "terms": {
+    "Security group": {
+      "term": "Grupo de segurança",
+      "aliases": [],
+      "definition": "Um conjunto de regras que controla o tráfego de rede de entrada e saída para recursos associados."
+    },
+    "Automatic remediation": {
+      "term": "Remediação automática",
+      "aliases": [
+        "autorremediação"
+      ],
+      "definition": "Ação corretiva automática tomada quando um recurso não atende a uma política."
+    },
+    "Rule group": {
+      "term": "Grupo de regras",
+      "aliases": [],
+      "definition": "Uma coleção reutilizável de regras de filtragem."
+    }
+  }
+}

@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { KEYS } from './storage';
-import { GIST_CONFIG_KEY } from './gist-sync';
 import { buildImportUrl, countProgress, decodeCode, exportCode, extractImportCode, importCode, mergeProgressSnapshots } from './transfer';
 
 beforeEach(() => {
@@ -54,16 +53,6 @@ describe('progress code', () => {
 
     await expect(importCode(empty)).rejects.toThrow('transfer.error.empty');
     expect(localStorage.getItem(KEYS.known)).toBe('{"a":1}');
-  });
-
-  it('never exports the GitHub Gist token key into progress codes', async () => {
-    localStorage.setItem(KEYS.known, JSON.stringify({ 's3/basics': 10 }));
-    localStorage.setItem(GIST_CONFIG_KEY, JSON.stringify({ token: 'ghp_secret_token_never_leak' }));
-
-    const code = await exportCode();
-    const decoded = await decodeCode(code);
-    expect(JSON.stringify(decoded)).not.toContain('ghp_secret_token_never_leak');
-    expect(countProgress(decoded)).toEqual({ known: 1, cards: 0 });
   });
 
   it('merges progress non-destructively by keeping the newest timestamp per item', async () => {

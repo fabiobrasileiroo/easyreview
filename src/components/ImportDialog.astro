@@ -98,4 +98,6 @@ const t = useTranslations(localeOf(Astro.currentLocale));
   }
 
   document.addEventListener('astro:page-load', () => void handleHashImport());
+  // Opening the link in a tab that already shows the page only changes the hash.
+  window.addEventListener('hashchange', () => void handleHashImport());
 </script>

@@ -1,5 +1,5 @@
-// Moves saved progress between browsers as a text code, a shareable URL hash (#import=ER1....),
-// or a GitHub Secret Gist snapshot: the storage keys as JSON, deflate-compressed and base64url-encoded,
+// Moves saved progress between browsers as a text code or a link holding it (#import=ER1....):
+// the storage keys as JSON, deflate-compressed and base64url-encoded,
 // behind a version prefix.
 import { KEYS, readJson, writeJson } from './storage';
 
@@ -151,6 +151,6 @@ export function buildImportUrl(code: string, pageUrl: string): string {
 
 export function extractImportCode(hash: string): string | null {
   if (!hash.startsWith(IMPORT_HASH_PREFIX)) return null;
-  const code = decodeURIComponent(hash.slice(IMPORT_HASH_PREFIX.length)).trim();
+  const code = hash.slice(IMPORT_HASH_PREFIX.length);
   return code.startsWith(PREFIX) ? code : null;
 }

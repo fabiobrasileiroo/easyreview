@@ -1,8 +1,6 @@
 ---
-// Copy progress to another browser or device via a text code, a shareable URL hash (#import=ER1....),
-// a scannable QR code, or an optional private GitHub Secret Gist owned by the reader.
+// Copy progress to another browser or device with a text code, a link (#import=ER1....) or its QR code.
 import Icon from './Icon.astro';
-import { GITHUB_TOKEN_URL } from '../lib/gist-sync';
 import { localeOf, useTranslations } from '../i18n';
 const t = useTranslations(localeOf(Astro.currentLocale));
 ---
@@ -17,7 +15,7 @@ const t = useTranslations(localeOf(Astro.currentLocale));
       <button type="button" aria-expanded="false" aria-controls="transfer-qr-box" data-transfer-qr><Icon name="qr" size={15} /> <span data-transfer-qr-label>{t('transfer.qrShow')}</span></button>
     </div>
     <div id="transfer-qr-box" class="qr-box" hidden data-transfer-qr-box>
-      <div class="qr-art" data-transfer-qr-art></div>
+      <div class="qr-art" role="img" aria-label={t('transfer.qrLabel')} data-transfer-qr-art></div>
       <p class="note muted">{t('transfer.qrHint')}</p>
     </div>
     <label class="paste">
@@ -26,32 +24,6 @@ const t = useTranslations(localeOf(Astro.currentLocale));
     </label>
     <button type="button" data-transfer-load disabled><Icon name="reset" size={15} /> {t('transfer.replace')}</button>
     <p class="note muted" role="status" data-transfer-status></p>
-
-    <div class="gist-section" data-gist>
-      <button type="button" class="gist-toggle" aria-expanded="false" aria-controls="gist-sync-body" data-gist-toggle>
-        <span>{t('gist.heading')}</span>
-        <span class="pill ok" hidden data-gist-badge>{t('gist.connected')}</span>
-      </button>
-      <div id="gist-sync-body" class="gist-body" hidden data-gist-body>
-        <p class="note muted">{t('gist.intro')}</p>
-        <div class="gist-disconnected" data-gist-disconnected>
-          <a class="token-link" href={GITHUB_TOKEN_URL} target="_blank" rel="noopener noreferrer">{t('gist.createToken')} <Icon name="external" size={12} /></a>
-          <label class="paste">
-            <span>{t('gist.tokenLabel')}</span>
-            <input type="password" name="github-gist-token" autocomplete="off" spellcheck="false" placeholder={t('gist.tokenPlaceholder')} data-gist-token />
-          </label>
-          <button type="button" data-gist-connect>{t('gist.connect')}</button>
-        </div>
-        <div class="gist-connected" hidden data-gist-connected>
-          <p class="note muted" data-gist-last></p>
-          <div class="row">
-            <button type="button" data-gist-sync>{t('gist.syncNow')}</button>
-            <button type="button" data-gist-disconnect>{t('gist.disconnect')}</button>
-          </div>
-        </div>
-        <p class="note muted" role="status" data-gist-status></p>
-      </div>
-    </div>
   </div>
 </details>
 
@@ -73,27 +45,17 @@ const t = useTranslations(localeOf(Astro.currentLocale));
   .note { margin: 0; font-size: 0.74rem; line-height: 1.45; }
   .note:empty { display: none; }
   .qr-box { display: grid; gap: 0.35rem; justify-items: center; padding: 0.5rem; border: 1px solid var(--ink-700); background: var(--ink-850); text-align: center; }
-  .qr-art { width: min(12rem, 100%); aspect-ratio: 1; }
+  .qr-art { width: 100%; aspect-ratio: 1; }
   .qr-art :global(svg) { display: block; width: 100%; height: 100%; }
   .paste { display: grid; gap: 0.3rem; font-size: 0.82rem; margin-top: 0.25rem; }
-  .paste textarea, .paste input {
+  .paste textarea {
     font: inherit; font-size: 0.74rem; color: var(--ink-100); background: var(--ink-850);
-    border: 1px solid var(--ink-500); padding: 0.35rem; border-radius: 0; max-width: 100%;
+    border: 1px solid var(--ink-500); padding: 0.35rem; resize: vertical; word-break: break-all;
   }
-  .paste textarea { resize: vertical; word-break: break-all; }
-  .gist-section { margin-top: 0.3rem; padding-top: 0.55rem; border-top: 1px solid var(--ink-700); display: grid; gap: 0.45rem; }
-  .gist-toggle { justify-content: space-between !important; width: 100%; font-size: 0.8rem; border-color: var(--ink-700); }
-  .gist-toggle[aria-expanded='true'] { border-color: var(--amber); color: var(--ink-100); }
-  .gist-body { display: grid; gap: 0.45rem; }
-  .gist-disconnected, .gist-connected { display: grid; gap: 0.45rem; }
-  .token-link { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.76rem; color: var(--mint); text-decoration: none; }
-  .token-link:hover { text-decoration: underline; }
 </style>
 
 <script>
   import { buildImportUrl, exportCode, extractImportCode, importCode } from '../lib/transfer';
-  import { clearGistConfig, readGistConfig, syncWithGist } from '../lib/gist-sync';
-  import { qrSvg } from '../lib/qr';
   import { clientT, type Key } from '../i18n';
 
   document.addEventListener('astro:page-load', () => {
@@ -158,16 +120,15 @@ const t = useTranslations(localeOf(Astro.currentLocale));
         return;
       }
       try {
-        const url = buildImportUrl(await exportCode(), location.href);
-        qrArt.innerHTML = qrSvg(url, t('transfer.qrLabel'));
+        const { renderSVG } = await import('uqr');
+        // Denser codes than version 30 are hard for a phone camera to read off a screen.
+        qrArt.innerHTML = renderSVG(buildImportUrl(await exportCode(), location.href), { border: 4, maxVersion: 30 });
         qrBox.hidden = false;
         qrBtn.setAttribute('aria-expanded', 'true');
         qrLabel.textContent = t('transfer.qrHide');
         status.textContent = '';
-      } catch (err) {
-        qrBox.hidden = true;
-        qrBtn.setAttribute('aria-expanded', 'false');
-        status.textContent = t((err as Error).message as Key);
+      } catch {
+        status.textContent = t('transfer.qr.tooLarge');
       }
     });
 
@@ -191,69 +152,6 @@ const t = useTranslations(localeOf(Astro.currentLocale));
       } catch (err) {
         status.textContent = t((err as Error).message as Key);
       }
-    });
-
-    // GitHub Secret Gist optional sync controls
-    const gistToggle = root.querySelector<HTMLButtonElement>('[data-gist-toggle]')!;
-    const gistBody = root.querySelector<HTMLElement>('[data-gist-body]')!;
-    const gistBadge = root.querySelector<HTMLElement>('[data-gist-badge]')!;
-    const gistDisconnected = root.querySelector<HTMLElement>('[data-gist-disconnected]')!;
-    const gistConnected = root.querySelector<HTMLElement>('[data-gist-connected]')!;
-    const gistTokenInput = root.querySelector<HTMLInputElement>('[data-gist-token]')!;
-    const gistConnectBtn = root.querySelector<HTMLButtonElement>('[data-gist-connect]')!;
-    const gistSyncBtn = root.querySelector<HTMLButtonElement>('[data-gist-sync]')!;
-    const gistDisconnectBtn = root.querySelector<HTMLButtonElement>('[data-gist-disconnect]')!;
-    const gistLast = root.querySelector<HTMLElement>('[data-gist-last]')!;
-    const gistStatus = root.querySelector<HTMLElement>('[data-gist-status]')!;
-
-    const refreshGistUi = () => {
-      const cfg = readGistConfig();
-      const connected = !!cfg;
-      gistBadge.hidden = !connected;
-      gistDisconnected.hidden = connected;
-      gistConnected.hidden = !connected;
-      if (cfg?.lastSynced) {
-        const formatted = new Date(cfg.lastSynced).toLocaleString(document.documentElement.lang || undefined, {
-          dateStyle: 'short',
-          timeStyle: 'short',
-        });
-        gistLast.textContent = t('gist.lastSynced', { time: formatted });
-      } else {
-        gistLast.textContent = '';
-      }
-    };
-    refreshGistUi();
-
-    gistToggle.addEventListener('click', () => {
-      const open = gistBody.hidden;
-      gistBody.hidden = !open;
-      gistToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    const runSync = async (tokenOverride?: string) => {
-      gistStatus.textContent = t('gist.syncing');
-      gistConnectBtn.disabled = true;
-      gistSyncBtn.disabled = true;
-      try {
-        const result = await syncWithGist(tokenOverride);
-        gistTokenInput.value = '';
-        refreshGistUi();
-        gistStatus.textContent = t('gist.synced');
-        if (result.localChanged) location.reload();
-      } catch (err) {
-        gistStatus.textContent = t((err as Error).message as Key);
-      } finally {
-        gistConnectBtn.disabled = false;
-        gistSyncBtn.disabled = false;
-      }
-    };
-
-    gistConnectBtn.addEventListener('click', () => void runSync(gistTokenInput.value));
-    gistSyncBtn.addEventListener('click', () => void runSync());
-    gistDisconnectBtn.addEventListener('click', () => {
-      clearGistConfig();
-      refreshGistUi();
-      gistStatus.textContent = t('gist.disconnected');
     });
   });
 </script>

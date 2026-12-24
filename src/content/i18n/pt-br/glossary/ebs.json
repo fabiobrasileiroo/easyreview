@@ -1,0 +1,158 @@
+{
+  "source": "18a0353f1a99",
+  "terms": {
+    "Block storage": {
+      "term": "Armazenamento em blocos",
+      "aliases": [],
+      "definition": "Armazenamento apresentado a uma instância como um disco para armazenar arquivos ou instalar aplicações."
+    },
+    "Solid-state drive": {
+      "term": "Unidade de estado sólido",
+      "aliases": [
+        "SSD"
+      ],
+      "definition": "Dispositivo de armazenamento usado por tipos de volume EBS adequados para leituras e gravações transacionais."
+    },
+    "Hard disk drive": {
+      "term": "Unidade de disco rígido",
+      "aliases": [
+        "HDD"
+      ],
+      "definition": "Dispositivo de armazenamento usado por tipos de volume EBS adequados para grandes transferências sequenciais."
+    },
+    "Input/output operations per second": {
+      "term": "Operações de entrada/saída por segundo",
+      "aliases": [
+        "IOPS"
+      ],
+      "definition": "Número de operações de leitura e gravação de armazenamento realizadas por segundo."
+    },
+    "Throughput": {
+      "term": "Taxa de transferência",
+      "aliases": [],
+      "definition": "Quantidade de dados que um volume de armazenamento transfere por unidade de tempo."
+    },
+    "Latency": {
+      "term": "Latência",
+      "aliases": [],
+      "definition": "Tempo decorrido entre o envio de uma operação de armazenamento e o recebimento da confirmação de conclusão."
+    },
+    "Burst credits": {
+      "term": "Créditos de intermitência",
+      "aliases": [
+        "Créditos de E/S"
+      ],
+      "definition": "Cota que permite a um volume qualificado exceder temporariamente seu desempenho de linha de base."
+    },
+    "Snapshot": {
+      "term": "Snapshot",
+      "aliases": [],
+      "definition": "Backup pontual que pode restaurar os dados capturados do volume para um novo disco."
+    },
+    "Incremental backup": {
+      "term": "Backup incremental",
+      "aliases": [],
+      "definition": "Backup que armazena as alterações desde o backup anterior, em vez de duplicar dados inalterados."
+    },
+    "Volume initialization": {
+      "term": "Inicialização de volume",
+      "aliases": [],
+      "definition": "Carregamento dos blocos de dados do snapshot em um volume restaurado para que ele possa oferecer desempenho total."
+    },
+    "Volume creation credits": {
+      "term": "Créditos de criação de volume",
+      "aliases": [],
+      "definition": "Cota por snapshot e por AZ para criar volumes com benefícios de FSR."
+    },
+    "Clustered file system": {
+      "term": "Sistema de arquivos em cluster",
+      "aliases": [],
+      "definition": "Sistema de arquivos projetado para coordenar o acesso a um disco compartilhado a partir de vários servidores."
+    },
+    "I/O fencing": {
+      "term": "Isolamento de E/S",
+      "aliases": [],
+      "definition": "Mecanismo que controla o acesso de gravação ao armazenamento compartilhado para preservar a consistência dos dados."
+    },
+    "Retention": {
+      "term": "Retenção",
+      "aliases": [],
+      "definition": "Regra que define quantos backups manter ou por quanto tempo mantê-los."
+    },
+    "Resource tag": {
+      "term": "Tag de recurso",
+      "aliases": [],
+      "definition": "Rótulo de chave-valor usado para identificar recursos para uma política de backup."
+    },
+    "Application-consistent snapshot": {
+      "term": "Snapshot consistente com a aplicação",
+      "aliases": [],
+      "definition": "Snapshot tirado após a preparação da E/S da aplicação para que os dados em buffer sejam capturados de forma consistente."
+    },
+    "Machine image": {
+      "term": "Imagem de máquina",
+      "aliases": [
+        "AMI"
+      ],
+      "definition": "Imagem usada para executar uma instância EC2 com seu armazenamento e configuração salvos."
+    },
+    "Customer managed key": {
+      "term": "Chave gerenciada pelo cliente",
+      "aliases": [],
+      "definition": "Chave de criptografia que o cliente gerencia e pode autorizar outras contas a usar."
+    },
+    "Container Storage Interface": {
+      "term": "Container Storage Interface",
+      "aliases": [
+        "CSI"
+      ],
+      "definition": "Interface usada por um driver de armazenamento para gerenciar volumes para aplicações Kubernetes."
+    },
+    "Persistent volume": {
+      "term": "Volume persistente",
+      "aliases": [],
+      "definition": "Recurso de armazenamento do Kubernetes por meio do qual uma aplicação pode usar um volume EBS."
+    },
+    "IAM role": {
+      "term": "Perfil do IAM",
+      "aliases": [],
+      "definition": "Identidade de permissões da AWS que uma carga de trabalho pode usar para fazer chamadas de API autorizadas."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Local isolado dentro de uma Região da AWS."
+    },
+    "AWS Region": {
+      "term": "Região da AWS",
+      "aliases": [
+        "Região"
+      ],
+      "definition": "Área geográfica separada que contém várias Zonas de Disponibilidade isoladas."
+    },
+    "Boot volume": {
+      "term": "Volume de inicialização",
+      "aliases": [
+        "volume raiz"
+      ],
+      "definition": "Disco que contém os dados que uma instância EC2 usa para inicializar."
+    },
+    "StorageClass": {
+      "term": "StorageClass",
+      "aliases": [],
+      "definition": "Objeto do Kubernetes que define como o armazenamento solicitado deve ser provisionado."
+    },
+    "Mount": {
+      "term": "Montar",
+      "aliases": [],
+      "definition": "Tornar o sistema de arquivos de um disco acessível ao sistema operacional."
+    },
+    "Unmount": {
+      "term": "Desmontar",
+      "aliases": [],
+      "definition": "Tornar o sistema de arquivos de um disco indisponível para o sistema operacional antes de desanexá-lo ou prepará-lo para backup."
+    }
+  }
+}

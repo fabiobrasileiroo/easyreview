@@ -1,0 +1,60 @@
+{
+  "source": "f2b1b7211076",
+  "terms": {
+    "finding": {
+      "term": "descoberta",
+      "aliases": [
+        "descoberta do GuardDuty"
+      ],
+      "definition": "Uma descoberta é um relatório de um possível problema de segurança detectado em uma conta, carga de trabalho ou dados da AWS."
+    },
+    "management event": {
+      "term": "evento de gerenciamento",
+      "aliases": [
+        "evento do plano de controle"
+      ],
+      "definition": "Um evento de gerenciamento registra uma operação de gerenciamento executada em um recurso da AWS."
+    },
+    "VPC flow log": {
+      "term": "log de fluxo da VPC",
+      "aliases": [
+        "flow log"
+      ],
+      "definition": "Um log de fluxo da VPC captura informações sobre o tráfego IP de entrada e saída das interfaces de rede."
+    },
+    "delegated administrator": {
+      "term": "administrador delegado",
+      "aliases": [
+        "administrador do GuardDuty"
+      ],
+      "definition": "Um administrador delegado é uma conta designada para gerenciar o GuardDuty para contas-membro associadas."
+    },
+    "event pattern": {
+      "term": "padrão de evento",
+      "aliases": [],
+      "definition": "Um padrão de evento define quais dados de evento o EventBridge usa para decidir se deve enviar um evento para um destino."
+    },
+    "target": {
+      "term": "destino",
+      "aliases": [
+        "destino do EventBridge"
+      ],
+      "definition": "Um destino é um recurso ou endpoint que recebe eventos correspondentes a uma regra do EventBridge."
+    },
+    "trusted list": {
+      "term": "lista confiável",
+      "aliases": [],
+      "definition": "Uma lista confiável identifica origens para as quais o GuardDuty não gera descobertas."
+    },
+    "threat list": {
+      "term": "lista de ameaças",
+      "aliases": [],
+      "definition": "Uma lista de ameaças identifica origens mal-intencionadas conhecidas que o GuardDuty usa para gerar descobertas."
+    },
+    "sample finding": {
+      "term": "descoberta de exemplo",
+      "aliases": [],
+      "definition": "Uma descoberta de exemplo usa valores de espaço reservado para ajudar a testar e entender as descobertas do GuardDuty."
+    }
+  }
+}

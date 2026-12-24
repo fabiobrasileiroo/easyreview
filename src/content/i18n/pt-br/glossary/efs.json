@@ -1,0 +1,126 @@
+{
+  "source": "8f692ee81462",
+  "terms": {
+    "Network File System": {
+      "term": "Network File System",
+      "aliases": [
+        "NFS"
+      ],
+      "definition": "Um protocolo que permite que clientes acessem arquivos compartilhados pela rede."
+    },
+    "POSIX permissions": {
+      "term": "Permissões POSIX",
+      "aliases": [
+        "POSIX"
+      ],
+      "definition": "Regras de acesso a arquivos no estilo Unix baseadas em identidades numéricas de usuário e grupo."
+    },
+    "Mount": {
+      "term": "Montagem",
+      "aliases": [
+        "montar"
+      ],
+      "definition": "Conexão de um sistema de arquivos remoto a um diretório local para acesso a arquivos."
+    },
+    "Mount target": {
+      "term": "Destino de montagem",
+      "aliases": [],
+      "definition": "Um endpoint de rede do EFS com um endereço usado por clientes NFS."
+    },
+    "Access point": {
+      "term": "Ponto de acesso",
+      "aliases": [],
+      "definition": "Um ponto de entrada de aplicação que pode impor um diretório raiz e uma identidade para operações de arquivo."
+    },
+    "Root directory": {
+      "term": "Diretório raiz",
+      "aliases": [],
+      "definition": "O diretório superior visível para um cliente por meio do sistema de arquivos montado."
+    },
+    "User ID": {
+      "term": "ID de usuário",
+      "aliases": [
+        "UID"
+      ],
+      "definition": "A identidade numérica usada para o proprietário de um arquivo ou usuário cliente em verificações de permissões POSIX."
+    },
+    "Group ID": {
+      "term": "ID de grupo",
+      "aliases": [
+        "GID"
+      ],
+      "definition": "A identidade numérica de grupo usada em verificações de permissões POSIX."
+    },
+    "Throughput": {
+      "term": "Taxa de transferência",
+      "aliases": [],
+      "definition": "A taxa na qual um sistema de arquivos pode transferir dados."
+    },
+    "Latency": {
+      "term": "Latência",
+      "aliases": [],
+      "definition": "O tempo necessário para concluir uma operação de arquivo."
+    },
+    "Burst credits": {
+      "term": "Créditos de intermitência",
+      "aliases": [],
+      "definition": "Cota de taxa de transferência acumulada consumida quando a atividade excede a linha de base de um sistema de arquivos Bursting."
+    },
+    "Lifecycle policy": {
+      "term": "Política de ciclo de vida",
+      "aliases": [],
+      "definition": "Uma regra que controla quando os arquivos são movidos entre classes de armazenamento do EFS."
+    },
+    "Infrequent Access": {
+      "term": "Infrequent Access",
+      "aliases": [
+        "IA"
+      ],
+      "definition": "Uma classe de armazenamento para arquivos lidos com menos frequência do que os dados ativos Standard."
+    },
+    "Metadata": {
+      "term": "Metadados",
+      "aliases": [],
+      "definition": "Informações que descrevem arquivos e diretórios, como propriedade e estrutura de diretórios."
+    },
+    "Persistent volume": {
+      "term": "Volume persistente",
+      "aliases": [],
+      "definition": "Armazenamento que permanece disponível para dados de aplicações entre alterações de posicionamento de contêineres."
+    },
+    "Static provisioning": {
+      "term": "Provisionamento estático",
+      "aliases": [],
+      "definition": "Preparação antecipada de um volume persistente para uso por uma carga de trabalho."
+    },
+    "Recovery Point Objective": {
+      "term": "Objetivo de ponto de recuperação",
+      "aliases": [
+        "RPO"
+      ],
+      "definition": "A quantidade aceitável de perda de dados expressa como tempo de atraso em relação à origem."
+    },
+    "Failover": {
+      "term": "Failover",
+      "aliases": [],
+      "definition": "Alternância do uso da aplicação de um sistema primário para uma cópia de recuperação."
+    },
+    "Failback": {
+      "term": "Failback",
+      "aliases": [],
+      "definition": "Retorno da operação da aplicação para o sistema primário original após a recuperação."
+    },
+    "Asynchronous replication": {
+      "term": "Replicação assíncrona",
+      "aliases": [],
+      "definition": "Cópia de alterações separadamente das gravações na origem para que a réplica possa ficar atrasada."
+    },
+    "TLS": {
+      "term": "TLS",
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "definition": "Criptografia que protege os dados enquanto os clientes os enviam para um sistema de arquivos."
+    }
+  }
+}

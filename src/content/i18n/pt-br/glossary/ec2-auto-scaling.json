@@ -1,0 +1,226 @@
+{
+  "source": "d7403f8159e5",
+  "terms": {
+    "desired capacity": {
+      "term": "capacidade desejada",
+      "aliases": [],
+      "definition": "Quantidade de capacidade de instâncias que um grupo do Auto Scaling tenta manter."
+    },
+    "launch template": {
+      "term": "modelo de execução",
+      "aliases": [],
+      "definition": "Conjunto versionado de configurações usado para executar uma instância EC2."
+    },
+    "machine image": {
+      "term": "imagem de máquina",
+      "aliases": [
+        "AMI",
+        "Amazon Machine Image"
+      ],
+      "definition": "Modelo que contém a configuração de software usada para executar uma instância."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Local isolado dentro de uma Região da AWS."
+    },
+    "subnet": {
+      "term": "sub-rede",
+      "aliases": [],
+      "definition": "Subdivisão de rede que reside inteiramente em uma única Zona de Disponibilidade."
+    },
+    "scale-out": {
+      "term": "expansão horizontal",
+      "aliases": [
+        "scale-out"
+      ],
+      "definition": "Adição de capacidade de instâncias a um grupo do Auto Scaling."
+    },
+    "scale-in": {
+      "term": "redução horizontal",
+      "aliases": [
+        "scale-in"
+      ],
+      "definition": "Remoção de capacidade de instâncias de um grupo do Auto Scaling."
+    },
+    "termination policy": {
+      "term": "política de encerramento",
+      "aliases": [],
+      "definition": "Regras que priorizam as instâncias qualificadas para remoção de um grupo."
+    },
+    "allocation strategy": {
+      "term": "estratégia de alocação",
+      "aliases": [],
+      "definition": "Abordagem configurada para selecionar capacidade entre tipos de instância ou pools Spot."
+    },
+    "target tracking": {
+      "term": "rastreamento de destino",
+      "aliases": [],
+      "definition": "Política de escalamento que ajusta a capacidade para manter uma métrica de utilização próxima a um destino."
+    },
+    "metric": {
+      "term": "métrica",
+      "aliases": [],
+      "definition": "Valor medido, como utilização média de CPU, que uma política de escalamento pode monitorar."
+    },
+    "instance warmup": {
+      "term": "aquecimento de instância",
+      "aliases": [
+        "aquecimento"
+      ],
+      "definition": "Período de inicialização durante o qual uma nova instância é excluída das métricas agregadas de instâncias."
+    },
+    "cooldown": {
+      "term": "tempo de espera",
+      "aliases": [],
+      "definition": "Pausa após uma atividade de escalamento antes que outra atividade de escalamento simples possa começar."
+    },
+    "backlog per instance": {
+      "term": "backlog por instância",
+      "aliases": [
+        "mensagens por instância"
+      ],
+      "definition": "Contagem de mensagens na fila dividida pelo número de instâncias que processam a fila."
+    },
+    "health check grace period": {
+      "term": "período de carência da verificação de integridade",
+      "aliases": [
+        "período de carência"
+      ],
+      "definition": "Período inicial em serviço durante o qual o Auto Scaling adia a substituição por falhas de integridade."
+    },
+    "Standby": {
+      "term": "Standby",
+      "aliases": [],
+      "definition": "Estado de instância do Auto Scaling que pausa as verificações de integridade do Auto Scaling até que a instância retorne ao serviço."
+    },
+    "InService": {
+      "term": "InService",
+      "aliases": [],
+      "definition": "Estado do Auto Scaling de uma instância que entrou em serviço no grupo."
+    },
+    "lifecycle hook": {
+      "term": "gancho de ciclo de vida",
+      "aliases": [],
+      "definition": "Pausa durante a execução ou o encerramento de uma instância que permite a conclusão de uma ação personalizada."
+    },
+    "heartbeat": {
+      "term": "heartbeat",
+      "aliases": [],
+      "definition": "Sinal que estende a espera de uma ação do ciclo de vida dentro de seu tempo limite geral."
+    },
+    "bootstrapping": {
+      "term": "bootstrapping",
+      "aliases": [],
+      "definition": "Instalação e configuração de software durante a execução de uma instância."
+    },
+    "managed node": {
+      "term": "nó gerenciado",
+      "aliases": [],
+      "definition": "Instância gerenciada pelo Systems Manager na qual ferramentas como o Run Command podem atuar."
+    },
+    "warm pool": {
+      "term": "warm pool",
+      "aliases": [],
+      "definition": "Conjunto de instâncias inicializadas mantidas junto a um grupo do Auto Scaling para uma expansão mais rápida."
+    },
+    "hibernation": {
+      "term": "hibernação",
+      "aliases": [],
+      "definition": "Salvamento da memória da instância no volume raiz EBS antes da interrupção para que a memória possa ser restaurada ao reiniciar."
+    },
+    "instance reuse policy": {
+      "term": "política de reutilização de instâncias",
+      "aliases": [],
+      "definition": "Configuração que retorna instâncias removidas na redução horizontal para o warm pool para uso posterior."
+    },
+    "instance refresh": {
+      "term": "atualização de instâncias",
+      "aliases": [],
+      "definition": "Operação que substitui instâncias do grupo usando uma configuração de instância atualizada."
+    },
+    "desired configuration": {
+      "term": "configuração desejada",
+      "aliases": [],
+      "definition": "Configurações de execução que uma atualização de instâncias deve implantar no grupo."
+    },
+    "checkpoint": {
+      "term": "ponto de verificação",
+      "aliases": [],
+      "definition": "Porcentagem configurada de instâncias substituídas na qual uma atualização de instâncias é pausada."
+    },
+    "bake time": {
+      "term": "tempo de estabilização",
+      "aliases": [],
+      "definition": "Espera de observação final antes que uma atualização de instâncias seja considerada concluída."
+    },
+    "rollback": {
+      "term": "reversão",
+      "aliases": [
+        "reversão automática"
+      ],
+      "definition": "Substituição das instâncias implantadas durante uma atualização por instâncias que correspondem à configuração anterior salva do grupo."
+    },
+    "slow start": {
+      "term": "início lento",
+      "aliases": [],
+      "definition": "Configuração de grupo de destino do ALB que aumenta gradualmente as solicitações enviadas a um novo destino íntegro."
+    },
+    "security group": {
+      "term": "grupo de segurança",
+      "aliases": [],
+      "definition": "Regras de tráfego de rede que controlam conexões de entrada e saída para instâncias EC2 associadas."
+    },
+    "user data": {
+      "term": "dados do usuário",
+      "aliases": [],
+      "definition": "Script de inicialização fornecido nas configurações de execução da instância para configurar o software quando a instância inicializa."
+    },
+    "Activity history": {
+      "term": "Histórico de atividades",
+      "aliases": [],
+      "definition": "Registro do Auto Scaling sobre operações de escalamento, seus status e detalhes de falha."
+    },
+    "Dry run": {
+      "term": "Simulação",
+      "aliases": [
+        "dry-run"
+      ],
+      "definition": "Verificação de solicitação que não executa a ação EC2 solicitada."
+    },
+    "Instance profile": {
+      "term": "Perfil de instância",
+      "aliases": [],
+      "definition": "Contêiner do IAM que fornece um perfil do IAM a aplicações em uma instância EC2."
+    },
+    "Service-linked role": {
+      "term": "Perfil vinculado ao serviço",
+      "aliases": [],
+      "definition": "Perfil do IAM vinculado a um serviço que permite que ele execute ações em seu nome."
+    },
+    "Customer managed key": {
+      "term": "Chave gerenciada pelo cliente",
+      "aliases": [],
+      "definition": "Chave de criptografia que você cria e controla no AWS KMS."
+    },
+    "Grant": {
+      "term": "Concessão",
+      "aliases": [],
+      "definition": "Delegação de permissão do KMS que autoriza operações especificadas em uma chave."
+    },
+    "Administrative suspension": {
+      "term": "Suspensão administrativa",
+      "aliases": [],
+      "definition": "Suspensão de processo do Auto Scaling imposta pelo serviço após falhas repetidas de execução."
+    },
+    "Processor architecture": {
+      "term": "Arquitetura de processador",
+      "aliases": [
+        "arquitetura de CPU"
+      ],
+      "definition": "Família de instruções do processador à qual um tipo de instância e sua AMI devem oferecer suporte simultaneamente."
+    }
+  }
+}

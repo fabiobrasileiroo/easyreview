@@ -1,0 +1,101 @@
+---
+// Modal confirmation dialog shown whenever a reader opens a shareable #import=ER1.... progress link
+// (or scans its QR code). Mounted directly under <body> in Base.astro so it stays visible on narrow screens.
+import Icon from './Icon.astro';
+import { localeOf, useTranslations } from '../i18n';
+const t = useTranslations(localeOf(Astro.currentLocale));
+---
+<dialog class="import-dialog" closedby="any" aria-labelledby="import-dialog-title" data-import-dialog>
+  <button type="button" class="close" data-import-close title={t('transfer.import.cancel')}><Icon name="x" label={t('transfer.import.cancel')} /></button>
+  <p class="title" id="import-dialog-title">{t('transfer.import.title')}</p>
+  <p class="note muted" data-import-summary></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn-primary" data-import-merge>{t('transfer.import.merge')}</button>
+    <button type="button" data-import-replace>{t('transfer.import.replace')}</button>
+    <button type="button" data-import-cancel>{t('transfer.import.cancel')}</button>
+  </div>
+  <p class="note muted" role="status" data-import-status></p>
+</dialog>
+
+<style>
+  .import-dialog {
+    width: min(26rem, calc(100vw - 2rem)); padding: 1.1rem;
+    border: 1px solid var(--amber); background: var(--ink-900); color: var(--ink-100);
+    box-shadow: 0 20px 50px var(--shadow-strong);
+  }
+  .import-dialog::backdrop { background: var(--backdrop); }
+  .import-dialog .title { margin: 0 2rem 0.45rem 0; font-size: 1rem; font-weight: 700; color: var(--ink-100); }
+  .import-dialog .note { margin: 0; font-size: 0.82rem; line-height: 1.5; }
+  .import-dialog .note:empty { display: none; }
+  .import-dialog .close { position: absolute; top: 0.6rem; right: 0.6rem; padding: 0.2rem; border: none; line-height: 0; }
+  .dialog-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+</style>
+
+<script>
+  import { countProgress, decodeCode, extractImportCode, importCode } from '../lib/transfer';
+  import { clientT, type Key } from '../i18n';
+
+  function bindLightDismissFallback(dialog: HTMLDialogElement) {
+    if ('closedBy' in HTMLDialogElement.prototype) return;
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside = rect.top <= event.clientY && event.clientY <= rect.bottom && rect.left <= event.clientX && event.clientX <= rect.right;
+      if (!inside) dialog.close();
+    });
+  }
+
+  async function handleHashImport() {
+    const code = extractImportCode(location.hash);
+    if (!code) return;
+    // Strip the hash right away so reloading or sharing the current URL does not re-trigger the dialog.
+    history.replaceState(null, '', location.pathname + location.search);
+
+    const dialog = document.querySelector<HTMLDialogElement>('[data-import-dialog]');
+    if (!dialog) return;
+    const t = clientT();
+    const summary = dialog.querySelector<HTMLElement>('[data-import-summary]')!;
+    const status = dialog.querySelector<HTMLElement>('[data-import-status]')!;
+    const mergeBtn = dialog.querySelector<HTMLButtonElement>('[data-import-merge]')!;
+    const replaceBtn = dialog.querySelector<HTMLButtonElement>('[data-import-replace]')!;
+    const cancelBtn = dialog.querySelector<HTMLButtonElement>('[data-import-cancel]')!;
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-import-close]')!;
+
+    if (!dialog.dataset.ready) {
+      dialog.dataset.ready = '1';
+      bindLightDismissFallback(dialog);
+      cancelBtn.addEventListener('click', () => dialog.close());
+      closeBtn.addEventListener('click', () => dialog.close());
+    }
+
+    try {
+      const parsed = await decodeCode(code);
+      const counts = countProgress(parsed);
+      summary.textContent = t('transfer.import.summary', { known: counts.known, cards: counts.cards });
+      status.textContent = '';
+      mergeBtn.hidden = false;
+      replaceBtn.hidden = false;
+    } catch (err) {
+      summary.textContent = t((err as Error).message as Key);
+      status.textContent = '';
+      mergeBtn.hidden = true;
+      replaceBtn.hidden = true;
+    }
+
+    const apply = async (mode: 'merge' | 'replace') => {
+      try {
+        await importCode(code, mode);
+        status.textContent = t('transfer.loaded');
+        dialog.close();
+        location.reload();
+      } catch (err) {
+        status.textContent = t((err as Error).message as Key);
+      }
+    };
+    mergeBtn.onclick = () => void apply('merge');
+    replaceBtn.onclick = () => void apply('replace');
+    if (!dialog.open) dialog.showModal();
+  }
+
+  document.addEventListener('astro:page-load', () => void handleHashImport());
+</script>

@@ -5,6 +5,7 @@ import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import Reminder from '../components/Reminder.astro';
 import Transfer from '../components/Transfer.astro';
+import ImportDialog from '../components/ImportDialog.astro';
 import CertCelebration from '../components/CertCelebration.astro';
 import GitHubStar from '../components/GitHubStar.astro';
 import { getCert, isTrail } from '../lib/certs';
@@ -223,6 +224,7 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
       </main>
     </div>
     {cert && !isTrail(cert) && <CertCelebration cert={cert} dialog />}
+    <ImportDialog />
     <script type="application/json" data-revisions set:html={jsonForScript(revisions)} />
   </body>
 </html>

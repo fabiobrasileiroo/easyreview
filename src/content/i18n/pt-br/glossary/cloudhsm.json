@@ -1,0 +1,43 @@
+{
+  "source": "6025026811c7",
+  "terms": {
+    "Hardware security module": {
+      "term": "Módulo de segurança de hardware",
+      "aliases": [
+        "HSM"
+      ],
+      "definition": "Um dispositivo que processa operações criptográficas e armazena chaves criptográficas."
+    },
+    "HSM cluster": {
+      "term": "Cluster HSM",
+      "aliases": [
+        "cluster"
+      ],
+      "definition": "Uma coleção de HSMs que o CloudHSM mantém sincronizada."
+    },
+    "CloudHSM key store": {
+      "term": "Armazenamento de chaves do CloudHSM",
+      "aliases": [],
+      "definition": "Um armazenamento de chaves personalizado do KMS respaldado por um cluster do CloudHSM que o cliente possui e gerencia."
+    },
+    "PKCS 11": {
+      "term": "PKCS 11",
+      "aliases": [
+        "PKCS #11"
+      ],
+      "definition": "Um padrão para executar operações criptográficas em HSMs."
+    },
+    "FIPS": {
+      "term": "FIPS",
+      "aliases": [
+        "Federal Information Processing Standard"
+      ],
+      "definition": "Um padrão federal de processamento de informações usado para validação criptográfica."
+    },
+    "HSM user": {
+      "term": "Usuário do HSM",
+      "aliases": [],
+      "definition": "Um usuário autenticado diretamente em um HSM com credenciais gerenciadas pelo cliente."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "source": "5ca0088a3f1b",
+  "terms": {
+    "SAM template": {
+      "term": "Modelo SAM",
+      "aliases": [
+        "modelo AWS SAM"
+      ],
+      "definition": "Um modelo que define os recursos da AWS usados por uma aplicação serverless."
+    },
+    "nested application": {
+      "term": "aplicação aninhada",
+      "aliases": [
+        "aplicações aninhadas"
+      ],
+      "definition": "Uma aplicação aninhada é uma aplicação incluída dentro de outra aplicação."
+    },
+    "application policy": {
+      "term": "política de aplicação",
+      "aliases": [
+        "políticas de aplicação"
+      ],
+      "definition": "Uma política de aplicação determina quais ações uma entidade principal ou organização especificada pode executar em uma aplicação do repositório."
+    },
+    "change set": {
+      "term": "conjunto de alterações",
+      "aliases": [
+        "conjunto de alterações do CloudFormation"
+      ],
+      "definition": "Um conjunto de alterações descreve as alterações propostas em uma pilha do CloudFormation antes da execução."
+    },
+    "serverless": {
+      "term": "serverless",
+      "aliases": [],
+      "definition": "As tecnologias serverless permitem que os clientes executem código e integrem aplicações sem gerenciar servidores."
+    },
+    "resource-based policy": {
+      "term": "política baseada em recursos",
+      "aliases": [
+        "política de recurso"
+      ],
+      "definition": "Uma política baseada em recursos é anexada a um recurso e especifica quem pode acessá-lo e o que pode fazer."
+    },
+    "stack": {
+      "term": "pilha",
+      "aliases": [
+        "pilha do CloudFormation"
+      ],
+      "definition": "Uma pilha do CloudFormation é uma coleção de recursos da AWS gerenciados como uma única unidade."
+    }
+  }
+}

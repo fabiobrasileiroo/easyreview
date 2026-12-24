@@ -1,0 +1,186 @@
+{
+  "source": "4c8bc50201c1",
+  "terms": {
+    "Producer": {
+      "term": "Produtor",
+      "aliases": [],
+      "definition": "Componente de aplicação que envia mensagens para uma fila."
+    },
+    "Consumer": {
+      "term": "Consumidor",
+      "aliases": [
+        "worker"
+      ],
+      "definition": "Componente de aplicação que recebe e processa mensagens da fila."
+    },
+    "At-least-once delivery": {
+      "term": "Entrega pelo menos uma vez",
+      "aliases": [],
+      "definition": "Entrega na qual uma mensagem pode ser recebida mais de uma vez."
+    },
+    "First-in, first-out": {
+      "term": "Primeiro a entrar, primeiro a sair",
+      "aliases": [
+        "FIFO"
+      ],
+      "definition": "Regra de ordenação que preserva a sequência das mensagens dentro de um grupo de mensagens."
+    },
+    "Message group ID": {
+      "term": "ID do grupo de mensagens",
+      "aliases": [
+        "MessageGroupId"
+      ],
+      "definition": "Identificador de uma sequência de mensagens FIFO que devem manter sua ordem."
+    },
+    "Deduplication ID": {
+      "term": "ID de deduplicação",
+      "aliases": [
+        "MessageDeduplicationId"
+      ],
+      "definition": "Token usado pelo SQS para reconhecer envios FIFO duplicados durante seu intervalo de deduplicação."
+    },
+    "Content-based deduplication": {
+      "term": "Deduplicação baseada em conteúdo",
+      "aliases": [],
+      "definition": "Detecção de envio duplicado baseada em uma impressão digital SHA-256 do corpo da mensagem."
+    },
+    "Message attribute": {
+      "term": "Atributo de mensagem",
+      "aliases": [],
+      "definition": "Campo de metadados anexado a uma mensagem separadamente do seu corpo."
+    },
+    "Partition": {
+      "term": "Partição",
+      "aliases": [],
+      "definition": "Alocação de armazenamento gerenciada pelo SQS que contém mensagens de fila FIFO."
+    },
+    "Throughput": {
+      "term": "Taxa de transferência",
+      "aliases": [
+        "transações por segundo",
+        "TPS"
+      ],
+      "definition": "Quantidade de trabalho da fila processada por segundo, medida em solicitações ou mensagens."
+    },
+    "Idempotency": {
+      "term": "Idempotência",
+      "aliases": [
+        "idempotente"
+      ],
+      "definition": "Propriedade pela qual repetir uma operação de negócio não produz efeitos extras."
+    },
+    "Visibility timeout": {
+      "term": "Tempo limite de visibilidade",
+      "aliases": [],
+      "definition": "Período após o recebimento de uma mensagem durante o qual ela fica oculta de outros consumidores."
+    },
+    "Retention period": {
+      "term": "Período de retenção",
+      "aliases": [],
+      "definition": "Tempo que uma mensagem pode permanecer em uma fila antes que o SQS a exclua."
+    },
+    "Message timer": {
+      "term": "Temporizador de mensagem",
+      "aliases": [],
+      "definition": "Atraso por mensagem antes que ela fique disponível pela primeira vez para os consumidores."
+    },
+    "In-flight message": {
+      "term": "Mensagem em trânsito",
+      "aliases": [],
+      "definition": "Mensagem que foi recebida, mas ainda não foi excluída."
+    },
+    "Receipt handle": {
+      "term": "Identificador de recebimento",
+      "aliases": [
+        "ReceiptHandle"
+      ],
+      "definition": "Identificador de um recebimento específico, necessário para excluir essa mensagem recebida."
+    },
+    "Short polling": {
+      "term": "Sondagem curta",
+      "aliases": [],
+      "definition": "Operação de recebimento que consulta alguns servidores da fila e retorna imediatamente."
+    },
+    "Long polling": {
+      "term": "Sondagem longa",
+      "aliases": [],
+      "definition": "Operação de recebimento que consulta todos os servidores da fila e aguarda uma mensagem ou o prazo limite de espera."
+    },
+    "False-empty response": {
+      "term": "Resposta vazia falsa",
+      "aliases": [],
+      "definition": "Resposta de recebimento vazia retornada mesmo quando a fila possui mensagens."
+    },
+    "Dead-letter queue": {
+      "term": "Fila de mensagens mortas",
+      "aliases": [
+        "DLQ"
+      ],
+      "definition": "Fila que isola mensagens da fila de origem que falham repetidamente no processamento."
+    },
+    "Redrive policy": {
+      "term": "Política de redirecionamento",
+      "aliases": [
+        "RedrivePolicy"
+      ],
+      "definition": "Política da fila de origem que seleciona uma DLQ e o limite de contagem de recebimentos."
+    },
+    "Redrive allow policy": {
+      "term": "Política de permissão de redirecionamento",
+      "aliases": [
+        "RedriveAllowPolicy"
+      ],
+      "definition": "Política da DLQ que seleciona quais filas de origem podem usá-la."
+    },
+    "DLQ redrive": {
+      "term": "Redirecionamento de DLQ",
+      "aliases": [
+        "tarefa de movimentação de mensagens"
+      ],
+      "definition": "Operação que move mensagens retidas na DLQ de volta para uma fila de processamento."
+    },
+    "Redrive velocity": {
+      "term": "Velocidade de redirecionamento",
+      "aliases": [],
+      "definition": "Número de mensagens da DLQ movidas por segundo por uma tarefa de redirecionamento."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Identificador de recurso da AWS usado para identificar filas em políticas e configurações de redirecionamento."
+    },
+    "Payload": {
+      "term": "Payload",
+      "aliases": [],
+      "definition": "Dados da aplicação transportados por uma mensagem ou armazenados separadamente por trás de sua referência."
+    },
+    "Payload offloading": {
+      "term": "Descarregamento de payload",
+      "aliases": [
+        "offloading"
+      ],
+      "definition": "Armazenamento do payload de uma mensagem no S3 e envio de sua referência de objeto pelo SQS."
+    },
+    "Object reference": {
+      "term": "Referência de objeto",
+      "aliases": [
+        "ponteiro"
+      ],
+      "definition": "Informação em uma mensagem da fila que identifica o objeto do S3 que contém o payload."
+    },
+    "Batch": {
+      "term": "Lote",
+      "aliases": [],
+      "definition": "Grupo de mensagens incluído em uma única solicitação de API de fila."
+    },
+    "Enqueue timestamp": {
+      "term": "Timestamp de enfileiramento",
+      "aliases": [
+        "hora de enfileiramento"
+      ],
+      "definition": "Horário registrado em que uma mensagem entrou em uma fila."
+    }
+  }
+}

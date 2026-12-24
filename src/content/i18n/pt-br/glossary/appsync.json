@@ -1,0 +1,58 @@
+{
+  "source": "cf9cb0c9861c",
+  "terms": {
+    "GraphQL": {
+      "term": "GraphQL",
+      "aliases": [],
+      "definition": "Uma linguagem para solicitações de API e alterações de dados que permite aos clientes especificar os dados de que precisam."
+    },
+    "schema": {
+      "term": "esquema",
+      "aliases": [],
+      "definition": "A definição da estrutura dos dados disponíveis por meio de uma API GraphQL."
+    },
+    "resolver": {
+      "term": "resolvedor",
+      "aliases": [
+        "resolvedores"
+      ],
+      "definition": "Código anexado a um campo de esquema GraphQL que determina como resolver esse campo."
+    },
+    "data source": {
+      "term": "fonte de dados",
+      "aliases": [
+        "fontes de dados"
+      ],
+      "definition": "Um recurso ou endpoint que uma API do AppSync usa para acessar ou processar dados."
+    },
+    "mutation": {
+      "term": "mutação",
+      "aliases": [
+        "mutações"
+      ],
+      "definition": "Uma operação GraphQL que descreve uma alteração nos dados."
+    },
+    "subscription": {
+      "term": "assinatura",
+      "aliases": [
+        "assinaturas",
+        "assinar"
+      ],
+      "definition": "Uma forma de o cliente receber atualizações; assinaturas GraphQL no AppSync respondem a mutações."
+    },
+    "channel": {
+      "term": "canal",
+      "aliases": [
+        "canais"
+      ],
+      "definition": "Uma rota do AppSync Events que entrega eventos publicados a clientes assinantes."
+    },
+    "WebSocket": {
+      "term": "WebSocket",
+      "aliases": [
+        "WebSockets"
+      ],
+      "definition": "Um protocolo para uma conexão bidirecional com estado entre cliente e servidor."
+    }
+  }
+}

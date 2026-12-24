@@ -1,0 +1,190 @@
+{
+  "source": "89dcebbfd8dd",
+  "terms": {
+    "Event": {
+      "term": "Evento",
+      "aliases": [],
+      "definition": "Uma mensagem JSON que descreve uma ocorrência ou alteração."
+    },
+    "Event bus": {
+      "term": "Barramento de eventos",
+      "aliases": [],
+      "definition": "Um roteador que recebe eventos e envia correspondências para os destinos configurados."
+    },
+    "Producer": {
+      "term": "Produtor",
+      "aliases": [
+        "origem de eventos"
+      ],
+      "definition": "Um sistema que envia eventos para um barramento de eventos ou pipe."
+    },
+    "Event pattern": {
+      "term": "Padrão de evento",
+      "aliases": [],
+      "definition": "Um filtro JSON que descreve os campos e valores aos quais um evento deve corresponder."
+    },
+    "Target": {
+      "term": "Destino",
+      "aliases": [],
+      "definition": "Um recurso ou endpoint que recebe um evento correspondente."
+    },
+    "Leaf field": {
+      "term": "Campo folha",
+      "aliases": [
+        "nó folha"
+      ],
+      "definition": "Um campo que contém um valor em vez de campos aninhados."
+    },
+    "SaaS": {
+      "term": "SaaS",
+      "aliases": [
+        "software como serviço"
+      ],
+      "definition": "Uma aplicação hospedada e operada por um provedor para seus clientes."
+    },
+    "JSONPath": {
+      "term": "JSONPath",
+      "aliases": [
+        "caminho JSON"
+      ],
+      "definition": "Uma expressão de caminho usada para selecionar um valor nos dados JSON de um evento."
+    },
+    "Input transformer": {
+      "term": "Transformador de entrada",
+      "aliases": [],
+      "definition": "Uma configuração que seleciona valores do evento original e os insere em um modelo de mensagem de destino."
+    },
+    "Schema": {
+      "term": "Esquema",
+      "aliases": [],
+      "definition": "Uma descrição da estrutura de um evento."
+    },
+    "Code binding": {
+      "term": "Vinculação de código",
+      "aliases": [],
+      "definition": "Código gerado em linguagem de programação que representa um esquema de evento."
+    },
+    "API destination": {
+      "term": "Destino de API",
+      "aliases": [],
+      "definition": "Um endpoint HTTPS que o EventBridge pode invocar para uma regra ou pipe."
+    },
+    "Connection": {
+      "term": "Conexão",
+      "aliases": [],
+      "definition": "Uma configuração que armazena definições de autorização e conectividade para um destino de API."
+    },
+    "Dead-letter queue": {
+      "term": "Fila de mensagens mortas",
+      "aliases": [
+        "DLQ"
+      ],
+      "definition": "Uma fila que retém eventos cuja entrega falhou para que possam ser processados posteriormente."
+    },
+    "Exponential backoff": {
+      "term": "Recuo exponencial",
+      "aliases": [
+        "backoff exponencial"
+      ],
+      "definition": "Um método de nova tentativa que aumenta o atraso entre as tentativas."
+    },
+    "Jitter": {
+      "term": "Jitter",
+      "aliases": [],
+      "definition": "Um atraso aleatório entre tentativas de reenvio."
+    },
+    "Resource policy": {
+      "term": "Política de recurso",
+      "aliases": [
+        "política baseada em recurso"
+      ],
+      "definition": "Um documento de permissões anexado a um recurso que controla o acesso a ele."
+    },
+    "ARN": {
+      "term": "ARN",
+      "aliases": [
+        "Amazon Resource Name"
+      ],
+      "definition": "Um identificador para um recurso da AWS."
+    },
+    "Metadata": {
+      "term": "Metadados",
+      "aliases": [],
+      "definition": "Informações sobre um evento, como sua origem ou conta de origem."
+    },
+    "Managed rule": {
+      "term": "Regra gerenciada",
+      "aliases": [],
+      "definition": "Uma regra mantida por um serviço da AWS para um recurso de serviço."
+    },
+    "Point-to-point integration": {
+      "term": "Integração ponto a ponto",
+      "aliases": [],
+      "definition": "Uma conexão de uma origem para um destino."
+    },
+    "Enrichment": {
+      "term": "Enriquecimento",
+      "aliases": [],
+      "definition": "Uma etapa de processamento que adiciona ou altera dados do evento antes da entrega ao destino."
+    },
+    "Synchronous invocation": {
+      "term": "Invocação síncrona",
+      "aliases": [],
+      "definition": "Uma invocação que aguarda uma resposta antes de continuar."
+    },
+    "Asynchronous invocation": {
+      "term": "Invocação assíncrona",
+      "aliases": [],
+      "definition": "Uma invocação em que o chamador não aguarda o resultado posterior do processamento."
+    },
+    "Batch": {
+      "term": "Lote",
+      "aliases": [],
+      "definition": "Um grupo de registros processados em conjunto."
+    },
+    "Redrive policy": {
+      "term": "Política de redirecionamento",
+      "aliases": [],
+      "definition": "Configurações de fila que movem mensagens com falhas repetidas para uma fila de mensagens mortas."
+    },
+    "Retention": {
+      "term": "Retenção",
+      "aliases": [],
+      "definition": "A duração pela qual eventos ou registros permanecem armazenados."
+    },
+    "Stream": {
+      "term": "Stream",
+      "aliases": [],
+      "definition": "Uma sequência de registros retida para leitura pelos consumidores."
+    },
+    "Cron expression": {
+      "term": "Expressão cron",
+      "aliases": [
+        "cron"
+      ],
+      "definition": "Uma expressão de agendamento que identifica horários recorrentes de calendário."
+    },
+    "IANA time zone": {
+      "term": "Fuso horário IANA",
+      "aliases": [],
+      "definition": "Um fuso horário nomeado cujas regras definem deslocamentos do relógio local e alterações de horário de verão."
+    },
+    "Execution role": {
+      "term": "Perfil de execução",
+      "aliases": [],
+      "definition": "Um perfil do IAM que o Scheduler assume para invocar um destino em nome de um chamador."
+    },
+    "Customer managed key": {
+      "term": "Chave gerenciada pelo cliente",
+      "aliases": [
+        "chave KMS gerenciada pelo cliente"
+      ],
+      "definition": "Uma chave do AWS KMS que você cria e controla, incluindo sua política de acesso."
+    },
+    "AWS owned key": {
+      "term": "Chave de propriedade da AWS",
+      "aliases": [],
+      "definition": "Uma chave do AWS KMS de propriedade e gerenciada por um serviço da AWS, fora da sua conta."
+    }
+  }
+}

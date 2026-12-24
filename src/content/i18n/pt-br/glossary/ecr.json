@@ -1,0 +1,93 @@
+{
+  "source": "9d2f62cae5fe",
+  "terms": {
+    "Registry": {
+      "term": "Registro",
+      "aliases": [],
+      "definition": "Coleção de repositórios de imagens de contêiner associada a uma conta."
+    },
+    "Repository": {
+      "term": "Repositório",
+      "aliases": [],
+      "definition": "Local de armazenamento nomeado para imagens de contêiner e artefatos compatíveis."
+    },
+    "Image tag": {
+      "term": "Tag de imagem",
+      "aliases": [
+        "tag"
+      ],
+      "definition": "Nome usado para selecionar uma imagem de contêiner em um repositório."
+    },
+    "Image digest": {
+      "term": "Digest de imagem",
+      "aliases": [
+        "digest"
+      ],
+      "definition": "Identificador de conteúdo SHA-256 de um manifesto de imagem."
+    },
+    "Manifest": {
+      "term": "Manifesto",
+      "aliases": [],
+      "definition": "Descrição da imagem identificada por seu digest e usada ao recuperar uma imagem de contêiner."
+    },
+    "Manifest list": {
+      "term": "Lista de manifestos",
+      "aliases": [],
+      "definition": "Lista que referencia imagens normalmente compiladas para diferentes sistemas operacionais ou arquiteturas de processador."
+    },
+    "Tag immutability": {
+      "term": "Imutabilidade de tag",
+      "aliases": [],
+      "definition": "Configuração de repositório que impede que uma tag de imagem existente seja substituída."
+    },
+    "CVE": {
+      "term": "CVE",
+      "aliases": [
+        "Common Vulnerabilities and Exposures"
+      ],
+      "definition": "Identificador para uma vulnerabilidade de software conhecida publicamente."
+    },
+    "Finding": {
+      "term": "Descoberta",
+      "aliases": [],
+      "definition": "Relatório que descreve uma vulnerabilidade detectada em um pacote de software."
+    },
+    "Lifecycle policy": {
+      "term": "Política de ciclo de vida",
+      "aliases": [],
+      "definition": "Regras de repositório que expiram ou arquivam imagens quando critérios de retenção são atendidos."
+    },
+    "Rule priority": {
+      "term": "Prioridade da regra",
+      "aliases": [],
+      "definition": "Número que determina a ordem de aplicação, com números menores tendo precedência."
+    },
+    "Principal": {
+      "term": "Entidade principal",
+      "aliases": [],
+      "definition": "Perfil ou usuário que faz uma solicitação da AWS."
+    },
+    "Identity policy": {
+      "term": "Política de identidade",
+      "aliases": [],
+      "definition": "Política anexada a uma identidade que concede ou nega suas ações."
+    },
+    "Resource policy": {
+      "term": "Política de recursos",
+      "aliases": [],
+      "definition": "Política anexada a um recurso que controla o acesso a ele."
+    },
+    "Task execution role": {
+      "term": "Perfil de execução de tarefa",
+      "aliases": [],
+      "definition": "Perfil do IAM que concede ao agente do ECS ou Fargate permissão para extrair imagens e executar outras ações de configuração de tarefa."
+    },
+    "Replication backfill": {
+      "term": "Preenchimento de replicação",
+      "aliases": [
+        "backfill"
+      ],
+      "definition": "Operação que copia imagens preexistentes correspondentes às regras de replicação atuais para um destino selecionado."
+    }
+  }
+}

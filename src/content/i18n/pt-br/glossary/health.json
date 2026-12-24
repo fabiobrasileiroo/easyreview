@@ -1,0 +1,32 @@
+{
+  "source": "d69089ac42f2",
+  "terms": {
+    "account-specific event": {
+      "term": "Evento específico da conta",
+      "aliases": [],
+      "definition": "Um evento específico da conta refere-se a uma conta da AWS e a seus recursos."
+    },
+    "public event": {
+      "term": "Evento público",
+      "aliases": [],
+      "definition": "Um evento público descreve a disponibilidade regional do serviço sem ser específico de uma conta."
+    },
+    "organizational view": {
+      "term": "Visualização organizacional",
+      "aliases": [],
+      "definition": "A visualização organizacional exibe eventos do AWS Health de forma centralizada em uma organização da AWS."
+    },
+    "event rule": {
+      "term": "Regra de eventos",
+      "aliases": [],
+      "definition": "Uma regra do EventBridge corresponde a eventos e invoca um ou mais destinos."
+    },
+    "communication ID": {
+      "term": "ID de comunicação",
+      "aliases": [
+        "communicationId"
+      ],
+      "definition": "Um ID de comunicação identifica uma comunicação de evento do AWS Health e inclui o número da página para mensagens paginadas."
+    }
+  }
+}

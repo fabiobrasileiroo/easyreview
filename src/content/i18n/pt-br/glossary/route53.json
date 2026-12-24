@@ -1,0 +1,234 @@
+{
+  "source": "b9a7273b26b9",
+  "terms": {
+    "DNS": {
+      "term": "DNS",
+      "aliases": [
+        "Domain Name System"
+      ],
+      "definition": "Um sistema que traduz nomes de domínio em registros, como endereços IP."
+    },
+    "DNS record": {
+      "term": "Registro DNS",
+      "aliases": [
+        "registro"
+      ],
+      "definition": "Uma entrada para um nome e tipo que fornece valores em uma resposta DNS."
+    },
+    "Hosted zone": {
+      "term": "Zona hospedada",
+      "aliases": [],
+      "definition": "Um contêiner de registros DNS para um domínio."
+    },
+    "Registrar": {
+      "term": "Registrador",
+      "aliases": [],
+      "definition": "O provedor que gerencia o registro de um nome de domínio."
+    },
+    "Delegation": {
+      "term": "Delegação",
+      "aliases": [],
+      "definition": "A atribuição de autoridade DNS a servidores de nomes de um domínio."
+    },
+    "Authoritative name server": {
+      "term": "Servidor de nomes autoritativo",
+      "aliases": [],
+      "definition": "Um servidor que fornece os registros DNS da sua zona hospedada."
+    },
+    "Recursive resolver": {
+      "term": "Resolvedor recursivo",
+      "aliases": [
+        "resolvedor"
+      ],
+      "definition": "Um servidor DNS que busca uma resposta para um cliente e pode armazenar o resultado em cache."
+    },
+    "TTL": {
+      "term": "TTL",
+      "aliases": [
+        "time to live"
+      ],
+      "definition": "O período durante o qual um resolvedor DNS pode manter em cache a resposta de um registro."
+    },
+    "Zone apex": {
+      "term": "Ápice de zona",
+      "aliases": [
+        "domínio raiz"
+      ],
+      "definition": "O nome DNS que é igual ao nome da zona hospedada."
+    },
+    "Alias record": {
+      "term": "Registro de alias",
+      "aliases": [
+        "alias"
+      ],
+      "definition": "Um registro do Route 53 que retorna valores de um destino AWS compatível ou de um registro do mesmo tipo na mesma zona hospedada."
+    },
+    "CIDR block": {
+      "term": "Bloco CIDR",
+      "aliases": [
+        "CIDR",
+        "intervalo de IP"
+      ],
+      "definition": "Um intervalo de endereços IP escrito usando um endereço e um comprimento de prefixo."
+    },
+    "Bias": {
+      "term": "Viés",
+      "aliases": [],
+      "definition": "Uma configuração de geoproximidade que expande ou reduz a área geográfica atendida por um recurso."
+    },
+    "Health check": {
+      "term": "Verificação de integridade",
+      "aliases": [],
+      "definition": "Um teste configurado ou sinal de integridade usado para determinar se um recurso está íntegro."
+    },
+    "Calculated health check": {
+      "term": "Verificação de integridade calculada",
+      "aliases": [],
+      "definition": "Uma verificação de integridade que compara o número de verificações filhas íntegras com um limite configurado."
+    },
+    "Failure threshold": {
+      "term": "Limite de falhas",
+      "aliases": [],
+      "definition": "O número de sondagens consecutivas com sucesso ou falha necessário para alterar o status de um verificador de endpoint."
+    },
+    "TLS": {
+      "term": "TLS",
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "definition": "O protocolo que protege uma conexão HTTPS."
+    },
+    "TCP": {
+      "term": "TCP",
+      "aliases": [
+        "Transmission Control Protocol"
+      ],
+      "definition": "Um protocolo de rede que estabelece uma conexão confiável entre endpoints."
+    },
+    "Metric": {
+      "term": "Métrica",
+      "aliases": [],
+      "definition": "Uma série de medições que um alarme pode avaliar."
+    },
+    "Split-view DNS": {
+      "term": "DNS de visualização dividida",
+      "aliases": [
+        "DNS de horizonte dividido"
+      ],
+      "definition": "DNS que usa registros públicos e privados para o mesmo domínio para fornecer respostas diferentes a clientes internos e externos."
+    },
+    "NXDOMAIN": {
+      "term": "NXDOMAIN",
+      "aliases": [],
+      "definition": "Uma resposta DNS indicando que o domínio consultado não existe."
+    },
+    "Conditional forwarder": {
+      "term": "Encaminhador condicional",
+      "aliases": [
+        "regra de encaminhamento"
+      ],
+      "definition": "Uma regra DNS que envia consultas de um domínio escolhido para servidores DNS especificados."
+    },
+    "Endpoint": {
+      "term": "Endpoint",
+      "aliases": [],
+      "definition": "Um endereço de rede e uma porta que recebem consultas ou sondagens de integridade."
+    },
+    "Target group": {
+      "term": "Grupo de destino",
+      "aliases": [],
+      "definition": "Uma coleção de destinos cuja integridade é monitorada por um balanceador de carga."
+    },
+    "NAT": {
+      "term": "NAT",
+      "aliases": [
+        "tradução de endereços de rede"
+      ],
+      "definition": "Tradução de endereços IP de origem privados para que o tráfego possa alcançar uma rede externa."
+    },
+    "Resource policy": {
+      "term": "Política de recurso",
+      "aliases": [],
+      "definition": "Uma política anexada a um recurso que concede acesso a ele para uma entidade principal."
+    },
+    "Log group": {
+      "term": "Grupo de logs",
+      "aliases": [],
+      "definition": "Um contêiner do CloudWatch Logs para fluxos de logs relacionados."
+    },
+    "Log stream": {
+      "term": "Fluxo de logs",
+      "aliases": [],
+      "definition": "Uma sequência de eventos de log provenientes de uma origem específica."
+    },
+    "SLA": {
+      "term": "SLA",
+      "aliases": [
+        "acordo de nível de serviço"
+      ],
+      "definition": "Uma política que define um compromisso de disponibilidade do serviço e a elegibilidade para créditos."
+    },
+    "Rule group": {
+      "term": "Grupo de regras",
+      "aliases": [],
+      "definition": "Uma coleção reutilizável de regras do DNS Firewall associada a uma ou mais VPCs."
+    },
+    "Domain list": {
+      "term": "Lista de domínios",
+      "aliases": [],
+      "definition": "Uma coleção de especificações de domínio usada para corresponder a consultas DNS."
+    },
+    "Fail closed": {
+      "term": "Fail closed",
+      "aliases": [],
+      "definition": "Uma política de falha que bloqueia uma consulta DNS quando o DNS Firewall não retorna uma resposta."
+    },
+    "Fail open": {
+      "term": "Fail open",
+      "aliases": [],
+      "definition": "Uma política de falha que permite uma consulta DNS quando o DNS Firewall não retorna uma resposta."
+    },
+    "NODATA": {
+      "term": "NODATA",
+      "aliases": [],
+      "definition": "Uma resposta DNS bem-sucedida que não contém dados de resposta para a consulta."
+    },
+    "SERVFAIL": {
+      "term": "SERVFAIL",
+      "aliases": [],
+      "definition": "Uma resposta de falha DNS retornada quando um resolvedor não consegue concluir uma consulta."
+    },
+    "CNAME": {
+      "term": "CNAME",
+      "aliases": [],
+      "definition": "Um registro DNS que indica outro domínio como seu destino."
+    },
+    "DNS tunneling": {
+      "term": "Tunelamento de DNS",
+      "aliases": [],
+      "definition": "O uso de consultas DNS para transportar dados fora da finalidade normal de resolução de nomes."
+    },
+    "Domain generation algorithm": {
+      "term": "Algoritmo de geração de domínios",
+      "aliases": [
+        "DGA"
+      ],
+      "definition": "Um método usado por invasores para gerar muitos nomes de domínio para atividades maliciosas."
+    },
+    "Wildcard domain": {
+      "term": "Domínio curinga",
+      "aliases": [],
+      "definition": "Um padrão de domínio como *.example.com que corresponde a subdomínios."
+    },
+    "Redirection chain": {
+      "term": "Cadeia de redirecionamento",
+      "aliases": [],
+      "definition": "A sequência de nomes seguida quando registros DNS apontam uma consulta para outros nomes."
+    },
+    "Priority": {
+      "term": "Prioridade",
+      "aliases": [],
+      "definition": "A configuração numérica de ordenação que determina quando uma regra ou grupo de regras é avaliado."
+    }
+  }
+}

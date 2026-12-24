@@ -1,0 +1,117 @@
+{
+  "source": "78b3e3ee5369",
+  "terms": {
+    "Shard": {
+      "term": "Shard",
+      "aliases": [],
+      "definition": "Um shard é uma sequência ordenada de registros que fornece uma unidade de capacidade do stream."
+    },
+    "Partition key": {
+      "term": "Chave de partição",
+      "aliases": [],
+      "definition": "Uma chave de partição agrupa registros mapeando-os para um shard por meio de um valor de hash."
+    },
+    "Sequence number": {
+      "term": "Número de sequência",
+      "aliases": [],
+      "definition": "Um número de sequência identifica a posição de um registro dentro do seu shard."
+    },
+    "Hot key": {
+      "term": "Chave quente",
+      "aliases": [
+        "chave de partição quente"
+      ],
+      "definition": "Uma chave quente concentra o tráfego em um único shard até que o shard não consiga aceitar mais trabalho."
+    },
+    "Aggregation": {
+      "term": "Agregação",
+      "aliases": [
+        "agregação da KPL"
+      ],
+      "definition": "A agregação combina vários registros de aplicação dentro de um único registro do Kinesis."
+    },
+    "Collection": {
+      "term": "Coleção",
+      "aliases": [
+        "coleção da KPL"
+      ],
+      "definition": "A coleção envia vários registros do Kinesis em uma única solicitação PutRecords."
+    },
+    "Burst capacity": {
+      "term": "Capacidade de pico",
+      "aliases": [],
+      "definition": "A capacidade de pico aceita temporariamente registros grandes intermitentes acima da taxa sustentada do stream."
+    },
+    "Retention period": {
+      "term": "Período de retenção",
+      "aliases": [
+        "retenção"
+      ],
+      "definition": "O período de retenção é o tempo durante o qual um registro gravado permanece acessível no stream."
+    },
+    "Replay": {
+      "term": "Reprodução",
+      "aliases": [],
+      "definition": "A reprodução lê novamente registros retidos anteriormente para processamento."
+    },
+    "Shard iterator": {
+      "term": "Iterador de shard",
+      "aliases": [],
+      "definition": "Um iterador de shard é um token de curta duração que identifica onde começa a leitura de um shard."
+    },
+    "Checkpoint": {
+      "term": "Checkpoint",
+      "aliases": [
+        "checkpointing"
+      ],
+      "definition": "Um checkpoint armazena a última posição de registro concluída para que um consumidor possa retomar o processamento."
+    },
+    "Lease": {
+      "term": "Concessão",
+      "aliases": [],
+      "definition": "Uma concessão registra qual worker da KCL detém atualmente a propriedade do processamento de um shard."
+    },
+    "Enhanced fan-out": {
+      "term": "Enhanced fan-out",
+      "aliases": [
+        "EFO"
+      ],
+      "definition": "O Enhanced fan-out envia registros por push para cada consumidor registrado com taxa de transferência de leitura dedicada por shard."
+    },
+    "Idempotency": {
+      "term": "Idempotência",
+      "aliases": [
+        "processamento idempotente"
+      ],
+      "definition": "A idempotência permite o processamento repetido de registros sem efeitos colaterais extras indesejados."
+    },
+    "Server-side encryption": {
+      "term": "Criptografia do lado do servidor",
+      "aliases": [
+        "SSE"
+      ],
+      "definition": "A criptografia do lado do servidor protege os dados de registro armazenados no Kinesis usando chaves do AWS KMS."
+    },
+    "Transport Layer Security": {
+      "term": "Transport Layer Security",
+      "aliases": [
+        "TLS"
+      ],
+      "definition": "O TLS criptografa as conexões de rede usadas para acessar as APIs do Kinesis."
+    },
+    "Mebibyte": {
+      "term": "Mebibyte",
+      "aliases": [
+        "MiB"
+      ],
+      "definition": "Um mebibyte é uma unidade igual a 1.048.576 bytes."
+    },
+    "MD5 hash": {
+      "term": "Hash MD5",
+      "aliases": [
+        "MD5"
+      ],
+      "definition": "Um hash MD5 mapeia uma chave de partição para um número usado para escolher um intervalo de hash do shard."
+    }
+  }
+}

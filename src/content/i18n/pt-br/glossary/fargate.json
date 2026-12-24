@@ -1,0 +1,92 @@
+{
+  "source": "38a19143a984",
+  "terms": {
+    "Task": {
+      "term": "Tarefa",
+      "aliases": [],
+      "definition": "Uma tarefa do Amazon ECS executa juntos os contêineres descritos por uma definição de tarefa."
+    },
+    "Pod": {
+      "term": "Pod",
+      "aliases": [],
+      "definition": "Um pod é a unidade de carga de trabalho do Kubernetes que o Amazon EKS agenda na computação do AWS Fargate."
+    },
+    "Sidecar": {
+      "term": "Sidecar",
+      "aliases": [],
+      "definition": "Um sidecar é um contêiner que é executado ao lado de um contêiner de aplicação na mesma tarefa."
+    },
+    "Task definition": {
+      "term": "Definição de tarefa",
+      "aliases": [],
+      "definition": "Uma definição de tarefa descreve uma carga de trabalho de contêiner do Amazon ECS e seus requisitos de recursos e rede."
+    },
+    "Platform version": {
+      "term": "Versão da plataforma",
+      "aliases": [],
+      "definition": "Uma versão da plataforma identifica o ambiente de kernel e runtime de contêiner para uma tarefa do AWS Fargate."
+    },
+    "Revision": {
+      "term": "Revisão",
+      "aliases": [],
+      "definition": "Uma revisão atualiza uma versão da plataforma do AWS Fargate sem alterar seu identificador de versão."
+    },
+    "Namespace": {
+      "term": "Namespace",
+      "aliases": [],
+      "definition": "Um namespace agrupa pods do Kubernetes para seleção por um perfil do AWS Fargate no Amazon EKS."
+    },
+    "DaemonSet": {
+      "term": "DaemonSet",
+      "aliases": [],
+      "definition": "Um DaemonSet é um padrão de carga de trabalho do Kubernetes para executar um daemon em nós e não tem suporte no AWS Fargate."
+    },
+    "Static provisioning": {
+      "term": "Provisionamento estático",
+      "aliases": [],
+      "definition": "O provisionamento estático prepara o armazenamento persistente de arquivos antes que um pod o consuma."
+    },
+    "Elastic network interface": {
+      "term": "Interface de rede elástica",
+      "aliases": [
+        "ENI"
+      ],
+      "definition": "Uma ENI é a interface de rede virtual que fornece a uma tarefa do AWS Fargate seu endereço na VPC."
+    },
+    "Interface VPC endpoint": {
+      "term": "Endpoint de VPC de interface",
+      "aliases": [],
+      "definition": "Um endpoint de VPC de interface fornece aos recursos acesso por endereço privado a uma API de serviço."
+    },
+    "Gateway endpoint": {
+      "term": "Endpoint de gateway",
+      "aliases": [],
+      "definition": "Um endpoint de gateway do Amazon S3 fornece um caminho na tabela de rotas para o Amazon S3 para downloads de camadas de imagem."
+    },
+    "NAT gateway": {
+      "term": "Gateway NAT",
+      "aliases": [],
+      "definition": "Um NAT gateway fornece conectividade de saída com a internet para tarefas com endereços IPv4 privados."
+    },
+    "Image layer": {
+      "term": "Camada de imagem",
+      "aliases": [],
+      "definition": "Uma camada de imagem é uma parte de uma imagem de contêiner que o Amazon ECR armazena no Amazon S3 para download."
+    },
+    "Manifest": {
+      "term": "Manifesto",
+      "aliases": [],
+      "definition": "Um manifesto descreve as camadas de imagem que um cliente baixa para uma imagem de contêiner."
+    },
+    "Task execution role": {
+      "term": "Perfil de execução de tarefa",
+      "aliases": [],
+      "definition": "O perfil de execução concede aos agentes do Amazon ECS e do AWS Fargate permissões para pulls de imagem e outras operações de inicialização da tarefa."
+    },
+    "Task role": {
+      "term": "Perfil de tarefa",
+      "aliases": [],
+      "definition": "Um perfil de tarefa concede permissões de API da AWS ao código da aplicação dentro dos contêineres da tarefa."
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "source": "5d0f4c0e3525",
+  "terms": {
+    "Listener": {
+      "term": "Ouvinte",
+      "aliases": [],
+      "definition": "Um listener aceita solicitações de conexão usando um protocolo e uma porta configurados."
+    },
+    "Target group": {
+      "term": "Grupo de destino",
+      "aliases": [],
+      "definition": "Um grupo de destino reúne destinos registrados para os quais um balanceador de carga pode rotear solicitações."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Uma Zona de Disponibilidade é um local isolado dentro de uma Região da AWS."
+    },
+    "Cross-zone load balancing": {
+      "term": "Balanceamento de carga entre zonas",
+      "aliases": [],
+      "definition": "O balanceamento de carga entre zonas permite que um nó do balanceador de carga roteie para destinos em todas as Zonas de Disponibilidade habilitadas."
+    },
+    "DNS": {
+      "term": "DNS",
+      "aliases": [
+        "Sistema de Nomes de Domínio"
+      ],
+      "definition": "O DNS resolve um nome em endereços que um cliente pode usar para alcançar o balanceador de carga."
+    },
+    "Dualstack": {
+      "term": "Dualstack",
+      "aliases": [],
+      "definition": "O modo dualstack permite que clientes se conectem usando IPv4 ou IPv6."
+    },
+    "Deregistration delay": {
+      "term": "Atraso de cancelamento de registro",
+      "aliases": [
+        "drenagem"
+      ],
+      "definition": "O atraso de cancelamento de registro dá tempo para que solicitações ativas sejam concluídas enquanto um destino está sendo removido."
+    },
+    "Slow start": {
+      "term": "Inicialização lenta",
+      "aliases": [],
+      "definition": "A inicialização lenta aumenta gradualmente a parcela de tráfego enviada a um destino que acabou de ficar íntegro."
+    },
+    "Session affinity": {
+      "term": "Afinidade de sessão",
+      "aliases": [
+        "aderência",
+        "stickiness"
+      ],
+      "definition": "A afinidade de sessão usa cookies para manter a sessão de um cliente roteada para um único destino."
+    },
+    "Cookie": {
+      "term": "Cookie",
+      "aliases": [],
+      "definition": "Um cookie é um valor que um cliente retorna em solicitações posteriores para transportar informações de sessão."
+    },
+    "Fail open": {
+      "term": "Fail open",
+      "aliases": [],
+      "definition": "Fail open significa continuar roteando para destinos registrados mesmo quando todos estão não íntegros."
+    },
+    "TLS": {
+      "term": "TLS",
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "definition": "O TLS criptografa o tráfego entre endpoints em comunicação."
+    },
+    "GENEVE": {
+      "term": "GENEVE",
+      "aliases": [],
+      "definition": "O GENEVE encapsula pacotes trocados entre um Gateway Load Balancer e seus dispositivos virtuais."
+    },
+    "Proxy Protocol v2": {
+      "term": "Proxy Protocol v2",
+      "aliases": [],
+      "definition": "O Proxy Protocol v2 transporta metadados de conexão em um cabeçalho binário antes dos dados da aplicação."
+    },
+    "X-Forwarded-For": {
+      "term": "X-Forwarded-For",
+      "aliases": [
+        "XFF"
+      ],
+      "definition": "X-Forwarded-For é um cabeçalho de solicitação HTTP que transporta informações do endereço IP do cliente por meio de um proxy."
+    },
+    "CIDR block": {
+      "term": "Bloco CIDR",
+      "aliases": [
+        "Classless Inter-Domain Routing"
+      ],
+      "definition": "Um bloco CIDR descreve um intervalo de endereços IP usando um comprimento de prefixo."
+    },
+    "VPC": {
+      "term": "VPC",
+      "aliases": [
+        "nuvem privada virtual"
+      ],
+      "definition": "Uma VPC é uma rede virtual logicamente isolada para recursos da AWS."
+    },
+    "Subnet": {
+      "term": "Sub-rede",
+      "aliases": [],
+      "definition": "Uma sub-rede é um intervalo de endereços dentro de uma VPC que pertence a uma única Zona de Disponibilidade."
+    },
+    "Security group": {
+      "term": "Grupo de segurança",
+      "aliases": [],
+      "definition": "Um grupo de segurança é um firewall que controla o tráfego permitido de entrada e saída dos recursos."
+    },
+    "Session state": {
+      "term": "Estado da sessão",
+      "aliases": [],
+      "definition": "O estado da sessão corresponde aos dados do usuário mantidos entre solicitações enquanto uma aplicação está em uso."
+    },
+    "QUIC": {
+      "term": "QUIC",
+      "aliases": [],
+      "definition": "O QUIC é um protocolo de transporte trafegado sobre UDP que um NLB pode repassar diretamente aos destinos."
+    },
+    "Connection idle timeout": {
+      "term": "Tempo limite de inatividade da conexão",
+      "aliases": [],
+      "definition": "O tempo que uma conexão do ALB pode permanecer inativa antes de o balanceador de carga fechá-la."
+    },
+    "HTTP client keepalive duration": {
+      "term": "Duração de keepalive do cliente HTTP",
+      "aliases": [
+        "keepalive do cliente"
+      ],
+      "definition": "O tempo máximo que o ALB mantém uma conexão HTTP persistente com o cliente antes de aceitar mais uma solicitação e fechá-la normalmente."
+    },
+    "JSON Web Token": {
+      "term": "JSON Web Token",
+      "aliases": [
+        "JWT"
+      ],
+      "definition": "Um token contendo declarações que o ALB pode validar antes de rotear uma solicitação."
+    },
+    "Rule transform": {
+      "term": "Transformação de regra",
+      "aliases": [],
+      "definition": "Uma operação de regra de listener que reescreve o cabeçalho de host ou a URL antes do encaminhamento sem alterar a decisão de roteamento."
+    }
+  }
+}

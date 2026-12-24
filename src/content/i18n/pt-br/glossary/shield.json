@@ -1,0 +1,43 @@
+{
+  "source": "725398676846",
+  "terms": {
+    "Distributed denial of service": {
+      "term": "Negação de serviço distribuída",
+      "aliases": [
+        "DDoS"
+      ],
+      "definition": "Um ataque que usa muitos sistemas para sobrecarregar um destino e impedir o acesso legítimo."
+    },
+    "Application layer": {
+      "term": "Camada de aplicação",
+      "aliases": [
+        "camada 7"
+      ],
+      "definition": "A camada de aplicação lida com solicitações, como consultas na web, que podem ser sobrecarregadas durante um ataque."
+    },
+    "Elastic IP address": {
+      "term": "Endereço Elastic IP",
+      "aliases": [
+        "EIP"
+      ],
+      "definition": "Um Elastic IP é um endereço público alocado à conta cujos recursos associados podem receber proteção do Shield Advanced."
+    },
+    "Web access control list": {
+      "term": "Lista de controle de acesso da web",
+      "aliases": [
+        "web ACL"
+      ],
+      "definition": "Uma web ACL agrupa regras que inspecionam solicitações da web e determinam seu tratamento."
+    },
+    "Health check": {
+      "term": "Verificação de integridade",
+      "aliases": [],
+      "definition": "Uma verificação de integridade informa se um recurso atende aos critérios de disponibilidade configurados."
+    },
+    "Mitigation": {
+      "term": "Mitigação",
+      "aliases": [],
+      "definition": "Uma mitigação é uma medida que reduz o impacto do tráfego de ataque em uma aplicação."
+    }
+  }
+}

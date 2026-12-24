@@ -1,0 +1,87 @@
+{
+  "source": "01f14734fde4",
+  "terms": {
+    "State machine": {
+      "term": "Máquina de estado",
+      "aliases": [],
+      "definition": "Definição dos estados de um fluxo de trabalho e das transições entre eles."
+    },
+    "Execution": {
+      "term": "Execução",
+      "aliases": [
+        "execução de fluxo de trabalho"
+      ],
+      "definition": "Uma execução de uma máquina de estado."
+    },
+    "Idempotent action": {
+      "term": "Ação idempotente",
+      "aliases": [
+        "idempotência"
+      ],
+      "definition": "Ação cuja execução repetida não altera o resultado pretendido."
+    },
+    "Amazon States Language": {
+      "term": "Amazon States Language",
+      "aliases": [
+        "ASL"
+      ],
+      "definition": "Linguagem baseada em JSON usada para definir máquinas de estado do Step Functions."
+    },
+    "State transition": {
+      "term": "Transição de estado",
+      "aliases": [],
+      "definition": "Movimentação de um estado do fluxo de trabalho para o próximo."
+    },
+    "Task token": {
+      "term": "Token de tarefa",
+      "aliases": [
+        "taskToken"
+      ],
+      "definition": "Valor exclusivo que associa uma resposta de conclusão externa a uma tarefa em espera."
+    },
+    "Heartbeat": {
+      "term": "Heartbeat",
+      "aliases": [],
+      "definition": "Sinal de que um worker ainda está ativo enquanto sua tarefa aguarda conclusão."
+    },
+    "Backoff": {
+      "term": "Backoff",
+      "aliases": [
+        "BackoffRate"
+      ],
+      "definition": "Aumento no atraso entre tentativas repetidas após uma falha."
+    },
+    "Jitter": {
+      "term": "Jitter",
+      "aliases": [
+        "JitterStrategy"
+      ],
+      "definition": "Variação aleatória no atraso de nova tentativa que distribui as tentativas ao longo do tempo."
+    },
+    "Execution role": {
+      "term": "Perfil de execução",
+      "aliases": [],
+      "definition": "Perfil do IAM que concede a uma máquina de estado permissão para acessar recursos da AWS."
+    },
+    "Activity worker": {
+      "term": "Worker de atividade",
+      "aliases": [],
+      "definition": "Programa que consulta uma tarefa de atividade e retorna seu resultado com um token de tarefa."
+    },
+    "Context object": {
+      "term": "Objeto de contexto",
+      "aliases": [],
+      "definition": "Objeto interno que contém informações de execução e de tarefa."
+    },
+    "JSONPath": {
+      "term": "JSONPath",
+      "aliases": [],
+      "definition": "Notação de caminho usada para selecionar campos de dados JSON."
+    },
+    "Workflow variable": {
+      "term": "Variável de fluxo de trabalho",
+      "aliases": [],
+      "definition": "Valor armazenado nomeado que etapas posteriores do fluxo de trabalho podem referenciar."
+    }
+  }
+}

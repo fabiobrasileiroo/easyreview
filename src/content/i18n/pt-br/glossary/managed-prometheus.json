@@ -1,0 +1,82 @@
+{
+  "source": "5ada9a2df486",
+  "terms": {
+    "PromQL": {
+      "term": "PromQL",
+      "aliases": [],
+      "definition": "PromQL é a linguagem de consulta usada para selecionar e combinar métricas do Prometheus."
+    },
+    "Scraping": {
+      "term": "Scraping",
+      "aliases": [
+        "scrape"
+      ],
+      "definition": "O scraping extrai valores de métricas de endpoints que os expõem."
+    },
+    "Remote write": {
+      "term": "Gravação remota",
+      "aliases": [
+        "remote_write"
+      ],
+      "definition": "A gravação remota envia métricas coletadas do Prometheus para um destino remoto."
+    },
+    "SigV4": {
+      "term": "SigV4",
+      "aliases": [
+        "AWS Signature Version 4"
+      ],
+      "definition": "O SigV4 assina solicitações de API da AWS usando credenciais da AWS."
+    },
+    "Elastic network interface": {
+      "term": "Interface de rede elástica",
+      "aliases": [
+        "ENI"
+      ],
+      "definition": "Uma interface de rede elástica fornece uma conexão de rede virtual dentro de uma VPC."
+    },
+    "VPC endpoint": {
+      "term": "Endpoint da VPC",
+      "aliases": [],
+      "definition": "Um endpoint da VPC fornece uma conexão privada de uma VPC para um serviço compatível."
+    },
+    "Recording rule": {
+      "term": "Regra de gravação",
+      "aliases": [],
+      "definition": "Uma regra de gravação salva o resultado de uma expressão como série temporal que consultas posteriores podem reutilizar."
+    },
+    "Service principal": {
+      "term": "Entidade principal de serviço",
+      "aliases": [],
+      "definition": "Uma entidade principal de serviço identifica um serviço da AWS em uma política de permissões."
+    },
+    "Retention period": {
+      "term": "Período de retenção",
+      "aliases": [
+        "retenção"
+      ],
+      "definition": "Um período de retenção é por quanto tempo as métricas permanecem armazenadas antes da exclusão."
+    },
+    "Time series": {
+      "term": "Série temporal",
+      "aliases": [],
+      "definition": "Uma série temporal contém valores sucessivos de uma métrica ao longo do tempo."
+    },
+    "Availability Zone": {
+      "term": "Zona de Disponibilidade",
+      "aliases": [
+        "AZ"
+      ],
+      "definition": "Uma Zona de Disponibilidade é um local isolado dentro de uma Região da AWS."
+    },
+    "Workspace": {
+      "term": "Espaço de trabalho",
+      "aliases": [],
+      "definition": "Um espaço de trabalho é o destino do AMP que armazena métricas ingeridas para consultas e regras."
+    },
+    "Metric": {
+      "term": "Métrica",
+      "aliases": [],
+      "definition": "Uma métrica é uma variável medida como pontos de dados ao longo do tempo."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "source": "6161c37e3ce1",
+  "terms": {
+    "Block-level replication": {
+      "term": "Replicação em nível de bloco",
+      "aliases": [],
+      "definition": "A replicação em nível de bloco copia partes alteradas dos dados de disco de um servidor de origem para um destino."
+    },
+    "Staging area subnet": {
+      "term": "Sub-rede da área de preparação",
+      "aliases": [],
+      "definition": "Uma sub-rede da área de preparação contém os recursos de replicação que mantêm os dados do servidor de origem na AWS."
+    },
+    "Recovery point objective": {
+      "term": "Objetivo de ponto de recuperação",
+      "aliases": [
+        "RPO"
+      ],
+      "definition": "O RPO expressa o quão recentes são os dados replicados recuperáveis em relação à origem."
+    },
+    "Recovery time objective": {
+      "term": "Objetivo de tempo de recuperação",
+      "aliases": [
+        "RTO"
+      ],
+      "definition": "O RTO expressa o tempo necessário para recuperar o serviço após uma interrupção."
+    },
+    "Crash-consistent": {
+      "term": "Consistente contra falhas",
+      "aliases": [],
+      "definition": "Um ponto de recuperação consistente contra falhas contém dados de disco como se o servidor tivesse parado sem descarregar a memória."
+    },
+    "Point-in-time snapshot": {
+      "term": "Snapshot pontual",
+      "aliases": [
+        "snapshot PIT"
+      ],
+      "definition": "Um snapshot pontual preserva dados de disco replicados de um momento específico para recuperação."
+    },
+    "Failover": {
+      "term": "Failover",
+      "aliases": [],
+      "definition": "O failover redireciona o tráfego de um sistema primário para um sistema de recuperação."
+    },
+    "Failback": {
+      "term": "Failback",
+      "aliases": [],
+      "definition": "O failback redireciona o tráfego de sistemas de recuperação para sistemas primários restaurados."
+    },
+    "Reverse replication": {
+      "term": "Replicação reversa",
+      "aliases": [],
+      "definition": "A replicação reversa copia as alterações do sistema de recuperação de volta para os sistemas primários antes do failback."
+    },
+    "Launch template": {
+      "term": "Launch template",
+      "aliases": [],
+      "definition": "Um launch template fornece configurações do EC2, como a sub-rede para instâncias de simulação e recuperação."
+    },
+    "ISO": {
+      "term": "ISO",
+      "aliases": [],
+      "definition": "Uma ISO é uma imagem inicializável usada para iniciar o Failback Client em um servidor de destino."
+    }
+  }
+}

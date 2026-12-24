@@ -1,0 +1,47 @@
+{
+  "source": "44b0eb59be6f",
+  "terms": {
+    "Pagination": {
+      "term": "Paginação",
+      "aliases": [],
+      "definition": "A paginação divide um conjunto grande de resultados de serviço em páginas menores recuperadas por meio de chamadas separadas."
+    },
+    "Continuation token": {
+      "term": "Token de continuação",
+      "aliases": [
+        "NextToken",
+        "token inicial"
+      ],
+      "definition": "Um token de continuação registra onde a CLI deve retomar a recuperação de um conjunto de resultados."
+    },
+    "Pager": {
+      "term": "Paginador",
+      "aliases": [],
+      "definition": "Um paginador é um programa local que exibe a saída do terminal uma tela por vez."
+    },
+    "Throttling": {
+      "term": "Limitação de taxa",
+      "aliases": [],
+      "definition": "A limitação de taxa é uma resposta do serviço que limita uma taxa excessiva de solicitações e pode ser repetida."
+    },
+    "Transient error": {
+      "term": "Erro transitório",
+      "aliases": [],
+      "definition": "Um erro transitório é uma falha temporária, como um problema de conexão, que pode ter sucesso em uma nova tentativa."
+    },
+    "Exponential backoff": {
+      "term": "Backoff exponencial",
+      "aliases": [
+        "backoff"
+      ],
+      "definition": "O backoff exponencial aumenta o tempo de espera entre tentativas."
+    },
+    "Return code": {
+      "term": "Código de retorno",
+      "aliases": [
+        "código de saída"
+      ],
+      "definition": "Um código de retorno é o status de processo que um comando da CLI informa após terminar."
+    }
+  }
+}

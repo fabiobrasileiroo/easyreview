@@ -1,0 +1,22 @@
+{
+  "source": "99cac9e93a96",
+  "terms": {
+    "POSIX": {
+      "term": "POSIX",
+      "aliases": [],
+      "definition": "Uma família de padrões para interfaces de sistema operacional usadas por aplicações."
+    },
+    "Data repository association": {
+      "term": "Associação de repositório de dados",
+      "aliases": [
+        "DRA"
+      ],
+      "definition": "Um vínculo entre um diretório do sistema de arquivos e um bucket ou prefixo do S3."
+    },
+    "Metadata": {
+      "term": "Metadados",
+      "aliases": [],
+      "definition": "Informações sobre um arquivo, como propriedade, permissões e carimbos de data/hora."
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "source": "3fdb8669a238",
+  "terms": {
+    "Distributed tracing": {
+      "term": "Rastreamento distribuído",
+      "aliases": [],
+      "definition": "Registro de trabalho conectado entre serviços para acompanhar uma solicitação por uma aplicação."
+    },
+    "Trace": {
+      "term": "Trace",
+      "aliases": [],
+      "definition": "Registros conectados do trabalho de serviços associados a uma solicitação."
+    },
+    "Segment": {
+      "term": "Segmento",
+      "aliases": [],
+      "definition": "Registro de um serviço ou recurso que processa uma solicitação."
+    },
+    "Subsegment": {
+      "term": "Subsegmento",
+      "aliases": [],
+      "definition": "Registro de uma operação menor dentro de um segmento, como uma chamada downstream."
+    },
+    "Inferred node": {
+      "term": "Nó inferido",
+      "aliases": [],
+      "definition": "Dependência que o X-Ray reconstrói a partir de um subsegmento de cliente upstream."
+    },
+    "Trace context": {
+      "term": "Contexto do trace",
+      "aliases": [],
+      "definition": "Identificadores e decisão de amostragem que conectam o trabalho registrado a uma solicitação."
+    },
+    "Sampling": {
+      "term": "Amostragem",
+      "aliases": [],
+      "definition": "Seleção das solicitações cujos dados de rastreamento serão registrados."
+    },
+    "Reservoir": {
+      "term": "Reservatório",
+      "aliases": [],
+      "definition": "Contagem fixa de solicitações correspondentes registrada a cada segundo antes da aplicação da taxa de amostragem."
+    },
+    "Parent-based sampling": {
+      "term": "Amostragem baseada no pai",
+      "aliases": [],
+      "definition": "Abordagem de amostragem na qual um serviço downstream respeita a decisão de registro do serviço upstream."
+    },
+    "Annotation": {
+      "term": "Anotação",
+      "aliases": [],
+      "definition": "Par chave-valor indexado que pode ser usado para localizar traces."
+    },
+    "Metadata": {
+      "term": "Metadados",
+      "aliases": [],
+      "definition": "Informações adicionais não indexadas do trace que podem incluir objetos e arrays."
+    },
+    "Filter expression": {
+      "term": "Expressão de filtro",
+      "aliases": [],
+      "definition": "Condição que seleciona traces usando informações indexadas da solicitação."
+    },
+    "Service graph": {
+      "term": "Grafo de serviços",
+      "aliases": [
+        "mapa de serviços",
+        "mapa de traces"
+      ],
+      "definition": "Representação dos serviços e das chamadas que os conectam."
+    },
+    "Instrumentation": {
+      "term": "Instrumentação",
+      "aliases": [],
+      "definition": "Código ou configuração que registra o trabalho da aplicação para coleta de telemetria."
+    },
+    "Collector": {
+      "term": "Coletor",
+      "aliases": [],
+      "definition": "Processo que recebe telemetria e a encaminha para um destino configurado."
+    },
+    "Sidecar": {
+      "term": "Sidecar",
+      "aliases": [],
+      "definition": "Contêiner de apoio que é executado junto a um contêiner de aplicação."
+    },
+    "Task role": {
+      "term": "Perfil da tarefa",
+      "aliases": [],
+      "definition": "Identidade da AWS que autoriza chamadas de API feitas por contêineres de aplicação do ECS."
+    },
+    "Execution role": {
+      "term": "Perfil de execução",
+      "aliases": [],
+      "definition": "Identidade da AWS que concede a uma função do Lambda acesso aos serviços da AWS."
+    },
+    "Fault-rate anomaly": {
+      "term": "Anomalia na taxa de falhas",
+      "aliases": [
+        "insight"
+      ],
+      "definition": "Aumento inesperado de falhas de servidor detectado a partir de dados de trace."
+    },
+    "Latency": {
+      "term": "Latência",
+      "aliases": [],
+      "definition": "Tempo decorrido observado para uma solicitação ou chamada de serviço."
+    },
+    "OpenTelemetry": {
+      "term": "OpenTelemetry",
+      "aliases": [
+        "OTel"
+      ],
+      "definition": "Framework de observabilidade para gerar, coletar e exportar traces e outras telemetrias."
+    },
+    "UDP": {
+      "term": "UDP",
+      "aliases": [
+        "User Datagram Protocol"
+      ],
+      "definition": "Protocolo de rede usado para enviar dados brutos de segmentos para o daemon do X-Ray."
+    },
+    "Tracing library": {
+      "term": "Biblioteca de rastreamento",
+      "aliases": [],
+      "definition": "Suporte no código da aplicação que registra solicitações e operações como dados de trace."
+    },
+    "On-premises": {
+      "term": "On-premises",
+      "aliases": [],
+      "definition": "Servidores hospedados no data center próprio de uma organização."
+    }
+  }
+}

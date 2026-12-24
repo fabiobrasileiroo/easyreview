@@ -1,0 +1,112 @@
+{
+  "source": "d4d474afc744",
+  "terms": {
+    "Portfolio": {
+      "term": "Portfólio",
+      "aliases": [],
+      "definition": "Uma coleção de produtos com informações de configuração e acesso."
+    },
+    "Provisioned product": {
+      "term": "Produto provisionado",
+      "aliases": [],
+      "definition": "Uma instância implantada de um produto do catálogo, representada por uma pilha para produtos do CloudFormation."
+    },
+    "Constraint": {
+      "term": "Restrição",
+      "aliases": [],
+      "definition": "Uma regra que rege como um produto pode ser implantado por meio de um portfólio específico."
+    },
+    "Parameter": {
+      "term": "Parâmetro",
+      "aliases": [],
+      "definition": "Um valor de entrada que um usuário fornece para configurar recursos descritos em um modelo."
+    },
+    "Stack": {
+      "term": "Pilha",
+      "aliases": [],
+      "definition": "Uma coleção de recursos criados e gerenciados juntos a partir de um template do CloudFormation."
+    },
+    "Stack set": {
+      "term": "Conjunto de pilhas",
+      "aliases": [
+        "StackSet"
+      ],
+      "definition": "Uma coleção de pilhas implantadas a partir de um modelo comum em contas e Regiões de destino."
+    },
+    "IAM role": {
+      "term": "Perfil do IAM",
+      "aliases": [
+        "Função de inicialização"
+      ],
+      "definition": "Um conjunto de permissões que um usuário ou serviço pode assumir temporariamente."
+    },
+    "Principal": {
+      "term": "Entidade principal",
+      "aliases": [
+        "Entidade principal do IAM"
+      ],
+      "definition": "Uma identidade, como um usuário ou perfil do IAM, que pode receber acesso ao portfólio."
+    },
+    "TagOption": {
+      "term": "TagOption",
+      "aliases": [],
+      "definition": "Um modelo gerenciado de chave-valor a partir do qual o Service Catalog cria uma tag da AWS."
+    },
+    "Tag": {
+      "term": "Tag",
+      "aliases": [],
+      "definition": "Um rótulo de chave-valor anexado a um recurso."
+    },
+    "Assertion": {
+      "term": "Asserção",
+      "aliases": [],
+      "definition": "Uma verificação de regra que deve ser avaliada como verdadeira para que os parâmetros de modelo fornecidos sejam aceitos."
+    },
+    "Version guidance": {
+      "term": "Orientação de versão",
+      "aliases": [],
+      "definition": "Uma configuração de administrador que indica se uma versão ativa do produto pode ser usada para novas inicializações."
+    },
+    "Organizational unit": {
+      "term": "Unidade organizacional",
+      "aliases": [
+        "OU"
+      ],
+      "definition": "Um agrupamento dentro de uma organização que pode ser usado como destino de compartilhamento de portfólio."
+    },
+    "Trust policy": {
+      "term": "Política de confiança",
+      "aliases": [],
+      "definition": "Uma política anexada a uma função que identifica quem pode assumi-la."
+    },
+    "Amazon Resource Name": {
+      "term": "Amazon Resource Name",
+      "aliases": [
+        "ARN"
+      ],
+      "definition": "Um identificador para um recurso específico da AWS."
+    },
+    "SNS topic": {
+      "term": "Tópico do SNS",
+      "aliases": [
+        "Tópico"
+      ],
+      "definition": "Um canal de comunicação nomeado que entrega mensagens publicadas aos assinantes."
+    },
+    "AutoTags": {
+      "term": "AutoTags",
+      "aliases": [],
+      "definition": "Tags que o Service Catalog aplica automaticamente para identificar a origem de um recurso provisionado."
+    },
+    "Transform": {
+      "term": "Transform",
+      "aliases": [],
+      "definition": "Uma seção de template do CloudFormation que especifica um processamento que modifica o conteúdo do modelo."
+    },
+    "Provisioning engine": {
+      "term": "Mecanismo de provisionamento",
+      "aliases": [],
+      "definition": "O componente configurado para criar e gerenciar recursos a partir de configurações de produtos do Terraform."
+    }
+  }
+}

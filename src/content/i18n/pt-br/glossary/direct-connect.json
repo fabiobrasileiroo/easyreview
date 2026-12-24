@@ -1,0 +1,45 @@
+{
+  "source": "4e84e66341c7",
+  "terms": {
+    "virtual interface": {
+      "term": "interface virtual",
+      "aliases": [
+        "VIF"
+      ],
+      "definition": "Uma interface virtual é uma conexão lógica que fornece acesso a um destino da AWS por meio do Direct Connect."
+    },
+    "MACsec": {
+      "term": "MACsec",
+      "aliases": [
+        "MAC Security"
+      ],
+      "definition": "O MACsec protege o tráfego em um link Ethernet ponto a ponto com criptografia e verificações de integridade."
+    },
+    "virtual private gateway": {
+      "term": "gateway privado virtual",
+      "aliases": [
+        "VGW"
+      ],
+      "definition": "Um gateway privado virtual fornece roteamento de borda para conexões gerenciadas de VPN e Direct Connect a uma VPC."
+    },
+    "virtual private cloud": {
+      "term": "nuvem privada virtual",
+      "aliases": [
+        "VPC"
+      ],
+      "definition": "Uma VPC é uma rede virtual logicamente isolada na AWS."
+    },
+    "VPN tunnel": {
+      "term": "túnel VPN",
+      "aliases": [],
+      "definition": "Um túnel VPN é um link criptografado que transporta dados entre a rede do cliente e a AWS."
+    },
+    "Border Gateway Protocol": {
+      "term": "Border Gateway Protocol",
+      "aliases": [
+        "BGP"
+      ],
+      "definition": "O BGP troca informações de roteamento entre a AWS e endpoints de rede remotos."
+    }
+  }
+}

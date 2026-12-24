@@ -1,0 +1,155 @@
+{
+  "source": "b259ac2a0c56",
+  "terms": {
+    "Application version": {
+      "term": "Versão da aplicação",
+      "aliases": [],
+      "definition": "Um rótulo que identifica o código implantável da aplicação armazenado no S3."
+    },
+    "Platform branch": {
+      "term": "Ramificação de plataforma",
+      "aliases": [],
+      "definition": "Uma família de versões de plataforma relacionadas usadas para executar uma aplicação."
+    },
+    "Instance profile": {
+      "term": "Perfil de instância",
+      "aliases": [],
+      "definition": "Um invólucro que passa um perfil do IAM para uma instância do EC2."
+    },
+    "Service role": {
+      "term": "Perfil de serviço",
+      "aliases": [],
+      "definition": "Um perfil do IAM que um serviço da AWS assume para executar ações permitidas em seu nome."
+    },
+    "Source bundle": {
+      "term": "Pacote de origem",
+      "aliases": [],
+      "definition": "Um arquivo compactado que contém os arquivos da aplicação a serem implantados."
+    },
+    "Auto Scaling group": {
+      "term": "Grupo do Auto Scaling",
+      "aliases": [
+        "ASG"
+      ],
+      "definition": "Um grupo que mantém uma contagem configurada de instâncias do EC2."
+    },
+    "Listener": {
+      "term": "Ouvinte",
+      "aliases": [],
+      "definition": "Um endpoint de balanceador de carga configurado para aceitar conexões em um protocolo e porta."
+    },
+    "HTTPS termination": {
+      "term": "Terminação HTTPS",
+      "aliases": [
+        "terminação TLS"
+      ],
+      "definition": "Descriptografia de uma conexão segura do cliente no balanceador de carga antes de encaminhar a solicitação."
+    },
+    "Security group": {
+      "term": "Grupo de segurança",
+      "aliases": [],
+      "definition": "Um conjunto de regras que controla o tráfego permitido de entrada e saída para recursos associados."
+    },
+    "CNAME": {
+      "term": "CNAME",
+      "aliases": [],
+      "definition": "Um alias de DNS que direciona um nome para outro nome."
+    },
+    "Time to live": {
+      "term": "Tempo de vida",
+      "aliases": [
+        "TTL"
+      ],
+      "definition": "A duração pretendida pela qual um registro de DNS pode permanecer no cache de um resolvedor."
+    },
+    "Immutable update": {
+      "term": "Atualização imutável",
+      "aliases": [],
+      "definition": "Uma atualização que inicia instâncias substitutas ao lado da frota original antes de remover as instâncias antigas."
+    },
+    "Canary evaluation": {
+      "term": "Avaliação canário",
+      "aliases": [],
+      "definition": "Teste de uma nova versão da aplicação com uma parcela configurada de tráfego real antes de alternar todo o tráfego."
+    },
+    "Staging directory": {
+      "term": "Diretório de preparação",
+      "aliases": [],
+      "definition": "O local temporário onde o código-fonte da aplicação é preparado antes da implantação final."
+    },
+    "Platform hook": {
+      "term": "Platform hook",
+      "aliases": [],
+      "definition": "Um script executado em um ponto definido durante a implantação da aplicação ou da configuração."
+    },
+    "Daemon": {
+      "term": "Daemon",
+      "aliases": [],
+      "definition": "Um processo em segundo plano que executa trabalho contínuo, como consultar uma fila."
+    },
+    "Visibility timeout": {
+      "term": "Tempo limite de visibilidade",
+      "aliases": [],
+      "definition": "O período em que uma mensagem recebida da fila fica oculta para outros consumidores enquanto é processada."
+    },
+    "Dead-letter queue": {
+      "term": "Fila de mensagens mortas",
+      "aliases": [
+        "DLQ"
+      ],
+      "definition": "Uma fila que recebe mensagens que falham repetidamente no processamento."
+    },
+    "Idempotent processing": {
+      "term": "Processamento idempotente",
+      "aliases": [
+        "idempotência"
+      ],
+      "definition": "Processamento que tolera receber uma mensagem novamente sem repetir seu efeito colateral pretendido."
+    },
+    "Cron schedule": {
+      "term": "Agendamento cron",
+      "aliases": [
+        "expressão cron"
+      ],
+      "definition": "Uma expressão que descreve quando uma tarefa periódica deve ser executada."
+    },
+    "FIFO": {
+      "term": "FIFO",
+      "aliases": [
+        "first in first out"
+      ],
+      "definition": "Um tipo de fila que preserva a ordem das mensagens dentro de cada grupo de mensagens."
+    },
+    "Database snapshot": {
+      "term": "Snapshot de banco de dados",
+      "aliases": [],
+      "definition": "Um backup salvo do banco de dados a partir do qual uma instância de banco de dados pode ser restaurada."
+    },
+    "Connection string": {
+      "term": "String de conexão",
+      "aliases": [],
+      "definition": "Os parâmetros que uma aplicação usa para localizar e se conectar a um banco de dados."
+    },
+    "Burst balance": {
+      "term": "Saldo de intermitência",
+      "aliases": [
+        "créditos de intermitência"
+      ],
+      "definition": "Créditos acumulados que uma instância do EC2 com capacidade de intermitência usa para desempenho adicional."
+    },
+    "Elastic IP": {
+      "term": "Elastic IP",
+      "aliases": [
+        "EIP"
+      ],
+      "definition": "Um endereço IPv4 público estático alocado para uma conta da AWS."
+    },
+    "Reverse proxy": {
+      "term": "Proxy reverso",
+      "aliases": [
+        "servidor proxy"
+      ],
+      "definition": "Um servidor que recebe solicitações e as encaminha para a aplicação."
+    }
+  }
+}

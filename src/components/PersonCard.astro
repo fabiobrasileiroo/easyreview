@@ -44,9 +44,9 @@ const latest = new Date(`${p.latest}T00:00:00Z`).toLocaleDateString(LOCALES[loca
 <style>
   .person { --frame: var(--ink-700); border: 1px solid var(--frame); background: var(--ink-850); padding: 0.8rem 0.9rem; display: grid; gap: 0.5rem; align-content: start; }
   .tier-golden { --frame: var(--gold); box-shadow: 0 0 1.2rem rgb(242 193 78 / 0.18); border-width: 2px; }
-  .tier-alumni { --frame: #a8761c; border-style: dashed; }
-  .tier-challenger { --frame: #c9d3df; }
-  .tier-rising { --frame: #cd8a4b; }
+  .tier-alumni { --frame: light-dark(#945600, #a8761c); border-style: dashed; }
+  .tier-challenger { --frame: light-dark(#475569, #c9d3df); }
+  .tier-rising { --frame: light-dark(#9a4c14, #cd8a4b); }
   .top { display: flex; gap: 0.7rem; align-items: center; }
   .avatar { width: 3.5rem; height: 3.5rem; flex: none; border: 2px solid var(--frame); background: var(--ink-800); object-fit: cover; }
   .blank { display: grid; place-items: center; font-weight: 700; color: var(--ink-300); }

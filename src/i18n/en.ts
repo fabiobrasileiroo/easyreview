@@ -13,6 +13,8 @@ const en = {
   'nav.search': 'Search',
   'nav.more': 'More tools',
   'nav.language': 'Language',
+  'theme.toLight': 'Switch to light theme',
+  'theme.toDark': 'Switch to dark theme',
 
   'side.weight': '{n}% of the exam',
 

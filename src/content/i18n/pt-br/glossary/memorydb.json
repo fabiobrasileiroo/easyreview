@@ -1,0 +1,43 @@
+{
+  "source": "335f9b1bd498",
+  "terms": {
+    "strong consistency": {
+      "term": "consistência forte",
+      "aliases": [
+        "fortemente consistente"
+      ],
+      "definition": "Leituras primárias com consistência forte refletem todas as gravações bem-sucedidas anteriores."
+    },
+    "shard": {
+      "term": "shard",
+      "aliases": [],
+      "definition": "Um shard é uma partição de um conjunto de dados do MemoryDB com um nó primário e réplicas opcionais."
+    },
+    "read replica": {
+      "term": "réplica de leitura",
+      "aliases": [
+        "réplica"
+      ],
+      "definition": "Uma réplica de leitura mantém uma cópia dos dados de um shard e atende a leituras."
+    },
+    "eventual consistency": {
+      "term": "consistência eventual",
+      "aliases": [
+        "eventualmente consistente"
+      ],
+      "definition": "Uma réplica com consistência eventual pode ainda não refletir a gravação bem-sucedida mais recente."
+    },
+    "conflict-free replicated data type": {
+      "term": "tipo de dado replicado livre de conflitos",
+      "aliases": [
+        "CRDT"
+      ],
+      "definition": "Um tipo de dado replicado livre de conflitos pode ser atualizado de forma independente e simultânea sem coordenação."
+    },
+    "snapshot": {
+      "term": "snapshot",
+      "aliases": [],
+      "definition": "Um snapshot do MemoryDB é uma cópia pontual dos dados e metadados do cluster."
+    }
+  }
+}

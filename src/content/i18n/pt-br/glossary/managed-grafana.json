@@ -1,0 +1,34 @@
+{
+  "source": "2149a16943c3",
+  "terms": {
+    "Workspace": {
+      "term": "Espaço de trabalho",
+      "aliases": [],
+      "definition": "Um servidor Grafana logicamente isolado gerenciado pelo Amazon Managed Grafana."
+    },
+    "Data source": {
+      "term": "Fonte de dados",
+      "aliases": [],
+      "definition": "Um backend de armazenamento consultado pelo Grafana para criar visualizações."
+    },
+    "Virtual private cloud": {
+      "term": "Nuvem privada virtual",
+      "aliases": [
+        "VPC"
+      ],
+      "definition": "Uma rede virtual logicamente isolada dedicada a uma conta da AWS."
+    },
+    "StackSet": {
+      "term": "StackSet",
+      "aliases": [
+        "CloudFormation StackSets"
+      ],
+      "definition": "Uma forma de implantar pilhas do CloudFormation em várias contas e Regiões em uma única operação."
+    },
+    "Service-managed permissions": {
+      "term": "Permissões gerenciadas pelo serviço",
+      "aliases": [],
+      "definition": "Um modo no qual o Managed Grafana cria os perfis e políticas do IAM necessários para as fontes de dados da AWS selecionadas."
+    }
+  }
+}

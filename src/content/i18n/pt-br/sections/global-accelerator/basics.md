@@ -33,7 +33,7 @@ O AWS Global Accelerator direciona os usuários para a rede global da AWS perto 
 
 1. Crie um acelerador.
 2. Adicione endpoints da aplicação em uma ou mais Regiões.
-3. Os usuários se conectam por meio de endereços IP estáticos anycast em um local de borda da AWS próximo a um endpoint íntegro.
+3. Os usuários se conectam a um endpoint íntegro por meio de endereços IP estáticos anycast em um local de borda da AWS próximo.
 
 ### Dicas para a prova
 
